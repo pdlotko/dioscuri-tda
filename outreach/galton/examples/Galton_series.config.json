@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "galton-catalogue",
+  "defaults": {
+    "bins": 13,
+    "probability": 50,
+    "rate": 40,
+    "total": 1000
+  },
+  "presets": [
+    {
+      "id": "rows-12-p-10",
+      "name": {
+        "pl": "12 rzędów · p = 10%",
+        "en": "12 rows · p = 10%"
+      },
+      "parameters": {
+        "bins": 13,
+        "probability": 10,
+        "rate": 40,
+        "total": 1000
+      }
+    },
+    {
+      "id": "rows-12-p-50",
+      "name": {
+        "pl": "12 rzędów · p = 50%",
+        "en": "12 rows · p = 50%"
+      },
+      "parameters": {
+        "bins": 13,
+        "probability": 50,
+        "rate": 40,
+        "total": 1000
+      }
+    },
+    {
+      "id": "rows-12-p-90",
+      "name": {
+        "pl": "12 rzędów · p = 90%",
+        "en": "12 rows · p = 90%"
+      },
+      "parameters": {
+        "bins": 13,
+        "probability": 90,
+        "rate": 40,
+        "total": 1000
+      }
+    }
+  ]
+}

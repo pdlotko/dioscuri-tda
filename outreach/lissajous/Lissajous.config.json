@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "kind": "lissajous-catalogue",
+  "model": "two-damped-orthogonal-oscillators-v1",
+  "timeUnit": "X-periods",
+  "defaults": {
+    "freqX": 2,
+    "freqY": 3,
+    "phaseXDeg": 0,
+    "phaseYDeg": 35,
+    "amplitudeX": 1,
+    "amplitudeY": 0.9,
+    "decayX": 0.02,
+    "decayY": 0.02,
+    "cycles": 36,
+    "color": "#244e86",
+    "penWidth": 1.4
+  },
+  "separateDecay": false,
+  "presets": [
+    {
+      "id": "circle",
+      "name": {
+        "pl": "Okrąg",
+        "en": "Circle"
+      },
+      "params": {
+        "freqX": 1,
+        "freqY": 1,
+        "phaseXDeg": 0,
+        "phaseYDeg": 90,
+        "amplitudeX": 1,
+        "amplitudeY": 1,
+        "decayX": 0,
+        "decayY": 0,
+        "cycles": 1,
+        "color": "#244e86",
+        "penWidth": 1.4
+      },
+      "separateDecay": false,
+      "preservePen": true
+    },
+    {
+      "id": "eight",
+      "name": {
+        "pl": "Ósemka",
+        "en": "Figure eight"
+      },
+      "params": {
+        "freqX": 1,
+        "freqY": 2,
+        "phaseXDeg": 0,
+        "phaseYDeg": 0,
+        "amplitudeX": 1,
+        "amplitudeY": 0.85,
+        "decayX": 0,
+        "decayY": 0,
+        "cycles": 1,
+        "color": "#244e86",
+        "penWidth": 1.4
+      },
+      "separateDecay": false,
+      "preservePen": true
+    },
+    {
+      "id": "lissajous",
+      "name": {
+        "pl": "Lissajous 2:3",
+        "en": "Lissajous 2:3"
+      },
+      "params": {
+        "freqX": 2,
+        "freqY": 3,
+        "phaseXDeg": 0,
+        "phaseYDeg": 35,
+        "amplitudeX": 1,
+        "amplitudeY": 0.9,
+        "decayX": 0,
+        "decayY": 0,
+        "cycles": 2,
+        "color": "#244e86",
+        "penWidth": 1.4
+      },
+      "separateDecay": false,
+      "preservePen": true
+    },
+    {
+      "id": "spiral",
+      "name": {
+        "pl": "Spirala",
+        "en": "Spiral"
+      },
+      "params": {
+        "freqX": 1,
+        "freqY": 1,
+        "phaseXDeg": 0,
+        "phaseYDeg": 90,
+        "amplitudeX": 1,
+        "amplitudeY": 1,
+        "decayX": 0.05,
+        "decayY": 0.05,
+        "cycles": 32,
+        "color": "#244e86",
+        "penWidth": 1.4
+      },
+      "separateDecay": false,
+      "preservePen": true
+    },
+    {
+      "id": "rose",
+      "name": {
+        "pl": "Rozeta",
+        "en": "Rosette"
+      },
+      "params": {
+        "freqX": 3,
+        "freqY": 2.01,
+        "phaseXDeg": 0,
+        "phaseYDeg": 25,
+        "amplitudeX": 1,
+        "amplitudeY": 0.95,
+        "decayX": 0.007,
+        "decayY": 0.007,
+        "cycles": 65,
+        "color": "#244e86",
+        "penWidth": 1.4
+      },
+      "separateDecay": false,
+      "preservePen": true
+    },
+    {
+      "id": "harmonograph",
+      "name": {
+        "pl": "Harmonograf",
+        "en": "Harmonograph"
+      },
+      "params": {
+        "freqX": 2,
+        "freqY": 3.012,
+        "phaseXDeg": 0,
+        "phaseYDeg": 35,
+        "amplitudeX": 1,
+        "amplitudeY": 0.9,
+        "decayX": 0.017,
+        "decayY": 0.017,
+        "cycles": 45,
+        "color": "#244e86",
+        "penWidth": 1.4
+      },
+      "separateDecay": false,
+      "preservePen": true
+    }
+  ]
+}

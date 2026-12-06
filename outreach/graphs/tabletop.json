@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "title": {
+    "pl": "Karty do druku i gra w grafy przy stole",
+    "en": "Printable cards and Game of Graphs at a table"
+  },
+  "intro": {
+    "pl": "Aktualna polska talia ma 60 kart i 61 różnych rozwiązań. Każdy graf zawiera cykl. Poniższe instrukcje są dostępne po polsku i angielsku; same karty PDF są obecnie po polsku.",
+    "en": "The current Polish deck contains 60 cards and 61 different solutions. Every graph contains a cycle. These instructions are available in Polish and English; the PDF cards themselves are currently in Polish."
+  },
+  "downloads": [
+    {
+      "file": "pdf/Gra_w_grafy_60_kart_A4_duplex.pdf",
+      "format": "PDF",
+      "language": "pl",
+      "editable": false,
+      "label": {
+        "pl": "60 kart do druku",
+        "en": "60 printable cards"
+      },
+      "description": {
+        "pl": "30 stron A4, cztery karty na stronie. Zadania i odpowiadające im rozwiązania są przygotowane do druku dwustronnego.",
+        "en": "30 A4 pages, four cards per page. Challenges and their answers are arranged for double-sided printing."
+      }
+    },
+    {
+      "file": "pdf/Gra_w_grafy_zasady_i_plansza.pdf",
+      "format": "PDF",
+      "language": "pl",
+      "editable": false,
+      "label": {
+        "pl": "Zasady i ćwiczenie na papierze",
+        "en": "Rules and a paper exercise"
+      },
+      "description": {
+        "pl": "Dwie strony: pierwsza zawiera zasady i zadanie na pięciu punktach A–E; druga pokazuje rozwiązanie. To konkretne ćwiczenie, a nie pusta uniwersalna plansza.",
+        "en": "Two pages: the first contains rules and a five-vertex A–E challenge; the second gives the answer. This is a worked exercise, not a universal blank board."
+      }
+    }
+  ],
+  "print": {
+    "pl": [
+      "Pobierz PDF z 60 kartami. Ustaw A4 pionowo, skalę 100% oraz druk dwustronny z obrotem po długiej krawędzi.",
+      "Najpierw wydrukuj strony 1–2 i sprawdź dopasowanie numerów kart oraz odpowiedzi. Pełna talia to 30 stron na 15 arkuszach.",
+      "Wytnij po cztery karty z arkusza. Na odwrotach są wszystkie nieizomorficzne rozwiązania warunków danej karty.",
+      "Jeżeli używasz dodatkowego ćwiczenia na papierze, wydrukuj jego stronę 1 dla uczestników, a stronę 2 osobno dla prowadzącego."
+    ],
+    "en": [
+      "Download the 60-card PDF. Select portrait A4, 100% / actual-size scaling, and double-sided printing with a long-edge flip.",
+      "Print pages 1–2 first and check the card numbers and matching answers. The full deck has 30 pages on 15 sheets.",
+      "Cut four cards from each sheet. The backs contain all non-isomorphic solutions to the conditions on that card.",
+      "For the separate paper exercise, print page 1 for participants and page 2 separately for the facilitator."
+    ]
+  },
+  "equipment": {
+    "pl": "Na zespół: talia, dziewięć znaczników wierzchołków i dziewięć odcinków do krawędzi — wystarczą do całej talii 60 kart. Można używać patyczków albo elastycznych sznurków. Przyda się kartka do zapisywania wyników. Odcinki mogą mieć różne długości; krawędzie można też rysować na kartce.",
+    "en": "Per team: the deck, nine vertex counters and nine pieces for edges — enough for all 60 cards. Use sticks or flexible strings. Paper is useful for recording counts. Edge pieces may have different lengths; you can also draw edges on paper."
+  },
+  "play": {
+    "pl": [
+      "Wybierz kartę. Przygotuj dokładnie podaną liczbę wierzchołków i krawędzi. Ułóż jeden spójny graf z co najmniej jednym cyklem.",
+      "Łącz tylko różne wierzchołki. Między tą samą parą może być najwyżej jedna krawędź. Skrzyżowanie odcinków nie tworzy nowego punktu.",
+      "Policz otwarte szlaki każdej długości: żadnej krawędzi nie wolno w danym szlaku powtórzyć, ale do wierzchołka wolno wracać. Początek i koniec muszą być różne.",
+      "Szlak i jego odwrócenie liczymy raz. Różne trasy między tą samą parą punktów liczymy osobno. Na karcie tabela zaczyna się od długości 2; szlaków długości 1 jest tyle, ile krawędzi.",
+      "Osobno policz cykle proste: poza powrotem do początku nie powtarzają wierzchołków. Zmiana początku lub kierunku obchodzenia nie tworzy nowego cyklu.",
+      "Porównaj wszystkie liczby z kartą. Następnie sprawdź odwrotną stronę lub odtwórz układ w grze internetowej. Inne położenie tych samych połączeń nie daje nowego rozwiązania."
+    ],
+    "en": [
+      "Choose a card. Take exactly the stated number of vertices and edges, then build one connected graph containing at least one cycle.",
+      "Join distinct vertices only. There can be at most one edge between the same pair. Crossing edge pieces does not create a vertex.",
+      "Count open trails of each length: no edge may be repeated within a trail, but vertices may be revisited. The two endpoints must be different.",
+      "Count a trail and its reverse once. Different routes between the same pair of endpoints count separately. The printed table starts at length 2; the number of length-1 trails equals the number of edges.",
+      "Count simple cycles separately: apart from returning to the start, they do not repeat a vertex. Changing the starting vertex or direction does not create another cycle.",
+      "Match every count on the card. Then inspect the reverse or reproduce your graph in the online game. Moving the vertices without changing connections does not create a new solution."
+    ]
+  },
+  "notes": {
+    "pl": [
+      "Do aktualnych 60 kart nie ma jeszcze angielskiego PDF-u ani źródła ODG/ODP. Ich źródłem do rozbudowy są JSON, notebook i program renderujący PDF.",
+      "Archiwalna angielska instrukcja starszej gry liczy ścieżki bez powtarzania wierzchołków. Nie dotyczy tej talii, dlatego nie podajemy jej jako instrukcji do obecnej gry.",
+      "Liczba cykli prostych nie jest tym samym co m−n+1. Tutaj liczymy rzeczywiste cykle proste."
+    ],
+    "en": [
+      "The current 60-card deck does not yet have an English PDF or an ODG/ODP source. Its development sources are the JSON, notebook and PDF renderer.",
+      "The archival English manual for an older game counts paths without repeated vertices. It does not describe this deck and is not offered as its manual.",
+      "The number of simple cycles is not the same quantity as m−n+1. This game counts the actual simple cycles."
+    ]
+  }
+}

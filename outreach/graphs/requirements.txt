@@ -1,0 +1,5 @@
+# Sam generator grafów i zapis JSON korzystają wyłącznie z biblioteki standardowej Pythona.
+# Poniższe pakiety są potrzebne tylko do PDF i wygodnego uruchamiania notebooka.
+reportlab
+pymupdf
+jupyterlab

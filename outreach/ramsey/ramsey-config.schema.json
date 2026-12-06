@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ramsey Lab challenge pack — ramsey-lab/v1",
+  "description": "Portable challenge packs for the offline Ramsey Lab. Targets are a triangle, a simple 4-cycle (C4, diagonals ignored), or the six-edge skeleton K4 of a 3-simplex. Colours belong to edges between vertices A–F. Metadata has no behavioural meaning.",
+  "$comment": "The RamseyConfig runtime validator is authoritative. In addition to this schema it enforces a maximum of 1 MiB of UTF-8 JSON, unique task identifiers, and nonterminal Sim replay: moves alternate red/blue beginning with red, and no prefix may contain a monochromatic target or fill all 15 edges (a draw is terminal too). A leading UTF-8 BOM is accepted by parse(). Titles and descriptions use Unicode character counts. Missing descriptions normalize to an empty string; missing target to triangle; missing experiment edges to {}; missing Sim moves to []; missing or partial Sim settings to local/red/2. Only experiment and proof tasks allow edges; only Sim tasks allow moves and settings. Interactive proof tasks support triangle only. No goal field is supported.",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "tasks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "ramsey-lab/v1"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "$ref": "#/$defs/localizedTitle"
+    },
+    "description": {
+      "$ref": "#/$defs/localizedDescription",
+      "default": ""
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/experimentTask"
+          },
+          {
+            "$ref": "#/$defs/proofTask"
+          },
+          {
+            "$ref": "#/$defs/simTask"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "maxLength": 64
+    },
+    "localizedTitle": {
+      "oneOf": [
+        {
+          "type": "string",
+          "maxLength": 160
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 2,
+          "properties": {
+            "pl": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "en": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "localizedDescription": {
+      "oneOf": [
+        {
+          "type": "string",
+          "maxLength": 4000
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 2,
+          "properties": {
+            "pl": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "en": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Arbitrary JSON metadata. The application does not execute or interpret metadata as game instructions."
+    },
+    "edgeMap": {
+      "type": "object",
+      "properties": {
+        "AB": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "AC": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "AD": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "AE": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "AF": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "BC": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "BD": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "BE": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "BF": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "CD": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "CE": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "CF": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "DE": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "DF": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        },
+        "EF": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Canonical uppercase edge names only. Omit an edge to leave it blank; each pair is written in alphabetical order."
+    },
+    "simSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opponent": {
+          "enum": [
+            "local",
+            "ai"
+          ],
+          "default": "local"
+        },
+        "humanColor": {
+          "enum": [
+            "red",
+            "blue"
+          ],
+          "default": "red"
+        },
+        "aiLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "default": 2
+        }
+      },
+      "default": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      }
+    },
+    "experimentTask": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "mode",
+        "difficulty",
+        "n"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/localizedTitle"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedDescription",
+          "default": ""
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "mode": {
+          "const": "experiment"
+        },
+        "n": {
+          "enum": [
+            4,
+            5,
+            6
+          ]
+        },
+        "edges": {
+          "$ref": "#/$defs/edgeMap",
+          "default": {}
+        },
+        "target": {
+          "enum": [
+            "triangle",
+            "cycle4",
+            "clique4"
+          ],
+          "default": "triangle",
+          "description": "A cycle4 is a simple cycle on four distinct vertices, regardless of diagonal colours. clique4 requires all six edges among four vertices."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "edges": {
+                "propertyNames": {
+                  "enum": [
+                    "AB",
+                    "AC",
+                    "AD",
+                    "BC",
+                    "BD",
+                    "CD"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "edges": {
+                "propertyNames": {
+                  "enum": [
+                    "AB",
+                    "AC",
+                    "AD",
+                    "AE",
+                    "BC",
+                    "BD",
+                    "BE",
+                    "CD",
+                    "CE",
+                    "DE"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "Only edges whose endpoints occur among the first n vertices A–F are allowed. Experiments may be incomplete or impossible to extend without the selected monochromatic target; that is part of the activity."
+    },
+    "proofTask": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "mode",
+        "difficulty",
+        "n",
+        "edges"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/localizedTitle"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedDescription",
+          "default": ""
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "mode": {
+          "const": "proof"
+        },
+        "n": {
+          "const": 6
+        },
+        "edges": {
+          "$ref": "#/$defs/edgeMap",
+          "required": [
+            "AB",
+            "AC",
+            "AD",
+            "AE",
+            "AF",
+            "BC",
+            "BD",
+            "BE",
+            "BF",
+            "CD",
+            "CE",
+            "CF",
+            "DE",
+            "DF",
+            "EF"
+          ]
+        },
+        "target": {
+          "const": "triangle",
+          "default": "triangle"
+        }
+      },
+      "$comment": "Every one of the 15 K6 edges must be coloured. Every such colouring has a monochromatic triangle. The step-by-step proof is specifically for triangles; target cycle4 and clique4 are rejected."
+    },
+    "simTask": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "mode",
+        "difficulty",
+        "n"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/localizedTitle"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedDescription",
+          "default": ""
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "mode": {
+          "const": "sim"
+        },
+        "n": {
+          "const": 6
+        },
+        "moves": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "AB",
+              "AC",
+              "AD",
+              "AE",
+              "AF",
+              "BC",
+              "BD",
+              "BE",
+              "BF",
+              "CD",
+              "CE",
+              "CF",
+              "DE",
+              "DF",
+              "EF"
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 14,
+          "default": []
+        },
+        "settings": {
+          "$ref": "#/$defs/simSettings"
+        },
+        "target": {
+          "enum": [
+            "triangle",
+            "cycle4",
+            "clique4"
+          ],
+          "default": "triangle",
+          "description": "A cycle4 is a simple cycle on four distinct vertices, regardless of diagonal colours. clique4 requires all six edges among four vertices."
+        }
+      },
+      "$comment": "Move colours are implicit: red first, then blue, alternating. After every prefix the board must contain no monochromatic target and must still have an uncoloured edge. A full target-free board is a terminal draw. The runtime checks these semantic rules. The next turn is determined by the length of moves."
+    }
+  }
+}

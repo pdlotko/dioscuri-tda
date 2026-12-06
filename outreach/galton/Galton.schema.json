@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Galton catalogue v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "kind",
+    "defaults",
+    "presets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "galton-catalogue"
+    },
+    "defaults": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "bins": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 61
+        },
+        "probability": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "bins",
+        "probability",
+        "rate",
+        "total"
+      ]
+    },
+    "presets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "parameters"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,47}$"
+          },
+          "name": {
+            "type": "object",
+            "required": [
+              "pl",
+              "en"
+            ],
+            "properties": {
+              "pl": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "additionalProperties": true
+          },
+          "parameters": {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "bins": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 61
+              },
+              "probability": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 300
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

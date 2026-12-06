@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "ramsey",
+  "name": "Ramsey",
+  "entrypoints": {
+    "Ramsey.html": {
+      "template": "page.html",
+      "title": "Laboratorium Ramseya · Dioscuri TDA",
+      "lang": "pl"
+    }
+  },
+  "notebook": "Ramsey_generator.ipynb",
+  "data": [
+    "ramsey-configurations.json"
+  ]
+}

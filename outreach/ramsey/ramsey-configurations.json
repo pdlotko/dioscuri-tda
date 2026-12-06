@@ -1,0 +1,944 @@
+{
+  "schema": "ramsey-lab/v1",
+  "id": "ramsey-starter-20261129",
+  "title": {
+    "pl": "Ramsey: trójkąty, cykle i sympleksy",
+    "en": "Ramsey: triangles, cycles and simplices"
+  },
+  "description": {
+    "pl": "Zadania do eksperymentów, analizy własnych decyzji i gry Sim. Każde zadanie określa wzór, którego unikamy.",
+    "en": "Tasks for experiments, analysing your own choices and playing Sim. Each task specifies the pattern to avoid."
+  },
+  "tasks": [
+    {
+      "id": "warmup",
+      "title": {
+        "pl": "Rozgrzewka: cztery punkty",
+        "en": "Warm-up: four points"
+      },
+      "description": {
+        "pl": "Pokoloruj wszystkie krawędzie bez jednobarwnego trójkąta.",
+        "en": "Colour every edge without a single-colour triangle."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 1,
+      "n": 4,
+      "edges": {},
+      "metadata": {
+        "category": "baseline",
+        "seed": null,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 0,
+          "patternCount": 0,
+          "completion_count": 18,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "five",
+      "title": {
+        "pl": "Pięć punktów",
+        "en": "Five points"
+      },
+      "description": {
+        "pl": "Przewidź, czy da się dokończyć planszę bez jednobarwnego trójkąta.",
+        "en": "Predict whether this board can be completed without a single-colour triangle."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 2,
+      "n": 5,
+      "edges": {},
+      "metadata": {
+        "category": "baseline",
+        "seed": null,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 0,
+          "patternCount": 0,
+          "completion_count": 12,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "repair",
+      "title": {
+        "pl": "Wróć do wcześniejszej decyzji",
+        "en": "Revisit an earlier choice"
+      },
+      "description": {
+        "pl": "Czy możesz zachować trzy czerwone krawędzie i poprawnie dokończyć kolorowanie?",
+        "en": "Can you keep the three red edges and complete the colouring?"
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 3,
+      "n": 5,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "red"
+      },
+      "metadata": {
+        "category": "baseline",
+        "seed": null,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 3,
+          "patternCount": 0,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 1
+        }
+      }
+    },
+    {
+      "id": "six",
+      "title": {
+        "pl": "Co zmienia szósty punkt?",
+        "en": "What changes with a sixth point?"
+      },
+      "description": {
+        "pl": "Porównaj z pięcioma punktami, a potem przejdź do dowodu.",
+        "en": "Compare with five points, then explore the proof."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 4,
+      "n": 6,
+      "edges": {},
+      "metadata": {
+        "category": "baseline",
+        "seed": null,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 0,
+          "patternCount": 0,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": null
+        }
+      }
+    },
+    {
+      "id": "sim-local",
+      "title": {
+        "pl": "Sim: dwie osoby",
+        "en": "Sim: two players"
+      },
+      "description": {
+        "pl": "Czerwony zaczyna. Własny jednobarwny trójkąt oznacza przegraną.",
+        "en": "Red starts. A triangle in your own colour means you lose."
+      },
+      "mode": "sim",
+      "target": "triangle",
+      "difficulty": 2,
+      "n": 6,
+      "moves": [],
+      "settings": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": null,
+        "next_player": "red"
+      }
+    },
+    {
+      "id": "sim-computer",
+      "title": {
+        "pl": "Sim: z komputerem",
+        "en": "Sim: against the computer"
+      },
+      "description": {
+        "pl": "Grasz czerwonym i zaczynasz. Unikaj własnego trójkąta.",
+        "en": "You play red and move first. Avoid a triangle in your colour."
+      },
+      "mode": "sim",
+      "target": "triangle",
+      "difficulty": 2,
+      "n": 6,
+      "moves": [],
+      "settings": {
+        "opponent": "ai",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": null,
+        "next_player": "red"
+      }
+    },
+    {
+      "id": "proof-same",
+      "title": {
+        "pl": "Dowód: pierwszy przypadek",
+        "en": "Proof: the first case"
+      },
+      "description": {
+        "pl": "Wybierz A i znajdź trójkąt zawierający ten punkt.",
+        "en": "Choose A and find a triangle containing it."
+      },
+      "mode": "proof",
+      "target": "triangle",
+      "difficulty": 1,
+      "n": 6,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "red",
+        "AE": "red",
+        "AF": "red",
+        "BC": "red",
+        "BD": "red",
+        "BE": "red",
+        "BF": "red",
+        "CD": "red",
+        "CE": "red",
+        "CF": "red",
+        "DE": "red",
+        "DF": "red",
+        "EF": "red"
+      },
+      "metadata": {
+        "seed": null,
+        "proof_from_A": {
+          "pivot": "A",
+          "spoke_colour": "red",
+          "neighbours": [
+            "B",
+            "C",
+            "D"
+          ],
+          "branch": "same",
+          "triangle": "ABC",
+          "triangle_colour": "red"
+        }
+      }
+    },
+    {
+      "id": "proof-opposite",
+      "title": {
+        "pl": "Dowód: drugi przypadek",
+        "en": "Proof: the second case"
+      },
+      "description": {
+        "pl": "Wybierz A. Zbadaj połączenia między trzema czerwonymi sąsiadami.",
+        "en": "Choose A. Inspect the connections between its three red neighbours."
+      },
+      "mode": "proof",
+      "target": "triangle",
+      "difficulty": 2,
+      "n": 6,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "red",
+        "AE": "blue",
+        "AF": "blue",
+        "BC": "blue",
+        "BD": "blue",
+        "BE": "red",
+        "BF": "red",
+        "CD": "blue",
+        "CE": "red",
+        "CF": "red",
+        "DE": "red",
+        "DF": "red",
+        "EF": "red"
+      },
+      "metadata": {
+        "seed": null,
+        "proof_from_A": {
+          "pivot": "A",
+          "spoke_colour": "red",
+          "neighbours": [
+            "B",
+            "C",
+            "D"
+          ],
+          "branch": "opposite",
+          "triangle": "BCD",
+          "triangle_colour": "blue"
+        }
+      }
+    },
+    {
+      "id": "generated-completable-k4-01",
+      "title": {
+        "pl": "Trójkąty: 4 punkty · 1",
+        "en": "Triangles: 4 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 1,
+      "n": 4,
+      "edges": {
+        "AC": "blue",
+        "AD": "red",
+        "BC": "red"
+      },
+      "metadata": {
+        "category": "completable_k4",
+        "seed": 20261129,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 3,
+          "patternCount": 0,
+          "completion_count": 5,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "generated-completable-k5-01",
+      "title": {
+        "pl": "Trójkąty: 5 punktów · 1",
+        "en": "Triangles: 5 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 2,
+      "n": 5,
+      "edges": {
+        "AC": "blue",
+        "AD": "red",
+        "BC": "red",
+        "BE": "red"
+      },
+      "metadata": {
+        "category": "completable_k5",
+        "seed": 20261129,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 4,
+          "patternCount": 0,
+          "completion_count": 1,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "generated-completable-k5-02",
+      "title": {
+        "pl": "Trójkąty: 5 punktów · 2",
+        "en": "Triangles: 5 points · 2"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 2,
+      "n": 5,
+      "edges": {
+        "AB": "red",
+        "AC": "blue",
+        "CD": "blue",
+        "CE": "red"
+      },
+      "metadata": {
+        "category": "completable_k5",
+        "seed": 20261129,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 4,
+          "patternCount": 0,
+          "completion_count": 1,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "generated-blocked-k5-01",
+      "title": {
+        "pl": "Trójkąty: 5 punktów · 1",
+        "en": "Triangles: 5 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 3,
+      "n": 5,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "BE": "red",
+        "DE": "blue"
+      },
+      "metadata": {
+        "category": "blocked_k5",
+        "seed": 20261129,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 4,
+          "patternCount": 0,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 1
+        }
+      }
+    },
+    {
+      "id": "generated-triangle-k5-01",
+      "title": {
+        "pl": "Trójkąty: 5 punktów · 1",
+        "en": "Triangles: 5 points · 1"
+      },
+      "description": {
+        "pl": "Sprawdź wzory na planszy i znajdź najmniejszy zestaw nadanych kolorów do usunięcia, aby odzyskać możliwość dokończenia.",
+        "en": "Inspect the patterns and find a smallest set of assigned colours to erase so that a completion becomes possible."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 2,
+      "n": 5,
+      "edges": {
+        "AC": "blue",
+        "AD": "blue",
+        "BE": "red",
+        "CD": "blue",
+        "DE": "blue"
+      },
+      "metadata": {
+        "category": "triangle_k5",
+        "seed": 20261129,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 5,
+          "patternCount": 1,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 2
+        }
+      }
+    },
+    {
+      "id": "generated-proof-k6-01",
+      "title": {
+        "pl": "Trójkąty: 6 punktów · 1",
+        "en": "Triangles: 6 points · 1"
+      },
+      "description": {
+        "pl": "Wybierz punkt i przejdź oba przypadki dowodu istnienia trójkąta.",
+        "en": "Choose a point and work through both cases of the triangle proof."
+      },
+      "mode": "proof",
+      "target": "triangle",
+      "difficulty": 3,
+      "n": 6,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "red",
+        "AE": "blue",
+        "AF": "red",
+        "BC": "red",
+        "BD": "blue",
+        "BE": "blue",
+        "BF": "red",
+        "CD": "red",
+        "CE": "blue",
+        "CF": "red",
+        "DE": "blue",
+        "DF": "blue",
+        "EF": "red"
+      },
+      "metadata": {
+        "seed": 20261129,
+        "proof_from_A": {
+          "pivot": "A",
+          "spoke_colour": "red",
+          "neighbours": [
+            "B",
+            "C",
+            "D"
+          ],
+          "branch": "same",
+          "triangle": "ABC",
+          "triangle_colour": "red"
+        }
+      }
+    },
+    {
+      "id": "generated-proof-k6-02",
+      "title": {
+        "pl": "Trójkąty: 6 punktów · 2",
+        "en": "Triangles: 6 points · 2"
+      },
+      "description": {
+        "pl": "Wybierz punkt i przejdź oba przypadki dowodu istnienia trójkąta.",
+        "en": "Choose a point and work through both cases of the triangle proof."
+      },
+      "mode": "proof",
+      "target": "triangle",
+      "difficulty": 3,
+      "n": 6,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "blue",
+        "AE": "blue",
+        "AF": "blue",
+        "BC": "red",
+        "BD": "red",
+        "BE": "red",
+        "BF": "red",
+        "CD": "blue",
+        "CE": "blue",
+        "CF": "red",
+        "DE": "blue",
+        "DF": "blue",
+        "EF": "blue"
+      },
+      "metadata": {
+        "seed": 20261129,
+        "proof_from_A": {
+          "pivot": "A",
+          "spoke_colour": "blue",
+          "neighbours": [
+            "D",
+            "E",
+            "F"
+          ],
+          "branch": "same",
+          "triangle": "ADE",
+          "triangle_colour": "blue"
+        }
+      }
+    },
+    {
+      "id": "generated-sim-opening-01",
+      "title": {
+        "pl": "Sim · Trójkąty",
+        "en": "Sim · Triangles"
+      },
+      "description": {
+        "pl": "Czerwony zaczyna. Utworzenie wybranego wzoru we własnym kolorze oznacza przegraną; pełna plansza bez wzoru daje remis.",
+        "en": "Red starts. Creating the selected pattern in your own colour loses; a full board without a pattern is a draw."
+      },
+      "mode": "sim",
+      "target": "triangle",
+      "difficulty": 4,
+      "n": 6,
+      "moves": [
+        "BF",
+        "AF",
+        "CD",
+        "DF",
+        "BE",
+        "EF"
+      ],
+      "settings": {
+        "opponent": "ai",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": 20261129,
+        "next_player": "red"
+      }
+    },
+    {
+      "id": "cycle4-warmup",
+      "title": {
+        "pl": "Cykle C4: 4 punkty · 1",
+        "en": "Four-cycles: 4 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "cycle4",
+      "difficulty": 1,
+      "n": 4,
+      "edges": {},
+      "metadata": {
+        "category": "cycle4-warmup",
+        "seed": 20261129,
+        "analysis": {
+          "target": "cycle4",
+          "coloured_edges": 0,
+          "patternCount": 0,
+          "completion_count": 44,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "cycle4-five",
+      "title": {
+        "pl": "Cykle C4: 5 punktów · 1",
+        "en": "Four-cycles: 5 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "cycle4",
+      "difficulty": 2,
+      "n": 5,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "red",
+        "AE": "blue",
+        "BC": "red",
+        "BD": "blue",
+        "BE": "blue",
+        "CD": "blue",
+        "CE": "red",
+        "DE": "blue"
+      },
+      "metadata": {
+        "category": "cycle4-five",
+        "seed": 20261129,
+        "analysis": {
+          "target": "cycle4",
+          "coloured_edges": 10,
+          "patternCount": 0,
+          "completion_count": 1,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "cycle4-repair",
+      "title": {
+        "pl": "Cykle C4: 5 punktów · 1",
+        "en": "Four-cycles: 5 points · 1"
+      },
+      "description": {
+        "pl": "Sprawdź wzory na planszy i znajdź najmniejszy zestaw nadanych kolorów do usunięcia, aby odzyskać możliwość dokończenia.",
+        "en": "Inspect the patterns and find a smallest set of assigned colours to erase so that a completion becomes possible."
+      },
+      "mode": "experiment",
+      "target": "cycle4",
+      "difficulty": 3,
+      "n": 5,
+      "edges": {
+        "BC": "red",
+        "BE": "red",
+        "CD": "red",
+        "CE": "blue",
+        "DE": "red"
+      },
+      "metadata": {
+        "category": "cycle4-repair",
+        "seed": 20261129,
+        "analysis": {
+          "target": "cycle4",
+          "coloured_edges": 5,
+          "patternCount": 1,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 1
+        }
+      }
+    },
+    {
+      "id": "cycle4-six",
+      "title": {
+        "pl": "Cykle C4: 6 punktów · 1",
+        "en": "Four-cycles: 6 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "cycle4",
+      "difficulty": 4,
+      "n": 6,
+      "edges": {},
+      "metadata": {
+        "category": "cycle4-six",
+        "seed": 20261129,
+        "analysis": {
+          "target": "cycle4",
+          "coloured_edges": 0,
+          "patternCount": 0,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": null
+        }
+      }
+    },
+    {
+      "id": "sim-cycle4",
+      "title": {
+        "pl": "Sim · Cykle C4",
+        "en": "Sim · Four-cycles"
+      },
+      "description": {
+        "pl": "Czerwony zaczyna. Utworzenie wybranego wzoru we własnym kolorze oznacza przegraną; pełna plansza bez wzoru daje remis.",
+        "en": "Red starts. Creating the selected pattern in your own colour loses; a full board without a pattern is a draw."
+      },
+      "mode": "sim",
+      "target": "cycle4",
+      "difficulty": 2,
+      "n": 6,
+      "moves": [],
+      "settings": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": 20261129,
+        "next_player": "red"
+      }
+    },
+    {
+      "id": "clique4-warmup",
+      "title": {
+        "pl": "Kliki K4 / 3-sympleksy: 4 punkty · 1",
+        "en": "K4 cliques / 3-simplices: 4 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "clique4",
+      "difficulty": 1,
+      "n": 4,
+      "edges": {},
+      "metadata": {
+        "category": "clique4-warmup",
+        "seed": 20261129,
+        "analysis": {
+          "target": "clique4",
+          "coloured_edges": 0,
+          "patternCount": 0,
+          "completion_count": 62,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "clique4-five",
+      "title": {
+        "pl": "Kliki K4 / 3-sympleksy: 5 punktów · 1",
+        "en": "K4 cliques / 3-simplices: 5 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "clique4",
+      "difficulty": 2,
+      "n": 5,
+      "edges": {
+        "BC": "blue",
+        "BE": "red",
+        "CD": "red",
+        "CE": "blue",
+        "DE": "red"
+      },
+      "metadata": {
+        "category": "clique4-five",
+        "seed": 20261129,
+        "analysis": {
+          "target": "clique4",
+          "coloured_edges": 5,
+          "patternCount": 0,
+          "completion_count": 30,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "clique4-repair",
+      "title": {
+        "pl": "Kliki K4 / 3-sympleksy: 6 punktów · 1",
+        "en": "K4 cliques / 3-simplices: 6 points · 1"
+      },
+      "description": {
+        "pl": "Sprawdź wzory na planszy i znajdź najmniejszy zestaw nadanych kolorów do usunięcia, aby odzyskać możliwość dokończenia.",
+        "en": "Inspect the patterns and find a smallest set of assigned colours to erase so that a completion becomes possible."
+      },
+      "mode": "experiment",
+      "target": "clique4",
+      "difficulty": 4,
+      "n": 6,
+      "edges": {
+        "AB": "blue",
+        "AE": "blue",
+        "AF": "blue",
+        "BE": "blue",
+        "BF": "blue",
+        "CD": "blue",
+        "DF": "blue",
+        "EF": "blue"
+      },
+      "metadata": {
+        "category": "clique4-repair",
+        "seed": 20261129,
+        "analysis": {
+          "target": "clique4",
+          "coloured_edges": 8,
+          "patternCount": 1,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 1
+        }
+      }
+    },
+    {
+      "id": "clique4-six",
+      "title": {
+        "pl": "Kliki K4 / 3-sympleksy: 6 punktów · 1",
+        "en": "K4 cliques / 3-simplices: 6 points · 1"
+      },
+      "description": {
+        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
+        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+      },
+      "mode": "experiment",
+      "target": "clique4",
+      "difficulty": 3,
+      "n": 6,
+      "edges": {
+        "AF": "blue",
+        "BC": "blue",
+        "BD": "blue",
+        "CD": "red",
+        "CE": "blue",
+        "DF": "blue"
+      },
+      "metadata": {
+        "category": "clique4-six",
+        "seed": 20261129,
+        "analysis": {
+          "target": "clique4",
+          "coloured_edges": 6,
+          "patternCount": 0,
+          "completion_count": 348,
+          "count_method": "exact enumeration of all full colourings",
+          "minimum_erases": 0
+        }
+      }
+    },
+    {
+      "id": "sim-clique4",
+      "title": {
+        "pl": "Sim · Kliki K4 / 3-sympleksy",
+        "en": "Sim · K4 cliques / 3-simplices"
+      },
+      "description": {
+        "pl": "Czerwony zaczyna. Utworzenie wybranego wzoru we własnym kolorze oznacza przegraną; pełna plansza bez wzoru daje remis.",
+        "en": "Red starts. Creating the selected pattern in your own colour loses; a full board without a pattern is a draw."
+      },
+      "mode": "sim",
+      "target": "clique4",
+      "difficulty": 2,
+      "n": 6,
+      "moves": [],
+      "settings": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": 20261129,
+        "next_player": "red"
+      }
+    }
+  ],
+  "metadata": {
+    "generator": "Ramsey_generator.ipynb",
+    "generator_version": "1.1",
+    "seed": 20261129,
+    "generated_targets": [
+      "triangle",
+      "cycle4",
+      "clique4"
+    ],
+    "counts": {
+      "completable_k4": 1,
+      "completable_k5": 2,
+      "blocked_k5": 1,
+      "triangle_k5": 1,
+      "proof_k6": 2,
+      "sim_opening": 1,
+      "cycle4-warmup": 1,
+      "cycle4-five": 1,
+      "cycle4-repair": 1,
+      "cycle4-six": 1,
+      "sim-cycle4": 1,
+      "clique4-warmup": 1,
+      "clique4-five": 1,
+      "clique4-repair": 1,
+      "clique4-six": 1,
+      "sim-clique4": 1
+    },
+    "fixed_edges": {
+      "completable_k4": 3,
+      "completable_k5": 4,
+      "blocked_k5": 4,
+      "triangle_k5": 5,
+      "proof_k6": 15,
+      "sim_opening": 6,
+      "cycle4-warmup": 0,
+      "cycle4-five": 10,
+      "cycle4-repair": 5,
+      "cycle4-six": 0,
+      "sim-cycle4": 0,
+      "clique4-warmup": 0,
+      "clique4-five": 5,
+      "clique4-repair": 8,
+      "clique4-six": 6,
+      "sim-clique4": 0
+    },
+    "pedagogical_difficulty": {
+      "completable_k4": 1,
+      "completable_k5": 2,
+      "blocked_k5": 3,
+      "triangle_k5": 2,
+      "proof_k6": 3,
+      "sim_opening": 4,
+      "cycle4-warmup": 1,
+      "cycle4-five": 2,
+      "cycle4-repair": 3,
+      "cycle4-six": 4,
+      "sim-cycle4": 2,
+      "clique4-warmup": 1,
+      "clique4-five": 2,
+      "clique4-repair": 4,
+      "clique4-six": 3,
+      "sim-clique4": 2
+    },
+    "ai_level": 2,
+    "scope": "4–6 labelled vertices; red/blue edges; triangle, noninduced C4 or K4"
+  }
+}

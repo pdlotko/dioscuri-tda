@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "kind": "lissajous-catalogue",
+  "model": "two-damped-orthogonal-oscillators-v1",
+  "timeUnit": "X-periods",
+  "defaults": {
+    "freqX": 1,
+    "freqY": 1,
+    "amplitudeX": 1,
+    "amplitudeY": 1,
+    "decayX": 0,
+    "decayY": 0,
+    "cycles": 3,
+    "penWidth": 1.4,
+    "phaseXDeg": 0,
+    "phaseYDeg": 90,
+    "color": "#244e86"
+  },
+  "separateDecay": false,
+  "presets": [
+    {
+      "id": "shape-1",
+      "name": {
+        "pl": "Proporcja 1:1",
+        "en": "Ratio 1:1"
+      },
+      "params": {
+        "freqX": 1,
+        "freqY": 1,
+        "amplitudeX": 1,
+        "amplitudeY": 1,
+        "decayX": 0,
+        "decayY": 0,
+        "cycles": 3,
+        "penWidth": 1.4,
+        "phaseXDeg": 0,
+        "phaseYDeg": 90,
+        "color": "#244e86"
+      },
+      "separateDecay": false
+    },
+    {
+      "id": "shape-2",
+      "name": {
+        "pl": "Proporcja 2:3",
+        "en": "Ratio 2:3"
+      },
+      "params": {
+        "freqX": 2,
+        "freqY": 3,
+        "amplitudeX": 1,
+        "amplitudeY": 0.9,
+        "decayX": 0,
+        "decayY": 0,
+        "cycles": 3,
+        "penWidth": 1.4,
+        "phaseXDeg": 0,
+        "phaseYDeg": 90,
+        "color": "#244e86"
+      },
+      "separateDecay": false
+    },
+    {
+      "id": "shape-3",
+      "name": {
+        "pl": "Proporcja 3:4",
+        "en": "Ratio 3:4"
+      },
+      "params": {
+        "freqX": 3,
+        "freqY": 4,
+        "amplitudeX": 1,
+        "amplitudeY": 0.9,
+        "decayX": 0,
+        "decayY": 0,
+        "cycles": 3,
+        "penWidth": 1.4,
+        "phaseXDeg": 0,
+        "phaseYDeg": 90,
+        "color": "#244e86"
+      },
+      "separateDecay": false
+    }
+  ]
+}

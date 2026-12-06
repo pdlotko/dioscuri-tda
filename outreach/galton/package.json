@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "galton",
+  "name": "Galton",
+  "entrypoints": {
+    "Galton.html": {
+      "template": "page.html",
+      "title": "Deska Galtona · od przypadku do rozkładu",
+      "lang": "pl"
+    }
+  },
+  "notebook": "Galton_generatory.ipynb",
+  "data": [
+    "Galton.config.json"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "lissajous",
+  "name": "Harmonograf",
+  "entrypoints": {
+    "Lissajoux.html": {
+      "template": "page.html",
+      "title": "Harmonograf · Lissajous",
+      "lang": "pl"
+    }
+  },
+  "notebook": "Lissajous_generatory.ipynb",
+  "data": [
+    "Lissajous.config.json"
+  ]
+}

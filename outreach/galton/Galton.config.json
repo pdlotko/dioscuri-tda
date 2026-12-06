@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "galton-catalogue",
+  "defaults": {
+    "bins": 21,
+    "probability": 50,
+    "rate": 40,
+    "total": 2500
+  },
+  "presets": [
+    {
+      "id": "symmetric",
+      "name": {
+        "pl": "Symetrycznie",
+        "en": "Symmetric"
+      },
+      "parameters": {
+        "bins": 21,
+        "probability": 50
+      }
+    },
+    {
+      "id": "bias",
+      "name": {
+        "pl": "Przewaga prawej",
+        "en": "Rightward bias"
+      },
+      "parameters": {
+        "bins": 21,
+        "probability": 80
+      }
+    },
+    {
+      "id": "few",
+      "name": {
+        "pl": "Mało rzędów",
+        "en": "Few rows"
+      },
+      "parameters": {
+        "bins": 5,
+        "probability": 50
+      }
+    },
+    {
+      "id": "many",
+      "name": {
+        "pl": "Dużo rzędów",
+        "en": "Many rows"
+      },
+      "parameters": {
+        "bins": 61,
+        "probability": 50
+      }
+    },
+    {
+      "id": "skewed",
+      "name": {
+        "pl": "Silna asymetria (95%)",
+        "en": "Strong skew (95%)"
+      },
+      "parameters": {
+        "bins": 21,
+        "probability": 95
+      }
+    }
+  ]
+}

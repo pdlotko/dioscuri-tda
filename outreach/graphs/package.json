@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "graphs",
+  "name": "Game of Graphs",
+  "entrypoints": {
+    "Game_of_Graphs.html": {
+      "template": "page.html",
+      "title": "Game of Graphs — Gra w grafy",
+      "lang": "pl"
+    },
+    "Karty_grafy.html": {
+      "template": "cards.html",
+      "title": "Gra w grafy — karty do układania",
+      "lang": "pl"
+    }
+  },
+  "notebook": "Generator_kart_grafy.ipynb",
+  "data": [
+    "graphs.json"
+  ],
+  "tabletop": "tabletop.json"
+}

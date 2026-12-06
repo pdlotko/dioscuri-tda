@@ -1,0 +1,3 @@
+# Generator JSON korzysta wyłącznie z biblioteki standardowej Pythona 3.10+.
+# Opcjonalny interfejs do notebooka:
+jupyterlab>=4,<5

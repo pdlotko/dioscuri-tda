@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "model": "two-damped-orthogonal-oscillators-v1",
+  "timeUnit": "X-periods",
+  "params": {
+    "freqX": 1,
+    "freqY": 1,
+    "amplitudeX": 1,
+    "amplitudeY": 1,
+    "decayX": 0,
+    "decayY": 0,
+    "cycles": 3,
+    "penWidth": 1.4,
+    "phaseXDeg": 0,
+    "phaseYDeg": 90,
+    "color": "#244e86"
+  },
+  "separateDecay": false
+}

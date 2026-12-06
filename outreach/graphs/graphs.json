@@ -1,0 +1,4815 @@
+{
+  "format": "game-of-graphs",
+  "schema_version": 1,
+  "title": "Gra w grafy - 60 kart z cyklami",
+  "language": "pl",
+  "rules": {
+    "graph_type": "connected_simple_undirected",
+    "requires_cycle": true,
+    "trail_type": "open_edge_simple",
+    "distinct_endpoints": true,
+    "reverse_equivalent": true,
+    "cycle_type": "simple_undirected",
+    "group_by": [
+      "vertex_count",
+      "edge_count",
+      "trail_counts",
+      "simple_cycle_count"
+    ]
+  },
+  "generator": {
+    "name": "graph_generator.py",
+    "version": "1.1.0",
+    "created_at": "2026-12-06T12:28:51+00:00",
+    "updated_at": "2026-12-06T12:55:12+00:00"
+  },
+  "enumerations": [
+    {
+      "vertex_count": 3,
+      "edge_count": 3,
+      "complete": true,
+      "nonisomorphic_graph_count": 1,
+      "signature_group_count": 1,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 4,
+      "edge_count": 4,
+      "complete": true,
+      "nonisomorphic_graph_count": 2,
+      "signature_group_count": 2,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 4,
+      "edge_count": 5,
+      "complete": true,
+      "nonisomorphic_graph_count": 1,
+      "signature_group_count": 1,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 4,
+      "edge_count": 6,
+      "complete": true,
+      "nonisomorphic_graph_count": 1,
+      "signature_group_count": 1,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 5,
+      "edge_count": 5,
+      "complete": true,
+      "nonisomorphic_graph_count": 5,
+      "signature_group_count": 5,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 5,
+      "edge_count": 6,
+      "complete": true,
+      "nonisomorphic_graph_count": 5,
+      "signature_group_count": 5,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 5,
+      "edge_count": 7,
+      "complete": true,
+      "nonisomorphic_graph_count": 4,
+      "signature_group_count": 4,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 6,
+      "edge_count": 6,
+      "complete": true,
+      "nonisomorphic_graph_count": 13,
+      "signature_group_count": 13,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 6,
+      "edge_count": 7,
+      "complete": true,
+      "nonisomorphic_graph_count": 19,
+      "signature_group_count": 19,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 7,
+      "edge_count": 7,
+      "complete": true,
+      "nonisomorphic_graph_count": 33,
+      "signature_group_count": 33,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    },
+    {
+      "vertex_count": 9,
+      "edge_count": 9,
+      "complete": true,
+      "nonisomorphic_graph_count": 240,
+      "signature_group_count": 239,
+      "method": "connected_vertex_extension_exact_individualization_refinement"
+    }
+  ],
+  "selection": {
+    "all_signature_groups_included": false,
+    "included_card_count": 60,
+    "all_solutions_for_each_included_card": true,
+    "requires_cycle": true,
+    "preserved_initial_card_count": 30,
+    "method": "existing_30_unchanged_plus_complete_4_6_5_7_6_7_and_six_selected_7_7_groups"
+  },
+  "cards": [
+    {
+      "id": "GG-CC4EA3364F66",
+      "vertex_count": 3,
+      "edge_count": 3,
+      "trail_counts": [
+        3,
+        3,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_cde46093ade92bd5",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.08,
+              0.92
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 01",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-DCA57304B41A",
+      "vertex_count": 4,
+      "edge_count": 4,
+      "trail_counts": [
+        4,
+        4,
+        4,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_9848f260ba61665d",
+          "edges": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.92
+            ],
+            [
+              0.92,
+              0.5
+            ],
+            [
+              0.08,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 02",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-5CF214A7A705",
+      "vertex_count": 4,
+      "edge_count": 4,
+      "trail_counts": [
+        4,
+        5,
+        2,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_774b6f0fccec1fb2",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.625263,
+              0.08
+            ],
+            [
+              0.92,
+              0.734545
+            ],
+            [
+              0.330526,
+              0.734545
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 03",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-9233FCEE48DB",
+      "vertex_count": 4,
+      "edge_count": 5,
+      "trail_counts": [
+        5,
+        8,
+        6,
+        8,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_ba1264efb3a6a8d6",
+          "edges": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.92
+            ],
+            [
+              0.92,
+              0.5
+            ],
+            [
+              0.08,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 04",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-7ABFC48C0E83",
+      "vertex_count": 5,
+      "edge_count": 5,
+      "trail_counts": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_2d0849edc6eccf51",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.240426,
+              0.92
+            ],
+            [
+              0.759574,
+              0.92
+            ],
+            [
+              0.92,
+              0.400851
+            ],
+            [
+              0.08,
+              0.400851
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 05",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-A1115B6F6086",
+      "vertex_count": 5,
+      "edge_count": 5,
+      "trail_counts": [
+        5,
+        6,
+        4,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_dc69515ef410b4c2",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.692973,
+              0.08
+            ],
+            [
+              0.92,
+              0.61617
+            ],
+            [
+              0.272973,
+              0.768085
+            ],
+            [
+              0.465946,
+              0.61617
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 06",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-C99B70F5661C",
+      "vertex_count": 5,
+      "edge_count": 5,
+      "trail_counts": [
+        5,
+        6,
+        6,
+        2,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_f4b845ddf9e746d2",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.5
+            ],
+            [
+              0.625263,
+              0.08
+            ],
+            [
+              0.625263,
+              0.92
+            ],
+            [
+              0.92,
+              0.5
+            ],
+            [
+              0.330526,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 07",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-CECB569A33F4",
+      "vertex_count": 5,
+      "edge_count": 5,
+      "trail_counts": [
+        5,
+        7,
+        5,
+        5,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_1956441db0ca1e47",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.727027,
+              0.734545
+            ],
+            [
+              0.272973,
+              0.734545
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 08",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-E445628463A4",
+      "vertex_count": 5,
+      "edge_count": 5,
+      "trail_counts": [
+        5,
+        8,
+        4,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_9105ba570e5265d9",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.320227,
+              0.92
+            ],
+            [
+              0.08,
+              0.47119
+            ],
+            [
+              0.651392,
+              0.08
+            ],
+            [
+              0.92,
+              0.581835
+            ],
+            [
+              0.382784,
+              0.581835
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 09",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-65FAFDA2F843",
+      "vertex_count": 5,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        9,
+        10,
+        11,
+        8,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_40661937a0749175",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.08
+            ],
+            [
+              0.498917,
+              0.92
+            ],
+            [
+              0.08,
+              0.652671
+            ],
+            [
+              0.446036,
+              0.270257
+            ],
+            [
+              0.833536,
+              0.517537
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 10",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-78D34AEBCB0B",
+      "vertex_count": 5,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        9,
+        12,
+        6,
+        12,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_14fe9929c443b10e",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0.9199999999999999
+            ],
+            [
+              0.08,
+              0.5
+            ],
+            [
+              0.92,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 11",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-09CDE406CA91",
+      "vertex_count": 5,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        10,
+        8,
+        12,
+        12,
+        0
+      ],
+      "simple_cycle_count": 2,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_7d52eb7bf9f32b80",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.087569
+            ],
+            [
+              0.92,
+              0.912426
+            ],
+            [
+              0.125537,
+              0.92
+            ],
+            [
+              0.873999,
+              0.08
+            ],
+            [
+              0.499842,
+              0.49924
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 12",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-BEE73F18307D",
+      "vertex_count": 5,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        10,
+        10,
+        14,
+        12,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_eecd6943d2570e06",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.92,
+              0.08
+            ],
+            [
+              0.527795,
+              0.252453
+            ],
+            [
+              0.820646,
+              0.399107
+            ],
+            [
+              0.395489,
+              0.604511
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 13",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-9D646A9824FF",
+      "vertex_count": 5,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        11,
+        10,
+        14,
+        12,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_2ccb552f4f67c3a2",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.08
+            ],
+            [
+              0.837167,
+              0.92
+            ],
+            [
+              0.08,
+              0.574678
+            ],
+            [
+              0.382005,
+              0.859062
+            ],
+            [
+              0.621026,
+              0.512514
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 14",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-1C6E4D058FC9",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_b7a5c563cce06f10",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.08,
+              0.71
+            ],
+            [
+              0.92,
+              0.71
+            ],
+            [
+              0.5,
+              0.92
+            ],
+            [
+              0.92,
+              0.29
+            ],
+            [
+              0.08,
+              0.29
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 15",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-F6136C059347",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        7,
+        5,
+        6,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_e823ef9943d95108",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.393846,
+              0.662703
+            ],
+            [
+              0.735385,
+              0.08
+            ],
+            [
+              0.92,
+              0.534054
+            ],
+            [
+              0.236923,
+              0.791351
+            ],
+            [
+              0.550769,
+              0.534054
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 16",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-ED20C6289237",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        7,
+        7,
+        7,
+        2,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_9bb1ef49cb8e3a41",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.278886
+            ],
+            [
+              0.625263,
+              0.08
+            ],
+            [
+              0.443106,
+              0.92
+            ],
+            [
+              0.807421,
+              0.92
+            ],
+            [
+              0.92,
+              0.400851
+            ],
+            [
+              0.330526,
+              0.400851
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 17",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-D6F5C95D5917",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        7,
+        8,
+        4,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_8fefb73f42f89106",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.5
+            ],
+            [
+              0.692973,
+              0.08
+            ],
+            [
+              0.692973,
+              0.92
+            ],
+            [
+              0.92,
+              0.5
+            ],
+            [
+              0.272973,
+              0.5
+            ],
+            [
+              0.465946,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 18",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-D11F12C76641",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        8,
+        6,
+        6,
+        4,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_4a65cbf5efc07420",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.347117,
+              0.92
+            ],
+            [
+              0.08,
+              0.406848
+            ],
+            [
+              0.715352,
+              0.08
+            ],
+            [
+              0.92,
+              0.473144
+            ],
+            [
+              0.510704,
+              0.473144
+            ],
+            [
+              0.336754,
+              0.584535
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 19",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-687AD59BE289",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        8,
+        7,
+        8,
+        3,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_277fbf931a2bf6cc",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.768085
+            ],
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.421538,
+              0.08
+            ],
+            [
+              0.763077,
+              0.768085
+            ],
+            [
+              0.606154,
+              0.61617
+            ],
+            [
+              0.236923,
+              0.61617
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 20",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-5108DE20EAF7",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        8,
+        8,
+        6,
+        4,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_45dd43f20ed67855",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.5
+            ],
+            [
+              0.92,
+              0.5
+            ],
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.92
+            ],
+            [
+              0.727027,
+              0.5
+            ],
+            [
+              0.272973,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 21",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-D9F3ED02F5C6",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        8,
+        9,
+        4,
+        5,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_a09072937a1eee3c",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.374737
+            ],
+            [
+              0.625263,
+              0.92
+            ],
+            [
+              0.625263,
+              0.08
+            ],
+            [
+              0.92,
+              0.374737
+            ],
+            [
+              0.625263,
+              0.669474
+            ],
+            [
+              0.330526,
+              0.374737
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 22",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-3DA91B7E85F8",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        9,
+        7,
+        6,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_eabf784753d2c0bf",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.463043,
+              0.92
+            ],
+            [
+              0.08,
+              0.49721
+            ],
+            [
+              0.715352,
+              0.08
+            ],
+            [
+              0.92,
+              0.581835
+            ],
+            [
+              0.280018,
+              0.47119
+            ],
+            [
+              0.510704,
+              0.581835
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 23",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-F7B3E199DAB7",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        9,
+        8,
+        4,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_586f92560d3837d9",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.747349
+            ],
+            [
+              0.08,
+              0.252651
+            ],
+            [
+              0.614962,
+              0.08
+            ],
+            [
+              0.614962,
+              0.92
+            ],
+            [
+              0.92,
+              0.5
+            ],
+            [
+              0.309924,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 24",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-B423E7E8A097",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        9,
+        9,
+        9,
+        0,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_c064d61996e8e69e",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.337297
+            ],
+            [
+              0.727027,
+              0.791351
+            ],
+            [
+              0.272973,
+              0.791351
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 25",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-B3A094D3522C",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        10,
+        8,
+        8,
+        2,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_35aae3b4fdafa253",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.268886,
+              0.92
+            ],
+            [
+              0.08,
+              0.47119
+            ],
+            [
+              0.92,
+              0.724021
+            ],
+            [
+              0.529276,
+              0.08
+            ],
+            [
+              0.740478,
+              0.581835
+            ],
+            [
+              0.318074,
+              0.581835
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 26",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-C465DC2C7CF1",
+      "vertex_count": 6,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        12,
+        6,
+        6,
+        6,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_bb531f451b3c693c",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.391912,
+              0.92
+            ],
+            [
+              0.155942,
+              0.690566
+            ],
+            [
+              0.08,
+              0.366468
+            ],
+            [
+              0.651909,
+              0.08
+            ],
+            [
+              0.92,
+              0.555766
+            ],
+            [
+              0.383819,
+              0.555766
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 27",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-7C47371CD5EA",
+      "vertex_count": 7,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_8186c6959ee549f8",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.08,
+              0.620207
+            ],
+            [
+              0.92,
+              0.620207
+            ],
+            [
+              0.686918,
+              0.92
+            ],
+            [
+              0.313082,
+              0.92
+            ],
+            [
+              0.836814,
+              0.246372
+            ],
+            [
+              0.163186,
+              0.246372
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 28",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-E062C1C5EA16",
+      "vertex_count": 7,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        8,
+        6,
+        7,
+        6,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_8215c842e93a6b32",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.476667,
+              0.585312
+            ],
+            [
+              0.764444,
+              0.08
+            ],
+            [
+              0.92,
+              0.47375
+            ],
+            [
+              0.344444,
+              0.696875
+            ],
+            [
+              0.212222,
+              0.808437
+            ],
+            [
+              0.608889,
+              0.47375
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 29",
+      "level": "podstawowy"
+    },
+    {
+      "id": "GG-F8D8AD0F6A9B",
+      "vertex_count": 9,
+      "edge_count": 9,
+      "trail_counts": [
+        9,
+        21,
+        21,
+        21,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_760699dc52385422",
+          "edges": [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "positions": [
+            [
+              0.309062,
+              0.92
+            ],
+            [
+              0.13577,
+              0.690566
+            ],
+            [
+              0.08,
+              0.366468
+            ],
+            [
+              0.92,
+              0.366468
+            ],
+            [
+              0.86423,
+              0.690566
+            ],
+            [
+              0.690938,
+              0.92
+            ],
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.696881,
+              0.555766
+            ],
+            [
+              0.303119,
+              0.555766
+            ]
+          ]
+        },
+        {
+          "id": "g_fe982d7eeb68b401",
+          "edges": [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "positions": [
+            [
+              0.352823,
+              0.92
+            ],
+            [
+              0.194601,
+              0.81185
+            ],
+            [
+              0.097728,
+              0.649567
+            ],
+            [
+              0.08,
+              0.462965
+            ],
+            [
+              0.92,
+              0.735787
+            ],
+            [
+              0.528535,
+              0.08
+            ],
+            [
+              0.528535,
+              0.280872
+            ],
+            [
+              0.740138,
+              0.635351
+            ],
+            [
+              0.316932,
+              0.635351
+            ]
+          ]
+        }
+      ],
+      "solution_count": 2,
+      "title": "Karta 30",
+      "level": "wyzwanie"
+    },
+    {
+      "id": "GG-167A55DE8534",
+      "vertex_count": 4,
+      "edge_count": 6,
+      "trail_counts": [
+        6,
+        12,
+        12,
+        24,
+        36,
+        0
+      ],
+      "simple_cycle_count": 7,
+      "cycle_rank": 3,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_6aa5b42767dd06c4",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.5,
+              0.61
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 31",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-941C15927BB4",
+      "vertex_count": 5,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        13,
+        18,
+        26,
+        34,
+        30,
+        0
+      ],
+      "simple_cycle_count": 7,
+      "cycle_rank": 3,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_6dd6a6af78bcaf0e",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.190077,
+              0.92
+            ],
+            [
+              0.838681,
+              0.08
+            ],
+            [
+              0.631682,
+              0.348044
+            ],
+            [
+              0.92,
+              0.694592
+            ],
+            [
+              0.08,
+              0.342632
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 32",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-82B6AA6F1FBF",
+      "vertex_count": 5,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        14,
+        17,
+        30,
+        38,
+        24,
+        16
+      ],
+      "simple_cycle_count": 6,
+      "cycle_rank": 3,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_abe27dedbfc4e787",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.150373
+            ],
+            [
+              0.149402,
+              0.92
+            ],
+            [
+              0.08,
+              0.449533
+            ],
+            [
+              0.450349,
+              0.08
+            ],
+            [
+              0.52025,
+              0.520388
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 33",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-3B457589A8C7",
+      "vertex_count": 5,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        15,
+        18,
+        30,
+        42,
+        42,
+        0
+      ],
+      "simple_cycle_count": 6,
+      "cycle_rank": 3,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_b2c56922987a19f9",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.34
+            ],
+            [
+              0.5,
+              0.92
+            ],
+            [
+              0.08,
+              0.56
+            ],
+            [
+              0.92,
+              0.56
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 34",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-A140BB8654A9",
+      "vertex_count": 5,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        15,
+        18,
+        36,
+        54,
+        18,
+        0
+      ],
+      "simple_cycle_count": 7,
+      "cycle_rank": 3,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_158c03b0cea78ce1",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.94
+            ],
+            [
+              0.08,
+              0.08
+            ],
+            [
+              0.92,
+              0.08
+            ],
+            [
+              0.5,
+              0.33
+            ],
+            [
+              0.5,
+              0.72
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 35",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-A2B29271596D",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        10,
+        8,
+        12,
+        12,
+        8,
+        4
+      ],
+      "simple_cycle_count": 2,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_fbed5f6ad22e0bc5",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.105888
+            ],
+            [
+              0.603516,
+              0.92
+            ],
+            [
+              0.08,
+              0.894112
+            ],
+            [
+              0.396497,
+              0.08
+            ],
+            [
+              0.434549,
+              0.668367
+            ],
+            [
+              0.565448,
+              0.331656
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 36",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-670C8A6F8623",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        10,
+        11,
+        16,
+        12,
+        8,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_da8530931e4e9d3d",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.08
+            ],
+            [
+              0.605362,
+              0.92
+            ],
+            [
+              0.08,
+              0.477977
+            ],
+            [
+              0.140545,
+              0.916337
+            ],
+            [
+              0.51217,
+              0.213711
+            ],
+            [
+              0.829835,
+              0.480954
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 37",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-24B284834436",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        10,
+        13,
+        14,
+        10,
+        12,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_76f2f4b0c85e70a2",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.72,
+              0.92
+            ],
+            [
+              0.28,
+              0.92
+            ],
+            [
+              0.08,
+              0.5
+            ],
+            [
+              0.92,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 38",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-205EA5F88F6C",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        10,
+        14,
+        10,
+        16,
+        8,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_f4ca4d618233ae2d",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.574668,
+              0.92
+            ],
+            [
+              0.92,
+              0.179978
+            ],
+            [
+              0.425295,
+              0.08
+            ],
+            [
+              0.08,
+              0.819899
+            ],
+            [
+              0.242139,
+              0.446879
+            ],
+            [
+              0.758847,
+              0.551219
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 39",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-328B4C2475B6",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        11,
+        12,
+        12,
+        14,
+        14,
+        0
+      ],
+      "simple_cycle_count": 2,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_b376b94f8dda43ed",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.864358,
+              0.703168
+            ],
+            [
+              0.08,
+              0.669255
+            ],
+            [
+              0.362122,
+              0.08
+            ],
+            [
+              0.92,
+              0.104121
+            ],
+            [
+              0.405728,
+              0.92
+            ],
+            [
+              0.556948,
+              0.387968
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 40",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-044AA178930D",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        11,
+        12,
+        18,
+        18,
+        6,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_8f27966da7b56cb0",
+          "edges": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.729772,
+              0.08
+            ],
+            [
+              0.243118,
+              0.709202
+            ],
+            [
+              0.44082,
+              0.453687
+            ],
+            [
+              0.274079,
+              0.240594
+            ],
+            [
+              0.92,
+              0.262779
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 41",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-53393F6392CE",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        11,
+        13,
+        16,
+        15,
+        10,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_a2f6924314eb30c6",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.4167,
+              0.08
+            ],
+            [
+              0.08,
+              0.605138
+            ],
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.780382,
+              0.661575
+            ],
+            [
+              0.433237,
+              0.830345
+            ],
+            [
+              0.444213,
+              0.381365
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 42",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-C1000DEE6EBD",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        11,
+        14,
+        17,
+        12,
+        12,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_e84d04952c7c385d",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.08
+            ],
+            [
+              0.92,
+              0.560076
+            ],
+            [
+              0.802083,
+              0.92
+            ],
+            [
+              0.544821,
+              0.679338
+            ],
+            [
+              0.650804,
+              0.355842
+            ],
+            [
+              0.353033,
+              0.310733
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 43",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-9B1E764F1A2C",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        11,
+        16,
+        10,
+        20,
+        10,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_ce0eadcb5c0787c1",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.5,
+              0.95
+            ],
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.4
+            ],
+            [
+              0.08,
+              0.4
+            ],
+            [
+              0.92,
+              0.4
+            ],
+            [
+              0.5,
+              0.72
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 44",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-FA79FE49DF6D",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        12,
+        12,
+        18,
+        16,
+        4,
+        4
+      ],
+      "simple_cycle_count": 2,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_06e6966a898d3b83",
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.08
+            ],
+            [
+              0.92,
+              0.43444
+            ],
+            [
+              0.377939,
+              0.92
+            ],
+            [
+              0.875486,
+              0.917875
+            ],
+            [
+              0.402216,
+              0.342501
+            ],
+            [
+              0.615408,
+              0.656341
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 45",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-7A74B40578F5",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        12,
+        13,
+        18,
+        18,
+        12,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_26e6e09e0466fd90",
+          "edges": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.92
+            ],
+            [
+              0.915622,
+              0.833517
+            ],
+            [
+              0.795808,
+              0.08
+            ],
+            [
+              0.349796,
+              0.758907
+            ],
+            [
+              0.92,
+              0.417821
+            ],
+            [
+              0.681445,
+              0.560898
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 46",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-635FDD9ACE35",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        12,
+        14,
+        16,
+        14,
+        12,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_96f4cdaa670101fa",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.08
+            ],
+            [
+              0.780802,
+              0.92
+            ],
+            [
+              0.224855,
+              0.404973
+            ],
+            [
+              0.08,
+              0.807942
+            ],
+            [
+              0.451683,
+              0.900855
+            ],
+            [
+              0.635344,
+              0.484766
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 47",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-857B9B2AC135",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        12,
+        14,
+        22,
+        20,
+        0,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_84cb13252e1424eb",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.08,
+              0.08
+            ],
+            [
+              0.467723,
+              0.639021
+            ],
+            [
+              0.531848,
+              0.360565
+            ],
+            [
+              0.300784,
+              0.300789
+            ],
+            [
+              0.698788,
+              0.698782
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 48",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-7356C357858C",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        12,
+        15,
+        12,
+        18,
+        12,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_81db2e76e0a307bd",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.94,
+              0.5
+            ],
+            [
+              0.4,
+              0.08
+            ],
+            [
+              0.4,
+              0.5
+            ],
+            [
+              0.4,
+              0.92
+            ],
+            [
+              0.08,
+              0.5
+            ],
+            [
+              0.72,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 49",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-C488687D68DB",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        13,
+        14,
+        20,
+        20,
+        2,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_1ae36ef198a0f464",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.83423,
+              0.08
+            ],
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.08,
+              0.809432
+            ],
+            [
+              0.348351,
+              0.901096
+            ],
+            [
+              0.309898,
+              0.524336
+            ],
+            [
+              0.633482,
+              0.594544
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 50",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-6FF55B48B46D",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        13,
+        15,
+        21,
+        19,
+        8,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_9168d6ed7a05ba1d",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.772274,
+              0.08
+            ],
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.08,
+              0.331504
+            ],
+            [
+              0.29059,
+              0.528429
+            ],
+            [
+              0.669631,
+              0.658273
+            ],
+            [
+              0.534714,
+              0.351989
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 51",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-3CD01A783E2A",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        14,
+        12,
+        16,
+        20,
+        8,
+        8
+      ],
+      "simple_cycle_count": 2,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_129038a8cb1a280b",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.536892
+            ],
+            [
+              0.373624,
+              0.92
+            ],
+            [
+              0.142107,
+              0.148363
+            ],
+            [
+              0.45187,
+              0.08
+            ],
+            [
+              0.08,
+              0.806032
+            ],
+            [
+              0.411037,
+              0.49863
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 52",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-CE7A4C58AD0D",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        14,
+        15,
+        22,
+        18,
+        12,
+        6
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_2c8d0e41308cacdd",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.92
+            ],
+            [
+              0.08,
+              0.08
+            ],
+            [
+              0.609996,
+              0.170011
+            ],
+            [
+              0.389341,
+              0.831976
+            ],
+            [
+              0.364984,
+              0.366025
+            ],
+            [
+              0.634495,
+              0.635537
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 53",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-74C1786F0F48",
+      "vertex_count": 6,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        15,
+        14,
+        20,
+        22,
+        14,
+        0
+      ],
+      "simple_cycle_count": 3,
+      "cycle_rank": 2,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_26117b00df8f5925",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.92,
+              0.170345
+            ],
+            [
+              0.861655,
+              0.92
+            ],
+            [
+              0.148957,
+              0.854659
+            ],
+            [
+              0.211061,
+              0.08
+            ],
+            [
+              0.08,
+              0.455773
+            ],
+            [
+              0.503341,
+              0.502899
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 54",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-7DAD97A64B76",
+      "vertex_count": 7,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        8,
+        8,
+        8,
+        8,
+        2,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_d9f3e9ddd4fd55c0",
+          "edges": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.1115
+            ],
+            [
+              0.625263,
+              0.08
+            ],
+            [
+              0.330526,
+              0.71
+            ],
+            [
+              0.92,
+              0.71
+            ],
+            [
+              0.625263,
+              0.92
+            ],
+            [
+              0.92,
+              0.29
+            ],
+            [
+              0.330526,
+              0.29
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 55",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-CCE99F640462",
+      "vertex_count": 7,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        8,
+        9,
+        9,
+        4,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_54b9014b0096cc5f",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.15692
+            ],
+            [
+              0.692973,
+              0.08
+            ],
+            [
+              0.552663,
+              0.92
+            ],
+            [
+              0.833283,
+              0.92
+            ],
+            [
+              0.92,
+              0.400851
+            ],
+            [
+              0.272973,
+              0.278886
+            ],
+            [
+              0.465946,
+              0.400851
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 56",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-5192780D8E63",
+      "vertex_count": 7,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        9,
+        9,
+        10,
+        5,
+        4,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_926243afcd9a6ac3",
+          "edges": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.278886
+            ],
+            [
+              0.92,
+              0.278886
+            ],
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.35969,
+              0.92
+            ],
+            [
+              0.64031,
+              0.92
+            ],
+            [
+              0.727027,
+              0.400851
+            ],
+            [
+              0.272973,
+              0.400851
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 57",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-A364EC9BA927",
+      "vertex_count": 7,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        8,
+        9,
+        6,
+        6,
+        4,
+        2
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_05bd3ab586989a01",
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.5
+            ],
+            [
+              0.393846,
+              0.5
+            ],
+            [
+              0.735385,
+              0.08
+            ],
+            [
+              0.735385,
+              0.92
+            ],
+            [
+              0.92,
+              0.5
+            ],
+            [
+              0.236923,
+              0.5
+            ],
+            [
+              0.550769,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 58",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-4741AE512A4F",
+      "vertex_count": 7,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        10,
+        12,
+        8,
+        8,
+        0,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_986fd8237e0285ef",
+          "edges": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "positions": [
+            [
+              0.08,
+              0.374737
+            ],
+            [
+              0.92,
+              0.374737
+            ],
+            [
+              0.5,
+              0.92
+            ],
+            [
+              0.5,
+              0.08
+            ],
+            [
+              0.5,
+              0.669474
+            ],
+            [
+              0.727027,
+              0.374737
+            ],
+            [
+              0.272973,
+              0.374737
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 59",
+      "level": "rozszerzony"
+    },
+    {
+      "id": "GG-8048DCA577AD",
+      "vertex_count": 7,
+      "edge_count": 7,
+      "trail_counts": [
+        7,
+        12,
+        13,
+        13,
+        2,
+        0,
+        0
+      ],
+      "simple_cycle_count": 1,
+      "cycle_rank": 1,
+      "complete": true,
+      "solutions": [
+        {
+          "id": "g_8d26cf8485d6c654",
+          "edges": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "positions": [
+            [
+              0.268886,
+              0.92
+            ],
+            [
+              0.08,
+              0.584701
+            ],
+            [
+              0.92,
+              0.773588
+            ],
+            [
+              0.529276,
+              0.08
+            ],
+            [
+              0.529276,
+              0.29245
+            ],
+            [
+              0.740478,
+              0.667362
+            ],
+            [
+              0.318074,
+              0.667362
+            ]
+          ]
+        }
+      ],
+      "solution_count": 1,
+      "title": "Karta 60",
+      "level": "rozszerzony"
+    }
+  ],
+  "description": "Pierwsze 30 kart zachowano bez zmian. Dodano 30 nowych pełnych grup sygnatur. 59 kart ma jedno rozwiązanie, jedna karta ma dwa rozwiązania. Wszystkie grafy są spójne, proste i zawierają cykl."
+}
