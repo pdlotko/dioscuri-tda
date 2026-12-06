@@ -1,0 +1,58 @@
+/* Styles for outreach activities; the Centre's shared layout stays in style/. */
+.outreach-activity {
+  margin: 4px 0 28px;
+  padding: 22px;
+  border: 1px solid #cbdde5;
+  border-radius: 12px;
+  background: #f5fafb;
+  color: #345565;
+}
+.outreach-activity h3 {
+  margin: 0 0 8px;
+  padding: 0;
+  color: #173442;
+  font-size: 165%;
+}
+.outreach-activity .activity-meta {
+  padding-bottom: 12px;
+  color: #526e7d;
+  font-weight: bold;
+}
+.outreach-activity .activity-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 18px;
+  border-radius: 7px;
+  background: #fff;
+}
+.outreach-activity .activity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 0 0 18px;
+}
+.outreach-activity .activity-play {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 7px;
+  background: #08635f;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+}
+.outreach-activity .activity-play:hover {
+  background: #064d4b;
+}
+.outreach-activity a:focus-visible {
+  outline: 3px solid #198a99;
+  outline-offset: 4px;
+}
+.outreach-activity .activity-downloads {
+  margin-bottom: 0 !important;
+}
+.outreach-activity .activity-note {
+  padding-bottom: 0;
+  font-size: 95%;
+}
