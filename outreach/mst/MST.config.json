@@ -1,0 +1,2126 @@
+{
+  "version": 1,
+  "defaults": {
+    "language": "pl",
+    "automaticSum": false
+  },
+  "graphs": [
+    {
+      "id": "warmup_cycle",
+      "level": 0,
+      "name": {
+        "pl": "Usuń zbędne połączenie",
+        "en": "Remove the redundant link"
+      },
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez pętli. W tym cyklu można pominąć najdroższą krawędź.",
+        "en": "Connect every point without a cycle. In this cycle you can omit the most expensive edge."
+      },
+      "teacherNote": {
+        "pl": "Pierwsza plansza ma dokładnie jeden cykl. Każde drzewo powstaje przez usunięcie jednej krawędzi; usunięcie krawędzi o wadze 9 daje najmniejszą sumę. Reguła dotyczy najdroższej krawędzi na cyklu, a nie najdroższej krawędzi w dowolnym grafie.",
+        "en": "The first board has exactly one cycle. Each spanning tree omits one edge; omitting weight 9 minimizes the sum. The rule concerns a heaviest edge on a cycle, not an arbitrary graph's globally heaviest edge."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 100,
+          "y": 270
+        },
+        {
+          "id": "B",
+          "x": 260,
+          "y": 90
+        },
+        {
+          "id": "C",
+          "x": 600,
+          "y": 90
+        },
+        {
+          "id": "D",
+          "x": 700,
+          "y": 300
+        },
+        {
+          "id": "E",
+          "x": 390,
+          "y": 450
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 2
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 3
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 4
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 5
+        },
+        {
+          "u": "E",
+          "v": "A",
+          "w": 9
+        }
+      ],
+      "optimumWeight": 14,
+      "unique": true,
+      "oneMST": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edgeCount": 5,
+      "vertexCount": 5
+    },
+    {
+      "id": "warmup_bridge",
+      "level": 0,
+      "name": {
+        "pl": "Most musi zostać",
+        "en": "The bridge must stay"
+      },
+      "lesson": {
+        "pl": "Droga krawędź może być niezbędna: sprawdź, czy jej usunięcie rozdziela sieć.",
+        "en": "An expensive edge may be essential: check whether removing it disconnects the network."
+      },
+      "teacherNote": {
+        "pl": "C-D jest mostem o wadze 14 i należy do każdego drzewa rozpinającego. W dwóch trójkątach należy usunąć odpowiednio krawędzie o wagach 5 i 7. Plansza odróżnia poprawną regułę cyklu od błędnej zasady „odrzuć największą liczbę”.",
+        "en": "C-D is a weight-14 bridge and belongs to every spanning tree. In the two triangles omit weights 5 and 7. This distinguishes the valid cycle rule from the incorrect rule “discard the largest number”."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80,
+          "y": 100
+        },
+        {
+          "id": "B",
+          "x": 80,
+          "y": 430
+        },
+        {
+          "id": "C",
+          "x": 290,
+          "y": 265
+        },
+        {
+          "id": "D",
+          "x": 510,
+          "y": 265
+        },
+        {
+          "id": "E",
+          "x": 720,
+          "y": 100
+        },
+        {
+          "id": "F",
+          "x": 720,
+          "y": 430
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 4
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 2
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 5
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 14
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 3
+        },
+        {
+          "u": "D",
+          "v": "F",
+          "w": 6
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 7
+        }
+      ],
+      "optimumWeight": 29,
+      "unique": true,
+      "oneMST": [
+        1,
+        4,
+        0,
+        5,
+        3
+      ],
+      "edgeCount": 7,
+      "vertexCount": 6
+    },
+    {
+      "id": "warmup_cost",
+      "level": 0,
+      "name": {
+        "pl": "Patrz na liczby",
+        "en": "Read the costs"
+      },
+      "lesson": {
+        "pl": "Wagi oznaczają umowny koszt. Długość linii na ekranie nie wyznacza jej wagi.",
+        "en": "Weights are abstract costs. A line's screen length does not determine its weight."
+      },
+      "teacherNote": {
+        "pl": "Dłuższe przekątne A-E i B-F kosztują odpowiednio 1 i 5. Krótszy odcinek B-E kosztuje 9. Optimum wykorzystuje obie przekątne. Nie należy utożsamiać tego przykładu z euklidesowym MST, w którym wagą jest rzeczywista odległość.",
+        "en": "The longer diagonals A-E and B-F cost 1 and 5; the shorter B-E costs 9. The optimum uses both diagonals. This is not a Euclidean MST instance, whose weights are actual distances."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80,
+          "y": 120
+        },
+        {
+          "id": "B",
+          "x": 400,
+          "y": 120
+        },
+        {
+          "id": "C",
+          "x": 720,
+          "y": 120
+        },
+        {
+          "id": "D",
+          "x": 80,
+          "y": 440
+        },
+        {
+          "id": "E",
+          "x": 400,
+          "y": 440
+        },
+        {
+          "id": "F",
+          "x": 720,
+          "y": 440
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 8
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 2
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 4
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 7
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 3
+        },
+        {
+          "u": "B",
+          "v": "E",
+          "w": 9
+        },
+        {
+          "u": "C",
+          "v": "F",
+          "w": 6
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 1
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 5
+        }
+      ],
+      "optimumWeight": 18,
+      "unique": true,
+      "oneMST": [
+        7,
+        1,
+        4,
+        8,
+        3
+      ],
+      "edgeCount": 9,
+      "vertexCount": 6
+    },
+    {
+      "id": "classic_components",
+      "level": 1,
+      "name": {
+        "pl": "Najtańsze to za mało",
+        "en": "Cheap edges are not enough"
+      },
+      "lesson": {
+        "pl": "Nie wystarczy wybrać n − 1 najtańszych krawędzi: muszą połączyć wszystkie punkty bez cyklu.",
+        "en": "Choosing the n − 1 cheapest edges is not enough: they must connect every point without a cycle."
+      },
+      "teacherNote": {
+        "pl": "Najtańsze krawędzie budują dwie osobne grupy, a B-F zamyka cykl w lewej grupie. Prawidłowy algorytm Kruskala pomija takie krawędzie i później dodaje B-C o wadze 9, łącząc obie grupy. Kruskal nie ponosi tutaj porażki; błędna jest jego wersja bez kontroli cykli.",
+        "en": "Cheap edges form two separate groups, while B-F closes a cycle in the left group. Correct Kruskal skips such edges and later adds weight-9 B-C to join the groups. Kruskal does not fail; the incorrect shortcut omits its cycle check."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 293.3,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 506.7,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "E",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "F",
+          "x": 293.3,
+          "y": 470.0
+        },
+        {
+          "id": "G",
+          "x": 506.7,
+          "y": 470.0
+        },
+        {
+          "id": "H",
+          "x": 720.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 1
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 5
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 9
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 6
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 3
+        },
+        {
+          "u": "C",
+          "v": "G",
+          "w": 7
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 8
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 2
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 10
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 4
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 11
+        },
+        {
+          "u": "C",
+          "v": "H",
+          "w": 12
+        }
+      ],
+      "optimumWeight": 31,
+      "unique": true,
+      "oneMST": [
+        0,
+        7,
+        4,
+        9,
+        1,
+        5,
+        2
+      ],
+      "edgeCount": 12,
+      "vertexCount": 8
+    },
+    {
+      "id": "classic_ties",
+      "level": 1,
+      "name": {
+        "pl": "Różne drzewa, ten sam koszt",
+        "en": "Different trees, equal cost"
+      },
+      "lesson": {
+        "pl": "Przy równych wagach może istnieć kilka optymalnych drzew. Każde z nich jest poprawne.",
+        "en": "Equal weights may allow several optimal trees. Every optimal tree is valid."
+      },
+      "teacherNote": {
+        "pl": "Plansza celowo ma więcej niż jedno MST. Weryfikator powinien porównywać spójność, liczbę krawędzi i sumę wag, zamiast wymagać identycznych krawędzi jak w jednym wzorcowym rozwiązaniu. Remisy można rozstrzygać różnie w algorytmie Kruskala.",
+        "en": "This board deliberately has multiple MSTs. A checker must compare connectivity, edge count, and total weight, rather than require the exact edges of a single reference solution. Kruskal may break ties in different ways."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 400.0,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 80.0,
+          "y": 280.0
+        },
+        {
+          "id": "E",
+          "x": 400.0,
+          "y": 280.0
+        },
+        {
+          "id": "F",
+          "x": 720.0,
+          "y": 280.0
+        },
+        {
+          "id": "G",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "H",
+          "x": 400.0,
+          "y": 470.0
+        },
+        {
+          "id": "I",
+          "x": 720.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 1
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 3
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 2
+        },
+        {
+          "u": "B",
+          "v": "E",
+          "w": 2
+        },
+        {
+          "u": "C",
+          "v": "F",
+          "w": 2
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 2
+        },
+        {
+          "u": "D",
+          "v": "G",
+          "w": 1
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 1
+        },
+        {
+          "u": "E",
+          "v": "H",
+          "w": 1
+        },
+        {
+          "u": "F",
+          "v": "I",
+          "w": 3
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 3
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 2
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 4
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 4
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 4
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 4
+        }
+      ],
+      "optimumWeight": 12,
+      "unique": false,
+      "oneMST": [
+        0,
+        6,
+        7,
+        8,
+        2,
+        3,
+        5,
+        11
+      ],
+      "alternativeMST": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "edgeCount": 16,
+      "vertexCount": 9
+    },
+    {
+      "id": "classic_reverse_delete",
+      "level": 1,
+      "name": {
+        "pl": "Usuwaj ostrożnie",
+        "en": "Delete with care"
+      },
+      "lesson": {
+        "pl": "Możesz zacząć od całej sieci i usuwać drogie krawędzie, o ile sieć pozostaje spójna.",
+        "en": "You can start with the full network and remove expensive edges while preserving connectivity."
+      },
+      "teacherNote": {
+        "pl": "To plansza do algorytmu reverse-delete: rozpatruj krawędzie od najdroższej do najtańszej i usuwaj daną krawędź tylko wtedy, gdy spójność pozostaje zachowana. Nie wolno usuwać dowolnej krawędzi wyłącznie dlatego, że jest droga.",
+        "en": "Use reverse-delete: inspect edges from heaviest to lightest and remove an edge only if the network stays connected. An edge cannot be discarded merely because it is expensive."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 400,
+          "y": 80
+        },
+        {
+          "id": "B",
+          "x": 610,
+          "y": 140
+        },
+        {
+          "id": "C",
+          "x": 720,
+          "y": 280
+        },
+        {
+          "id": "D",
+          "x": 610,
+          "y": 420
+        },
+        {
+          "id": "E",
+          "x": 400,
+          "y": 480
+        },
+        {
+          "id": "F",
+          "x": 190,
+          "y": 420
+        },
+        {
+          "id": "G",
+          "x": 80,
+          "y": 280
+        },
+        {
+          "id": "H",
+          "x": 190,
+          "y": 140
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 4
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 10
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 1
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 7
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 5
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 9
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 2
+        },
+        {
+          "u": "H",
+          "v": "A",
+          "w": 6
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 3
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 12
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 8
+        },
+        {
+          "u": "A",
+          "v": "G",
+          "w": 11
+        }
+      ],
+      "optimumWeight": 28,
+      "unique": true,
+      "oneMST": [
+        2,
+        6,
+        8,
+        0,
+        4,
+        7,
+        3
+      ],
+      "edgeCount": 12,
+      "vertexCount": 8
+    },
+    {
+      "id": "hard_cuts",
+      "level": 2,
+      "name": {
+        "pl": "Połącz części sieci",
+        "en": "Connect the parts"
+      },
+      "lesson": {
+        "pl": "Wybieraj tanie połączenia między rozdzielonymi częściami, pilnując, by nie powstał cykl.",
+        "en": "Choose cheap links between separate components while avoiding cycles."
+      },
+      "teacherNote": {
+        "pl": "Dwanaście punktów i zróżnicowane lokalne alternatywy zachęcają do śledzenia składowych. Przy analizie przekroju najlżejsza krawędź przecinająca go należy do każdego MST, jeśli jest jedyną najlżejszą krawędzią tego przekroju. Wszystkie wagi na tej planszy są różne.",
+        "en": "Twelve vertices and competing local alternatives encourage tracking components. A uniquely lightest edge across a cut belongs to every MST. All weights on this board are distinct."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 293.3,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 506.7,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "E",
+          "x": 80.0,
+          "y": 280.0
+        },
+        {
+          "id": "F",
+          "x": 293.3,
+          "y": 280.0
+        },
+        {
+          "id": "G",
+          "x": 506.7,
+          "y": 280.0
+        },
+        {
+          "id": "H",
+          "x": 720.0,
+          "y": 280.0
+        },
+        {
+          "id": "I",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "J",
+          "x": 293.3,
+          "y": 470.0
+        },
+        {
+          "id": "K",
+          "x": 506.7,
+          "y": 470.0
+        },
+        {
+          "id": "L",
+          "x": 720.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 16
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 3
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 20
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 5
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 21
+        },
+        {
+          "u": "C",
+          "v": "G",
+          "w": 22
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 11
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 12
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 9
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 10
+        },
+        {
+          "u": "F",
+          "v": "J",
+          "w": 17
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 6
+        },
+        {
+          "u": "G",
+          "v": "K",
+          "w": 14
+        },
+        {
+          "u": "H",
+          "v": "L",
+          "w": 1
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 8
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 13
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 15
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 4
+        },
+        {
+          "u": "C",
+          "v": "H",
+          "w": 2
+        },
+        {
+          "u": "E",
+          "v": "J",
+          "w": 18
+        },
+        {
+          "u": "F",
+          "v": "K",
+          "w": 19
+        },
+        {
+          "u": "G",
+          "v": "L",
+          "w": 7
+        }
+      ],
+      "optimumWeight": 72,
+      "unique": true,
+      "oneMST": [
+        13,
+        18,
+        1,
+        17,
+        3,
+        11,
+        14,
+        8,
+        9,
+        6,
+        15
+      ],
+      "edgeCount": 22,
+      "vertexCount": 12
+    },
+    {
+      "id": "hard_expensive_bridge",
+      "level": 2,
+      "name": {
+        "pl": "Dwa osiedla i przeprawa",
+        "en": "Two districts and a crossing"
+      },
+      "lesson": {
+        "pl": "Najdroższa krawędź łączy dwa osiedla. Oszczędności trzeba znaleźć wewnątrz każdego z nich.",
+        "en": "The most expensive edge joins two districts. Find the savings inside each district."
+      },
+      "teacherNote": {
+        "pl": "Most B-J o wadze 28 jest obowiązkowy. Po jego wybraniu zadanie rozdziela się na dwa mniejsze zadania MST. Suma optimum to koszt mostu i optymalne koszty obu osiedli; to przykład rozkładu problemu po mostach.",
+        "en": "The weight-28 bridge B-J is mandatory. The remaining task splits into two smaller MST problems. The optimum is the bridge cost plus the optimum of each district: a decomposition along bridges."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 200,
+          "y": 70
+        },
+        {
+          "id": "B",
+          "x": 340,
+          "y": 190
+        },
+        {
+          "id": "C",
+          "x": 285,
+          "y": 390
+        },
+        {
+          "id": "D",
+          "x": 115,
+          "y": 390
+        },
+        {
+          "id": "E",
+          "x": 60,
+          "y": 190
+        },
+        {
+          "id": "F",
+          "x": 600,
+          "y": 70
+        },
+        {
+          "id": "G",
+          "x": 740,
+          "y": 190
+        },
+        {
+          "id": "H",
+          "x": 685,
+          "y": 390
+        },
+        {
+          "id": "I",
+          "x": 515,
+          "y": 390
+        },
+        {
+          "id": "J",
+          "x": 460,
+          "y": 190
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 4
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 7
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 5
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 8
+        },
+        {
+          "u": "E",
+          "v": "A",
+          "w": 3
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 10
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 11
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 6
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 9
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 2
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 12
+        },
+        {
+          "u": "J",
+          "v": "F",
+          "w": 1
+        },
+        {
+          "u": "F",
+          "v": "H",
+          "w": 13
+        },
+        {
+          "u": "F",
+          "v": "I",
+          "w": 14
+        },
+        {
+          "u": "B",
+          "v": "J",
+          "w": 28
+        }
+      ],
+      "optimumWeight": 65,
+      "unique": true,
+      "oneMST": [
+        11,
+        9,
+        4,
+        0,
+        2,
+        7,
+        1,
+        8,
+        14
+      ],
+      "edgeCount": 15,
+      "vertexCount": 10
+    },
+    {
+      "id": "hard_equal_alternatives",
+      "level": 2,
+      "name": {
+        "pl": "Równoważne połączenia",
+        "en": "Equivalent connections"
+      },
+      "lesson": {
+        "pl": "Niektóre krawędzie można zamienić bez zmiany kosztu. Szukaj równych wag na powstałym cyklu.",
+        "en": "Some edges can be exchanged at no extra cost. Look for equal weights on the resulting cycle."
+      },
+      "teacherNote": {
+        "pl": "Dodanie niewybranej krawędzi do drzewa tworzy dokładnie jeden cykl. Gdy jej waga równa się największej wadze na pozostałej części cyklu, odpowiednia zamiana zachowuje koszt. Plansza zawiera sprawdzoną taką zamianę.",
+        "en": "Adding an unselected edge to a tree creates exactly one cycle. If its weight equals the largest weight on the rest of that cycle, exchanging those edges preserves the cost. This board contains a verified exchange."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 293.3,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 506.7,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "E",
+          "x": 80.0,
+          "y": 280.0
+        },
+        {
+          "id": "F",
+          "x": 293.3,
+          "y": 280.0
+        },
+        {
+          "id": "G",
+          "x": 506.7,
+          "y": 280.0
+        },
+        {
+          "id": "H",
+          "x": 720.0,
+          "y": 280.0
+        },
+        {
+          "id": "I",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "J",
+          "x": 293.3,
+          "y": 470.0
+        },
+        {
+          "id": "K",
+          "x": 506.7,
+          "y": 470.0
+        },
+        {
+          "id": "L",
+          "x": 720.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 1
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 8
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 10
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 4
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 12
+        },
+        {
+          "u": "C",
+          "v": "G",
+          "w": 11
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 8
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 8
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 9
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 11
+        },
+        {
+          "u": "F",
+          "v": "J",
+          "w": 3
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 11
+        },
+        {
+          "u": "G",
+          "v": "K",
+          "w": 9
+        },
+        {
+          "u": "H",
+          "v": "L",
+          "w": 5
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 4
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 3
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 7
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 5
+        },
+        {
+          "u": "B",
+          "v": "G",
+          "w": 9
+        },
+        {
+          "u": "C",
+          "v": "H",
+          "w": 11
+        },
+        {
+          "u": "E",
+          "v": "J",
+          "w": 8
+        },
+        {
+          "u": "F",
+          "v": "K",
+          "w": 2
+        },
+        {
+          "u": "G",
+          "v": "L",
+          "w": 11
+        }
+      ],
+      "optimumWeight": 61,
+      "unique": false,
+      "oneMST": [
+        0,
+        21,
+        10,
+        3,
+        14,
+        13,
+        16,
+        1,
+        6,
+        12,
+        2
+      ],
+      "alternativeMST": [
+        0,
+        2,
+        3,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        16,
+        21
+      ],
+      "edgeCount": 23,
+      "vertexCount": 12
+    },
+    {
+      "id": "expert_network",
+      "level": 3,
+      "name": {
+        "pl": "Duża sieć, prosty algorytm",
+        "en": "Large network, simple algorithm"
+      },
+      "lesson": {
+        "pl": "Więcej możliwości wymaga porządku. Ta sama reguła Kruskala działa niezależnie od wielkości grafu.",
+        "en": "More choices call for a systematic approach. The same Kruskal rule works at every graph size."
+      },
+      "teacherNote": {
+        "pl": "Szesnaście punktów i trzydzieści krawędzi zwiększają obciążenie uwagi, ale nie zmieniają zasady rozwiązania. Poprawny algorytm zachłanny pozostaje dokładny. Różne wagi zapewniają jednoznaczność MST; planarność służy czytelności planszy, nie poprawności algorytmu.",
+        "en": "Sixteen vertices and thirty edges increase the attention required, not the algorithmic principle. Correct greedy selection remains exact. Distinct weights ensure a unique MST; planarity improves readability, not algorithmic correctness."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 293.3,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 506.7,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "E",
+          "x": 80.0,
+          "y": 216.7
+        },
+        {
+          "id": "F",
+          "x": 293.3,
+          "y": 216.7
+        },
+        {
+          "id": "G",
+          "x": 506.7,
+          "y": 216.7
+        },
+        {
+          "id": "H",
+          "x": 720.0,
+          "y": 216.7
+        },
+        {
+          "id": "I",
+          "x": 80.0,
+          "y": 343.3
+        },
+        {
+          "id": "J",
+          "x": 293.3,
+          "y": 343.3
+        },
+        {
+          "id": "K",
+          "x": 506.7,
+          "y": 343.3
+        },
+        {
+          "id": "L",
+          "x": 720.0,
+          "y": 343.3
+        },
+        {
+          "id": "M",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "N",
+          "x": 293.3,
+          "y": 470.0
+        },
+        {
+          "id": "O",
+          "x": 506.7,
+          "y": 470.0
+        },
+        {
+          "id": "P",
+          "x": 720.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 11
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 15
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 21
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 5
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 12
+        },
+        {
+          "u": "C",
+          "v": "G",
+          "w": 18
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 4
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 9
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 27
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 25
+        },
+        {
+          "u": "F",
+          "v": "J",
+          "w": 6
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 19
+        },
+        {
+          "u": "G",
+          "v": "K",
+          "w": 8
+        },
+        {
+          "u": "H",
+          "v": "L",
+          "w": 1
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 7
+        },
+        {
+          "u": "I",
+          "v": "M",
+          "w": 3
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 24
+        },
+        {
+          "u": "J",
+          "v": "N",
+          "w": 22
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 26
+        },
+        {
+          "u": "K",
+          "v": "O",
+          "w": 16
+        },
+        {
+          "u": "L",
+          "v": "P",
+          "w": 14
+        },
+        {
+          "u": "M",
+          "v": "N",
+          "w": 2
+        },
+        {
+          "u": "N",
+          "v": "O",
+          "w": 30
+        },
+        {
+          "u": "O",
+          "v": "P",
+          "w": 28
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 13
+        },
+        {
+          "u": "C",
+          "v": "H",
+          "w": 17
+        },
+        {
+          "u": "E",
+          "v": "J",
+          "w": 10
+        },
+        {
+          "u": "F",
+          "v": "K",
+          "w": 20
+        },
+        {
+          "u": "J",
+          "v": "O",
+          "w": 29
+        },
+        {
+          "u": "K",
+          "v": "P",
+          "w": 23
+        }
+      ],
+      "optimumWeight": 136,
+      "unique": true,
+      "oneMST": [
+        13,
+        21,
+        15,
+        6,
+        3,
+        10,
+        14,
+        12,
+        7,
+        0,
+        4,
+        20,
+        19,
+        5,
+        27
+      ],
+      "edgeCount": 30,
+      "vertexCount": 16
+    },
+    {
+      "id": "expert_ties_unique",
+      "level": 3,
+      "name": {
+        "pl": "Równe wagi, jedno optimum",
+        "en": "Equal weights, one optimum"
+      },
+      "lesson": {
+        "pl": "Powtórzenie wag nie musi oznaczać kilku rozwiązań. Ta plansza ma jedno minimalne drzewo.",
+        "en": "Repeated weights do not necessarily mean multiple solutions. This board has one minimum tree."
+      },
+      "teacherNote": {
+        "pl": "Wagi powtarzają się, lecz MST jest jedyne. Dla każdej krawędzi spoza MST jej waga jest ściśle większa niż największa waga na ścieżce łączącej jej końce w MST. To certyfikat jednoznaczności; różność wszystkich wag jest tylko warunkiem wystarczającym, nie koniecznym.",
+        "en": "Weights repeat, but the MST is unique. Every non-tree edge is strictly heavier than the maximum on the tree path between its endpoints. This certifies uniqueness; globally distinct weights are sufficient but not necessary."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 293.3,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 506.7,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 80.0,
+          "y": 216.7
+        },
+        {
+          "id": "E",
+          "x": 293.3,
+          "y": 216.7
+        },
+        {
+          "id": "F",
+          "x": 506.7,
+          "y": 216.7
+        },
+        {
+          "id": "G",
+          "x": 720.0,
+          "y": 216.7
+        },
+        {
+          "id": "H",
+          "x": 80.0,
+          "y": 343.3
+        },
+        {
+          "id": "I",
+          "x": 293.3,
+          "y": 343.3
+        },
+        {
+          "id": "J",
+          "x": 506.7,
+          "y": 343.3
+        },
+        {
+          "id": "K",
+          "x": 720.0,
+          "y": 343.3
+        },
+        {
+          "id": "L",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "M",
+          "x": 293.3,
+          "y": 470.0
+        },
+        {
+          "id": "N",
+          "x": 506.7,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 11
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 8
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 6
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 10
+        },
+        {
+          "u": "C",
+          "v": "G",
+          "w": 12
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 5
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 7
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 11
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 11
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 2
+        },
+        {
+          "u": "F",
+          "v": "J",
+          "w": 11
+        },
+        {
+          "u": "G",
+          "v": "K",
+          "w": 12
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 10
+        },
+        {
+          "u": "H",
+          "v": "L",
+          "w": 8
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 11
+        },
+        {
+          "u": "I",
+          "v": "M",
+          "w": 10
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 4
+        },
+        {
+          "u": "J",
+          "v": "N",
+          "w": 10
+        },
+        {
+          "u": "L",
+          "v": "M",
+          "w": 2
+        },
+        {
+          "u": "M",
+          "v": "N",
+          "w": 1
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 11
+        },
+        {
+          "u": "D",
+          "v": "I",
+          "w": 11
+        },
+        {
+          "u": "E",
+          "v": "J",
+          "w": 6
+        },
+        {
+          "u": "F",
+          "v": "K",
+          "w": 10
+        },
+        {
+          "u": "H",
+          "v": "M",
+          "w": 9
+        },
+        {
+          "u": "I",
+          "v": "N",
+          "w": 9
+        }
+      ],
+      "optimumWeight": 78,
+      "unique": true,
+      "oneMST": [
+        19,
+        9,
+        18,
+        16,
+        5,
+        2,
+        22,
+        6,
+        1,
+        13,
+        25,
+        3,
+        23
+      ],
+      "edgeCount": 26,
+      "vertexCount": 14
+    },
+    {
+      "id": "expert_multiple",
+      "level": 3,
+      "name": {
+        "pl": "Kilka rozwiązań minimalnych",
+        "en": "Several minimum solutions"
+      },
+      "lesson": {
+        "pl": "Zbuduj minimum, a potem spróbuj zmienić jego krawędzie, zachowując ten sam koszt.",
+        "en": "Build a minimum tree, then try changing its edges without changing the cost."
+      },
+      "teacherNote": {
+        "pl": "Plansza ma sprawdzone różne MST. Po znalezieniu jednego rozwiązania dodatkowym ćwiczeniem jest zamiana krawędzi na cyklu lub znalezienie innego MST od początku. Weryfikator akceptuje dowolne drzewo o koszcie optimum.",
+        "en": "This board has verified distinct MSTs. After finding one, an additional exercise is a cycle exchange or a fresh solution. The checker accepts every tree with the optimal cost."
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 293.3,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 506.7,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "E",
+          "x": 80.0,
+          "y": 216.7
+        },
+        {
+          "id": "F",
+          "x": 293.3,
+          "y": 216.7
+        },
+        {
+          "id": "G",
+          "x": 506.7,
+          "y": 216.7
+        },
+        {
+          "id": "H",
+          "x": 720.0,
+          "y": 216.7
+        },
+        {
+          "id": "I",
+          "x": 80.0,
+          "y": 343.3
+        },
+        {
+          "id": "J",
+          "x": 293.3,
+          "y": 343.3
+        },
+        {
+          "id": "K",
+          "x": 506.7,
+          "y": 343.3
+        },
+        {
+          "id": "L",
+          "x": 720.0,
+          "y": 343.3
+        },
+        {
+          "id": "M",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "N",
+          "x": 293.3,
+          "y": 470.0
+        },
+        {
+          "id": "O",
+          "x": 506.7,
+          "y": 470.0
+        },
+        {
+          "id": "P",
+          "x": 720.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 10
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 5
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 9
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 10
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 11
+        },
+        {
+          "u": "C",
+          "v": "G",
+          "w": 7
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 10
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 6
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 11
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 10
+        },
+        {
+          "u": "F",
+          "v": "J",
+          "w": 11
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 2
+        },
+        {
+          "u": "G",
+          "v": "K",
+          "w": 9
+        },
+        {
+          "u": "H",
+          "v": "L",
+          "w": 6
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 1
+        },
+        {
+          "u": "I",
+          "v": "M",
+          "w": 8
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 11
+        },
+        {
+          "u": "J",
+          "v": "N",
+          "w": 5
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 8
+        },
+        {
+          "u": "K",
+          "v": "O",
+          "w": 8
+        },
+        {
+          "u": "L",
+          "v": "P",
+          "w": 2
+        },
+        {
+          "u": "M",
+          "v": "N",
+          "w": 10
+        },
+        {
+          "u": "N",
+          "v": "O",
+          "w": 11
+        },
+        {
+          "u": "O",
+          "v": "P",
+          "w": 4
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 4
+        },
+        {
+          "u": "B",
+          "v": "G",
+          "w": 6
+        },
+        {
+          "u": "C",
+          "v": "H",
+          "w": 7
+        },
+        {
+          "u": "E",
+          "v": "J",
+          "w": 9
+        },
+        {
+          "u": "G",
+          "v": "L",
+          "w": 6
+        },
+        {
+          "u": "I",
+          "v": "N",
+          "w": 3
+        },
+        {
+          "u": "J",
+          "v": "O",
+          "w": 10
+        },
+        {
+          "u": "K",
+          "v": "P",
+          "w": 9
+        }
+      ],
+      "optimumWeight": 85,
+      "unique": false,
+      "oneMST": [
+        14,
+        11,
+        20,
+        29,
+        23,
+        24,
+        1,
+        13,
+        25,
+        5,
+        15,
+        18,
+        27,
+        0,
+        6
+      ],
+      "alternativeMST": [
+        1,
+        3,
+        5,
+        6,
+        11,
+        13,
+        14,
+        15,
+        18,
+        20,
+        23,
+        24,
+        25,
+        27,
+        29
+      ],
+      "edgeCount": 32,
+      "vertexCount": 16
+    }
+  ]
+}

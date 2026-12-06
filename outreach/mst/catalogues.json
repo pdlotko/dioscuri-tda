@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "default": "basic",
+  "catalogues": [
+    {
+      "id": "basic",
+      "name": {
+        "pl": "Zestaw podstawowy — 12 plansz",
+        "en": "Core collection — 12 boards"
+      },
+      "description": {
+        "pl": "Dwanaście plansz dobranych do nauki MST: po trzy na każdym z czterech poziomów. Temu zestawowi odpowiadają dołączone plansze PDF i SVG.",
+        "en": "Twelve boards selected for learning about MSTs: three at each of four difficulty levels. The supplied PDF and SVG boards match this collection."
+      },
+      "file": "MST.config.json",
+      "boards": 12
+    },
+    {
+      "id": "extended",
+      "name": {
+        "pl": "Zestaw dodatkowy — 16 plansz",
+        "en": "Additional collection — 16 boards"
+      },
+      "description": {
+        "pl": "Przykładowy katalog wygenerowanych struktur: po cztery plansze na poziom, z jednym lub kilkoma minimalnymi drzewami rozpinającymi.",
+        "en": "A sample catalogue of generated structures: four boards per level, with unique or multiple minimum spanning trees."
+      },
+      "file": "generated_catalogues/MST.config.json",
+      "boards": 16
+    },
+    {
+      "id": "square",
+      "name": {
+        "pl": "Przykład formatu — kwadrat",
+        "en": "Format example — square"
+      },
+      "description": {
+        "pl": "Jeden mały przykład do nauki formatu JSON. Połącz cztery punkty, wybierając trzy najtańsze boki kwadratu.",
+        "en": "One small example for learning the JSON format. Connect four vertices using the three cheapest sides of the square."
+      },
+      "file": "examples/kwadrat.config.json",
+      "boards": 1
+    }
+  ]
+}

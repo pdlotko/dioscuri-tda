@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dioscuri-tda.org/outreach/mst/MST.schema.json",
+  "title": "Dioscuri TDA — MST board catalogue, version 1",
+  "description": "Structural schema for a catalogue consumed by MSTMath.validateCatalogue. Connectivity, geometric planarity, distances, references, unique identifiers and MST metadata require the application validator. Extra metadata, including generator provenance, is allowed.",
+  "type": "object",
+  "required": ["version", "graphs"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["pl", "en"],
+          "default": "pl"
+        },
+        "automaticSum": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "graphs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/graph"
+      }
+    },
+    "generator": {
+      "type": "object",
+      "description": "Optional provenance, such as generator name, version and parameters. The game validates the actual graph data independently.",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonblankText": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "^[\\u0009-\\u000d\\u0020\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]*$"
+      }
+    },
+    "namePair": {
+      "type": "object",
+      "required": ["pl", "en"],
+      "properties": {
+        "pl": {
+          "$ref": "#/$defs/nonblankText",
+          "maxLength": 200
+        },
+        "en": {
+          "$ref": "#/$defs/nonblankText",
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": true
+    },
+    "notePair": {
+      "type": "object",
+      "required": ["pl", "en"],
+      "properties": {
+        "pl": {
+          "$ref": "#/$defs/nonblankText",
+          "maxLength": 5000
+        },
+        "en": {
+          "$ref": "#/$defs/nonblankText",
+          "maxLength": 5000
+        }
+      },
+      "additionalProperties": true
+    },
+    "vertexId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8,
+      "pattern": "^[-A-Za-z0-9_]{1,8}$",
+      "not": {
+        "pattern": "[^-A-Za-z0-9_]"
+      },
+      "description": "A vertex identifier: one to eight ASCII letters, digits, underscores or hyphens."
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "x", "y"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/vertexId"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 30,
+          "maximum": 770
+        },
+        "y": {
+          "type": "number",
+          "minimum": 30,
+          "maximum": 520
+        }
+      },
+      "additionalProperties": true
+    },
+    "edge": {
+      "type": "object",
+      "required": ["u", "v", "w"],
+      "properties": {
+        "u": {
+          "$ref": "#/$defs/vertexId"
+        },
+        "v": {
+          "$ref": "#/$defs/vertexId"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "labelDx": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 60
+        },
+        "labelDy": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 60
+        }
+      },
+      "additionalProperties": true
+    },
+    "treeIndices": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 29,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 89
+      },
+      "description": "Optional indices into the edges array. These are advisory metadata; the game recomputes a minimum spanning tree and does not rely on supplied indices."
+    },
+    "graph": {
+      "type": "object",
+      "required": ["id", "level", "name", "nodes", "edges"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonblankText",
+          "maxLength": 64,
+          "not": {
+            "pattern": "[\\u0000-\\u001f]"
+          },
+          "description": "Must be unique within the catalogue. Control characters U+0000 through U+001F are forbidden."
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "name": {
+          "$ref": "#/$defs/namePair"
+        },
+        "lesson": {
+          "$ref": "#/$defs/notePair"
+        },
+        "teacherNote": {
+          "$ref": "#/$defs/notePair"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 90,
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "optimumWeight": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 28971,
+          "description": "Optional advisory metadata; the game recomputes the optimum from nodes, edges and weights."
+        },
+        "unique": {
+          "type": "boolean"
+        },
+        "oneMST": {
+          "$ref": "#/$defs/treeIndices"
+        },
+        "alternativeMST": {
+          "$ref": "#/$defs/treeIndices"
+        },
+        "vertexCount": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 30
+        },
+        "edgeCount": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 90
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

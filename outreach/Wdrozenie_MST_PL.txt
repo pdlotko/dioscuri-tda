@@ -1,0 +1,57 @@
+MST — WDROŻENIE KOMPLETNEGO PAKIETU NA STRONIE CENTRUM
+6 grudnia 2026
+
+PUBLICZNE ADRESY
+https://dioscuri-tda.org/MST.html
+https://dioscuri-tda.org/MST_generator.html
+
+Oba pliki HTML znajdują się w głównym katalogu repozytorium.
+Kod, dane i materiały są w outreach/mst/. Adresy stron pozostają krótkie.
+
+ZAWARTOŚĆ PACZKI WDROŻENIOWEJ
+MST.html            — gra, wybór katalogów i materiały;
+MST_generator.html  — generator online;
+index.html          — strona główna Centrum z bezpośrednimi linkami;
+outreach.html       — wpis aktywności, generatory i pliki do pobrania;
+outreach/           — komplet kodu, JSON-ów, narzędzi i materiałów.
+
+WGRANIE PRZEZ GITHUB WWW
+1. Pobierz i rozpakuj paczkę wdrożeniową.
+2. Otwórz pdlotko/dioscuri-tda w głównym katalogu gałęzi publikującej stronę.
+   Podczas przygotowania plików gałąź źródłowa nazywała się master.
+3. Wybierz Add file > Upload files.
+4. Przeciągnij cztery pliki HTML i cały folder outreach ze środka paczki.
+   MST.html i MST_generator.html mają znaleźć się obok istniejącego TSP.html.
+5. Poczekaj na wysłanie wszystkich plików i zatwierdź zmianę.
+6. Po publikacji sprawdź oba adresy, wybór katalogów i linki do pobrania.
+
+Nowa paczka zawiera wszystkie pliki pierwszej integracji, również gdy
+poprzednia wersja nie została jeszcze wgrana. Po wgraniu starszej wersji
+te same ścieżki zostaną zaktualizowane.
+
+PRZY DALSZEJ ROZBUDOWIE
+Nowy zestaw plansz wymaga nowego JSON-a i wpisu w
+outreach/mst/catalogues.json. HTML-a nie trzeba wtedy zmieniać.
+
+Nowe rodziny generatora Python dopisuje się do wspólnego modułu
+mst_generator.py; notebook korzysta z jego funkcji.
+
+Po zmianie źródeł/danych odśwież ZIP do pobierania:
+python outreach/mst/build_package.py
+
+Opublikuj również nowy outreach/mst/MST_pakiet.zip.
+Instrukcje rozbudowy są w outreach/mst/ROZBUDOWA_PL.md.
+
+DWA RODZAJE ARCHIWUM
+Paczka wdrożeniowa aktualizuje istniejącą stronę Centrum.
+Plik outreach/mst/MST_pakiet.zip jest kompletnym zestawem do pracy
+lokalnej i pobrania przez odwiedzających. Zawiera proste lokalne strony
+index.html i outreach.html, więc nie służy do zastępowania stron Centrum.
+
+WERYFIKACJA
+Sprawdzono algorytmy i formaty danych, zgodność generatorów z grą,
+scalanie, obsługę błędów i przekazywanie katalogów. Testy interfejsu
+używały symulowanego DOM i rzeczywistej logiki JavaScript; nie stanowią
+pełnego testu wizualnego w graficznej przeglądarce.
+
+Przygotowanie paczki nie oznacza opublikowania jej na GitHubie.

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "defaults": { "language": "pl", "automaticSum": false },
+  "graphs": [
+    {
+      "id": "square_three_of_four",
+      "level": 0,
+      "name": { "pl": "Kwadrat — wybierz trzy boki", "en": "Square — choose three sides" },
+      "lesson": {
+        "pl": "Połącz cztery punkty, wybierając najtańsze trzy boki. Cztery boki tworzyłyby cykl.",
+        "en": "Connect all four vertices using the cheapest three sides. All four sides would form a cycle."
+      },
+      "nodes": [
+        { "id": "A", "x": 250, "y": 125 },
+        { "id": "B", "x": 550, "y": 125 },
+        { "id": "C", "x": 550, "y": 425 },
+        { "id": "D", "x": 250, "y": 425 }
+      ],
+      "edges": [
+        { "u": "A", "v": "B", "w": 2 },
+        { "u": "B", "v": "C", "w": 3 },
+        { "u": "C", "v": "D", "w": 4 },
+        { "u": "D", "v": "A", "w": 9 }
+      ]
+    }
+  ]
+}

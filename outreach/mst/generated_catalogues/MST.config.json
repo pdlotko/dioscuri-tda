@@ -1,0 +1,2783 @@
+{
+  "version": 1,
+  "defaults": {
+    "language": "pl",
+    "automaticSum": false
+  },
+  "graphs": [
+    {
+      "id": "mst_20261129_000_outerplanar_unique",
+      "level": 0,
+      "name": {
+        "pl": "Pierścień z cięciwami · jedno optimum",
+        "en": "Ring with chords · unique minimum"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 740.0,
+          "y": 275.0
+        },
+        {
+          "id": "B",
+          "x": 505.066,
+          "y": 484.232
+        },
+        {
+          "id": "C",
+          "x": 124.934,
+          "y": 404.313
+        },
+        {
+          "id": "D",
+          "x": 124.934,
+          "y": 145.687
+        },
+        {
+          "id": "E",
+          "x": 505.066,
+          "y": 65.768
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 1
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 11
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 1
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 6
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 13
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 5
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 16
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Ta plansza ma jedno MST.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. This board has a unique MST."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 13,
+      "unique": true,
+      "oneMST": [
+        0,
+        2,
+        5,
+        3
+      ]
+    },
+    {
+      "id": "mst_20261129_001_grid_unique",
+      "level": 1,
+      "name": {
+        "pl": "Siatka połączeń · jedno optimum",
+        "en": "Grid network · unique minimum"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 400.0,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 80.0,
+          "y": 280.0
+        },
+        {
+          "id": "E",
+          "x": 400.0,
+          "y": 280.0
+        },
+        {
+          "id": "F",
+          "x": 720.0,
+          "y": 280.0
+        },
+        {
+          "id": "G",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "H",
+          "x": 400.0,
+          "y": 470.0
+        },
+        {
+          "id": "I",
+          "x": 720.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 5
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 14
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 11
+        },
+        {
+          "u": "B",
+          "v": "D",
+          "w": 10
+        },
+        {
+          "u": "B",
+          "v": "E",
+          "w": 19
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 20
+        },
+        {
+          "u": "C",
+          "v": "F",
+          "w": 18
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 19
+        },
+        {
+          "u": "D",
+          "v": "G",
+          "w": 17
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 18
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 12
+        },
+        {
+          "u": "E",
+          "v": "H",
+          "w": 18
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 15
+        },
+        {
+          "u": "F",
+          "v": "I",
+          "w": 14
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 2
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 7
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Ta plansza ma jedno MST.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. This board has a unique MST."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 78,
+      "unique": true,
+      "oneMST": [
+        14,
+        0,
+        15,
+        3,
+        2,
+        10,
+        13,
+        8
+      ]
+    },
+    {
+      "id": "mst_20261129_002_bridge_unique",
+      "level": 2,
+      "name": {
+        "pl": "Dwa osiedla i most · jedno optimum",
+        "en": "Two districts and a bridge · unique minimum"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 340.0,
+          "y": 275.0
+        },
+        {
+          "id": "B",
+          "x": 243.262,
+          "y": 446.19
+        },
+        {
+          "id": "C",
+          "x": 86.738,
+          "y": 380.801
+        },
+        {
+          "id": "D",
+          "x": 86.738,
+          "y": 169.199
+        },
+        {
+          "id": "E",
+          "x": 243.262,
+          "y": 103.81
+        },
+        {
+          "id": "F",
+          "x": 460.0,
+          "y": 275.0
+        },
+        {
+          "id": "G",
+          "x": 556.738,
+          "y": 103.81
+        },
+        {
+          "id": "H",
+          "x": 713.262,
+          "y": 169.199
+        },
+        {
+          "id": "I",
+          "x": 713.262,
+          "y": 380.801
+        },
+        {
+          "id": "J",
+          "x": 556.738,
+          "y": 446.19
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 17
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 10
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 15
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 10
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 20
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 18
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 13
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 17
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 17
+        },
+        {
+          "u": "F",
+          "v": "H",
+          "w": 19
+        },
+        {
+          "u": "F",
+          "v": "I",
+          "w": 19
+        },
+        {
+          "u": "F",
+          "v": "J",
+          "w": 16
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 9
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 10
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 5
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Ta plansza ma jedno MST.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. This board has a unique MST."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum. Jedyna krawędź między osiedlami jest mostem i należy do każdego drzewa.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum. The sole link between districts is a bridge and belongs to every spanning tree."
+      },
+      "optimumWeight": 110,
+      "unique": true,
+      "oneMST": [
+        14,
+        12,
+        1,
+        3,
+        13,
+        6,
+        11,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "mst_20261129_003_geometry_unique",
+      "level": 3,
+      "name": {
+        "pl": "Sieć na losowych punktach · jedno optimum",
+        "en": "Network on random points · unique minimum"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 263.815,
+          "y": 298.069
+        },
+        {
+          "id": "B",
+          "x": 401.65,
+          "y": 268.986
+        },
+        {
+          "id": "C",
+          "x": 661.171,
+          "y": 265.194
+        },
+        {
+          "id": "D",
+          "x": 279.384,
+          "y": 461.584
+        },
+        {
+          "id": "E",
+          "x": 409.708,
+          "y": 134.501
+        },
+        {
+          "id": "F",
+          "x": 478.927,
+          "y": 340.612
+        },
+        {
+          "id": "G",
+          "x": 361.762,
+          "y": 199.957
+        },
+        {
+          "id": "H",
+          "x": 109.459,
+          "y": 153.424
+        },
+        {
+          "id": "I",
+          "x": 615.164,
+          "y": 377.673
+        },
+        {
+          "id": "J",
+          "x": 675.714,
+          "y": 77.325
+        },
+        {
+          "id": "K",
+          "x": 612.807,
+          "y": 83.96
+        },
+        {
+          "id": "L",
+          "x": 560.516,
+          "y": 242.312
+        },
+        {
+          "id": "M",
+          "x": 355.748,
+          "y": 436.254
+        },
+        {
+          "id": "N",
+          "x": 455.067,
+          "y": 241.762
+        },
+        {
+          "id": "O",
+          "x": 178.25,
+          "y": 270.712
+        },
+        {
+          "id": "P",
+          "x": 697.528,
+          "y": 443.864
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 10,
+          "labelDx": 3.303,
+          "labelDy": 15.655
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "G",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "H",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "M",
+          "w": 20,
+          "labelDx": 8.862,
+          "labelDy": 13.321
+        },
+        {
+          "u": "A",
+          "v": "O",
+          "w": 19
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 11,
+          "labelDx": -7.299,
+          "labelDy": 31.412
+        },
+        {
+          "u": "B",
+          "v": "G",
+          "w": 17,
+          "labelDx": 24.244,
+          "labelDy": -14.009
+        },
+        {
+          "u": "B",
+          "v": "M",
+          "w": 18,
+          "labelDx": -15.43,
+          "labelDy": -4.234
+        },
+        {
+          "u": "B",
+          "v": "N",
+          "w": 19,
+          "labelDx": 19.071,
+          "labelDy": 37.42
+        },
+        {
+          "u": "C",
+          "v": "I",
+          "w": 15
+        },
+        {
+          "u": "C",
+          "v": "J",
+          "w": 16
+        },
+        {
+          "u": "C",
+          "v": "L",
+          "w": 16
+        },
+        {
+          "u": "C",
+          "v": "P",
+          "w": 19,
+          "labelDx": -15.679,
+          "labelDy": 3.19
+        },
+        {
+          "u": "D",
+          "v": "M",
+          "w": 11,
+          "labelDx": 8.815,
+          "labelDy": 26.576
+        },
+        {
+          "u": "D",
+          "v": "O",
+          "w": 17
+        },
+        {
+          "u": "E",
+          "v": "G",
+          "w": 17,
+          "labelDx": -22.588,
+          "labelDy": -16.546
+        },
+        {
+          "u": "E",
+          "v": "L",
+          "w": 9,
+          "labelDx": 32.083,
+          "labelDy": 3.268
+        },
+        {
+          "u": "E",
+          "v": "N",
+          "w": 12,
+          "labelDx": 38.683,
+          "labelDy": -16.359
+        },
+        {
+          "u": "F",
+          "v": "I",
+          "w": 3
+        },
+        {
+          "u": "F",
+          "v": "L",
+          "w": 8,
+          "labelDx": 22.53,
+          "labelDy": -2.093
+        },
+        {
+          "u": "F",
+          "v": "M",
+          "w": 19
+        },
+        {
+          "u": "F",
+          "v": "N",
+          "w": 16,
+          "labelDx": 27.218,
+          "labelDy": -6.57
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 19
+        },
+        {
+          "u": "G",
+          "v": "N",
+          "w": 16,
+          "labelDx": 17.173,
+          "labelDy": -38.329
+        },
+        {
+          "u": "H",
+          "v": "O",
+          "w": 8
+        },
+        {
+          "u": "I",
+          "v": "L",
+          "w": 10
+        },
+        {
+          "u": "I",
+          "v": "P",
+          "w": 17,
+          "labelDx": -10.023,
+          "labelDy": 12.472
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 19,
+          "labelDx": -20.317,
+          "labelDy": -40.09
+        },
+        {
+          "u": "J",
+          "v": "L",
+          "w": 1,
+          "labelDx": 9.16,
+          "labelDy": -13.119
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 11
+        },
+        {
+          "u": "L",
+          "v": "N",
+          "w": 11
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Ta plansza ma jedno MST.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. This board has a unique MST."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 166,
+      "unique": true,
+      "oneMST": [
+        29,
+        19,
+        20,
+        25,
+        17,
+        0,
+        6,
+        14,
+        30,
+        31,
+        10,
+        24,
+        15,
+        27,
+        8
+      ]
+    },
+    {
+      "id": "mst_20261129_004_grid_multiple",
+      "level": 0,
+      "name": {
+        "pl": "Siatka połączeń · wiele optimów",
+        "en": "Grid network · multiple minima"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 400.0,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "E",
+          "x": 400.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 1
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 16
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 18
+        },
+        {
+          "u": "B",
+          "v": "D",
+          "w": 17
+        },
+        {
+          "u": "B",
+          "v": "E",
+          "w": 7
+        },
+        {
+          "u": "C",
+          "v": "E",
+          "w": 18
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 19
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Różne drzewa o tym samym minimalnym koszcie są poprawne.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. Different trees with the same minimum cost are valid."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 42,
+      "unique": false,
+      "oneMST": [
+        0,
+        4,
+        1,
+        2
+      ],
+      "alternativeMST": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "mst_20261129_005_bridge_multiple",
+      "level": 1,
+      "name": {
+        "pl": "Dwa osiedla i most · wiele optimów",
+        "en": "Two districts and a bridge · multiple minima"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 340.0,
+          "y": 275.0
+        },
+        {
+          "id": "B",
+          "x": 200.0,
+          "y": 455.0
+        },
+        {
+          "id": "C",
+          "x": 60.0,
+          "y": 275.0
+        },
+        {
+          "id": "D",
+          "x": 200.0,
+          "y": 95.0
+        },
+        {
+          "id": "E",
+          "x": 460.0,
+          "y": 275.0
+        },
+        {
+          "id": "F",
+          "x": 556.738,
+          "y": 103.81
+        },
+        {
+          "id": "G",
+          "x": 713.262,
+          "y": 169.199
+        },
+        {
+          "id": "H",
+          "x": 713.262,
+          "y": 380.801
+        },
+        {
+          "id": "I",
+          "x": 556.738,
+          "y": 446.19
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 8
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 4
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 18
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 20
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 8
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 11
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 2
+        },
+        {
+          "u": "E",
+          "v": "G",
+          "w": 11
+        },
+        {
+          "u": "E",
+          "v": "H",
+          "w": 17
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 13
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 12
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 5
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 11
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Różne drzewa o tym samym minimalnym koszcie są poprawne.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. Different trees with the same minimum cost are valid."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum. Jedyna krawędź między osiedlami jest mostem i należy do każdego drzewa.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum. The sole link between districts is a bridge and belongs to every spanning tree."
+      },
+      "optimumWeight": 72,
+      "unique": false,
+      "oneMST": [
+        6,
+        1,
+        11,
+        0,
+        5,
+        7,
+        12,
+        3
+      ],
+      "alternativeMST": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "mst_20261129_006_geometry_multiple",
+      "level": 2,
+      "name": {
+        "pl": "Sieć na losowych punktach · wiele optimów",
+        "en": "Network on random points · multiple minima"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 718.832,
+          "y": 471.83
+        },
+        {
+          "id": "B",
+          "x": 200.761,
+          "y": 376.56
+        },
+        {
+          "id": "C",
+          "x": 70.911,
+          "y": 483.977
+        },
+        {
+          "id": "D",
+          "x": 575.672,
+          "y": 378.267
+        },
+        {
+          "id": "E",
+          "x": 254.751,
+          "y": 340.575
+        },
+        {
+          "id": "F",
+          "x": 269.074,
+          "y": 431.189
+        },
+        {
+          "id": "G",
+          "x": 562.848,
+          "y": 185.846
+        },
+        {
+          "id": "H",
+          "x": 368.104,
+          "y": 366.134
+        },
+        {
+          "id": "I",
+          "x": 139.821,
+          "y": 131.361
+        },
+        {
+          "id": "J",
+          "x": 680.599,
+          "y": 103.035
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "C",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "H",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "J",
+          "w": 20
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 15
+        },
+        {
+          "u": "B",
+          "v": "E",
+          "w": 2,
+          "labelDx": 15.529,
+          "labelDy": 23.299
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 14,
+          "labelDx": -17.487,
+          "labelDy": 21.868
+        },
+        {
+          "u": "B",
+          "v": "I",
+          "w": 11,
+          "labelDx": -15.528,
+          "labelDy": 3.859
+        },
+        {
+          "u": "C",
+          "v": "F",
+          "w": 13,
+          "labelDx": 4.119,
+          "labelDy": 15.461
+        },
+        {
+          "u": "C",
+          "v": "I",
+          "w": 4
+        },
+        {
+          "u": "D",
+          "v": "G",
+          "w": 19
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 17
+        },
+        {
+          "u": "D",
+          "v": "J",
+          "w": 18
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 6,
+          "labelDx": 15.804,
+          "labelDy": -2.498
+        },
+        {
+          "u": "E",
+          "v": "H",
+          "w": 20,
+          "labelDx": 3.519,
+          "labelDy": -15.608
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 17
+        },
+        {
+          "u": "F",
+          "v": "H",
+          "w": 18
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 12
+        },
+        {
+          "u": "G",
+          "v": "I",
+          "w": 18
+        },
+        {
+          "u": "G",
+          "v": "J",
+          "w": 16
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 16
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 9
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Różne drzewa o tym samym minimalnym koszcie są poprawne.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. Different trees with the same minimum cost are valid."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 96,
+      "unique": false,
+      "oneMST": [
+        6,
+        10,
+        14,
+        22,
+        8,
+        18,
+        20,
+        12,
+        3
+      ],
+      "alternativeMST": [
+        3,
+        6,
+        8,
+        10,
+        12,
+        14,
+        18,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "mst_20261129_007_outerplanar_multiple",
+      "level": 3,
+      "name": {
+        "pl": "Pierścień z cięciwami · wiele optimów",
+        "en": "Ring with chords · multiple minima"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 740.0,
+          "y": 275.0
+        },
+        {
+          "id": "B",
+          "x": 706.329,
+          "y": 370.454
+        },
+        {
+          "id": "C",
+          "x": 611.987,
+          "y": 447.003
+        },
+        {
+          "id": "D",
+          "x": 475.657,
+          "y": 489.484
+        },
+        {
+          "id": "E",
+          "x": 324.343,
+          "y": 489.484
+        },
+        {
+          "id": "F",
+          "x": 188.013,
+          "y": 447.003
+        },
+        {
+          "id": "G",
+          "x": 93.671,
+          "y": 370.454
+        },
+        {
+          "id": "H",
+          "x": 60.0,
+          "y": 275.0
+        },
+        {
+          "id": "I",
+          "x": 93.671,
+          "y": 179.546
+        },
+        {
+          "id": "J",
+          "x": 188.013,
+          "y": 102.997
+        },
+        {
+          "id": "K",
+          "x": 324.343,
+          "y": 60.516
+        },
+        {
+          "id": "L",
+          "x": 475.657,
+          "y": 60.516
+        },
+        {
+          "id": "M",
+          "x": 611.987,
+          "y": 102.997
+        },
+        {
+          "id": "N",
+          "x": 706.329,
+          "y": 179.546
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 14
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 13,
+          "labelDx": -12.835,
+          "labelDy": -9.553
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "G",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "H",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "I",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "J",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "K",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "L",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "M",
+          "w": 18,
+          "labelDx": -12.835,
+          "labelDy": 9.553
+        },
+        {
+          "u": "A",
+          "v": "N",
+          "w": 6
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 5
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 3
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 1
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 5
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 19
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 20
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 8
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 15
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 15
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 18
+        },
+        {
+          "u": "L",
+          "v": "M",
+          "w": 9
+        },
+        {
+          "u": "M",
+          "v": "N",
+          "w": 20
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Różne drzewa o tym samym minimalnym koszcie są poprawne.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. Different trees with the same minimum cost are valid."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 135,
+      "unique": false,
+      "oneMST": [
+        15,
+        14,
+        13,
+        16,
+        12,
+        19,
+        23,
+        1,
+        20,
+        21,
+        11,
+        22,
+        5
+      ],
+      "alternativeMST": [
+        1,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "mst_20261129_008_bridge_unique",
+      "level": 0,
+      "name": {
+        "pl": "Dwa osiedla i most · jedno optimum",
+        "en": "Two districts and a bridge · unique minimum"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 340.0,
+          "y": 275.0
+        },
+        {
+          "id": "B",
+          "x": 130.0,
+          "y": 430.885
+        },
+        {
+          "id": "C",
+          "x": 130.0,
+          "y": 119.115
+        },
+        {
+          "id": "D",
+          "x": 460.0,
+          "y": 275.0
+        },
+        {
+          "id": "E",
+          "x": 670.0,
+          "y": 119.115
+        },
+        {
+          "id": "F",
+          "x": 670.0,
+          "y": 430.885
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 1
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 20
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 18
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 2
+        },
+        {
+          "u": "D",
+          "v": "F",
+          "w": 18
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 19
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Ta plansza ma jedno MST.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. This board has a unique MST."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum. Jedyna krawędź między osiedlami jest mostem i należy do każdego drzewa.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum. The sole link between districts is a bridge and belongs to every spanning tree."
+      },
+      "optimumWeight": 59,
+      "unique": true,
+      "oneMST": [
+        0,
+        4,
+        3,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "mst_20261129_009_geometry_unique",
+      "level": 1,
+      "name": {
+        "pl": "Sieć na losowych punktach · jedno optimum",
+        "en": "Network on random points · unique minimum"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 629.148,
+          "y": 101.837
+        },
+        {
+          "id": "B",
+          "x": 73.02,
+          "y": 450.021
+        },
+        {
+          "id": "C",
+          "x": 642.98,
+          "y": 315.625
+        },
+        {
+          "id": "D",
+          "x": 680.822,
+          "y": 233.37
+        },
+        {
+          "id": "E",
+          "x": 456.751,
+          "y": 296.852
+        },
+        {
+          "id": "F",
+          "x": 636.127,
+          "y": 456.683
+        },
+        {
+          "id": "G",
+          "x": 219.376,
+          "y": 300.528
+        },
+        {
+          "id": "H",
+          "x": 131.478,
+          "y": 426.895
+        },
+        {
+          "id": "I",
+          "x": 153.353,
+          "y": 108.723
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "C",
+          "w": 17
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 18
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 5
+        },
+        {
+          "u": "A",
+          "v": "G",
+          "w": 17
+        },
+        {
+          "u": "A",
+          "v": "I",
+          "w": 12
+        },
+        {
+          "u": "B",
+          "v": "H",
+          "w": 14,
+          "labelDx": 15.45,
+          "labelDy": 39.055
+        },
+        {
+          "u": "B",
+          "v": "I",
+          "w": 18,
+          "labelDx": -15.574,
+          "labelDy": -3.666
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 12
+        },
+        {
+          "u": "C",
+          "v": "E",
+          "w": 6
+        },
+        {
+          "u": "C",
+          "v": "F",
+          "w": 15
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 12
+        },
+        {
+          "u": "E",
+          "v": "G",
+          "w": 17
+        },
+        {
+          "u": "E",
+          "v": "H",
+          "w": 11
+        },
+        {
+          "u": "F",
+          "v": "H",
+          "w": 11
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 3
+        },
+        {
+          "u": "G",
+          "v": "I",
+          "w": 20
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 4
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Ta plansza ma jedno MST.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. This board has a unique MST."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 66,
+      "unique": true,
+      "oneMST": [
+        14,
+        16,
+        2,
+        8,
+        12,
+        13,
+        7,
+        5
+      ]
+    },
+    {
+      "id": "mst_20261129_010_outerplanar_unique",
+      "level": 2,
+      "name": {
+        "pl": "Pierścień z cięciwami · jedno optimum",
+        "en": "Ring with chords · unique minimum"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 740.0,
+          "y": 275.0
+        },
+        {
+          "id": "B",
+          "x": 694.449,
+          "y": 385.0
+        },
+        {
+          "id": "C",
+          "x": 570.0,
+          "y": 465.526
+        },
+        {
+          "id": "D",
+          "x": 400.0,
+          "y": 495.0
+        },
+        {
+          "id": "E",
+          "x": 230.0,
+          "y": 465.526
+        },
+        {
+          "id": "F",
+          "x": 105.551,
+          "y": 385.0
+        },
+        {
+          "id": "G",
+          "x": 60.0,
+          "y": 275.0
+        },
+        {
+          "id": "H",
+          "x": 105.551,
+          "y": 165.0
+        },
+        {
+          "id": "I",
+          "x": 230.0,
+          "y": 84.474
+        },
+        {
+          "id": "J",
+          "x": 400.0,
+          "y": 55.0
+        },
+        {
+          "id": "K",
+          "x": 570.0,
+          "y": 84.474
+        },
+        {
+          "id": "L",
+          "x": 694.449,
+          "y": 165.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 10
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 20,
+          "labelDx": -11.939,
+          "labelDy": -10.652
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 7
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 18
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 19
+        },
+        {
+          "u": "A",
+          "v": "G",
+          "w": 10
+        },
+        {
+          "u": "A",
+          "v": "H",
+          "w": 6
+        },
+        {
+          "u": "A",
+          "v": "I",
+          "w": 3
+        },
+        {
+          "u": "A",
+          "v": "J",
+          "w": 18
+        },
+        {
+          "u": "A",
+          "v": "K",
+          "w": 7
+        },
+        {
+          "u": "A",
+          "v": "L",
+          "w": 15
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 15
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 17
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 3
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 9
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 20
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 6
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 19
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 19
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 13
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 6
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Ta plansza ma jedno MST.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. This board has a unique MST."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 85,
+      "unique": true,
+      "oneMST": [
+        7,
+        13,
+        6,
+        16,
+        20,
+        2,
+        9,
+        14,
+        0,
+        19,
+        11
+      ]
+    },
+    {
+      "id": "mst_20261129_011_grid_unique",
+      "level": 3,
+      "name": {
+        "pl": "Siatka połączeń · jedno optimum",
+        "en": "Grid network · unique minimum"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 293.333,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 506.667,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "E",
+          "x": 80.0,
+          "y": 216.667
+        },
+        {
+          "id": "F",
+          "x": 293.333,
+          "y": 216.667
+        },
+        {
+          "id": "G",
+          "x": 506.667,
+          "y": 216.667
+        },
+        {
+          "id": "H",
+          "x": 720.0,
+          "y": 216.667
+        },
+        {
+          "id": "I",
+          "x": 80.0,
+          "y": 343.333
+        },
+        {
+          "id": "J",
+          "x": 293.333,
+          "y": 343.333
+        },
+        {
+          "id": "K",
+          "x": 506.667,
+          "y": 343.333
+        },
+        {
+          "id": "L",
+          "x": 720.0,
+          "y": 343.333
+        },
+        {
+          "id": "M",
+          "x": 80.0,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 11
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 8
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 6
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 4
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 14
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 4
+        },
+        {
+          "u": "C",
+          "v": "F",
+          "w": 7
+        },
+        {
+          "u": "C",
+          "v": "G",
+          "w": 17
+        },
+        {
+          "u": "C",
+          "v": "H",
+          "w": 10
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 7
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 19
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 19
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 18
+        },
+        {
+          "u": "F",
+          "v": "I",
+          "w": 16
+        },
+        {
+          "u": "F",
+          "v": "J",
+          "w": 15
+        },
+        {
+          "u": "F",
+          "v": "K",
+          "w": 14
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 16
+        },
+        {
+          "u": "G",
+          "v": "K",
+          "w": 19
+        },
+        {
+          "u": "G",
+          "v": "L",
+          "w": 14
+        },
+        {
+          "u": "H",
+          "v": "L",
+          "w": 17
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 17
+        },
+        {
+          "u": "I",
+          "v": "M",
+          "w": 2
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 13
+        },
+        {
+          "u": "J",
+          "v": "M",
+          "w": 18
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 4
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Ta plansza ma jedno MST.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. This board has a unique MST."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 99,
+      "unique": true,
+      "oneMST": [
+        21,
+        3,
+        5,
+        24,
+        2,
+        6,
+        9,
+        1,
+        22,
+        15,
+        18,
+        13
+      ]
+    },
+    {
+      "id": "mst_20261129_012_geometry_multiple",
+      "level": 0,
+      "name": {
+        "pl": "Sieć na losowych punktach · wiele optimów",
+        "en": "Network on random points · multiple minima"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 280.327,
+          "y": 384.94
+        },
+        {
+          "id": "B",
+          "x": 127.299,
+          "y": 115.111
+        },
+        {
+          "id": "C",
+          "x": 369.507,
+          "y": 482.563
+        },
+        {
+          "id": "D",
+          "x": 576.214,
+          "y": 397.693
+        },
+        {
+          "id": "E",
+          "x": 62.106,
+          "y": 91.237
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 16
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 13
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 9
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 20,
+          "labelDx": -9.542,
+          "labelDy": -12.843
+        },
+        {
+          "u": "B",
+          "v": "D",
+          "w": 16
+        },
+        {
+          "u": "B",
+          "v": "E",
+          "w": 17,
+          "labelDx": 14.443,
+          "labelDy": -39.439
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 20
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Różne drzewa o tym samym minimalnym koszcie są poprawne.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. Different trees with the same minimum cost are valid."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 55,
+      "unique": false,
+      "oneMST": [
+        2,
+        1,
+        0,
+        5
+      ],
+      "alternativeMST": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "mst_20261129_013_outerplanar_multiple",
+      "level": 1,
+      "name": {
+        "pl": "Pierścień z cięciwami · wiele optimów",
+        "en": "Ring with chords · multiple minima"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 740.0,
+          "y": 275.0
+        },
+        {
+          "id": "B",
+          "x": 611.987,
+          "y": 447.003
+        },
+        {
+          "id": "C",
+          "x": 324.343,
+          "y": 489.484
+        },
+        {
+          "id": "D",
+          "x": 93.671,
+          "y": 370.454
+        },
+        {
+          "id": "E",
+          "x": 93.671,
+          "y": 179.546
+        },
+        {
+          "id": "F",
+          "x": 324.343,
+          "y": 60.516
+        },
+        {
+          "id": "G",
+          "x": 611.987,
+          "y": 102.997
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 7
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 2
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 10
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 8
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 8
+        },
+        {
+          "u": "A",
+          "v": "G",
+          "w": 14
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 6
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 16
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 6
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 5
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 12
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Różne drzewa o tym samym minimalnym koszcie są poprawne.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. Different trees with the same minimum cost are valid."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 39,
+      "unique": false,
+      "oneMST": [
+        1,
+        9,
+        6,
+        8,
+        3,
+        10
+      ],
+      "alternativeMST": [
+        1,
+        4,
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "mst_20261129_014_grid_multiple",
+      "level": 2,
+      "name": {
+        "pl": "Siatka połączeń · wiele optimów",
+        "en": "Grid network · multiple minima"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 80.0,
+          "y": 90.0
+        },
+        {
+          "id": "B",
+          "x": 293.333,
+          "y": 90.0
+        },
+        {
+          "id": "C",
+          "x": 506.667,
+          "y": 90.0
+        },
+        {
+          "id": "D",
+          "x": 720.0,
+          "y": 90.0
+        },
+        {
+          "id": "E",
+          "x": 80.0,
+          "y": 280.0
+        },
+        {
+          "id": "F",
+          "x": 293.333,
+          "y": 280.0
+        },
+        {
+          "id": "G",
+          "x": 506.667,
+          "y": 280.0
+        },
+        {
+          "id": "H",
+          "x": 720.0,
+          "y": 280.0
+        },
+        {
+          "id": "I",
+          "x": 80.0,
+          "y": 470.0
+        },
+        {
+          "id": "J",
+          "x": 293.333,
+          "y": 470.0
+        },
+        {
+          "id": "K",
+          "x": 506.667,
+          "y": 470.0
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 20
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 1
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 11
+        },
+        {
+          "u": "B",
+          "v": "F",
+          "w": 20
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 20
+        },
+        {
+          "u": "C",
+          "v": "F",
+          "w": 19
+        },
+        {
+          "u": "C",
+          "v": "G",
+          "w": 20
+        },
+        {
+          "u": "C",
+          "v": "H",
+          "w": 20
+        },
+        {
+          "u": "D",
+          "v": "H",
+          "w": 7
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 20
+        },
+        {
+          "u": "E",
+          "v": "I",
+          "w": 11
+        },
+        {
+          "u": "E",
+          "v": "J",
+          "w": 8
+        },
+        {
+          "u": "F",
+          "v": "G",
+          "w": 20
+        },
+        {
+          "u": "F",
+          "v": "J",
+          "w": 9
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 11
+        },
+        {
+          "u": "G",
+          "v": "J",
+          "w": 19
+        },
+        {
+          "u": "G",
+          "v": "K",
+          "w": 20
+        },
+        {
+          "u": "H",
+          "v": "K",
+          "w": 17
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 11
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 20
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Różne drzewa o tym samym minimalnym koszcie są poprawne.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. Different trees with the same minimum cost are valid."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum."
+      },
+      "optimumWeight": 113,
+      "unique": false,
+      "oneMST": [
+        2,
+        9,
+        12,
+        14,
+        3,
+        11,
+        15,
+        18,
+        6,
+        16
+      ],
+      "alternativeMST": [
+        2,
+        3,
+        6,
+        9,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "mst_20261129_015_bridge_multiple",
+      "level": 3,
+      "name": {
+        "pl": "Dwa osiedla i most · wiele optimów",
+        "en": "Two districts and a bridge · multiple minima"
+      },
+      "nodes": [
+        {
+          "id": "A",
+          "x": 340.0,
+          "y": 275.0
+        },
+        {
+          "id": "B",
+          "x": 270.0,
+          "y": 430.885
+        },
+        {
+          "id": "C",
+          "x": 130.0,
+          "y": 430.885
+        },
+        {
+          "id": "D",
+          "x": 60.0,
+          "y": 275.0
+        },
+        {
+          "id": "E",
+          "x": 130.0,
+          "y": 119.115
+        },
+        {
+          "id": "F",
+          "x": 270.0,
+          "y": 119.115
+        },
+        {
+          "id": "G",
+          "x": 460.0,
+          "y": 275.0
+        },
+        {
+          "id": "H",
+          "x": 512.711,
+          "y": 134.27
+        },
+        {
+          "id": "I",
+          "x": 631.153,
+          "y": 99.513
+        },
+        {
+          "id": "J",
+          "x": 726.136,
+          "y": 196.901
+        },
+        {
+          "id": "K",
+          "x": 726.136,
+          "y": 353.099
+        },
+        {
+          "id": "L",
+          "x": 631.153,
+          "y": 450.487
+        },
+        {
+          "id": "M",
+          "x": 512.711,
+          "y": 415.73
+        }
+      ],
+      "edges": [
+        {
+          "u": "A",
+          "v": "B",
+          "w": 3
+        },
+        {
+          "u": "A",
+          "v": "C",
+          "w": 10
+        },
+        {
+          "u": "A",
+          "v": "D",
+          "w": 6
+        },
+        {
+          "u": "A",
+          "v": "E",
+          "w": 13
+        },
+        {
+          "u": "A",
+          "v": "F",
+          "w": 2
+        },
+        {
+          "u": "A",
+          "v": "G",
+          "w": 20
+        },
+        {
+          "u": "B",
+          "v": "C",
+          "w": 19
+        },
+        {
+          "u": "C",
+          "v": "D",
+          "w": 19
+        },
+        {
+          "u": "D",
+          "v": "E",
+          "w": 15
+        },
+        {
+          "u": "E",
+          "v": "F",
+          "w": 8
+        },
+        {
+          "u": "G",
+          "v": "H",
+          "w": 18
+        },
+        {
+          "u": "G",
+          "v": "I",
+          "w": 12
+        },
+        {
+          "u": "G",
+          "v": "J",
+          "w": 6
+        },
+        {
+          "u": "G",
+          "v": "K",
+          "w": 12
+        },
+        {
+          "u": "G",
+          "v": "L",
+          "w": 19
+        },
+        {
+          "u": "G",
+          "v": "M",
+          "w": 16
+        },
+        {
+          "u": "H",
+          "v": "I",
+          "w": 14
+        },
+        {
+          "u": "I",
+          "v": "J",
+          "w": 11
+        },
+        {
+          "u": "J",
+          "v": "K",
+          "w": 12
+        },
+        {
+          "u": "K",
+          "v": "L",
+          "w": 7
+        },
+        {
+          "u": "L",
+          "v": "M",
+          "w": 15
+        }
+      ],
+      "lesson": {
+        "pl": "Połącz wszystkie punkty bez cykli, minimalizując sumę wag. Różne drzewa o tym samym minimalnym koszcie są poprawne.",
+        "en": "Connect every point without cycles, minimizing the sum of weights. Different trees with the same minimum cost are valid."
+      },
+      "teacherNote": {
+        "pl": "Wagi są umownymi kosztami, niezależnymi od długości na ekranie. Planarność ułatwia odczyt. Poprawnie stosowane algorytmy Kruskala i Prima dają dokładne optimum. Jedyna krawędź między osiedlami jest mostem i należy do każdego drzewa.",
+        "en": "Weights are abstract costs, independent of screen length. Planarity improves readability. Correct Kruskal and Prim algorithms produce an exact optimum. The sole link between districts is a bridge and belongs to every spanning tree."
+      },
+      "optimumWeight": 114,
+      "unique": false,
+      "oneMST": [
+        4,
+        0,
+        2,
+        12,
+        19,
+        9,
+        1,
+        17,
+        13,
+        16,
+        20,
+        5
+      ],
+      "alternativeMST": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        9,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" width="800" height="650" role="img">
+<title>Patrz na liczby</title>
+<rect width="800" height="650" fill="white"/>
+<text x="40" y="35" font-family="sans-serif" font-size="22" font-weight="bold" fill="#173442">Patrz na liczby</text>
+<g transform="translate(0,45)">
+<line x1="80" y1="120" x2="400" y2="120" stroke="#77909c" stroke-width="2.2" stroke-dasharray="7 6"/>
+<line x1="400" y1="120" x2="720" y2="120" stroke="#087e7b" stroke-width="5"/>
+<line x1="80" y1="440" x2="400" y2="440" stroke="#77909c" stroke-width="2.2" stroke-dasharray="7 6"/>
+<line x1="400" y1="440" x2="720" y2="440" stroke="#087e7b" stroke-width="5"/>
+<line x1="80" y1="120" x2="80" y2="440" stroke="#087e7b" stroke-width="5"/>
+<line x1="400" y1="120" x2="400" y2="440" stroke="#77909c" stroke-width="2.2" stroke-dasharray="7 6"/>
+<line x1="720" y1="120" x2="720" y2="440" stroke="#77909c" stroke-width="2.2" stroke-dasharray="7 6"/>
+<line x1="80" y1="120" x2="400" y2="440" stroke="#087e7b" stroke-width="5"/>
+<line x1="400" y1="120" x2="720" y2="440" stroke="#087e7b" stroke-width="5"/>
+<rect x="222.0" y="106.0" width="36" height="28" rx="4" fill="white"/><text x="240.0" y="127.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">8</text>
+<rect x="542.0" y="106.0" width="36" height="28" rx="4" fill="white"/><text x="560.0" y="127.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">2</text>
+<rect x="222.0" y="426.0" width="36" height="28" rx="4" fill="white"/><text x="240.0" y="447.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">4</text>
+<rect x="542.0" y="426.0" width="36" height="28" rx="4" fill="white"/><text x="560.0" y="447.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">7</text>
+<rect x="62.0" y="266.0" width="36" height="28" rx="4" fill="white"/><text x="80.0" y="287.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">3</text>
+<rect x="382.0" y="266.0" width="36" height="28" rx="4" fill="white"/><text x="400.0" y="287.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">9</text>
+<rect x="702.0" y="266.0" width="36" height="28" rx="4" fill="white"/><text x="720.0" y="287.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">6</text>
+<rect x="222.0" y="266.0" width="36" height="28" rx="4" fill="white"/><text x="240.0" y="287.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">1</text>
+<rect x="542.0" y="266.0" width="36" height="28" rx="4" fill="white"/><text x="560.0" y="287.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">5</text>
+<circle cx="80" cy="120" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="80" y="127" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">A</text>
+<circle cx="400" cy="120" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="400" y="127" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">B</text>
+<circle cx="720" cy="120" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="720" y="127" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">C</text>
+<circle cx="80" cy="440" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="80" y="447" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">D</text>
+<circle cx="400" cy="440" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="400" y="447" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">E</text>
+<circle cx="720" cy="440" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="720" y="447" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">F</text>
+</g>
+<text x="40" y="625" font-family="sans-serif" font-size="15" fill="#526e7d">Przykładowe optimum: 18. Wagi to umowne koszty; rysunek nie jest w skali długości.</text></svg>

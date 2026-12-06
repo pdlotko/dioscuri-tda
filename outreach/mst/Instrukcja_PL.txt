@@ -1,0 +1,160 @@
+MST — KOMPLETNY PAKIET GRY, GENERATORÓW I KATALOGÓW JSON
+6 grudnia 2026
+
+1. CO OTRZYMUJESZ
+
+Gra: https://dioscuri-tda.org/MST.html
+Generator online: https://dioscuri-tda.org/MST_generator.html
+
+Pliki wejściowe MST.html i MST_generator.html leżą w głównym katalogu
+witryny. Skrypty, style, katalogi, program Python, notebook i materiały
+znajdują się razem w outreach/mst/. Adresy gier pozostają krótkie.
+
+W grze są wybór opublikowanego katalogu, wczytywanie własnego JSON,
+zapis używanego katalogu oraz sekcja generatorów i materiałów.
+Domyślny zestaw ma 12 plansz na czterech poziomach. Dostępne są również
+16 dodatkowych plansz i mały przykład kwadratu.
+
+2. JAK GRAĆ
+
+Wybierz poziom i planszę. Klikaj krawędzie, aby połączyć wszystkie
+punkty bez cyklu, uzyskując najmniejszy łączny koszt. Dla n punktów
+drzewo ma n−1 krawędzi. Wagi są umownymi kosztami; długość kreski
+na ekranie nie wyznacza jej wagi.
+
+Domyślnie gracz sumuje koszty ręcznie w polu „Moja suma”. Można włączyć
+„Licz sumę automatycznie”. Program osobno ocenia rachunek i sieć.
+Gra akceptuje każde minimalne drzewo, również inne niż pokazany przykład.
+Podpowiedź objaśnia krok, a „Jedno optimum” i pokaz Kruskala odsłaniają
+rozwiązanie. Lista krawędzi pod planszą ułatwia obsługę klawiaturą.
+
+3. GENERATOR W PRZEGLĄDARCE
+
+Otwórz MST_generator.html lub przycisk „Generator plansz” w grze.
+Ustaw rodzinę grafu, liczbę wierzchołków, krawędzi i plansz, zakres wag,
+poziom w menu gry, ziarno oraz wymaganie jednego lub wielu MST.
+
+Rodziny online to pierścień z cięciwami, siatka bez przekątnych oraz
+dwie części połączone mostem. Obsługiwane są dokładne liczby 4–20
+wierzchołków i wykonalna dla rodziny liczba krawędzi. Jedna generowana
+seria ma 1–100 plansz. Wagi są liczbami całkowitymi z zakresu 1–999.
+Generator jawnie informuje, gdy zestaw parametrów jest niemożliwy.
+
+„Wygeneruj nowy zestaw” zastępuje podgląd. „Wygeneruj i dołącz” dodaje
+nową serię do bieżącego katalogu. Zmień ziarno, aby uzyskać kolejną serię
+przy tych samych parametrach. „Wczytaj i dołącz JSON” scala zapisany
+katalog z bieżącym. Kolizje identyfikatorów są zgłaszane bez utraty danych.
+
+Obejrzyj plansze. Rozwiązanie jest widoczne dopiero po zaznaczeniu
+„Pokaż rozwiązanie”. „Pobierz katalog JSON” zapisuje komplet danych.
+„Otwórz zestaw w grze” przekazuje go do gry w tej samej sesji przeglądarki.
+Pobierz JSON, aby zachować wynik po zamknięciu sesji.
+
+Generowanie w przeglądarce nie zmienia plików na serwerze ani w repozytorium.
+
+4. PROGRAM PYTHON I NOTEBOOK JUPYTER
+
+Pliki mst_generator.py i MST_generatory.ipynb powinny być obok siebie.
+Pobierz cały pakiet, aby zachować ten układ. Program wymaga Pythona 3.9
+lub nowszego. Do generowania, sprawdzania i zapisu wystarcza biblioteka
+standardowa; matplotlib jest opcjonalny do galerii w notebooku.
+
+Uruchom notebook i wykonaj komórki od początku albo w folderze programu:
+
+python mst_generator.py --seed 42 --count 12 --output generated_catalogues/moj_zestaw.json
+
+Program Python obsługuje rodziny outerplanar, grid, bridge i geometry.
+Jego parametry max-vertices i max-edges są górnymi limitami; seria może
+zawierać grafy różnych rozmiarów. Format akceptuje do 30 wierzchołków.
+
+Dodanie ośmiu plansz do dotychczasowych dwunastu:
+
+python mst_generator.py --seed 43 --count 8 --merge MST.config.json --output generated_catalogues/rozszerzony.json
+
+Sprawdzenie katalogu:
+
+python mst_generator.py --validate generated_catalogues/rozszerzony.json --summary
+
+Pełna lista opcji: python mst_generator.py --help
+Szczegóły API, rodzin, scalania i własnych rozszerzeń: README_generator_PL.md.
+
+Oba generatory zapisują ten sam format JSON. Mają osobne implementacje,
+więc to samo ziarno w Pythonie i w przeglądarce nie musi dać tych samych grafów.
+Powtarzalność dotyczy tej samej wersji programu, parametrów i ziarna.
+
+5. KATALOGI JSON I DALSZA ROZBUDOWA
+
+catalogues.json jest spisem zestawów dostępnych na stronie. Każdy wpis
+ma id, nazwę i opis PL/EN, file oraz boards. Ścieżka file jest względna
+wobec outreach/mst/. ID wpisu „generated” jest zarezerwowane do sesji.
+
+Aby dodać nowy zestaw:
+1. Zapisz JSON np. jako generated_catalogues/moj_zestaw.json.
+2. Sprawdź go w grze lub programem Python.
+3. Dopisz jego wpis do catalogues.json, zgodnie z przykładem w ROZBUDOWA_PL.md.
+4. Opublikuj JSON i zmieniony spis. Lista w grze uzupełni się bez zmiany HTML.
+5. Odśwież i opublikuj cały ZIP, aby zawierał również nowe pliki.
+
+Do zmiany pojedynczej planszy wystarczy edycja odpowiedniego JSON.
+Domyślny zestaw wskazuje pole default w catalogues.json. Można także
+wczytać dowolny zgodny katalog z dysku bez publikowania go na stronie.
+
+6. FORMAT I WALIDACJA
+
+MST.schema.json opisuje strukturę danych dla edytorów i walidatorów.
+Katalog zawiera version:1, opcjonalne defaults oraz tablicę graphs.
+Każda plansza ma id, level 0–3, name z wersjami pl/en, nodes oraz edges.
+Wierzchołek zawiera id, x, y. Krawędź zawiera u, v, w i opcjonalnie
+przesunięcia etykiety labelDx oraz labelDy.
+
+Limit katalogu: 1–500 plansz, 5 000 000 bajtów.
+Limit planszy: 3–30 wierzchołków, 2–90 krawędzi, wagi całkowite 1–999.
+Współrzędne: x 30–770, y 30–520; odstęp punktów co najmniej 42.
+Graf ma być prosty, spójny i narysowany bez przecięć. Wierzchołek nie
+może leżeć wewnątrz obcej krawędzi. Identyfikatory plansz w katalogu
+muszą być różne. Przy scalaniu unikalność dotyczy całego wyniku.
+
+Sam schemat nie sprawdzi spójności ani geometrii: robi to walidator gry
+lub programu Python. Koszt MST i jednoznaczność są przeliczane z grafu;
+wartości wpisane w metadanych JSON nie zastępują obliczeń.
+Metadane generatora są zachowywane przy zapisie i scalaniu katalogów.
+
+7. MATERIAŁY DO DRUKU
+
+pdf/MST_plansze_i_klucz.pdf: pierwsze 12 stron to zadania, dalsze to klucz.
+pdf/MST_raport_PL.pdf: pierwotny raport matematyczny i metodyczny.
+cards/: 24 pliki SVG, po jednej planszy i rozwiązaniu dla każdego zadania.
+
+Te materiały odpowiadają 12 planszom podstawowym. Nie zmieniają się
+samoczynnie po dodaniu JSON. Dla nowych plansz użyj przycisków eksportu
+SVG i drukowania w grze. Przed zajęciami obejrzyj czytelność gęstych grafów.
+
+8. PRACA LOKALNA Z CAŁYM PAKIETEM
+
+Rozpakuj MST_pakiet.zip, zachowując folder outreach/mst/.
+Z głównego katalogu rozpakowanej paczki uruchom:
+
+python outreach/mst/start_local.py
+
+Otworzy się gra na lokalnym serwerze. Generator i katalogi działają
+wtedy tak samo jak na stronie. Serwer zakończysz Ctrl+C.
+Gdy port jest zajęty: python outreach/mst/start_local.py --port 0
+
+Możesz otworzyć HTML bezpośrednio z dysku. Jeżeli przeglądarka blokuje
+automatyczny odczyt JSON, wybierz plik ręcznie. Przekazywanie danych
+między generatorem a grą działa najpewniej przez lokalny serwer.
+
+9. ODTWARZANIE ARCHIWUM I PUBLIKACJA
+
+Po zmianach w repozytorium uruchom z jego głównego katalogu:
+
+python outreach/mst/build_package.py
+
+Program sprawdzi wpisy rejestru i katalogi, a potem utworzy aktualny
+outreach/mst/MST_pakiet.zip ze źródeł. Archiwum zawiera grę, generator,
+program Python, notebook, JSON-y, schemat, instrukcje, PDF-y i SVG.
+
+Do aktualizacji strony Centrum służy paczka wdrożeniowa zawierająca
+właściwe index.html i outreach.html Centrum oraz oba pliki wejściowe MST.
+ZIP do pracy lokalnej ma prostą nawigację do gry i materiałów; nie zastępuj
+nim stron głównych Centrum. Szczegóły są w outreach/Wdrozenie_MST_PL.txt.

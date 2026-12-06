@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" width="800" height="650" role="img">
+<title>Usuń zbędne połączenie</title>
+<rect width="800" height="650" fill="white"/>
+<text x="40" y="35" font-family="sans-serif" font-size="22" font-weight="bold" fill="#173442">Usuń zbędne połączenie</text>
+<g transform="translate(0,45)">
+<line x1="100" y1="270" x2="260" y2="90" stroke="#77909c" stroke-width="2.2"/>
+<line x1="260" y1="90" x2="600" y2="90" stroke="#77909c" stroke-width="2.2"/>
+<line x1="600" y1="90" x2="700" y2="300" stroke="#77909c" stroke-width="2.2"/>
+<line x1="700" y1="300" x2="390" y2="450" stroke="#77909c" stroke-width="2.2"/>
+<line x1="390" y1="450" x2="100" y2="270" stroke="#77909c" stroke-width="2.2"/>
+<rect x="162.0" y="166.0" width="36" height="28" rx="4" fill="white"/><text x="180.0" y="187.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">2</text>
+<rect x="412.0" y="76.0" width="36" height="28" rx="4" fill="white"/><text x="430.0" y="97.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">3</text>
+<rect x="632.0" y="181.0" width="36" height="28" rx="4" fill="white"/><text x="650.0" y="202.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">4</text>
+<rect x="527.0" y="361.0" width="36" height="28" rx="4" fill="white"/><text x="545.0" y="382.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">5</text>
+<rect x="227.0" y="346.0" width="36" height="28" rx="4" fill="white"/><text x="245.0" y="367.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">9</text>
+<circle cx="100" cy="270" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="100" y="277" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">A</text>
+<circle cx="260" cy="90" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="260" y="97" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">B</text>
+<circle cx="600" cy="90" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="600" y="97" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">C</text>
+<circle cx="700" cy="300" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="700" y="307" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">D</text>
+<circle cx="390" cy="450" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="390" y="457" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">E</text>
+</g>
+<text x="40" y="625" font-family="sans-serif" font-size="15" fill="#526e7d">Moja suma: __________________  Wagi to umowne koszty; rysunek nie jest w skali długości.</text></svg>

@@ -1,0 +1,66 @@
+.generator-page { max-width: 1220px; }
+.generator-page .intro { align-items: flex-start; }
+.generator-page .intro h1 { max-width: 650px; }
+.generator-page .topbar { flex-wrap: wrap; padding: 14px 0; }
+.generator-page .top-actions { flex-wrap: wrap; margin-left: auto; }
+.generator-panel {
+  margin-bottom: 22px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+}
+.generator-panel h2 { margin-bottom: 19px; }
+.generator-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.generator-fields label { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: .9rem; font-weight: 650; }
+.generator-fields input, .generator-fields select {
+  width: 100%; min-width: 0; min-height: 46px; border: 1px solid var(--line);
+  border-radius: 8px; padding: 10px 12px; color: var(--ink); background-color: #f8fbfd;
+}
+.generator-fields select { padding-right: 35px; }
+.generator-limits { margin: 18px 0; }
+.generator-limits.error { color: var(--red); }
+.generator-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+.generator-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
+.generator-section-heading h2 { margin: 0; }
+.generator-status { padding: 13px 15px; margin: 15px 0; border-radius: 8px; background: #edf6f3; color: #15594f; }
+.generator-status:empty { display: none; }
+.generator-status.error { background: #fff3ef; color: var(--red); }
+.generator-empty { padding: 35px 20px; margin-top: 20px; border: 1px dashed var(--line); border-radius: 10px; text-align: center; color: var(--muted); }
+.generator-preview-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 10px; }
+.generator-preview-toolbar > label:first-child { font-weight: 650; }
+.generator-preview-toolbar select { flex: 1; min-width: 150px; max-width: 480px; }
+.solution-switch { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
+.solution-switch input { width: 19px; height: 19px; accent-color: var(--teal); }
+.generator-summary { margin: 12px 0; color: var(--muted); font-size: .9rem; }
+.generator-board-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfe; }
+#generatorGraph { display: block; width: 100%; height: auto; min-width: 540px; max-height: 610px; }
+#generatorGraph .generated-edge { stroke: #adc2cd; stroke-width: 3; }
+#generatorGraph .generated-edge.solution { stroke: var(--teal); stroke-width: 6; }
+#generatorGraph .weight-box { fill: #fff; stroke: #c6d6df; stroke-width: 1.2; }
+#generatorGraph .edge-weight { fill: #345565; text-anchor: middle; dominant-baseline: central; font-weight: 700; font-size: 19px; }
+#generatorGraph .generated-node { fill: #fff; stroke: #294d5c; stroke-width: 2.5; }
+#generatorGraph .node-name { fill: var(--ink); text-anchor: middle; dominant-baseline: central; font-size: 20px; font-weight: 750; }
+#solutionInfo { margin-top: 12px; }
+.generator-help p { margin-bottom: 12px; color: #345766; }
+.generator-downloads { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-top: 5px; }
+@media (max-width: 820px) {
+  .generator-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .generator-page .intro .subtitle { max-width: none; }
+}
+@media (max-width: 570px) {
+  .generator-panel { padding: 17px; }
+  .generator-fields { grid-template-columns: 1fr; gap: 15px; }
+  .generator-actions > button { width: 100%; }
+  .generator-preview-toolbar { align-items: flex-start; flex-direction: column; }
+  .generator-preview-toolbar select { width: 100%; max-width: none; }
+  .generator-page .top-actions { gap: 12px; }
+  .generator-page .intro h1 { font-size: 1.85rem; }
+}
+@media print {
+  .generator-page .topbar, .generator-page .intro, .generator-panel:first-child,
+  .generator-section-heading, .generator-status, .generator-preview-toolbar,
+  .result-actions, .generator-help, .generator-page footer { display: none !important; }
+  .generator-panel { border: 0; padding: 0; }
+  #generatorGraph { min-width: 0; max-height: 80vh; }
+}

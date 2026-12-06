@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" width="800" height="650" role="img">
+<title>Usuwaj ostrożnie</title>
+<rect width="800" height="650" fill="white"/>
+<text x="40" y="35" font-family="sans-serif" font-size="22" font-weight="bold" fill="#173442">Usuwaj ostrożnie</text>
+<g transform="translate(0,45)">
+<line x1="400" y1="80" x2="610" y2="140" stroke="#77909c" stroke-width="2.2"/>
+<line x1="610" y1="140" x2="720" y2="280" stroke="#77909c" stroke-width="2.2"/>
+<line x1="720" y1="280" x2="610" y2="420" stroke="#77909c" stroke-width="2.2"/>
+<line x1="610" y1="420" x2="400" y2="480" stroke="#77909c" stroke-width="2.2"/>
+<line x1="400" y1="480" x2="190" y2="420" stroke="#77909c" stroke-width="2.2"/>
+<line x1="190" y1="420" x2="80" y2="280" stroke="#77909c" stroke-width="2.2"/>
+<line x1="80" y1="280" x2="190" y2="140" stroke="#77909c" stroke-width="2.2"/>
+<line x1="190" y1="140" x2="400" y2="80" stroke="#77909c" stroke-width="2.2"/>
+<line x1="400" y1="80" x2="720" y2="280" stroke="#77909c" stroke-width="2.2"/>
+<line x1="400" y1="80" x2="610" y2="420" stroke="#77909c" stroke-width="2.2"/>
+<line x1="400" y1="80" x2="190" y2="420" stroke="#77909c" stroke-width="2.2"/>
+<line x1="400" y1="80" x2="80" y2="280" stroke="#77909c" stroke-width="2.2"/>
+<rect x="487.0" y="96.0" width="36" height="28" rx="4" fill="white"/><text x="505.0" y="117.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">4</text>
+<rect x="647.0" y="196.0" width="36" height="28" rx="4" fill="white"/><text x="665.0" y="217.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">10</text>
+<rect x="647.0" y="336.0" width="36" height="28" rx="4" fill="white"/><text x="665.0" y="357.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">1</text>
+<rect x="487.0" y="436.0" width="36" height="28" rx="4" fill="white"/><text x="505.0" y="457.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">7</text>
+<rect x="277.0" y="436.0" width="36" height="28" rx="4" fill="white"/><text x="295.0" y="457.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">5</text>
+<rect x="117.0" y="336.0" width="36" height="28" rx="4" fill="white"/><text x="135.0" y="357.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">9</text>
+<rect x="117.0" y="196.0" width="36" height="28" rx="4" fill="white"/><text x="135.0" y="217.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">2</text>
+<rect x="277.0" y="96.0" width="36" height="28" rx="4" fill="white"/><text x="295.0" y="117.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">6</text>
+<rect x="542.0" y="166.0" width="36" height="28" rx="4" fill="white"/><text x="560.0" y="187.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">3</text>
+<rect x="487.0" y="236.0" width="36" height="28" rx="4" fill="white"/><text x="505.0" y="257.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">12</text>
+<rect x="277.0" y="236.0" width="36" height="28" rx="4" fill="white"/><text x="295.0" y="257.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">8</text>
+<rect x="222.0" y="166.0" width="36" height="28" rx="4" fill="white"/><text x="240.0" y="187.0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#173442">11</text>
+<circle cx="400" cy="80" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="400" y="87" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">A</text>
+<circle cx="610" cy="140" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="610" y="147" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">B</text>
+<circle cx="720" cy="280" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="720" y="287" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">C</text>
+<circle cx="610" cy="420" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="610" y="427" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">D</text>
+<circle cx="400" cy="480" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="400" y="487" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">E</text>
+<circle cx="190" cy="420" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="190" y="427" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">F</text>
+<circle cx="80" cy="280" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="80" y="287" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">G</text>
+<circle cx="190" cy="140" r="17" fill="white" stroke="#173442" stroke-width="2.2"/><text x="190" y="147" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#173442">H</text>
+</g>
+<text x="40" y="625" font-family="sans-serif" font-size="15" fill="#526e7d">Moja suma: __________________  Wagi to umowne koszty; rysunek nie jest w skali długości.</text></svg>
