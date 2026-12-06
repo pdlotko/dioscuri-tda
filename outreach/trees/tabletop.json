@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "title": {
+    "pl": "Karty do druku i gra w drzewa przy stole",
+    "en": "Printable cards and Game of Trees at a table"
+  },
+  "intro": {
+    "pl": "Pełna talia w dwóch językach: 45 zadań i 3 karty instrukcji. PDF służy do druku, a odpowiadający mu ODP pozwala edytować tekst i elementy rysunków w OpenOffice Impress.",
+    "en": "The full deck is available in two languages: 45 challenges and 3 instruction cards. Use the PDF for printing and the matching ODP to edit text and drawing objects in OpenOffice Impress."
+  },
+  "downloads": [
+    {
+      "file": "pdf/GoT_cards_PL.pdf",
+      "format": "PDF",
+      "language": "pl",
+      "editable": false,
+      "label": {
+        "pl": "Karty — polski",
+        "en": "Cards — Polish"
+      },
+      "description": {
+        "pl": "Aktualna talia: 24 strony A4, 48 kart dwustronnych na 12 arkuszach.",
+        "en": "Current deck: 24 A4 pages, 48 double-sided cards on 12 sheets."
+      }
+    },
+    {
+      "file": "pdf/GoT_cards_EN.pdf",
+      "format": "PDF",
+      "language": "en",
+      "editable": false,
+      "label": {
+        "pl": "Karty — angielski",
+        "en": "Cards — English"
+      },
+      "description": {
+        "pl": "Ta sama talia i układ druku, z angielskimi poleceniami i instrukcją.",
+        "en": "The same deck and print layout, with English prompts and instructions."
+      }
+    },
+    {
+      "file": "editable/GoT_cards_PL.odp",
+      "format": "ODP",
+      "language": "pl",
+      "editable": true,
+      "label": {
+        "pl": "Edytowalne karty — polski",
+        "en": "Editable cards — Polish"
+      },
+      "description": {
+        "pl": "OpenOffice Impress: źródło aktualnego polskiego PDF. Edytowalne pola tekstowe, linie i kształty; strony nie są zdjęciami.",
+        "en": "OpenOffice Impress: the source of the current Polish PDF. Editable text boxes, lines and shapes; the pages are not flattened images."
+      }
+    },
+    {
+      "file": "editable/GoT_cards_EN.odp",
+      "format": "ODP",
+      "language": "en",
+      "editable": true,
+      "label": {
+        "pl": "Edytowalne karty — angielski",
+        "en": "Editable cards — English"
+      },
+      "description": {
+        "pl": "OpenOffice Impress: źródło aktualnego angielskiego PDF. Po zmianach wyeksportuj własny PDF i sprawdź pierwszy arkusz.",
+        "en": "OpenOffice Impress: the source of the current English PDF. After editing, export your PDF and check the first sheet."
+      }
+    },
+    {
+      "file": "pdf/GoT_cards.odg",
+      "format": "ODG",
+      "language": "en",
+      "editable": true,
+      "label": {
+        "pl": "Starsza edycja — projekt Draw",
+        "en": "Older edition — Draw source"
+      },
+      "description": {
+        "pl": "Archiwalny projekt OpenOffice Draw z angielskimi etykietami Level. Ma inny układ niż aktualne PDF-y PL/EN; do ich edycji wybierz ODP powyżej.",
+        "en": "An archival OpenOffice Draw project with English Level labels. Its layout differs from the current PL/EN PDFs; use the ODP files above to edit those editions."
+      }
+    }
+  ],
+  "print": {
+    "pl": [
+      "Pobierz PDF w wybranym języku. Do edycji wybierz plik ODP i otwórz go w OpenOffice Impress; ODG jest starszym projektem dla Draw.",
+      "Ustaw papier A4, orientację pionową, skalę 100% (rzeczywisty rozmiar) oraz druk dwustronny z obrotem po długiej krawędzi.",
+      "Najpierw wydrukuj strony 1–2. Sprawdź, czy odwroty odpowiadają właściwym zadaniom. Następnie wydrukuj całość: 24 strony na 12 arkuszach.",
+      "Wytnij cztery karty z każdego arkusza wzdłuż linii. Trzy karty instrukcji rozdaj grupom razem z zadaniami."
+    ],
+    "en": [
+      "Download the PDF in your chosen language. For editing, open the ODP in OpenOffice Impress; the ODG is an older project for Draw.",
+      "Select portrait A4, 100% / actual-size scaling, and double-sided printing with a long-edge flip.",
+      "Print pages 1–2 first and check that each back matches its challenge. Then print all 24 pages on 12 sheets.",
+      "Cut four cards from each sheet along the lines. Give the three instruction cards to groups together with the challenges."
+    ]
+  },
+  "equipment": {
+    "pl": "Wydrukowane karty, patyczki do układania krawędzi, opcjonalnie znaczniki wierzchołków oraz kartka i ołówek do liczenia. Dokładna liczba patyczków jest na dole każdej karty.",
+    "en": "Printed cards, sticks for edges, optional vertex counters, and paper and a pencil for counting. The number of sticks needed is printed at the bottom of each card."
+  },
+  "play": {
+    "pl": [
+      "Wybierz kartę zadania i odlicz wskazaną liczbę patyczków. Odwrotu na razie nie oglądaj.",
+      "Połącz patyczki końcami w jedną całość bez zamkniętego cyklu. Skrzyżowanie patyczków w środku nie tworzy nowego wierzchołka.",
+      "Dla każdej pary różnych wierzchołków znajdź jedyną łączącą je ścieżkę i policz jej krawędzie. Każdą parę policz tylko raz.",
+      "Zlicz ścieżki każdej długości i porównaj z kartą. Ścieżkę i jej odwrócenie liczymy raz; różne ścieżki mogą korzystać z tych samych patyczków.",
+      "Sprawdź także brak dłuższych ścieżek. Dopiero wtedy odwróć kartę i porównaj połączenia z przykładem.",
+      "Położenie, obrót i kąty nie wpływają na wynik. Inny rysunek tego samego drzewa jest poprawny; decydują połączenia i cała sygnatura."
+    ],
+    "en": [
+      "Choose a challenge and take the stated number of sticks. Keep the answer side hidden for now.",
+      "Join the sticks at their ends into one connected structure without a cycle. Crossing sticks in their middles does not create a vertex.",
+      "For each pair of distinct vertices, find the unique path between them and count its edges. Count each pair only once.",
+      "Count paths of every length and compare them with the card. A path and its reverse count once; different paths may reuse the same sticks.",
+      "Check that there are no longer paths. Then turn the card over and compare connections with the example.",
+      "Positions, rotations and angles do not affect the result. A different drawing of the same tree is valid; the connections and complete signature determine the answer."
+    ]
+  },
+  "notes": {
+    "pl": [
+      "Zmiana języka tej sekcji nie tłumaczy pobieranego pliku. Każdy przycisk ma oznaczenie rzeczywistego języka materiału.",
+      "ODP PL i EN odpowiadają aktualnym PDF-om. Starszy ODG zachowujemy jako osobne źródło archiwalne.",
+      "Notebook i JSON pozwalają tworzyć kolejne zadania. Zmiana katalogu gry nie przebudowuje automatycznie tych plików PDF ani ODP."
+    ],
+    "en": [
+      "Changing this section’s language does not translate a downloaded file. Each download is labelled with the language of that file.",
+      "The PL and EN ODP files match the current PDFs. The older ODG is retained as a separate archival source.",
+      "The notebook and JSON support new challenges. Changing the game catalogue does not automatically rebuild these PDF or ODP files."
+    ]
+  }
+}

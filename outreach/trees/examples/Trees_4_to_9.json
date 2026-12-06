@@ -1,0 +1,9209 @@
+{
+  "schemaVersion": 2,
+  "game": "trees",
+  "signatureConvention": "simple-paths-v1",
+  "connectedOnly": true,
+  "catalogueId": "trees-857de5a2b7ba839621f0135c",
+  "generation": {
+    "method": "Exhaustive leaf addition; exact canonical tree codes",
+    "minVertices": 4,
+    "maxVertices": 9,
+    "classesByVertices": {
+      "4": 2,
+      "5": 3,
+      "6": 6,
+      "7": 11,
+      "8": 23,
+      "9": 47
+    },
+    "complete": true,
+    "taskCount": 90,
+    "representativeCount": 92
+  },
+  "tasks": [
+    {
+      "id": "got-dbf842b01cc45ab85f2fef14",
+      "n": 4,
+      "m": 3,
+      "signature": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-d8d55a470269ae12f1867497",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.31,
+              0.88
+            ]
+          ],
+          "degrees": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-3be32cfa3a51403a02c58789",
+      "n": 4,
+      "m": 3,
+      "signature": [
+        4,
+        3,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-e2845ad97eb85aecca4ded1a",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.31
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.88,
+              0.69
+            ]
+          ],
+          "degrees": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-417010bae921d93a9c8dd867",
+      "n": 5,
+      "m": 4,
+      "signature": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-b73113cea60cc02eeb28120a",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.31,
+              0.88
+            ],
+            [
+              0.69,
+              0.88
+            ]
+          ],
+          "degrees": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-291ea70893aa51c83b9aef18",
+      "n": 5,
+      "m": 4,
+      "signature": [
+        5,
+        4,
+        4,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-2f249ec8212205ecde55ee7a",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-757990c8e795931ee67e59d8",
+      "n": 5,
+      "m": 4,
+      "signature": [
+        5,
+        4,
+        6
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-22de38221b424a9836d4f777",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.88,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            4,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-cd0890c3d5098ce66289c781",
+      "n": 6,
+      "m": 5,
+      "signature": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-8205f5dd9fa5b43331d52ec7",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.88
+            ]
+          ],
+          "degrees": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-6cd77e6383333f9960d6524b",
+      "n": 6,
+      "m": 5,
+      "signature": [
+        6,
+        5,
+        5,
+        3,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-41f80a36411c7d06375a0e02",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.595,
+              0.12
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.88,
+              0.88
+            ],
+            [
+              0.5,
+              0.88
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-682c655b93bb8d0b8def654d",
+      "n": 6,
+      "m": 5,
+      "signature": [
+        6,
+        5,
+        5,
+        4,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-6ce9879f91fd827d84c502fa",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.5,
+              0.88
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-8f0cdd098570e811036e4aa5",
+      "n": 6,
+      "m": 5,
+      "signature": [
+        6,
+        5,
+        6,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-5635bc3db47192f6d9b28692",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.584444,
+              0.246667
+            ],
+            [
+              0.246667,
+              0.5
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.373333,
+              0.753333
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-9ef2e2272979abafbb6ac1a4",
+      "n": 6,
+      "m": 5,
+      "signature": [
+        6,
+        5,
+        7,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-7e20b70b21a55ca1ba5472bc",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.246667
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.373333,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-b04646f49ac2375bc862f3ea",
+      "n": 6,
+      "m": 5,
+      "signature": [
+        6,
+        5,
+        10
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-f5f1f82ec868064ae2c9c232",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.405
+            ],
+            [
+              0.12,
+              0.595
+            ],
+            [
+              0.31,
+              0.595
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.69,
+              0.595
+            ],
+            [
+              0.88,
+              0.595
+            ]
+          ],
+          "degrees": [
+            5,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-2c1b13c206f8b876f53dd837",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-0a9f334ec1733f655475c844",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.626667,
+              0.88
+            ]
+          ],
+          "degrees": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-4d474c49c2998e91f9b1e866",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        6,
+        4,
+        3,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-7bad24435cf574072cf47d2b",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.436667,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.5,
+              0.626667
+            ],
+            [
+              0.246667,
+              0.88
+            ],
+            [
+              0.753333,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-0d80814c951efe9ffa6fa601",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        6,
+        5,
+        3,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-89530b693f2aa81db9bc169b",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.5,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.5,
+              0.626667
+            ],
+            [
+              0.246667,
+              0.88
+            ],
+            [
+              0.753333,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-d7e01bb5563e56479aa4aa10",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        6,
+        6,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-22aa4b66c0acdfb9aa690915",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.5,
+              0.88
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.88,
+              0.88
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-127e0a767af68868b26b6a76",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        7,
+        4,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-bc3de2afd5154a32cf2470d0",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.246667
+            ],
+            [
+              0.246667,
+              0.5
+            ],
+            [
+              0.753333,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.626667,
+              0.753333
+            ],
+            [
+              0.373333,
+              0.753333
+            ],
+            [
+              0.88,
+              0.753333
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-f32c5ed5c20362df80b72b56",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        7,
+        6,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-bb8eb8557e7c15b6be2833f0",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.584444,
+              0.246667
+            ],
+            [
+              0.246667,
+              0.5
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.626667,
+              0.753333
+            ],
+            [
+              0.373333,
+              0.753333
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-19a716883040886f9be9e4b7",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        8,
+        4,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-20481de6d69a717955a81943",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.626667,
+              0.246667
+            ],
+            [
+              0.373333,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.88,
+              0.753333
+            ],
+            [
+              0.373333,
+              0.753333
+            ],
+            [
+              0.626667,
+              0.753333
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-71cb9c34d8ac755194818a2a",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        8,
+        6,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-08cb000128f66bec46e9eec4",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.246667
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.373333,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.373333,
+              0.753333
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-f68960d0b154ba9302cbc875",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        9,
+        6
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-64cf398382272f98daf13588",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.57125,
+              0.31
+            ],
+            [
+              0.215,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.31,
+              0.69
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-a822337f3fce2da02dbd58a4",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        11,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-6ad485eebc0942ea8558f617",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.31
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            5,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-9df2b299e55ace869fbb681c",
+      "n": 7,
+      "m": 6,
+      "signature": [
+        7,
+        6,
+        15
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-acd01e14df6f4d64f977d983",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.424
+            ],
+            [
+              0.12,
+              0.576
+            ],
+            [
+              0.272,
+              0.576
+            ],
+            [
+              0.424,
+              0.576
+            ],
+            [
+              0.576,
+              0.576
+            ],
+            [
+              0.728,
+              0.576
+            ],
+            [
+              0.88,
+              0.576
+            ]
+          ],
+          "degrees": [
+            6,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-515efefbf2c96063d5056d6a",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-67da493b428ee1fe9fcba92d",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.405,
+              0.31
+            ],
+            [
+              0.595,
+              0.31
+            ],
+            [
+              0.405,
+              0.5
+            ],
+            [
+              0.595,
+              0.5
+            ],
+            [
+              0.405,
+              0.69
+            ],
+            [
+              0.595,
+              0.69
+            ],
+            [
+              0.405,
+              0.88
+            ]
+          ],
+          "degrees": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-fe4ae42c1cfdf8a9da72825f",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        7,
+        5,
+        4,
+        3,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-aefd644c68f1b187eb530e9f",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.563333,
+              0.12
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.753333,
+              0.626667
+            ],
+            [
+              0.246667,
+              0.88
+            ],
+            [
+              0.753333,
+              0.88
+            ],
+            [
+              0.5,
+              0.88
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-b7ebeff24290d571d24da49e",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        7,
+        6,
+        4,
+        3,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-7938deabede1bd702f875d39",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.563333,
+              0.12
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.753333,
+              0.626667
+            ],
+            [
+              0.246667,
+              0.88
+            ],
+            [
+              0.753333,
+              0.88
+            ],
+            [
+              0.5,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-bda591da14c55d4ccc3dc73c",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        7,
+        6,
+        5,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-322b948a51217db681f6d068",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.5,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.5,
+              0.626667
+            ],
+            [
+              0.246667,
+              0.88
+            ],
+            [
+              0.5,
+              0.88
+            ],
+            [
+              0.753333,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-96f24508e5f609962c31ae7c",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        7,
+        7,
+        5,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-3325540929cda75c45a628fa",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.5,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.5,
+              0.626667
+            ],
+            [
+              0.246667,
+              0.88
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-dc5ac5c43969d7d44744e9ca",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        8,
+        5,
+        4,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-942117291b85942707044413",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.88,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.88
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-fd8b98f0a55f682429a7a337",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        8,
+        6,
+        5,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-e1e804f75e3292647fd13660",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.584444,
+              0.12
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.88,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-754e5fceaa7ae19de95624a4",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        8,
+        7,
+        4,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-27251c06a1b827239ebde564",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.12,
+              0.373333
+            ],
+            [
+              0.5,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.88,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-bf3e91da4f8d36484850fdff",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        8,
+        8,
+        4,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-193049221d0d9fad2dc2cb60",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.584444,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.88,
+              0.373333
+            ],
+            [
+              0.373333,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-fa7f57651a900b77ae16da73",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        8,
+        8,
+        5
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-7663bdcc46c38247363796d8",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.584444,
+              0.246667
+            ],
+            [
+              0.246667,
+              0.5
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.626667,
+              0.753333
+            ],
+            [
+              0.373333,
+              0.753333
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.88,
+              0.753333
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-76443606b727f94571978802",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        9,
+        5,
+        4,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-0d0a9ef745f46bc332a5a5c5",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.373333,
+              0.12
+            ],
+            [
+              0.12,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.88,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-f8fff4cc37a45017c8948867",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        9,
+        7,
+        4,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-6b05dcf3623ba9997a6af556",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.12,
+              0.373333
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.88,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-5bde77dff9cd500c3677c09d",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        9,
+        8,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-618a5a76682bfe91bb0b0943",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.563333,
+              0.31
+            ],
+            [
+              0.215,
+              0.5
+            ],
+            [
+              0.595,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.69,
+              0.69
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-8bcbb82c3dcfc549c3e84c11",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        9,
+        9,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-2a063ce5802c5afc93822660",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.246667
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.373333,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.373333,
+              0.753333
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.626667,
+              0.753333
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-f0381599d59671ac3a613e72",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        10,
+        5,
+        6
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-a0df700b045a0c23ca103b96",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.5475,
+              0.31
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.785,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.69,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.88,
+              0.69
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-e9daed6eb19a10353f4e2075",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        10,
+        8,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-af53c8a199fc1f1760dd880c",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.626667,
+              0.31
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.69,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-87a6a6c6b33c35ba45bb9197",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        10,
+        9,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-87067ed1beddb2a7211d44e6",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.57125,
+              0.31
+            ],
+            [
+              0.215,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-0a944fd81f6aa7d07eca3720",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        12,
+        5,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-a6ef9e9a865192046d7344a6",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.6425,
+              0.31
+            ],
+            [
+              0.405,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.88,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.69,
+              0.69
+            ]
+          ],
+          "degrees": [
+            5,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-a37247561ee3dc0cc95ee9b9",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        12,
+        8,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-1d32f174d2d0f54712a690f8",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.31
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            5,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-940447bfefc1984e5e3891aa",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        12,
+        9
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-fdc7146a74aa5828ce61eca6",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.614,
+              0.348
+            ],
+            [
+              0.272,
+              0.5
+            ],
+            [
+              0.576,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ]
+          ],
+          "degrees": [
+            4,
+            4,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-996eb4b92dc4fc0ac19e285e",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        13,
+        8
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-b694b7b84e04b6821dbefaf2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.5608,
+              0.348
+            ],
+            [
+              0.196,
+              0.5
+            ],
+            [
+              0.424,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.576,
+              0.5
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.272,
+              0.652
+            ]
+          ],
+          "degrees": [
+            5,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-63e6c198850f15939daacffb",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        16,
+        5
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-da705d41d425f70c07290c9d",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.348
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.272,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.424,
+              0.5
+            ],
+            [
+              0.576,
+              0.5
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            6,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-3c5d2cc6ebdaca25495968d5",
+      "n": 8,
+      "m": 7,
+      "signature": [
+        8,
+        7,
+        21
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-ab8e87fb3f6da4abb1beeb02",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.436667
+            ],
+            [
+              0.12,
+              0.563333
+            ],
+            [
+              0.246667,
+              0.563333
+            ],
+            [
+              0.373333,
+              0.563333
+            ],
+            [
+              0.5,
+              0.563333
+            ],
+            [
+              0.626667,
+              0.563333
+            ],
+            [
+              0.753333,
+              0.563333
+            ],
+            [
+              0.88,
+              0.563333
+            ]
+          ],
+          "degrees": [
+            7,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-7618a658b9f9c79d2bd8ac13",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-bcbccf7794c0d792a0bd705e",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.405,
+              0.31
+            ],
+            [
+              0.595,
+              0.31
+            ],
+            [
+              0.405,
+              0.5
+            ],
+            [
+              0.595,
+              0.5
+            ],
+            [
+              0.405,
+              0.69
+            ],
+            [
+              0.595,
+              0.69
+            ],
+            [
+              0.405,
+              0.88
+            ],
+            [
+              0.595,
+              0.88
+            ]
+          ],
+          "degrees": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-6529df501a35baba89d958e7",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        8,
+        6,
+        5,
+        4,
+        3,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-8e58bfbd0f26ea8300a156ae",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.4525,
+              0.12
+            ],
+            [
+              0.31,
+              0.31
+            ],
+            [
+              0.595,
+              0.31
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.595,
+              0.5
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.31,
+              0.88
+            ],
+            [
+              0.69,
+              0.69
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-43c733c38033685859fdaa2f",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        8,
+        7,
+        5,
+        4,
+        3,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-029ab0220f03f3045c0909eb",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.4525,
+              0.12
+            ],
+            [
+              0.31,
+              0.31
+            ],
+            [
+              0.595,
+              0.31
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.31,
+              0.88
+            ],
+            [
+              0.69,
+              0.5
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-b33298e5f626c2881cf4c331",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        8,
+        7,
+        6,
+        4,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-954e970fb4457664a9905e62",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.31,
+              0.31
+            ],
+            [
+              0.5,
+              0.31
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.31,
+              0.88
+            ],
+            [
+              0.69,
+              0.31
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-de0ba6e6c8ba4c1f5cd7ae94",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        8,
+        8,
+        6,
+        4,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-aa49d37a582facf4e34fcfb8",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.563333,
+              0.12
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.753333,
+              0.626667
+            ],
+            [
+              0.246667,
+              0.88
+            ],
+            [
+              0.753333,
+              0.88
+            ],
+            [
+              0.5,
+              0.626667
+            ],
+            [
+              0.5,
+              0.88
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-325963b845c33e938d869b3c",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        8,
+        8,
+        7,
+        4,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-d6568dc6f7c493a6e3428d18",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.5,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.5,
+              0.626667
+            ],
+            [
+              0.246667,
+              0.88
+            ],
+            [
+              0.5,
+              0.88
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-eb639fa4a6a03d7f63183c25",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        6,
+        5,
+        4,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-f25312043c32be53bce79c8d",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.753333,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.88
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.88,
+              0.88
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-85b8a7f89de2c344dfe849f5",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        7,
+        5,
+        5,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-aff63eaf6a76600b4cf89a71",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.88
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.88,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-faaca3286211185225f411dc",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        7,
+        7,
+        3,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-0d71f0360483be303ec55e8a",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.584444,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.88
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.88,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-b694fda97940f44ad7e3afcd",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        8,
+        5,
+        4,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-1a465eebb9a4ca02dffb4536",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.658333,
+              0.12
+            ],
+            [
+              0.436667,
+              0.373333
+            ],
+            [
+              0.88,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.88,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.88,
+              0.88
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.626667,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-33744608ccb2bb918f397226",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        8,
+        6,
+        4,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-23d9e548e5f7ef5ddd4cc7c4",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.753333,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.88
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.88,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-a5bf48d06202b46b5e089efb",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        8,
+        7,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-9251bae21129e300005ec804",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.584444,
+              0.12
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.88,
+              0.373333
+            ],
+            [
+              0.88,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-a8c50d36aa697211d89c8bad",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        9,
+        6,
+        3,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-525973fd26a58c0a190065d9",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.584444,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.88
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.88,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-7a645bc6005726bb6bc1882e",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        9,
+        7,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-b989cf29983103af152e7650",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.12,
+              0.373333
+            ],
+            [
+              0.5,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.88,
+              0.373333
+            ],
+            [
+              0.88,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-ba2616aea45186bbba8703d1",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        9,
+        10,
+        7,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-db2baeff09eec5c4dd42171c",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.584444,
+              0.12
+            ],
+            [
+              0.246667,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.88,
+              0.373333
+            ],
+            [
+              0.88,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-31715fefd8d01e19c13369d9",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        10,
+        6,
+        5,
+        4,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-20e09ac5162839a497ad7435",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.626667,
+              0.12
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.88,
+              0.373333
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.88,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.88,
+              0.88
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.626667,
+              0.88
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-463062d5f08257d306121450",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        10,
+        8,
+        5,
+        4,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-ac44cd100a6ea8050881ea2d",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.626667,
+              0.12
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.88,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.88,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.88,
+              0.88
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-f270036e450446532c7704fa",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        10,
+        8,
+        6,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-50fc961b918c1c8a0c700c16",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.563333,
+              0.215
+            ],
+            [
+              0.215,
+              0.405
+            ],
+            [
+              0.595,
+              0.405
+            ],
+            [
+              0.215,
+              0.595
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.69,
+              0.595
+            ],
+            [
+              0.88,
+              0.405
+            ],
+            [
+              0.31,
+              0.785
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-e50a8dacd9cca6c1e2446307",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        10,
+        8,
+        7,
+        2,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-fd22e520e3127dd9a971cae0",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.12,
+              0.373333
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.373333,
+              0.88
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.88,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-b82140e25981c8dfd3f8d228",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        10,
+        10,
+        6,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 2,
+      "solutions": [
+        {
+          "id": "tree-6c962ede137416815cb5ee84",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.563333,
+              0.215
+            ],
+            [
+              0.215,
+              0.405
+            ],
+            [
+              0.595,
+              0.405
+            ],
+            [
+              0.12,
+              0.595
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.69,
+              0.595
+            ],
+            [
+              0.88,
+              0.405
+            ],
+            [
+              0.31,
+              0.595
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        },
+        {
+          "id": "tree-64dbb71a5c93183bcb84610c",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.12
+            ],
+            [
+              0.12,
+              0.373333
+            ],
+            [
+              0.373333,
+              0.373333
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ],
+            [
+              0.12,
+              0.88
+            ],
+            [
+              0.626667,
+              0.373333
+            ],
+            [
+              0.626667,
+              0.626667
+            ],
+            [
+              0.88,
+              0.373333
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-78f963231f30f52fb98b776f",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        10,
+        10,
+        8
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-e4f9927371caadf9b7cdac61",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.563333,
+              0.31
+            ],
+            [
+              0.215,
+              0.5
+            ],
+            [
+              0.595,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.88,
+              0.69
+            ],
+            [
+              0.69,
+              0.69
+            ]
+          ],
+          "degrees": [
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-901dcd025dc544788e8ed5f5",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        10,
+        12,
+        6
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-2a18955f6c844ed365886360",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.246667
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.373333,
+              0.5
+            ],
+            [
+              0.12,
+              0.753333
+            ],
+            [
+              0.373333,
+              0.753333
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.626667,
+              0.753333
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.88,
+              0.753333
+            ]
+          ],
+          "degrees": [
+            4,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-2447fb326fd66cbeed71052e",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        11,
+        6,
+        5,
+        6
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-aac2965fc52142caa85bfe80",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.4525,
+              0.215
+            ],
+            [
+              0.215,
+              0.405
+            ],
+            [
+              0.69,
+              0.405
+            ],
+            [
+              0.215,
+              0.595
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.69,
+              0.595
+            ],
+            [
+              0.88,
+              0.595
+            ],
+            [
+              0.31,
+              0.785
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-b308d388e40af76585c3d036",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        11,
+        7,
+        7,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-661fd52996959e58433dac2b",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.31,
+              0.405
+            ],
+            [
+              0.626667,
+              0.215
+            ],
+            [
+              0.31,
+              0.595
+            ],
+            [
+              0.69,
+              0.405
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.69,
+              0.595
+            ],
+            [
+              0.31,
+              0.785
+            ],
+            [
+              0.5,
+              0.785
+            ],
+            [
+              0.88,
+              0.405
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-7df65d4bbd15ed4bb4220d0d",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        11,
+        8,
+        7,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-6d0933e5d9bd2d598513bd74",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.215,
+              0.405
+            ],
+            [
+              0.57125,
+              0.215
+            ],
+            [
+              0.215,
+              0.595
+            ],
+            [
+              0.5,
+              0.405
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.31,
+              0.785
+            ],
+            [
+              0.69,
+              0.405
+            ],
+            [
+              0.88,
+              0.405
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-9cc9d73fdac9980b772822d2",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        11,
+        9,
+        5,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-f31ee13a8b075bc3925edb13",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.215
+            ],
+            [
+              0.12,
+              0.405
+            ],
+            [
+              0.5,
+              0.405
+            ],
+            [
+              0.12,
+              0.595
+            ],
+            [
+              0.31,
+              0.595
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.69,
+              0.595
+            ],
+            [
+              0.88,
+              0.405
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-cf75b184f88bbd6a684f497c",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        11,
+        10,
+        5,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-e8b65458aad581408676846e",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.52375,
+              0.215
+            ],
+            [
+              0.12,
+              0.405
+            ],
+            [
+              0.405,
+              0.405
+            ],
+            [
+              0.12,
+              0.595
+            ],
+            [
+              0.31,
+              0.595
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.69,
+              0.405
+            ],
+            [
+              0.88,
+              0.405
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-60282ea78a841e8eb3a6e678",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        11,
+        10,
+        7
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-a7ec1dcf8f7b2356b47a43c1",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.626667,
+              0.31
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.69,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.88,
+              0.69
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-f332ccece3952ffc1da64c3c",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        11,
+        11,
+        5,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-f37b6f0fd03e6043535432b1",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.57125,
+              0.215
+            ],
+            [
+              0.215,
+              0.405
+            ],
+            [
+              0.5,
+              0.405
+            ],
+            [
+              0.12,
+              0.595
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.69,
+              0.405
+            ],
+            [
+              0.88,
+              0.405
+            ],
+            [
+              0.31,
+              0.595
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-a62cc3eab98d741e1b38aeed",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        11,
+        12,
+        5
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-5f48bd80619c104a7bb250f6",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "layout": [
+            [
+              0.57125,
+              0.31
+            ],
+            [
+              0.215,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.69,
+              0.69
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-ee2d9499c421240ac0e908a9",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        12,
+        10,
+        6
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-5171d41929663c7157be92db",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.601333,
+              0.348
+            ],
+            [
+              0.272,
+              0.5
+            ],
+            [
+              0.652,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.576,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.728,
+              0.652
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-39c12d6047fec754a0caedc6",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        12,
+        12,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-3bfcb4d3ae916c75ae888ded",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.576,
+              0.348
+            ],
+            [
+              0.196,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.576,
+              0.652
+            ]
+          ],
+          "degrees": [
+            4,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-699b07776bea3da6f8ca1feb",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        13,
+        6,
+        5,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-ec459071b3ad5d9d2da8ca26",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.3575,
+              0.215
+            ],
+            [
+              0.12,
+              0.405
+            ],
+            [
+              0.595,
+              0.405
+            ],
+            [
+              0.12,
+              0.595
+            ],
+            [
+              0.31,
+              0.595
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.5,
+              0.595
+            ],
+            [
+              0.69,
+              0.595
+            ],
+            [
+              0.88,
+              0.595
+            ]
+          ],
+          "degrees": [
+            5,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-0a29022f4db72ffa11f41f42",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        13,
+        6,
+        9
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-7c0fd8ff67129ed62cdabd25",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.348
+            ],
+            [
+              0.272,
+              0.5
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.576,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ],
+            [
+              0.728,
+              0.652
+            ],
+            [
+              0.88,
+              0.652
+            ]
+          ],
+          "degrees": [
+            4,
+            4,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-c3689911927b8ab0b0908644",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        13,
+        9,
+        5,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-94c663d7774b927763d76ecb",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.215
+            ],
+            [
+              0.12,
+              0.405
+            ],
+            [
+              0.31,
+              0.405
+            ],
+            [
+              0.12,
+              0.595
+            ],
+            [
+              0.31,
+              0.595
+            ],
+            [
+              0.12,
+              0.785
+            ],
+            [
+              0.5,
+              0.405
+            ],
+            [
+              0.69,
+              0.405
+            ],
+            [
+              0.88,
+              0.405
+            ]
+          ],
+          "degrees": [
+            5,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-60d9689586971f3ac87b26eb",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        13,
+        12,
+        3
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 2,
+      "solutions": [
+        {
+          "id": "tree-c4fb6bc03cccf78fa6c4a0d5",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.614,
+              0.348
+            ],
+            [
+              0.272,
+              0.5
+            ],
+            [
+              0.576,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.576,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            4,
+            4,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        },
+        {
+          "id": "tree-8de6240a74e45cc8c2dac957",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.31
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.31,
+              0.5
+            ],
+            [
+              0.12,
+              0.69
+            ],
+            [
+              0.31,
+              0.69
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0.69
+            ],
+            [
+              0.69,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            5,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-527436fefc83beb8d9f61a11",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        14,
+        6,
+        8
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-54fa2ae81265ec2a1158911f",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.576,
+              0.348
+            ],
+            [
+              0.348,
+              0.5
+            ],
+            [
+              0.804,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.728,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ],
+            [
+              0.576,
+              0.652
+            ],
+            [
+              0.88,
+              0.652
+            ]
+          ],
+          "degrees": [
+            5,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-f2db7a4e1218e432b3d2c555",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        14,
+        10,
+        4
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-306cf1b933769b3bbec05952",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.652,
+              0.348
+            ],
+            [
+              0.348,
+              0.5
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.728,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ],
+            [
+              0.576,
+              0.652
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            5,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-8d0ca35fe6ef0be769599b10",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        14,
+        12,
+        2
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-da7067fb9383202cc5b55fcf",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.5608,
+              0.348
+            ],
+            [
+              0.196,
+              0.5
+            ],
+            [
+              0.424,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.576,
+              0.5
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            5,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-0c457cf3a0ead3db1832eb5c",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        16,
+        12
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-4be906da2fd80fc6230aa2bb",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.601333,
+              0.373333
+            ],
+            [
+              0.246667,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.753333,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.246667,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            5,
+            4,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-fabdbc3e773fc1964f8937ed",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        17,
+        6,
+        5
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-462d5995a9b600204d80acb2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.652,
+              0.348
+            ],
+            [
+              0.424,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.88,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.424,
+              0.652
+            ],
+            [
+              0.576,
+              0.652
+            ],
+            [
+              0.728,
+              0.652
+            ]
+          ],
+          "degrees": [
+            6,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-d3d6049a4640b1ea61b63452",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        17,
+        10,
+        1
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-e32dc24dde19a0fa65250468",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.348
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.272,
+              0.5
+            ],
+            [
+              0.12,
+              0.652
+            ],
+            [
+              0.272,
+              0.652
+            ],
+            [
+              0.424,
+              0.5
+            ],
+            [
+              0.576,
+              0.5
+            ],
+            [
+              0.728,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            6,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-91d104846aa825c7d83e1667",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        18,
+        10
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-6887b2c597d9831d113c1b19",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.552778,
+              0.373333
+            ],
+            [
+              0.183333,
+              0.5
+            ],
+            [
+              0.373333,
+              0.5
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.753333,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ],
+            [
+              0.246667,
+              0.626667
+            ]
+          ],
+          "degrees": [
+            6,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-c134264b3eeb439d6921bb19",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        22,
+        6
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-53d306f8a9e13d1f69d707c7",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.373333
+            ],
+            [
+              0.12,
+              0.5
+            ],
+            [
+              0.246667,
+              0.5
+            ],
+            [
+              0.12,
+              0.626667
+            ],
+            [
+              0.373333,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.626667,
+              0.5
+            ],
+            [
+              0.753333,
+              0.5
+            ],
+            [
+              0.88,
+              0.5
+            ]
+          ],
+          "degrees": [
+            7,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    },
+    {
+      "id": "got-4da5c4bd95d311e0d8e3160c",
+      "n": 9,
+      "m": 8,
+      "signature": [
+        9,
+        8,
+        28
+      ],
+      "solutionsComplete": true,
+      "solutionCount": 1,
+      "solutions": [
+        {
+          "id": "tree-23f798e21bbd605ee18a8f8e",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "layout": [
+            [
+              0.5,
+              0.445714
+            ],
+            [
+              0.12,
+              0.554286
+            ],
+            [
+              0.228571,
+              0.554286
+            ],
+            [
+              0.337143,
+              0.554286
+            ],
+            [
+              0.445714,
+              0.554286
+            ],
+            [
+              0.554286,
+              0.554286
+            ],
+            [
+              0.662857,
+              0.554286
+            ],
+            [
+              0.771429,
+              0.554286
+            ],
+            [
+              0.88,
+              0.554286
+            ]
+          ],
+          "degrees": [
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "components": 1,
+          "cycleRank": 0,
+          "cycleSignature": [
+            0
+          ],
+          "cycleCount": 0
+        }
+      ]
+    }
+  ]
+}

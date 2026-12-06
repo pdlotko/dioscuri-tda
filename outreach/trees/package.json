@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "trees",
+  "name": "Game of Trees",
+  "entrypoints": {
+    "Game_of_Trees.html": {
+      "template": "page.html",
+      "title": "Game of Trees",
+      "lang": "pl"
+    },
+    "GoT.html": {
+      "template": "intro.html",
+      "title": "Dioscuri TDA",
+      "lang": "en"
+    }
+  },
+  "notebook": "Game_of_Trees_generatory.ipynb",
+  "data": [
+    "Game_of_Trees.config.json"
+  ],
+  "tabletop": "tabletop.json"
+}

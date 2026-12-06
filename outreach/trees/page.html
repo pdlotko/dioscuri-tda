@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17362b">
+  <meta name="description" content="Game of Trees — match a signature and explore graph solutions. By Paweł Dłotko.">
+  <title>Game of Trees</title>
+  <link rel="stylesheet" href="trees.css">
+<link rel="stylesheet" href="../shared/tabletop.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="brand"><img id="brand-logo" alt="Game of Trees" width="72" height="41"><h1>Game of Trees</h1></div>
+      <div class="language" role="group" aria-label="Language / Język"><button id="lang-pl" type="button" lang="pl">PL</button><button id="lang-en" type="button" lang="en">EN</button></div>
+    </header>
+<p class="outreach-tabletop-jump"><a href="#tabletop">Karty i gra przy stole · Print and tabletop play</a></p>
+    <section id="catalogue-loading" class="catalogue-loading" aria-live="polite">
+      <h2 id="catalogue-status">Wczytywanie katalogu… / Loading catalogue…</h2>
+      <p id="catalogue-error" role="alert" hidden></p>
+      <div class="catalogue-recovery"><button id="catalogue-retry" type="button">Spróbuj ponownie / Retry</button><label id="catalogue-file-label" class="file-label" for="catalogue-file">Wybierz plik JSON / Choose JSON file</label><input id="catalogue-file" type="file" accept=".json,application/json"></div>
+    </section>
+    <main id="game-content" hidden>
+      <nav class="challenge-nav" aria-label="Zadania" id="challenge-navigation">
+        <button id="previous" type="button" data-i18n="previous">Poprzednie</button>
+        <label class="sr-only" for="puzzle-select" data-i18n="chooseChallenge">Wybierz zadanie</label><select id="puzzle-select"></select>
+        <button id="next" type="button" data-i18n="next">Następne</button>
+      </nav>
+      <section class="signature-panel" aria-labelledby="signature-title">
+        <div class="signature-heading"><h2 id="signature-title" data-i18n="signature">Sygnatura</h2><label class="live-toggle"><input id="live-counts" type="checkbox"><span data-i18n="liveCounts">Licz na bieżąco</span></label></div>
+        <p class="signature-convention" data-i18n="conventionBrief">Różne końce · bez powtarzania krawędzi</p>
+        <div id="signature-scroll" class="signature-scroll" tabindex="0"><table id="signature-table" class="signature-table"><caption class="sr-only" data-i18n="signatureCaption">Sygnatura zadania i Twojego grafu według długości ścieżki</caption><colgroup id="signature-columns"></colgroup><thead id="signature-head"></thead><tbody id="signature-rows"></tbody></table></div>
+        <p id="signature-scroll-hint" class="scroll-hint" data-i18n="scrollSignature" hidden>Przesuń tabelę w bok, aby zobaczyć dalsze długości.</p>
+      </section>
+      <section class="editor" aria-label="Plansza" id="editor">
+        <div id="resources" class="resources" role="status" aria-live="polite" aria-atomic="true">
+          <div class="resource"><span class="resource-label" data-i18n="remainingPoints">Pozostałe punkty</span><span class="resource-value"><strong id="points-remaining">3</strong><span class="resource-total"> / <span id="points-total">3</span></span></span><span id="points-excess" class="resource-excess" hidden></span></div>
+          <div class="resource"><span class="resource-label" data-i18n="remainingEdges">Pozostałe krawędzie</span><span class="resource-value"><strong id="edges-remaining">3</strong><span class="resource-total"> / <span id="edges-total">3</span></span></span><span id="edges-excess" class="resource-excess" hidden></span></div>
+        </div>
+        <p id="gesture-instruction" class="gesture-instruction"></p>
+        <div id="board-wrap" class="board-wrap"><svg id="board" role="group" aria-label="Plansza do budowania grafu" tabindex="0"></svg><p id="empty-state" class="empty-state" aria-hidden="true" data-i18n="emptyBoard">Dotknij planszy, aby dodać punkt.</p></div>
+      </section>
+      <div class="action-bar"><button id="undo" type="button" data-i18n="undo">Cofnij</button><button id="redo" type="button" data-i18n="redo">Ponów</button><button id="reset" type="button" data-i18n="clear">Wyczyść</button><button id="check" class="button-primary" type="button" data-i18n="check">Sprawdź</button></div>
+      <p id="result" class="result" role="status" aria-live="polite" hidden></p>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      <div class="bottom-help">
+        <details id="how-to-play"><summary data-i18n="howToPlay">Jak grać</summary><div class="help-content">
+          <p data-i18n="rules">Zbuduj połączony graf o sygnaturze z wiersza „Cel”. Cykle są dozwolone.</p>
+          <p data-i18n="signatureRule">Długość 0 oznacza liczbę punktów, 1 — liczbę krawędzi, a kolejne kolumny — liczbę ścieżek danej długości.</p>
+          <p data-i18n="pathRule">Ścieżka łączy dwa różne punkty i nie powtarza krawędzi. Punkty mogą się powtarzać. Ścieżkę i jej odwrócenie liczymy raz.</p>
+          <p data-i18n="gestureRule">Kliknij puste miejsce, aby dodać punkt. Przeciągnij punkt na drugi punkt, aby dodać krawędź, lub w puste miejsce, aby go przesunąć. Dwuklik usuwa punkt lub krawędź.</p>
+          <p data-i18n="geometryRule">Możesz też przesunąć całą krawędź, przeciągając ją. Położenie nie wpływa na sygnaturę; skrzyżowanie linii nie tworzy punktu.</p>
+          <p class="pair-tip" data-i18n="pairTip">Znajdź wszystkie ścieżki między każdą parą różnych punktów, bez powtarzania krawędzi.</p>
+          <button id="hint" type="button" data-i18n="hint">Podpowiedź do zadania</button><p id="hint-panel" class="hint-text" hidden></p>
+          <h3 data-i18n="keyboardTitle">Klawiatura i przyciski</h3><p data-i18n="keyboardHelp">Dodaj punkt przyciskiem i wybierz końce krawędzi z list. Wybrany punkt przesuniesz strzałkami; Delete go usuwa.</p>
+          <div class="keyboard-actions"><button id="add-point" type="button" data-i18n="addPoint">Dodaj punkt</button><label><span data-i18n="firstPoint">Pierwszy punkt</span><select id="endpoint-a"></select></label><label><span data-i18n="secondPoint">Drugi punkt</span><select id="endpoint-b"></select></label><button id="connect-points" type="button" data-i18n="connect">Połącz</button></div>
+        </div></details>
+        <details id="examples"><summary><span data-i18n="exampleSolutions">Rozwiązania</span> <span id="solutions-count" class="solutions-count">(1)</span></summary><div class="help-content"><p id="example-label"></p><div id="solution-panel" class="solution-grid"></div><p class="solution-note" data-i18n="exampleNote">To wszystkie nieizomorficzne rozwiązania tego zadania. Możesz rozmieścić punkty inaczej.</p><p class="solution-note" data-i18n="cycleNote"></p></div></details>
+        <details id="about-catalogue"><summary data-i18n="catalogueHeading">O zadaniach</summary><div class="help-content"><p data-i18n="catalogueNote"></p></div></details>
+      </div>
+    </main>
+    <details class="toolkit" id="trees-toolkit"><summary>Materiały i własne zadania / Materials and custom challenges</summary>
+      <div class="toolkit-content">
+        <p><a href="Game_of_Trees_generatory.ipynb" download>Notebook: generator drzew</a> · <a href="trees_generator.py" download>Program Python</a> · <a href="Game_of_Trees.config.json" download>JSON: 45 zadań</a> · <a href="README_PL.md">Instrukcja rozbudowy</a></p>
+        <p><a href="pdf/GoT_cards_PL.pdf">Karty PL (PDF)</a> · <a href="pdf/GoT_cards_EN.pdf">Cards EN (PDF)</a> · <a href="pdf/GoT_cards.odg" download>Starsza edycja — Draw ODG</a> · <a href="../../GoT.html">O grze / About the game</a> · <a href="../../outreach.html">Outreach</a></p>
+        <p><label for="trees-import">Wczytaj własny katalog / Load your catalogue (JSON)</label><input id="trees-import" type="file" accept=".json,application/json"><button id="trees-default" type="button">Przywróć zestaw podstawowy / Restore default set</button></p>
+        <p id="trees-import-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+    <section id="tabletop" class="outreach-tabletop" data-tabletop="trees"></section>
+<footer>© Paweł Dłotko</footer>
+  </div>
+  <noscript>Ta gra wymaga JavaScript. This game needs JavaScript.</noscript>
+  <script src="trees-settings.js"></script>
+  <script src="trees-core.js"></script>
+  <script src="trees-catalogue.js"></script>
+<script src="trees-resources.js"></script>
+  <script src="trees-app.js"></script>
+<script src="../shared/tabletop.js"></script>
+</body>
+</html>
