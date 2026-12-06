@@ -7,12 +7,12 @@
   const languageKey = 'dioscuri-outreach-language';
   const languageButtons = Array.from(document.querySelectorAll('[data-set-language]'));
   const titles = {
-    en: 'Outreach · Games, cards and workshops · Dioscuri TDA',
-    pl: 'Outreach · Gry, karty i warsztaty · Dioscuri TDA'
+    en: 'Outreach · Dioscuri TDA',
+    pl: 'Popularyzacja · Dioscuri TDA'
   };
   const descriptions = {
-    en: 'Explore seven mathematics games and simulations from Dioscuri TDA. Play online, download printable cards, prepare workshops and create your own activities.',
-    pl: 'Poznaj siedem gier i symulacji matematycznych Dioscuri TDA. Zagraj online, pobierz karty, przygotuj warsztaty i twórz własne zadania.'
+    en: 'Dioscuri TDA: mathematics games, printable cards and generators.',
+    pl: 'Dioscuri TDA: gry matematyczne, karty do druku i generatory.'
   };
 
   function setLanguage(language, remember) {
@@ -38,16 +38,22 @@
     button.addEventListener('click', () => setLanguage(button.dataset.setLanguage, true));
   }
 
-  // Native <details> makes the seminar menu usable without JavaScript too.
-  const menu = document.querySelector('.nav-dropdown');
-  if (menu) {
+  // Keep the original menu appearance while supporting keyboard operation.
+  const menuButton = document.getElementById('seminars-toggle');
+  const menu = document.getElementById('seminarsbutton');
+  if (menuButton && menu) {
+    const showMenu = open => {
+      menu.classList.toggle('show', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    };
+    menuButton.addEventListener('click', () => showMenu(!menu.classList.contains('show')));
     document.addEventListener('click', event => {
-      if (menu.open && !menu.contains(event.target)) menu.open = false;
+      if (!menuButton.contains(event.target) && !menu.contains(event.target)) showMenu(false);
     });
-    menu.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.open) {
-        menu.open = false;
-        menu.querySelector('summary').focus();
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.classList.contains('show')) {
+        showMenu(false);
+        menuButton.focus();
       }
     });
   }

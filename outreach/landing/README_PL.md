@@ -1,4 +1,4 @@
-# Strona zbiorcza outreach
+# Strona outreach — styl oryginalnej witryny
 
 Publiczny adres pozostaje `https://dioscuri-tda.org/outreach.html`.
 
@@ -8,9 +8,14 @@ Publiczny adres pozostaje `https://dioscuri-tda.org/outreach.html`.
 |---|---|
 | `../../outreach.html` | Krótki plik wejściowy zachowujący dotychczasowy adres. |
 | `page.html` | Treść strony, siedem aktywności, materiały i odnośniki. |
-| `landing.css` | Styl i układ na komputerach oraz telefonach. |
+| `landing.css` | Drobne dodatki do list, tabel i przełącznika języka. |
 | `landing.js` | Przełącznik języka, obsługa menu i istniejące statystyki centrum. |
 | `../shared/entry.js` | Wspólny mechanizm wczytywania, obecny już w repozytorium. |
+| `../../style/style.css` | Oryginalny wygląd centrum, używany bez zmian. |
+
+Zachowujemy stary nagłówek, menu, boczną kolumnę, szerokości, kolory, czcionki
+i stopkę. Treść ma pozostać zwięzła: jedno zdanie opisu na aktywność oraz
+odnośniki do zasobów. Bez dodatkowych ilustracji i rozbudowanych wprowadzeń.
 
 Plik `index.html`, same gry i ich materiały nie są częścią tej aktualizacji.
 
@@ -22,11 +27,10 @@ angielskim, zgodnie z pozostałymi stronami centrum. Przełącznik zapamiętuje
 wybór w danej przeglądarce. Można też wskazać język w adresie:
 `outreach.html?lang=pl` albo `outreach.html?lang=en`.
 
-Nową aktywność dodaj jako kolejny `article.game-card` wewnątrz `.game-grid`.
-Nadaj jej niepowtarzalny identyfikator oraz nagłówek, dodaj obie wersje opisu
+Nową aktywność dodaj jako kolejny element `li` w `ul.outreach-games`.
+Nadaj jej niepowtarzalny identyfikator, dodaj nazwę, obie wersje krótkiego opisu
 i rzeczywisty adres publiczny gry. Uzupełnij tabelę w sekcji `#extend`.
 Wiersz w `#print` dodawaj tylko wtedy, gdy istnieją gotowe materiały do druku.
-Zaktualizuj również liczbę aktywności w opisie strony i tekście wprowadzającym.
 
 Linki w `page.html` zapisuj względem katalogu `outreach/landing/`:
 
@@ -50,7 +54,8 @@ znacznika `<base>` i nie zmieniaj nazw istniejących plików wejściowych.
 
 ## Wdrożenie przez GitHub
 
-1. Najpierw dodaj cały katalog `landing` wewnątrz istniejącego `outreach`.
+1. Najpierw zastąp cztery pliki w `outreach/landing/`: `page.html`, `landing.css`,
+   `landing.js` i `README_PL.md`. Jeśli katalogu jeszcze nie ma, dodaj go.
 2. Następnie zastąp `outreach.html` w głównym katalogu repozytorium.
 3. Po publikacji otwórz `outreach.html`, zmień język i sprawdź odnośniki.
 
@@ -67,7 +72,8 @@ python -m http.server 8000
 
 Otwórz `http://localhost:8000/outreach.html`. Krótki plik wejściowy wymaga HTTP;
 nie uruchamia się przez dwukrotne kliknięcie. Osobny plik dostarczony jako
-`Podglad_outreach.html` jest samodzielnym podglądem do otwarcia bez serwera.
+`Podglad_outreach_klasyczny.html` jest samodzielnym podglądem do otwarcia bez serwera.
+Ma osadzony oryginalny arkusz stylów i jego grafiki tła.
 Odnośniki z podglądu prowadzą do publicznej witryny. Nie wgrywaj pliku podglądu
 zamiast właściwego `outreach.html`.
 
