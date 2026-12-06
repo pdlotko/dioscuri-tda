@@ -24,9 +24,13 @@ W części systemów polecenie nazywa się `python3`, a w Windows można użyć 
 Wynik zawiera 12 nowych plansz. Ścieżki podane programowi terminalowemu są liczone
 względem bieżącego katalogu terminala. Program tworzy brakujący folder wynikowy.
 
-Gra może od razu wczytać ten JSON przyciskiem wyboru konfiguracji. Nie wymaga to
-publikacji pliku ani serwera Python. W notebooku zmień parametry w sekcji 1 i wybierz
-uruchomienie wszystkich komórek. Notebook liczy swoje ścieżki względem folderu modułu.
+Otwarta gra może od razu wczytać ten JSON przyciskiem wyboru konfiguracji, bez
+publikowania pliku. Stronę uruchamiaj na hostingu lub przez lokalny serwer:
+z katalogu głównego paczki wykonaj `python outreach/mst/start_local.py`.
+Otwieranie pliku wejściowego przez `file://` nie jest obsługiwane, ponieważ
+pobiera on pełną stronę z `outreach/mst/`. Sam generator Pythona działa niezależnie
+od serwera. W notebooku zmień parametry w sekcji 1 i uruchom wszystkie komórki.
+Notebook liczy swoje ścieżki względem folderu modułu.
 
 ## 2. Parametry i rodziny konstrukcji
 
@@ -108,6 +112,10 @@ wybranego katalogu; przy scalaniu sprawdzana jest unikalność w całym wyniku.
 ID rejestru `generated` jest zarezerwowane do przekazywania danych z generatora.
 Po zmianach odśwież też pakiet do pobrania: z katalogu repozytorium uruchom
 `python outreach/mst/build_package.py` i opublikuj nowy `outreach/mst/MST_pakiet.zip`.
+Ten skrypt korzysta ze wspólnego `outreach/tools/build_packages.py`; zachowaj więc
+w paczce katalogi `outreach/shared/` i `outreach/tools/`. Archiwum zawiera wejścia
+`MST.html`, `MST_generator.html` oraz pliki modułu, bez `index.html`, `outreach.html`
+i instrukcji w katalogu głównym. Jego pełna dokumentacja pozostaje w `outreach/mst/`.
 
 ## 4. Bezpieczne scalanie i zapis
 

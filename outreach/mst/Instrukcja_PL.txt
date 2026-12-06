@@ -7,8 +7,11 @@ Gra: https://dioscuri-tda.org/MST.html
 Generator online: https://dioscuri-tda.org/MST_generator.html
 
 Pliki wejściowe MST.html i MST_generator.html leżą w głównym katalogu
-witryny. Skrypty, style, katalogi, program Python, notebook i materiały
-znajdują się razem w outreach/mst/. Adresy gier pozostają krótkie.
+witryny i zachowują krótkie adresy. Pełne strony page.html i generator.html,
+skrypty, style, katalogi, program Python, notebook oraz materiały znajdują
+się razem w outreach/mst/. Wspólny mechanizm wejścia jest w outreach/shared/,
+a narzędzia pakowania w outreach/tools/. Wejście nie przekierowuje adresu
+przeglądarki i nie osadza gry w ramce.
 
 W grze są wybór opublikowanego katalogu, wczytywanie własnego JSON,
 zapis używanego katalogu oraz sekcja generatorów i materiałów.
@@ -131,7 +134,7 @@ SVG i drukowania w grze. Przed zajęciami obejrzyj czytelność gęstych grafów
 
 8. PRACA LOKALNA Z CAŁYM PAKIETEM
 
-Rozpakuj MST_pakiet.zip, zachowując folder outreach/mst/.
+Rozpakuj MST_pakiet.zip, zachowując cały folder outreach/ wraz z mst/, shared/ i tools/.
 Z głównego katalogu rozpakowanej paczki uruchom:
 
 python outreach/mst/start_local.py
@@ -140,9 +143,10 @@ Otworzy się gra na lokalnym serwerze. Generator i katalogi działają
 wtedy tak samo jak na stronie. Serwer zakończysz Ctrl+C.
 Gdy port jest zajęty: python outreach/mst/start_local.py --port 0
 
-Możesz otworzyć HTML bezpośrednio z dysku. Jeżeli przeglądarka blokuje
-automatyczny odczyt JSON, wybierz plik ręcznie. Przekazywanie danych
-między generatorem a grą działa najpewniej przez lokalny serwer.
+Uruchamiaj stronę przez serwer lokalny lub hosting. Otwieranie pojedynczego
+HTML z dysku przez file:// nie jest obsługiwane: plik wejściowy pobiera
+stronę z outreach/mst/, a gra wczytuje osobne pliki JSON.
+Wybór własnego JSON z dysku pozostaje dostępny w działającej grze.
 
 9. ODTWARZANIE ARCHIWUM I PUBLIKACJA
 
@@ -154,7 +158,13 @@ Program sprawdzi wpisy rejestru i katalogi, a potem utworzy aktualny
 outreach/mst/MST_pakiet.zip ze źródeł. Archiwum zawiera grę, generator,
 program Python, notebook, JSON-y, schemat, instrukcje, PDF-y i SVG.
 
-Do aktualizacji strony Centrum służy paczka wdrożeniowa zawierająca
-właściwe index.html i outreach.html Centrum oraz oba pliki wejściowe MST.
-ZIP do pracy lokalnej ma prostą nawigację do gry i materiałów; nie zastępuj
-nim stron głównych Centrum. Szczegóły są w outreach/Wdrozenie_MST_PL.txt.
+Paczka zawiera oba krótkie wejścia HTML, pełny moduł outreach/mst/ oraz
+wspólne katalogi outreach/shared/ i outreach/tools/. Nie zawiera index.html,
+outreach.html ani dodatkowej instrukcji w katalogu głównym. Dokumentacja
+pozostaje w outreach/mst/. Można użyć tych samych plików do pracy lokalnej
+i aktualizacji modułu MST w repozytorium. Zbiorcze strony index.html oraz
+outreach.html aktualizujemy osobno, po przygotowaniu wszystkich gier.
+
+Archiwum nie zawiera własnej kopii MST_pakiet.zip. W dołączonej stronie
+ukryto odsyłacz do pobrania tego samego archiwum; pozostałe materiały,
+notebook, program i JSON-y są dostępne w paczce.

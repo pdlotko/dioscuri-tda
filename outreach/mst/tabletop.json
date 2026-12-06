@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "title": {
+    "pl": "12 kart MST z odpowiedziami na odwrocie",
+    "en": "12 MST cards with answers on the back"
+  },
+  "intro": {
+    "pl": "Talia MST-01-MST-12 jest dostępna po polsku i angielsku. Na awersie jest ważony graf i zadanie; na odwrocie wybrane krawędzie minimalnego drzewa, ich wagi i minimalny koszt. ODG pozwala edytować całość w OpenOffice Draw.",
+    "en": "The MST-01-MST-12 deck is available in Polish and English. The front shows a weighted graph and challenge; the back shows a minimum spanning tree, selected edge weights and the minimum total cost. Edit the complete deck in OpenOffice Draw using ODG."
+  },
+  "downloads": [
+    {
+      "file": "pdf/MST_12_kart_PL_A4_duplex.pdf",
+      "format": "PDF",
+      "language": "pl",
+      "editable": false,
+      "label": {
+        "pl": "12 kart - polski",
+        "en": "12 cards - Polish"
+      },
+      "description": {
+        "pl": "12 ponumerowanych kart dwustronnych: 12 stron A4, po dwie karty na stronie. Zadania i pasujące odwroty.",
+        "en": "12 numbered double-sided cards: 12 A4 pages, two cards per page. Challenges and matching backs."
+      }
+    },
+    {
+      "file": "pdf/MST_12_kart_EN_A4_duplex.pdf",
+      "format": "PDF",
+      "language": "en",
+      "editable": false,
+      "label": {
+        "pl": "12 kart - angielski",
+        "en": "12 cards - English"
+      },
+      "description": {
+        "pl": "12 ponumerowanych kart dwustronnych: 12 stron A4, po dwie karty na stronie. Zadania i pasujące odwroty.",
+        "en": "12 numbered double-sided cards: 12 A4 pages, two cards per page. Challenges and matching backs."
+      }
+    },
+    {
+      "file": "editable/MST_12_kart_PL.odg",
+      "format": "ODG",
+      "language": "pl",
+      "editable": true,
+      "label": {
+        "pl": "Edytowalne karty Draw - polski",
+        "en": "Editable Draw cards - Polish"
+      },
+      "description": {
+        "pl": "OpenOffice Draw: natywne pola tekstowe, linie i kształty. Numery, grafiki oraz napisy można edytować.",
+        "en": "OpenOffice Draw: native text boxes, lines and shapes. Edit card numbers, diagrams and labels."
+      }
+    },
+    {
+      "file": "editable/MST_12_kart_EN.odg",
+      "format": "ODG",
+      "language": "en",
+      "editable": true,
+      "label": {
+        "pl": "Edytowalne karty Draw - angielski",
+        "en": "Editable Draw cards - English"
+      },
+      "description": {
+        "pl": "OpenOffice Draw: natywne pola tekstowe, linie i kształty. Numery, grafiki oraz napisy można edytować.",
+        "en": "OpenOffice Draw: native text boxes, lines and shapes. Edit card numbers, diagrams and labels."
+      }
+    },
+    {
+      "file": "pdf/MST_plansze_i_klucz.pdf",
+      "format": "PDF",
+      "language": "pl",
+      "editable": false,
+      "label": {
+        "pl": "Starszy układ: 12 dużych plansz i osobny klucz",
+        "en": "Earlier layout: 12 large boards and a separate key"
+      },
+      "description": {
+        "pl": "15 stron A4 poziomo. Alternatywny większy wydruk: plansze 1-12 jednostronnie, klucz 13-15 osobno. Ten starszy plik nie ma układu awers-rewers.",
+        "en": "15 landscape A4 pages. An alternative larger print: boards 1-12 single-sided, key 13-15 separately. This older file is not arranged in front/back pairs."
+      }
+    },
+    {
+      "file": "cards/01_warmup_cycle_plansza.svg",
+      "format": "SVG",
+      "language": "pl",
+      "editable": true,
+      "label": {
+        "pl": "Przykładowa plansza — plik wektorowy",
+        "en": "Example board — vector file"
+      },
+      "description": {
+        "pl": "Pierwsza plansza w formacie SVG. To edytowalna grafika wektorowa, nie natywny dokument OpenOffice.",
+        "en": "The first board as SVG. This is editable vector artwork, not a native OpenOffice document."
+      }
+    },
+    {
+      "file": "cards/01_warmup_cycle_rozwiazanie.svg",
+      "format": "SVG",
+      "language": "pl",
+      "editable": true,
+      "label": {
+        "pl": "Odpowiedź do przykładowej planszy — SVG",
+        "en": "Answer to the example board — SVG"
+      },
+      "description": {
+        "pl": "Przykładowe optimum dla pierwszej planszy. Pełny zestaw 24 plików SVG — plansz i odpowiedzi — jest w katalogu cards/ paczki MST.",
+        "en": "An example optimum for the first board. The complete MST package contains 24 board-and-answer SVG files in its cards/ folder."
+      }
+    }
+  ],
+  "print": {
+    "pl": [
+      "Pobierz nowy PDF z 12 kartami w PL albo EN. Ustaw A4 pionowo, skalę 100% i druk dwustronny z obrotem po długiej krawędzi.",
+      "Zacznij od stron 1-2: zadania MST-01 i MST-02 mają na drugiej stronie odpowiedzi o tych samych numerach, w tych samych górnych i dolnych pozycjach.",
+      "Całość ma 12 stron na 6 arkuszach dwustronnych. Wytnij dwie karty z każdego arkusza po ramkach i środkowej linii. Marginesy mają 15 mm; karta 180 x 133,5 mm.",
+      "Możesz zalaminować karty i zaznaczać wybrane krawędzie markerem suchościeralnym. Odpowiedź pozostaje zakryta do zakończenia próby.",
+      "Starszy 15-stronicowy PDF jest osobną alternatywą z większymi planszami. Drukuj jego strony 1-12 jednostronnie, a 13-15 osobno dla prowadzącego."
+    ],
+    "en": [
+      "Download the new 12-card PDF in PL or EN. Select portrait A4, 100% / actual-size scaling, and double-sided printing with a long-edge flip.",
+      "Start with pages 1-2: MST-01 and MST-02 challenges have matching numbered answers on page 2, in the same top and bottom positions.",
+      "The full deck has 12 pages on 6 double-sided sheets. Cut two cards from each sheet along the frames and centre line. Margins are 15 mm; each card is 180 x 133.5 mm.",
+      "You can laminate cards and mark selected edges with a dry-erase marker. Keep the answer hidden until the attempt is finished.",
+      "The older 15-page PDF is a separate alternative with larger boards. Print pages 1-12 single-sided and pages 13-15 separately for the facilitator."
+    ]
+  },
+  "equipment": {
+    "pl": "Dwustronna karta dla osoby lub zespołu, ołówek albo marker oraz kartka do dodawania kosztów. Długości sznurków nie są potrzebne: koszty są wydrukowane przy krawędziach.",
+    "en": "A double-sided card for each participant or team, a pencil or marker, and paper for adding costs. No cord lengths are needed: edge costs are printed on the graph."
+  },
+  "play": {
+    "pl": [
+      "Wybierz planszę. Wolno zaznaczać tylko połączenia, które są już na niej narysowane.",
+      "Połącz wszystkie punkty w jedną sieć bez cyklu. Dla n punktów gotowe drzewo musi mieć n−1 wybranych krawędzi.",
+      "Dodaj wagi wybranych krawędzi. Liczby oznaczają koszty, a nie długości odcinków na rysunku.",
+      "Spróbuj zmniejszyć sumę, zachowując połączenie wszystkich punktów. Samo posiadanie n−1 krawędzi nie wystarcza, jeśli część punktów jest odłączona.",
+      "Po próbie odwróć kartę. Sprawdź spójność, brak cyklu i sumę kosztów, a następnie porównaj ją z minimum na odwrocie.",
+      "Inny zestaw krawędzi niż pokazany w kluczu również może być poprawny, jeśli tworzy drzewo i ma ten sam minimalny koszt."
+    ],
+    "en": [
+      "Choose a board. You may select only connections already drawn on it.",
+      "Connect all vertices into one network without a cycle. A completed tree on n vertices has n−1 selected edges.",
+      "Add the weights of the selected edges. The numbers represent costs, not the lengths of the drawn segments.",
+      "Try to reduce the total while keeping all vertices connected. Having n−1 edges alone is not sufficient if some vertices are disconnected.",
+      "After the attempt, turn the card over. Check connectedness, absence of cycles and the sum of costs, then compare it with the minimum on the back.",
+      "A different selection from the key can also be correct if it is a spanning tree with the same minimum total cost."
+    ]
+  },
+  "notes": {
+    "pl": [
+      "Nowa talia PDF oraz natywne edytowalne źródła ODG są w PL/EN. Grafy, liczby i napisy w ODG są osobnymi elementami, nie obrazami całych stron.",
+      "Karty MST-05, MST-09 i MST-12 mają kilka minimalnych drzew. Odwroty pokazują po jednym; inne drzewo o tym samym minimalnym koszcie także jest poprawne.",
+      "Numery kart odpowiadają 12 planszom podstawowego katalogu. Dane odpowiedzi i program ich obliczania są w print/, a notebook nadal służy do rozbudowy katalogów.",
+      "Starszy PDF, 24 SVG i raport matematyczny pozostają osobnymi materiałami. Instrukcje nowego druku dwustronnego dotyczą plików z nazwą 12_kart."
+    ],
+    "en": [
+      "The new PDF deck and native editable ODG sources are in PL/EN. ODG graphs, numbers and text are separate objects, not flattened page images.",
+      "MST-05, MST-09 and MST-12 have several minimum spanning trees. The backs show one each; another spanning tree with the same minimum total cost is also correct.",
+      "Card numbers match the 12 boards in the base catalogue. Answer data and their computation program are in print/; the notebook continues to support new catalogues.",
+      "The older PDF, 24 SVGs and mathematical report remain separate resources. New duplex instructions apply to files whose names contain 12_kart."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "mst",
+  "name": "MST",
+  "entrypoints": {
+    "MST.html": {
+      "template": "page.html",
+      "title": "Najtańsza sieć · Dioscuri TDA",
+      "lang": "pl"
+    },
+    "MST_generator.html": {
+      "template": "generator.html",
+      "title": "Generator plansz MST · Dioscuri TDA",
+      "lang": "pl"
+    }
+  },
+  "notebook": "MST_generatory.ipynb",
+  "data": [
+    "MST.config.json",
+    "catalogues.json"
+  ],
+  "tabletop": "tabletop.json"
+}

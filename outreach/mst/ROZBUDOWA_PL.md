@@ -10,6 +10,9 @@ w grze, a następnie udostępnić jako kolejny katalog.
 | --- | --- | --- |
 | Gra | `MST.html` | Krótki publiczny adres `/MST.html` |
 | Generator w przeglądarce | `MST_generator.html` | Krótki publiczny adres `/MST_generator.html` |
+| Pełna strona gry | `outreach/mst/page.html` | Treść i układ gry |
+| Pełna strona generatora | `outreach/mst/generator.html` | Treść i układ generatora |
+| Wspólne wejście i pakowanie | `outreach/shared/` i `outreach/tools/` | Ładowanie strony bez zmiany adresu oraz budowanie paczek |
 | Lista dostępnych katalogów | `outreach/mst/catalogues.json` | Nazwy, opisy i ścieżki zestawów pokazywanych w grze |
 | Zestaw podstawowy | `outreach/mst/MST.config.json` | 12 plansz na czterech poziomach |
 | Zestaw dodatkowy | `outreach/mst/generated_catalogues/MST.config.json` | 16 plansz na czterech poziomach |
@@ -20,8 +23,13 @@ w grze, a następnie udostępnić jako kolejny katalog.
 | Walidator gry | `outreach/mst/mst-core.js` | Sprawdzenie struktury, geometrii i obliczenie MST |
 | Materiały do druku | `outreach/mst/pdf/` i `outreach/mst/cards/` | PDF-y oraz pojedyncze plansze i rozwiązania SVG |
 
-Pliki HTML w katalogu głównym zachowują krótkie adresy. Kod, dane
-i materiały pozostają w podkatalogu `outreach/mst/`.
+Pliki HTML w katalogu głównym są małymi wejściami zachowującymi krótkie adresy.
+Pełna zawartość stron, kod, dane i materiały pozostają w `outreach/mst/`.
+Wspólny mechanizm wejścia pobiera stronę bez przekierowania i bez ramki.
+
+Pracę lokalną rozpocznij poleceniem `python outreach/mst/start_local.py` z katalogu
+głównego paczki. Zachowaj cały folder `outreach/`, łącznie z `shared/` i `tools/`.
+Bezpośrednie otwieranie HTML przez `file://` nie jest obsługiwane.
 
 ## 2. Wygeneruj własny zestaw w przeglądarce
 
@@ -216,6 +224,10 @@ opisuje zestawy plansz, a nie dowolne dokumenty.
   Z głównego katalogu repozytorium wykonaj
   `python outreach/mst/build_package.py`; wynik to
   `outreach/mst/MST_pakiet.zip`. Opublikuj również ten plik.
-- Publikuj HTML oraz wszystkie odwoływane pliki kodu i danych razem.
-  Dla kolejnych aktywności można zastosować ten sam układ:
-  krótka strona HTML w katalogu głównym, zaplecze w `outreach/<nazwa>/`.
+- Publikuj małe wejścia HTML oraz wszystkie odwoływane pliki modułu razem
+  z `outreach/shared/` i `outreach/tools/`. Pełne strony edytuj w
+  `outreach/mst/page.html` i `outreach/mst/generator.html`.
+- Archiwum modułu nie zawiera `index.html`, `outreach.html` ani instrukcji
+  w katalogu głównym. Strony zbiorcze aktualizujemy osobno na końcu prac
+  nad wszystkimi grami. Odsyłacz do pobrania samego ZIP-a jest pominięty
+  wewnątrz tego archiwum, aby paczka nie wymagała własnej kopii.

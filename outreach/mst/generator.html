@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173442">
+  <meta name="description" content="Generator planarnych grafów do gry MST. Twórz plansze, scalaj katalogi JSON i otwieraj je w grze. PL / EN.">
+  <title>Generator plansz MST · Dioscuri TDA</title>
+  <link rel="stylesheet" href="mst.css">
+  <link rel="stylesheet" href="mst-generator.css">
+</head>
+<body>
+<noscript>Generator wymaga JavaScript. / The generator requires JavaScript.</noscript>
+<div class="page generator-page">
+  <header class="topbar">
+    <a class="brand" href="../../index.html"><span>Dioscuri TDA<small data-i18n="brand">Twórz i odkrywaj</small></span></a>
+    <nav class="top-actions" aria-label="Nawigacja / Navigation">
+      <a class="outreach-link" href="../../MST.html" data-i18n="game">Gra MST</a>
+      <a class="outreach-link" href="../../outreach.html">Outreach</a>
+      <div class="languages" aria-label="Język / Language">
+        <button id="languagePL" type="button" aria-pressed="true">PL</button>
+        <button id="languageEN" type="button" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <div><p class="eyebrow" data-i18n="eyebrow">Minimalne drzewa rozpinające</p><h1 data-i18n="title">Zbuduj własny zestaw plansz.</h1></div>
+    <p class="subtitle" data-i18n="intro">Wybierz strukturę i parametry. Pobierz katalog JSON albo od razu otwórz go w grze.</p>
+  </section>
+
+  <main>
+    <section class="generator-panel" aria-labelledby="parametersTitle">
+      <h2 id="parametersTitle" data-i18n="parameters">1. Parametry nowej serii</h2>
+      <form id="generatorForm">
+        <div class="generator-fields">
+          <label><span data-i18n="family">Rodzina grafów</span><select id="family"><option value="outerplanar" data-i18n="outerplanar">Pierścień z cięciwami</option><option value="grid" data-i18n="grid">Siatka bez przekątnych</option><option value="bridge" data-i18n="bridge">Dwie części i most</option></select></label>
+          <label><span data-i18n="vertices">Liczba wierzchołków</span><input id="vertices" type="number" min="4" max="20" step="1" value="8" required></label>
+          <label><span data-i18n="edges">Liczba krawędzi</span><input id="edges" type="number" min="7" max="13" step="1" value="10" aria-describedby="edgeLimits" required></label>
+          <label><span data-i18n="count">Liczba nowych plansz</span><input id="count" type="number" min="1" max="100" step="1" value="12" required></label>
+          <label><span data-i18n="weightMin">Najmniejsza dopuszczalna waga</span><input id="weightMin" type="number" min="1" max="999" step="1" value="1" required></label>
+          <label><span data-i18n="weightMax">Największa dopuszczalna waga</span><input id="weightMax" type="number" min="1" max="999" step="1" value="20" required></label>
+          <label><span data-i18n="mode">Liczba optymalnych drzew</span><select id="mode"><option value="any" data-i18n="any">Dowolna</option><option value="unique" data-i18n="unique">Dokładnie jedno MST</option><option value="multiple" data-i18n="multiple">Co najmniej dwa MST</option></select></label>
+          <label><span data-i18n="level">Poziom w menu gry</span><select id="level"><option value="0" data-i18n="level0">0 · Rozgrzewka</option><option value="1" selected data-i18n="level1">1 · Klasyczny</option><option value="2" data-i18n="level2">2 · Trudny</option><option value="3" data-i18n="level3">3 · Ekspercki</option></select></label>
+          <label><span data-i18n="seed">Ziarno losowania</span><input id="seed" type="text" maxlength="64" value="20261206" required autocomplete="off" spellcheck="false"></label>
+        </div>
+        <p id="edgeLimits" class="small-note generator-limits" aria-live="polite"></p>
+        <div class="generator-actions">
+          <button id="generateBtn" type="submit" class="primary" data-i18n="generate">Wygeneruj nowy zestaw</button>
+          <button id="appendBtn" type="button" disabled data-i18n="append">Wygeneruj i dołącz do zestawu</button>
+          <button id="newSeedBtn" type="button" data-i18n="newSeed">Nowe ziarno</button>
+        </div>
+        <p class="small-note" data-i18n="replaceHint">„Nowy zestaw” zastępuje podgląd. „Dołącz” zachowuje obecne plansze i dodaje nową serię. Aby otrzymać nową serię przy tych samych ustawieniach, zmień ziarno.</p>
+      </form>
+    </section>
+
+    <section class="generator-panel" aria-labelledby="catalogueTitle">
+      <div class="generator-section-heading">
+        <h2 id="catalogueTitle" data-i18n="catalogue">2. Twój katalog</h2>
+        <label class="upload-button"><span data-i18n="import">Wczytaj i dołącz JSON</span><input id="importCatalogue" type="file" accept=".json,application/json" class="sr-only"></label>
+      </div>
+      <p class="small-note" data-i18n="importHint">Możesz zacząć od istniejącego katalogu. Poprawny plik zostanie dołączony, a powtórzone identyfikatory plansz zostaną zgłoszone. Limit całego katalogu: 500 plansz.</p>
+      <p id="generatorStatus" class="generator-status" role="status" aria-live="polite"></p>
+      <div id="emptyResult" class="generator-empty"><p data-i18n="empty">Wygeneruj plansze lub wczytaj katalog JSON. Tutaj pojawi się podgląd.</p></div>
+      <div id="resultArea" hidden>
+        <div class="generator-preview-toolbar">
+          <label for="previewSelect" data-i18n="preview">Podgląd planszy</label>
+          <select id="previewSelect"></select>
+          <label class="solution-switch"><input id="showSolution" type="checkbox"><span data-i18n="showSolution">Pokaż rozwiązanie</span></label>
+        </div>
+        <p id="catalogueSummary" class="generator-summary"></p>
+        <div class="generator-board-scroll">
+          <svg id="generatorGraph" viewBox="0 0 800 550" role="img" aria-labelledby="previewTitle previewDescription"><title id="previewTitle">Podgląd grafu</title><desc id="previewDescription">Graf z oznaczonymi wierzchołkami i wagami krawędzi.</desc></svg>
+        </div>
+        <p id="solutionInfo" class="small-note" hidden></p>
+        <div class="generator-actions result-actions">
+          <button id="downloadBtn" type="button" class="primary" data-i18n="download">Pobierz katalog JSON</button>
+          <button id="openGameBtn" type="button" data-i18n="openGame">Otwórz zestaw w grze</button>
+        </div>
+        <p class="small-note" data-i18n="saveHint">Pobierz JSON, aby zachować katalog na później. Otwieranie w grze przekazuje go tylko do bieżącej sesji przeglądarki.</p>
+      </div>
+    </section>
+
+    <section class="generator-panel generator-help" aria-labelledby="helpTitle">
+      <h2 id="helpTitle" data-i18n="helpTitle">Generowanie i dalsza rozbudowa</h2>
+      <p data-i18n="familiesHelp">Pierścień zawiera boki wielokąta i nieprzecinające się cięciwy. Siatka ma tylko poziome i pionowe połączenia. W trzeciej rodzinie dwie części łączy dokładnie jeden most.</p>
+      <p data-i18n="guarantees">Generator sprawdza spójność, brak przecięć i wymagany rodzaj MST. Zadaną liczbę wierzchołków i krawędzi zachowuje dokładnie. Poziom jest etykietą wybraną przez autora zestawu.</p>
+      <p data-i18n="reproducibility">Te same parametry i ziarno dają ten sam zestaw. Losowanie nie jest jednostajne wśród wszystkich grafów planarnych. Przed drukowaniem obejrzyj gęstsze plansze i czytelność etykiet.</p>
+      <p data-i18n="pythonHelp">Do większych serii i własnych rodzin grafów użyj programu Python lub notebooka. Wszystkie narzędzia korzystają z tego samego formatu katalogu JSON.</p>
+      <div class="generator-downloads">
+        <a href="mst_generator.py" download data-i18n="python">Program Python</a>
+        <a href="MST_generatory.ipynb" download data-i18n="notebook">Notebook Jupyter</a>
+        <a href="README_generator_PL.md" download data-i18n="instructions">Instrukcja generatora (PL)</a>
+        <a href="../../MST.html#materials" data-i18n="materials">Katalogi JSON i pozostałe materiały</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>© Paweł Dłotko · Dioscuri TDA</span><span data-i18n="local">Generowanie odbywa się w tej przeglądarce · PL / EN</span></footer>
+</div>
+<script defer src="mst-core.js"></script>
+<script defer src="mst-generator-core.js"></script>
+<script defer src="mst-generator-ui.js"></script>
+</body>
+</html>
