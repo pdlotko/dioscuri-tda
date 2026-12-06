@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "mapKind": "custom",
+  "name": {
+    "pl": "Własne punkty na sznurku",
+    "en": "Your points on a string"
+  },
+  "outline": "M 50,80 L 710,80 L 710,630 L 50,630 Z",
+  "cities": [
+    {
+      "name": "P01",
+      "x": 610.0,
+      "y": 340.0
+    },
+    {
+      "name": "P02",
+      "x": 542.63,
+      "y": 502.63
+    },
+    {
+      "name": "P03",
+      "x": 380.0,
+      "y": 570.0
+    },
+    {
+      "name": "P04",
+      "x": 217.37,
+      "y": 502.63
+    },
+    {
+      "name": "P05",
+      "x": 150.0,
+      "y": 340.0
+    },
+    {
+      "name": "P06",
+      "x": 217.37,
+      "y": 177.37
+    },
+    {
+      "name": "P07",
+      "x": 380.0,
+      "y": 110.0
+    },
+    {
+      "name": "P08",
+      "x": 542.63,
+      "y": 177.37
+    }
+  ],
+  "challenges": [
+    {
+      "id": "gen_2026_001",
+      "cities": [
+        "P06",
+        "P05",
+        "P07",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P08"
+      ],
+      "start": "P06",
+      "end": "P06",
+      "difficulty": "classic",
+      "defaultSlack": 30,
+      "titlePL": "Pętla 1: 8 miast",
+      "titleEN": "Loop 1: 8 cities",
+      "aimPL": "Odwiedź wszystkie podświetlone miasta i wróć na start.",
+      "aimEN": "Visit all highlighted cities and return to the start."
+    },
+    {
+      "id": "gen_2026_002",
+      "cities": [
+        "P04",
+        "P01",
+        "P05",
+        "P07",
+        "P06",
+        "P02",
+        "P08",
+        "P03"
+      ],
+      "start": "P04",
+      "end": "P03",
+      "difficulty": "classic",
+      "defaultSlack": 30,
+      "titlePL": "Trasa 2: 8 miast",
+      "titleEN": "Route 2: 8 cities",
+      "aimPL": "Odwiedź wszystkie podświetlone miasta i zakończ w wyznaczonej mecie.",
+      "aimEN": "Visit all highlighted cities and reach the fixed finish."
+    }
+  ],
+  "defaultChallenge": "gen_2026_001",
+  "generator": {
+    "name": "tsp_generator.py",
+    "seed": 2026,
+    "mode": "mixed"
+  }
+}

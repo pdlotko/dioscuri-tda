@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "tsp",
+  "name": "TSP",
+  "entrypoints": {
+    "TSP.html": {
+      "template": "page.html",
+      "title": "Polska na sznurku · Dioscuri TDA",
+      "lang": "pl"
+    }
+  },
+  "notebook": "TSP_generatory.ipynb",
+  "data": [
+    "TSP.config.json"
+  ],
+  "tabletop": "tabletop.json"
+}

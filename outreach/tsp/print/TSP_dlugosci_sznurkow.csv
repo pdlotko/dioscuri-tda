@@ -1,0 +1,17 @@
+﻿number;code;challengeId;titlePL;start;end;cordLengthCm
+1;TSP-01;map1;Pętla z Warszawy;Warszawa;Warszawa;
+2;TSP-02;map2;Białystok – Wrocław;Białystok;Wrocław;
+3;TSP-03;map3;Łódź – Rzeszów;Łódź;Rzeszów;
+4;TSP-04;map4;Pętla z Gdańska;Gdańsk;Gdańsk;
+5;TSP-05;map5;Nadmorska rozgrzewka;Koszalin;Koszalin;
+6;TSP-06;map6;Południowa szóstka;Wrocław;Lublin;
+7;TSP-07;map7;Siedem przystanków;Łódź;Łódź;
+8;TSP-08;map8;Ze Szczecina do Warszawy;Szczecin;Warszawa;
+9;TSP-09;map9;Pętla zachodnia;Poznań;Poznań;
+10;TSP-10;map10;Z północy na południe;Gdańsk;Kraków;
+11;TSP-11;map11;Jedenaście na małym zapasie;Warszawa;Warszawa;
+12;TSP-12;map12;Przekątna przez dwanaście miast;Szczecin;Rzeszów;
+13;TSP-13;map13;Trzynaście zaczepów;Lublin;Lublin;
+14;TSP-14;map14;Czternaście bez zapasu;Gdańsk;Opole;
+15;TSP-15;map15;Cała Polska: idealna pętla;Warszawa;Warszawa;
+16;TSP-16;map16;Cała Polska: trudna meta;Poznań;Warszawa;

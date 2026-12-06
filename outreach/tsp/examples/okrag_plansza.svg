@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="720" viewBox="0 0 760 720">
+<rect width="760" height="720" fill="white"/>
+<title>Pętla 1: 8 miast</title>
+<path d="M 50,80 L 710,80 L 710,630 L 50,630 Z" fill="#f2f7f8" stroke="#b2c7d0"/>
+<circle cx="217.37" cy="177.37" r="7" fill="#e2a62f"/>
+<text x="227.37" y="167.37" font-family="sans-serif" font-size="14">P06</text>
+<circle cx="150.0" cy="340.0" r="7" fill="#168176"/>
+<text x="160.0" y="330.0" font-family="sans-serif" font-size="14">P05</text>
+<circle cx="380.0" cy="110.0" r="7" fill="#168176"/>
+<text x="390.0" y="100.0" font-family="sans-serif" font-size="14">P07</text>
+<circle cx="610.0" cy="340.0" r="7" fill="#168176"/>
+<text x="620.0" y="330.0" font-family="sans-serif" font-size="14">P01</text>
+<circle cx="542.63" cy="502.63" r="7" fill="#168176"/>
+<text x="552.63" y="492.63" font-family="sans-serif" font-size="14">P02</text>
+<circle cx="380.0" cy="570.0" r="7" fill="#168176"/>
+<text x="390.0" y="560.0" font-family="sans-serif" font-size="14">P03</text>
+<circle cx="217.37" cy="502.63" r="7" fill="#168176"/>
+<text x="227.37" y="492.63" font-family="sans-serif" font-size="14">P04</text>
+<circle cx="542.63" cy="177.37" r="7" fill="#168176"/>
+<text x="552.63" y="167.37" font-family="sans-serif" font-size="14">P08</text>
+</svg>

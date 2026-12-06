@@ -1,0 +1,775 @@
+{
+  "version": 1,
+  "source": {
+    "catalogue": "../TSP.config.json",
+    "catalogueSha256": "dc33345448957ec09fab90748c006452374e0a8f78c8b6aaf2c51531d8a8380b",
+    "geometry": "../board/TSP_mapa_geometria.json",
+    "geometrySha256": "a56f92fbcc34f19e04b1f9aa2baa0357f953601a9e8f88a361b4b4f4cdb3adac",
+    "generator": "export_print_data.py",
+    "physicalLengths": "TSP_dlugosci_sznurkow.csv",
+    "originalTaskSource": "tsp-game.odg (cards 1–4; cities and endpoints only)",
+    "solver": "held-karp-exact",
+    "distanceMetric": "euclidean",
+    "distanceUnits": "mm"
+  },
+  "referenceRouteModel": "print-template-320mm-centres",
+  "referenceRouteLengthUnit": "mm",
+  "note": {
+    "pl": "Długości sznurków w centymetrach należy zmierzyć i ustalić na docelowej makiecie. Puste pole CSV oznacza null — długość jeszcze nieustalona. Nie przenosimy długości ze starego ODG. Trasy referencyjne są optymalne dla prostych odcinków między środkami punktów wzornika PDF 320 × 320 mm, z dokładnością arytmetyki zmiennoprzecinkowej. referenceRouteLengthUnits podaje milimetry, a referenceRouteLengthCm centymetry; to długości geometryczne, bez owijania kołków, mocowań i zapasu. Nie są gotową długością sznurka do cięcia. Geometria wydruku nie zmienia współrzędnych gry internetowej. Tytuły i poziomy trudności pochodzą z gry cyfrowej; fizyczna trudność zależy od ustalonego limitu sznurka. Na wydruku można zastąpić tytuł samym numerem karty.",
+    "en": "Measure and set string lengths in centimetres on the intended physical board. An empty CSV cell means null — the length has not been set. Lengths from the old ODG are not imported. Reference routes are optimal for straight segments between point centres on the 320 × 320 mm PDF template, up to floating-point precision. referenceRouteLengthUnits gives millimetres and referenceRouteLengthCm gives centimetres; these geometric lengths exclude wrapping around pegs, attachments and spare string. They are not cord-cut lengths. Print geometry does not change the online game's coordinates. Titles and difficulty levels come from the digital game; physical difficulty depends on the chosen string limit. Printed cards may use their number instead of the catalogue title."
+  },
+  "geometry": {
+    "units": "mm",
+    "pageWidthMm": 320,
+    "pageHeightMm": 320,
+    "cities": [
+      {
+        "name": "Białystok",
+        "x": 272.198,
+        "y": 103.191
+      },
+      {
+        "name": "Bydgoszcz",
+        "x": 124.241,
+        "y": 96.931
+      },
+      {
+        "name": "Gdańsk",
+        "x": 145.116,
+        "y": 37.92
+      },
+      {
+        "name": "Katowice",
+        "x": 145.95,
+        "y": 233.167
+      },
+      {
+        "name": "Kielce",
+        "x": 199.08,
+        "y": 206.899
+      },
+      {
+        "name": "Koszalin",
+        "x": 82.098,
+        "y": 39.015
+      },
+      {
+        "name": "Kraków",
+        "x": 180.012,
+        "y": 255.239
+      },
+      {
+        "name": "Lublin",
+        "x": 254.418,
+        "y": 191.859
+      },
+      {
+        "name": "Olsztyn",
+        "x": 203.49,
+        "y": 69.764
+      },
+      {
+        "name": "Opole",
+        "x": 119.732,
+        "y": 213.071
+      },
+      {
+        "name": "Poznań",
+        "x": 91.647,
+        "y": 126.536
+      },
+      {
+        "name": "Rzeszów",
+        "x": 242.585,
+        "y": 250.013
+      },
+      {
+        "name": "Szczecin",
+        "x": 35.14,
+        "y": 66.996
+      },
+      {
+        "name": "Warszawa",
+        "x": 211.64,
+        "y": 145.143
+      },
+      {
+        "name": "Wrocław",
+        "x": 90.769,
+        "y": 189.811
+      },
+      {
+        "name": "Zielona Góra",
+        "x": 48.799,
+        "y": 146.899
+      },
+      {
+        "name": "Łódź",
+        "x": 164.711,
+        "y": 167.379
+      }
+    ],
+    "outline": "M 140.9001,14.9126 L 142.6741,19.1222 L 143.2937,24.4898 L 143.9304,29.9300 L 145.6148,34.2564 L 142.6409,36.3566 L 143.6330,40.4476 L 147.6221,39.3596 L 149.8025,38.4891 L 153.7388,40.5541 L 159.1064,41.2340 L 164.7312,40.8103 L 169.5628,39.6497 L 174.0215,38.0539 L 177.6754,35.6711 L 181.8825,37.5192 L 187.2501,38.1676 L 192.6902,38.7732 L 197.3408,40.0849 L 201.8296,41.6578 L 206.9071,42.6236 L 212.2022,43.3330 L 217.3720,44.1469 L 222.4296,45.0990 L 227.7247,45.8490 L 232.8022,46.7760 L 238.0973,47.5143 L 243.7550,47.8571 L 249.7301,47.9187 L 254.4902,46.7094 L 260.0754,46.2514 L 264.9353,45.1346 L 270.0128,45.7884 L 273.3227,48.4990 L 275.8156,52.0371 L 279.4302,54.4469 L 281.4187,58.4363 L 281.9200,63.9490 L 282.4196,69.4617 L 283.7703,74.1765 L 284.0846,79.8757 L 285.5804,84.4039 L 286.1907,89.7715 L 287.4212,94.5861 L 288.5362,99.4913 L 289.6787,104.3511 L 291.1527,108.9208 L 291.5051,114.5786 L 293.3691,118.7494 L 293.0803,122.9927 L 289.9160,125.8215 L 286.5508,128.4510 L 282.9240,130.8893 L 279.7715,133.7279 L 276.8461,136.8469 L 273.7066,139.6758 L 272.3097,144.3180 L 274.7275,147.9246 L 278.1921,150.4835 L 281.9253,152.7321 L 284.3242,156.3589 L 284.8214,161.8716 L 284.8214,167.8920 L 284.3493,173.4047 L 284.8214,178.9173 L 284.3312,184.4300 L 285.1208,189.6526 L 286.6233,194.1860 L 288.6056,198.2117 L 291.3342,201.5483 L 293.6558,205.2476 L 295.5829,209.3096 L 294.9254,213.5166 L 293.2748,217.7237 L 295.5452,221.4955 L 298.4284,224.6145 L 298.0180,228.0962 L 294.0945,230.1801 L 291.0480,233.1182 L 287.8564,236.0026 L 284.8776,238.9765 L 281.9714,242.0955 L 279.0071,245.1984 L 276.0332,248.2247 L 273.0592,251.2740 L 270.0853,254.3062 L 267.1077,257.3279 L 264.3414,260.5920 L 261.5659,263.8561 L 258.7940,267.1202 L 255.2156,269.5565 L 253.4022,273.2649 L 255.6372,277.0575 L 255.5057,281.2283 L 255.8684,286.6684 L 256.7146,291.8547 L 258.7698,295.5540 L 253.5674,294.7561 L 249.8480,292.4821 L 245.8585,290.4269 L 240.9261,289.3784 L 236.9367,287.3471 L 233.5275,284.7335 L 229.9008,282.3139 L 225.7617,280.4667 L 221.5592,278.6277 L 218.0775,276.0802 L 214.2332,273.9276 L 209.4700,275.1716 L 205.4080,277.1300 L 201.9924,279.7413 L 197.4775,281.2099 L 193.7782,278.9167 L 190.7318,275.9311 L 186.8874,274.0642 L 182.2451,275.3968 L 178.5458,277.7524 L 175.9962,281.1920 L 173.5409,284.3487 L 168.8987,283.1049 L 168.2531,278.8709 L 166.6958,274.4462 L 164.9817,270.1304 L 163.1243,265.9596 L 160.1396,262.9131 L 155.8423,262.9174 L 152.2505,265.3793 L 149.2416,268.4210 L 145.9050,271.0627 L 141.9110,270.0941 L 140.4623,265.5244 L 139.2317,260.7069 L 136.2215,257.6906 L 135.3293,252.5406 L 132.4860,249.4173 L 129.4438,246.3751 L 126.0407,243.7638 L 122.5336,241.2976 L 118.7043,239.0962 L 114.1346,237.9410 L 110.9838,240.7899 L 107.8545,239.8469 L 105.2341,236.4378 L 105.0060,232.6659 L 107.8965,229.5122 L 107.7866,226.1378 L 105.0676,222.8389 L 100.6430,221.2378 L 94.7676,221.1220 L 89.6902,220.1672 L 86.0205,217.7962 L 82.4056,215.4026 L 78.3022,217.1112 L 78.8754,221.9307 L 80.6233,226.1668 L 78.3022,229.5000 L 74.9655,232.1582 L 72.2092,229.3946 L 70.4103,225.1223 L 68.5099,220.9968 L 65.9321,217.5786 L 68.8000,214.9941 L 71.8380,211.9934 L 71.3980,207.1335 L 68.8258,203.6519 L 65.8261,200.6180 L 60.8937,199.5335 L 55.9613,198.4910 L 50.6662,197.7051 L 45.6613,196.6895 L 41.8895,194.4509 L 39.6409,190.6702 L 38.0935,186.2434 L 34.5634,183.7179 L 30.7130,181.6011 L 32.6761,177.5392 L 33.8991,172.7518 L 33.1652,167.4568 L 31.5169,163.0901 L 29.6619,158.8976 L 27.4613,155.0532 L 25.7208,150.7737 L 25.7208,146.0589 L 27.8612,142.1420 L 30.3564,138.5877 L 31.6620,133.8730 L 31.0349,129.0131 L 30.4174,123.6455 L 28.2528,119.7308 L 28.0950,114.5061 L 30.2347,110.6617 L 28.9782,106.1838 L 26.0043,103.1833 L 22.8852,100.2480 L 20.9232,96.2272 L 18.1342,92.9631 L 20.6366,89.4361 L 23.6106,86.4182 L 26.0391,82.8082 L 28.1078,78.8637 L 29.8143,74.5391 L 30.4174,69.0990 L 28.4958,64.9645 L 27.5160,59.9596 L 30.1897,60.6124 L 33.2578,63.5334 L 32.3988,67.0680 L 35.5582,69.7518 L 37.8275,66.2248 L 37.0129,63.0786 L 37.7936,58.7265 L 38.9881,54.0600 L 39.9759,49.5870 L 37.9000,45.5990 L 33.6762,45.4525 L 38.9155,44.6788 L 44.1381,43.9249 L 49.2155,42.9475 L 54.0754,41.8143 L 58.7902,40.4689 L 63.7226,39.4037 L 68.8726,38.5574 L 73.9500,37.5596 L 79.3176,36.9021 L 79.5720,39.7948 L 83.2345,41.2999 L 84.1050,37.3945 L 82.6543,35.1561 L 85.3381,31.8357 L 88.1669,28.6656 L 91.5761,26.0818 L 95.5655,24.0376 L 100.4979,22.9049 L 105.7205,22.1361 L 110.8705,21.2409 L 115.8754,20.2331 L 121.3155,19.6846 L 127.0458,19.3569 L 131.9782,18.2829 L 136.0402,16.3478 L 140.6824,14.9431 Z",
+    "referencePdf": "TSP_mapa_Polski_320mm.pdf",
+    "estimatedCoordinateToleranceMm": 0.3,
+    "outlineNote": "Schematic polygon traced from the unlabelled source bitmap; used only on small card backs. The mounting template is the supplied PDF."
+  },
+  "cards": [
+    {
+      "number": 1,
+      "code": "TSP-01",
+      "challengeId": "map1",
+      "title": {
+        "pl": "Pętla z Warszawy",
+        "en": "Warsaw loop"
+      },
+      "difficulty": "classic",
+      "start": "Warszawa",
+      "end": "Warszawa",
+      "cities": [
+        "Warszawa",
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Kraków",
+        "Koszalin",
+        "Lublin",
+        "Łódź",
+        "Olsztyn",
+        "Poznań",
+        "Rzeszów",
+        "Szczecin",
+        "Wrocław",
+        "Zielona Góra"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Warszawa",
+        "Lublin",
+        "Rzeszów",
+        "Kraków",
+        "Katowice",
+        "Łódź",
+        "Wrocław",
+        "Zielona Góra",
+        "Poznań",
+        "Szczecin",
+        "Koszalin",
+        "Gdańsk",
+        "Olsztyn",
+        "Białystok",
+        "Warszawa"
+      ],
+      "referenceRouteLengthUnits": 895.5611819950619,
+      "referenceRouteLengthCm": 89.55611819950619
+    },
+    {
+      "number": 2,
+      "code": "TSP-02",
+      "challengeId": "map2",
+      "title": {
+        "pl": "Białystok – Wrocław",
+        "en": "Białystok – Wrocław"
+      },
+      "difficulty": "classic",
+      "start": "Białystok",
+      "end": "Wrocław",
+      "cities": [
+        "Białystok",
+        "Gdańsk",
+        "Kraków",
+        "Koszalin",
+        "Lublin",
+        "Łódź",
+        "Opole",
+        "Olsztyn",
+        "Poznań",
+        "Rzeszów",
+        "Szczecin",
+        "Warszawa",
+        "Wrocław",
+        "Zielona Góra"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Białystok",
+        "Olsztyn",
+        "Gdańsk",
+        "Koszalin",
+        "Szczecin",
+        "Zielona Góra",
+        "Poznań",
+        "Łódź",
+        "Warszawa",
+        "Lublin",
+        "Rzeszów",
+        "Kraków",
+        "Opole",
+        "Wrocław"
+      ],
+      "referenceRouteLengthUnits": 820.9219369005814,
+      "referenceRouteLengthCm": 82.09219369005814
+    },
+    {
+      "number": 3,
+      "code": "TSP-03",
+      "challengeId": "map3",
+      "title": {
+        "pl": "Łódź – Rzeszów",
+        "en": "Łódź – Rzeszów"
+      },
+      "difficulty": "classic",
+      "start": "Łódź",
+      "end": "Rzeszów",
+      "cities": [
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Lublin",
+        "Łódź",
+        "Olsztyn",
+        "Poznań",
+        "Rzeszów",
+        "Warszawa",
+        "Wrocław"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Łódź",
+        "Katowice",
+        "Wrocław",
+        "Poznań",
+        "Gdańsk",
+        "Olsztyn",
+        "Białystok",
+        "Warszawa",
+        "Lublin",
+        "Rzeszów"
+      ],
+      "referenceRouteLengthUnits": 644.6266503420389,
+      "referenceRouteLengthCm": 64.4626650342039
+    },
+    {
+      "number": 4,
+      "code": "TSP-04",
+      "challengeId": "map4",
+      "title": {
+        "pl": "Pętla z Gdańska",
+        "en": "Gdańsk loop"
+      },
+      "difficulty": "classic",
+      "start": "Gdańsk",
+      "end": "Gdańsk",
+      "cities": [
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Lublin",
+        "Olsztyn",
+        "Poznań",
+        "Rzeszów",
+        "Szczecin",
+        "Warszawa"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Gdańsk",
+        "Szczecin",
+        "Poznań",
+        "Katowice",
+        "Rzeszów",
+        "Lublin",
+        "Warszawa",
+        "Białystok",
+        "Olsztyn",
+        "Gdańsk"
+      ],
+      "referenceRouteLengthUnits": 752.8558596305593,
+      "referenceRouteLengthCm": 75.28558596305592
+    },
+    {
+      "number": 5,
+      "code": "TSP-05",
+      "challengeId": "map5",
+      "title": {
+        "pl": "Nadmorska rozgrzewka",
+        "en": "Coastal warm-up"
+      },
+      "difficulty": "warmup",
+      "start": "Koszalin",
+      "end": "Koszalin",
+      "cities": [
+        "Gdańsk",
+        "Koszalin",
+        "Olsztyn",
+        "Poznań",
+        "Szczecin"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Koszalin",
+        "Gdańsk",
+        "Olsztyn",
+        "Poznań",
+        "Szczecin",
+        "Koszalin"
+      ],
+      "referenceRouteLengthUnits": 391.69744687345906,
+      "referenceRouteLengthCm": 39.169744687345904
+    },
+    {
+      "number": 6,
+      "code": "TSP-06",
+      "challengeId": "map6",
+      "title": {
+        "pl": "Południowa szóstka",
+        "en": "Six southern cities"
+      },
+      "difficulty": "warmup",
+      "start": "Wrocław",
+      "end": "Lublin",
+      "cities": [
+        "Katowice",
+        "Kraków",
+        "Lublin",
+        "Rzeszów",
+        "Wrocław",
+        "Opole"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Wrocław",
+        "Opole",
+        "Katowice",
+        "Kraków",
+        "Rzeszów",
+        "Lublin"
+      ],
+      "referenceRouteLengthUnits": 232.90519435359676,
+      "referenceRouteLengthCm": 23.290519435359677
+    },
+    {
+      "number": 7,
+      "code": "TSP-07",
+      "challengeId": "map7",
+      "title": {
+        "pl": "Siedem przystanków",
+        "en": "Seven stops"
+      },
+      "difficulty": "warmup",
+      "start": "Łódź",
+      "end": "Łódź",
+      "cities": [
+        "Warszawa",
+        "Katowice",
+        "Kraków",
+        "Lublin",
+        "Łódź",
+        "Poznań",
+        "Wrocław"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Łódź",
+        "Poznań",
+        "Wrocław",
+        "Katowice",
+        "Kraków",
+        "Lublin",
+        "Warszawa",
+        "Łódź"
+      ],
+      "referenceRouteLengthUnits": 470.76447428812355,
+      "referenceRouteLengthCm": 47.07644742881236
+    },
+    {
+      "number": 8,
+      "code": "TSP-08",
+      "challengeId": "map8",
+      "title": {
+        "pl": "Ze Szczecina do Warszawy",
+        "en": "Szczecin to Warsaw"
+      },
+      "difficulty": "classic",
+      "start": "Szczecin",
+      "end": "Warszawa",
+      "cities": [
+        "Warszawa",
+        "Białystok",
+        "Gdańsk",
+        "Koszalin",
+        "Łódź",
+        "Olsztyn",
+        "Poznań",
+        "Szczecin"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Szczecin",
+        "Poznań",
+        "Koszalin",
+        "Gdańsk",
+        "Olsztyn",
+        "Białystok",
+        "Łódź",
+        "Warszawa"
+      ],
+      "referenceRouteLengthUnits": 553.1806999873884,
+      "referenceRouteLengthCm": 55.318069998738835
+    },
+    {
+      "number": 9,
+      "code": "TSP-09",
+      "challengeId": "map9",
+      "title": {
+        "pl": "Pętla zachodnia",
+        "en": "Western loop"
+      },
+      "difficulty": "classic",
+      "start": "Poznań",
+      "end": "Poznań",
+      "cities": [
+        "Gdańsk",
+        "Katowice",
+        "Koszalin",
+        "Łódź",
+        "Poznań",
+        "Szczecin",
+        "Wrocław",
+        "Zielona Góra",
+        "Opole"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Poznań",
+        "Zielona Góra",
+        "Wrocław",
+        "Opole",
+        "Katowice",
+        "Łódź",
+        "Gdańsk",
+        "Koszalin",
+        "Szczecin",
+        "Poznań"
+      ],
+      "referenceRouteLengthUnits": 576.7654545849107,
+      "referenceRouteLengthCm": 57.67654545849107
+    },
+    {
+      "number": 10,
+      "code": "TSP-10",
+      "challengeId": "map10",
+      "title": {
+        "pl": "Z północy na południe",
+        "en": "North to south"
+      },
+      "difficulty": "classic",
+      "start": "Gdańsk",
+      "end": "Kraków",
+      "cities": [
+        "Warszawa",
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Kraków",
+        "Lublin",
+        "Łódź",
+        "Olsztyn",
+        "Poznań",
+        "Wrocław"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Gdańsk",
+        "Olsztyn",
+        "Białystok",
+        "Lublin",
+        "Warszawa",
+        "Łódź",
+        "Poznań",
+        "Wrocław",
+        "Katowice",
+        "Kraków"
+      ],
+      "referenceRouteLengthUnits": 606.359344753113,
+      "referenceRouteLengthCm": 60.635934475311295
+    },
+    {
+      "number": 11,
+      "code": "TSP-11",
+      "challengeId": "map11",
+      "title": {
+        "pl": "Jedenaście na małym zapasie",
+        "en": "Eleven with little to spare"
+      },
+      "difficulty": "hard",
+      "start": "Warszawa",
+      "end": "Warszawa",
+      "cities": [
+        "Warszawa",
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Koszalin",
+        "Łódź",
+        "Poznań",
+        "Szczecin",
+        "Wrocław",
+        "Zielona Góra",
+        "Opole"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Warszawa",
+        "Łódź",
+        "Katowice",
+        "Opole",
+        "Wrocław",
+        "Zielona Góra",
+        "Poznań",
+        "Szczecin",
+        "Koszalin",
+        "Gdańsk",
+        "Białystok",
+        "Warszawa"
+      ],
+      "referenceRouteLengthUnits": 714.2962075673948,
+      "referenceRouteLengthCm": 71.42962075673948
+    },
+    {
+      "number": 12,
+      "code": "TSP-12",
+      "challengeId": "map12",
+      "title": {
+        "pl": "Przekątna przez dwanaście miast",
+        "en": "A twelve-city diagonal"
+      },
+      "difficulty": "hard",
+      "start": "Szczecin",
+      "end": "Rzeszów",
+      "cities": [
+        "Warszawa",
+        "Gdańsk",
+        "Katowice",
+        "Kraków",
+        "Koszalin",
+        "Lublin",
+        "Łódź",
+        "Poznań",
+        "Rzeszów",
+        "Szczecin",
+        "Wrocław",
+        "Zielona Góra"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Szczecin",
+        "Koszalin",
+        "Gdańsk",
+        "Poznań",
+        "Zielona Góra",
+        "Wrocław",
+        "Katowice",
+        "Kraków",
+        "Łódź",
+        "Warszawa",
+        "Lublin",
+        "Rzeszów"
+      ],
+      "referenceRouteLengthUnits": 703.2181066741159,
+      "referenceRouteLengthCm": 70.3218106674116
+    },
+    {
+      "number": 13,
+      "code": "TSP-13",
+      "challengeId": "map13",
+      "title": {
+        "pl": "Trzynaście zaczepów",
+        "en": "Thirteen pegs"
+      },
+      "difficulty": "hard",
+      "start": "Lublin",
+      "end": "Lublin",
+      "cities": [
+        "Warszawa",
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Kraków",
+        "Lublin",
+        "Łódź",
+        "Olsztyn",
+        "Poznań",
+        "Rzeszów",
+        "Szczecin",
+        "Wrocław",
+        "Zielona Góra"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Lublin",
+        "Rzeszów",
+        "Kraków",
+        "Katowice",
+        "Łódź",
+        "Wrocław",
+        "Zielona Góra",
+        "Poznań",
+        "Szczecin",
+        "Gdańsk",
+        "Olsztyn",
+        "Białystok",
+        "Warszawa",
+        "Lublin"
+      ],
+      "referenceRouteLengthUnits": 891.625869551548,
+      "referenceRouteLengthCm": 89.16258695515481
+    },
+    {
+      "number": 14,
+      "code": "TSP-14",
+      "challengeId": "map14",
+      "title": {
+        "pl": "Czternaście bez zapasu",
+        "en": "Fourteen with no spare string"
+      },
+      "difficulty": "expert",
+      "start": "Gdańsk",
+      "end": "Opole",
+      "cities": [
+        "Warszawa",
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Kraków",
+        "Lublin",
+        "Łódź",
+        "Olsztyn",
+        "Poznań",
+        "Rzeszów",
+        "Szczecin",
+        "Wrocław",
+        "Zielona Góra",
+        "Opole"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Gdańsk",
+        "Olsztyn",
+        "Białystok",
+        "Warszawa",
+        "Lublin",
+        "Rzeszów",
+        "Kraków",
+        "Katowice",
+        "Łódź",
+        "Poznań",
+        "Szczecin",
+        "Zielona Góra",
+        "Wrocław",
+        "Opole"
+      ],
+      "referenceRouteLengthUnits": 855.0745585171003,
+      "referenceRouteLengthCm": 85.50745585171003
+    },
+    {
+      "number": 15,
+      "code": "TSP-15",
+      "challengeId": "map15",
+      "title": {
+        "pl": "Cała Polska: idealna pętla",
+        "en": "All cities: the perfect loop"
+      },
+      "difficulty": "expert",
+      "start": "Warszawa",
+      "end": "Warszawa",
+      "cities": [
+        "Warszawa",
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Kraków",
+        "Koszalin",
+        "Lublin",
+        "Łódź",
+        "Olsztyn",
+        "Poznań",
+        "Rzeszów",
+        "Szczecin",
+        "Wrocław",
+        "Zielona Góra",
+        "Opole"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Warszawa",
+        "Łódź",
+        "Lublin",
+        "Rzeszów",
+        "Kraków",
+        "Katowice",
+        "Opole",
+        "Wrocław",
+        "Zielona Góra",
+        "Poznań",
+        "Szczecin",
+        "Koszalin",
+        "Gdańsk",
+        "Olsztyn",
+        "Białystok",
+        "Warszawa"
+      ],
+      "referenceRouteLengthUnits": 901.6358077118157,
+      "referenceRouteLengthCm": 90.16358077118157
+    },
+    {
+      "number": 16,
+      "code": "TSP-16",
+      "challengeId": "map16",
+      "title": {
+        "pl": "Cała Polska: trudna meta",
+        "en": "All cities: a tricky finish"
+      },
+      "difficulty": "expert",
+      "start": "Poznań",
+      "end": "Warszawa",
+      "cities": [
+        "Warszawa",
+        "Białystok",
+        "Gdańsk",
+        "Katowice",
+        "Kraków",
+        "Koszalin",
+        "Lublin",
+        "Łódź",
+        "Olsztyn",
+        "Poznań",
+        "Rzeszów",
+        "Szczecin",
+        "Wrocław",
+        "Zielona Góra",
+        "Opole"
+      ],
+      "cordLengthCm": null,
+      "referenceRoute": [
+        "Poznań",
+        "Zielona Góra",
+        "Szczecin",
+        "Koszalin",
+        "Gdańsk",
+        "Olsztyn",
+        "Białystok",
+        "Lublin",
+        "Rzeszów",
+        "Kraków",
+        "Katowice",
+        "Opole",
+        "Wrocław",
+        "Łódź",
+        "Warszawa"
+      ],
+      "referenceRouteLengthUnits": 841.6337259774976,
+      "referenceRouteLengthCm": 84.16337259774977
+    }
+  ]
+}

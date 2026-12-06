@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d4c">
+<meta name="description" content="Polska na sznurku — interaktywna makieta problemu komiwojażera. Zawijaj i odwijaj sznurek między miastami.">
+<title>Polska na sznurku · Dioscuri TDA</title>
+<link rel="stylesheet" href="tsp.css">
+<link rel="stylesheet" href="../shared/tabletop.css">
+</head>
+<body>
+<noscript><div class="noscript">Ta gra potrzebuje włączonej obsługi JavaScript. / This game requires JavaScript.</div></noscript>
+<div class="page">
+ <header class="topbar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 30 20 8 33 28 9 30" fill="none" stroke="#087e7b" stroke-width="2.7" stroke-linejoin="round"/><circle cx="9" cy="30" r="4" fill="#173442"/><circle cx="20" cy="8" r="4" fill="#e87943"/><circle cx="33" cy="28" r="4" fill="#173442"/></svg><div>Dioscuri TDA<span data-i18n="brandSub">Nauka przez zabawę</span></div></div>
+  <div class="top-actions"><button class="quiet" id="helpButton" data-i18n="howTo">Jak grać?</button><div class="languages" aria-label="Language / Język"><button id="langPL" aria-pressed="true">PL</button><button id="langEN" aria-pressed="false">EN</button></div></div>
+ </header>
+<p class="outreach-tabletop-jump"><a href="#tabletop">Karty i gra przy stole · Print and tabletop play</a></p>
+ <section class="intro" aria-labelledby="title">
+  <div><p class="eyebrow" data-i18n="eyebrow">Problem komiwojażera</p><h1 id="title" data-i18n="title">Polska na sznurku.</h1></div>
+  <div class="intro-copy"><p class="subtitle" data-i18n="subtitle">Zawijaj sznurek wokół miast i szukaj krótkiej trasy. Czy wystarczy go na całą podróż?</p><a class="science-jump" href="#why-hard" data-i18n="scienceJump">Dlaczego to trudny problem?</a></div>
+ </section>
+<section class="level-picker" aria-labelledby="levelPickerTitle">
+  <div class="level-heading"><h2 id="levelPickerTitle" data-i18n="levelPickerTitle">Poziom gry</h2><span id="levelBoardCount"></span></div>
+  <div class="level-options" role="group" aria-labelledby="levelPickerTitle">
+   <button class="level-choice" type="button" data-level="warmup" aria-pressed="true" aria-describedby="levelDescription"><strong data-i18n="levelWarmupTitle">1. Rozgrzewka</strong><small data-i18n="levelWarmupMeta">5–7 miast · zapas 40%</small></button>
+   <button class="level-choice" type="button" data-level="classic" aria-pressed="false" aria-describedby="levelDescription"><strong data-i18n="levelClassicTitle">2. Klasyczny</strong><small data-i18n="levelClassicMeta">8–14 miast · zapas 30%</small></button>
+   <button class="level-choice" type="button" data-level="hard" aria-pressed="false" aria-describedby="levelDescription"><strong data-i18n="levelHardTitle">3. Trudny</strong><small data-i18n="levelHardMeta">11–13 miast · zapas 10%</small></button>
+   <button class="level-choice" type="button" data-level="expert" aria-pressed="false" aria-describedby="levelDescription"><strong data-i18n="levelExpertTitle">4. Ekspercki</strong><small data-i18n="levelExpertMeta">14–15 miast · bez zapasu</small></button>
+  </div>
+  <p id="levelDescription" class="level-description"></p><p class="level-note" data-i18n="levelPickerNote">Poziom ustala liczbę miast i zapas sznurka. Zapas możesz później zmienić suwakiem.</p>
+ </section>
+ <section class="settings" aria-label="Ustawienia" id="settings">
+  <div class="setting"><label for="challengeSelect" data-i18n="challenge">Plansza</label><div class="select-wrap"><select id="challengeSelect"></select></div><button class="random-button" id="randomButton" data-i18n="randomShort">Losuj</button></div>
+  <div class="settings-divider"></div>
+  <div class="setting slack-setting"><div class="slack-label"><label for="slackInput" data-i18n="spareLabel">Zapas sznurka</label><small data-i18n="spareHelp">ponad najkrótszą możliwą trasę</small></div><div class="slider-pair"><input id="slackInput" type="range" min="0" max="80" step="5" value="30" aria-describedby="slackDescription"><output id="slackOutput" for="slackInput">+30%</output></div></div>
+  <span class="sr-only" id="slackDescription" data-i18n="spareDescription">Zero procent oznacza sznurek o długości najkrótszej możliwej trasy. Zwiększ zapas, aby ułatwić grę.</span>
+ </section>
+ <details class="tsp-resources">
+  <summary data-i18n="resources">Dane i rozbudowa</summary>
+  <p data-i18n="resourceHint">Notebook tworzy nowe plansze. Gotowy JSON możesz wczytać tutaj bez zmieniania strony.</p>
+  <nav class="resource-links" aria-label="Materiały / Resources"><a href="TSP_generatory.ipynb" download data-i18n="notebook">Notebook generatora</a><a href="tsp_generator.py" download data-i18n="pythonModule">Moduł Pythona</a><a href="TSP.config.json" download data-i18n="jsonData">Katalog JSON</a><a href="README_PL.md" data-i18n="extensionGuide">Instrukcja rozbudowy</a></nav>
+  <div class="resource-actions"><label class="resource-file"><span data-i18n="importJSON">Wczytaj własny JSON</span><input id="catalogueFile" type="file" accept=".json,application/json"></label><button id="defaultCatalogue" type="button" data-i18n="resetCatalogue">Katalog podstawowy</button><button id="downloadCatalogue" type="button" data-i18n="downloadJSON">Pobierz bieżący JSON</button></div>
+  <p id="catalogueStatus" role="status" aria-live="polite"></p>
+ </details>
+ <div id="fatalError" class="error-banner" hidden></div>
+ <main class="game-grid">
+  <div class="left-column">
+   <section class="board" aria-label="Plansza gry">
+    <div class="board-header"><div class="endpoints"><div class="endpoint"><i class="start-dot" aria-hidden="true"></i><div><small data-i18n="start">Start</small><strong id="startCity"></strong></div></div><div class="endpoint"><i class="end-dot" aria-hidden="true"></i><div><small data-i18n="finish">Meta</small><strong id="finishCity"></strong></div></div></div><span class="map-badge" id="mapBadge"></span></div>
+    <div class="mission-strip" id="missionStrip"><div class="mission-copy"><span id="missionText"></span><small id="missionNote"></small></div><span class="difficulty-badge" id="difficultyBadge"></span></div>
+    <div class="board-success" id="boardSuccess" hidden><div><strong data-i18n="boardSuccessTitle">Trasa ukończona</strong><span data-i18n="boardSuccessText">Wszystkie wymagane miasta odwiedzone.</span></div><button id="showResultButton" data-i18n="showResult">Wynik</button></div>
+    <div class="map-wrap">
+     <div class="mobile-meter"><span data-i18n="remaining">Zostało sznurka</span><strong id="mobileRemaining"></strong></div>
+     <svg id="map" class="map-svg" viewBox="0 0 760 680" role="img" aria-labelledby="mapTitle mapDescription">
+      <title id="mapTitle">Mapa Polski z kołkami w miastach</title><desc id="mapDescription">Przeciągaj sznurek między miastami. Przyciski pod mapą oferują te same ruchy.</desc>
+      <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#aec5d2"/></pattern><filter id="landShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#244957" flood-opacity=".08"/></filter></defs>
+      <rect width="760" height="680" fill="url(#dots)" class="grid"/>
+      <path id="country" class="country"/>
+      <text x="88" y="75" class="map-decoration" id="seaLabel">BAŁTYK</text>
+      <g transform="translate(697,71)" aria-hidden="true"><path d="M0 9 0 36 M-5 17 0 9 5 17" fill="none" stroke="#7f9daa" stroke-width="1.5"/><text y="0" text-anchor="middle" class="map-compass">N</text></g>
+      <circle id="reachCircle" fill="#e8794307" stroke="#cf815a" stroke-width="1" stroke-dasharray="5 7" visibility="hidden"/>
+      <polyline id="optimalLine" class="rope-optimum" visibility="hidden"/>
+      <g aria-hidden="true"><polyline id="ropeBase" class="rope-base"/><polyline id="ropeTop" class="rope-top"/><polyline id="ropeFiber" class="rope-fiber"/></g>
+      <path id="freeRope" class="rope-free" visibility="hidden"/>
+      <g id="inactivePegs"></g>
+      <g id="pegs"></g>
+      <g id="tip" class="tip" aria-hidden="true"><circle r="18" fill="#fff7ef" stroke="#b35530" stroke-width="2"/><circle r="11" fill="#ed8750"/><path d="M-3 -4-3 4 M3 -4 3 4" fill="none" stroke="#fff2d7" stroke-width="2" stroke-linecap="round"/></g>
+     </svg>
+     <div class="map-instruction"><svg class="grab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-2a1.5 1.5 0 0 1 3 0v5c0 5-3 7-7 7-3 0-4-1-6-4l-3-4a1.5 1.5 0 0 1 2-2l2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="mapInstruction"></span></div>
+    </div>
+    <div class="map-caption"><div class="legend"><span><i class="legend-dot"></i><span data-i18n="requiredLegend">Do odwiedzenia</span></span><span><i class="legend-dot done"></i><span data-i18n="visitedLegend">Odwiedzone</span></span><span><i class="legend-dot inactive"></i><span data-i18n="inactiveLegend">Poza zadaniem</span></span><span id="optimalLegend" hidden><i class="legend-line optimal"></i><span data-i18n="minimum">Minimum</span></span></div><span data-i18n="mapCaption">Mapa schematyczna · j. = jednostki mapy</span></div>
+    <div class="city-picker"><p class="picker-title"><span data-i18n="orTap">Możesz też dotykać nazw miast</span><small data-i18n="tapHelp">Poprzednie miasto odwija sznurek</small></p><div class="city-buttons" id="cityButtons"></div></div>
+   </section>
+   <section class="route-card"><div class="route-head"><strong data-i18n="yourRoute">Twoje zaczepy</strong><span data-i18n="rewindHint">Dotknij nazwy, by odwinąć do tego miejsca.</span></div><div class="route-chips" id="routeChips"></div></section>
+  </div>
+  <aside class="sidebar" aria-label="Sznurek i sterowanie">
+   <section class="spool-card">
+    <div class="spool-title"><span data-i18n="yourSpool">Twoja szpulka</span><span class="spool-tag" id="spoolTag"></span></div>
+    <div class="spool-numbers"><div><span class="remaining-label" data-i18n="remaining">Zostało sznurka</span><div class="remaining-big"><span id="remainingValue">0</span><small data-i18n="unit">j.</small></div></div><svg class="spool-svg" viewBox="0 0 100 100" aria-hidden="true"><g id="spoolWind" class="spool-wind"><circle cx="50" cy="50" r="43" fill="#0d2936"/><circle cx="50" cy="50" r="37" fill="#e5925b" stroke="#af552a" stroke-width="3"/><circle cx="50" cy="50" r="31" fill="none" stroke="#ffd0a0" stroke-width="3"/><circle cx="50" cy="50" r="25" fill="none" stroke="#b85a2f" stroke-width="3"/><circle cx="50" cy="50" r="20" fill="none" stroke="#ffd0a0" stroke-width="3"/><circle cx="50" cy="50" r="14" fill="none" stroke="#b85a2f" stroke-width="3"/><circle cx="50" cy="50" r="8" fill="#173442"/><path d="M50 12C76 12 86 30 86 50" fill="none" stroke="#ffe0b5" stroke-width="3" stroke-linecap="round"/></g><path d="M85 51C85 78 95 82 99 94" fill="none" stroke="#e5925b" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div class="remaining-bar" role="progressbar" id="remainingBar" aria-label="Pozostały sznurek" aria-valuemin="0" aria-valuemax="100"><div id="remainingFill"></div></div>
+    <div class="bar-caption"><span data-i18n="onSpool">na szpulce</span><strong id="remainingPercent">100%</strong></div>
+    <div class="spool-stats"><div><small data-i18n="anchored">Na kołkach</small><strong id="committedValue"></strong></div><div><small data-i18n="totalString">Cały sznurek</small><strong id="budgetValue"></strong></div></div>
+    <p class="live-note" id="liveNote"></p>
+   </section>
+   <section class="control-card">
+    <div class="progress-line"><span data-i18n="visited">Odwiedzone miasta</span><strong id="visitedValue"></strong></div>
+    <div class="city-progress" id="cityProgress" aria-hidden="true"></div>
+    <p class="status-text" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <button class="button primary" id="closeLoopButton" hidden></button>
+    <div class="button-row"><button class="button" id="undoButton" data-i18n="undo">Odwiń odcinek</button><button class="button" id="resetButton" data-i18n="reset">Zwiń wszystko</button></div>
+    <button class="button" id="checkButton" data-i18n="checkSpare">Czy wystarczy do końca?</button>
+    <div id="feasibility" class="feasibility" role="status" hidden></div>
+    <button class="button-subtle button-outline-purple" id="optimalButton" aria-pressed="false" data-i18n="showOptimal">Pokaż najkrótszą trasę</button>
+    <div id="optimalCard" class="optimal-card" hidden></div>
+   </section>
+   <section class="result" id="result" role="status" hidden><h2 data-i18n="successTitle">Trasa ukończona</h2><p id="resultText"></p><dl class="result-stats"><dt data-i18n="routeLength">Długość trasy</dt><dd id="resultLength"></dd><dt data-i18n="minimum">Minimum</dt><dd id="resultMinimum"></dd><dt data-i18n="excessLabel">Powyżej minimum</dt><dd id="resultExcess"></dd><dt data-i18n="remaining">Zostało sznurka</dt><dd id="resultRemaining"></dd></dl></section>
+   <p class="best" id="bestRecord" hidden></p>
+  </aside>
+ </main>
+
+ <section class="science-section" id="why-hard" aria-labelledby="scienceTitle" tabindex="-1">
+  <p class="eyebrow" data-i18n="scienceKicker">Matematyka za grą</p>
+  <h2 id="scienceTitle" data-i18n="scienceTitle">Droga do celu a kolejność miast</h2>
+  <p class="science-lead" data-i18n="scienceLead">Oba zadania dotyczą podróży, ale wymagają innych decyzji. W tej grze najważniejsza jest kolejność odwiedzania miast.</p>
+  <div class="science-compare">
+   <article class="science-card">
+    <h3 data-i18n="shortestTitle">Najkrótsza ścieżka: z A do B</h3>
+    <p class="science-question" data-i18n="shortestQuestion">„Jak dojechać z Warszawy do Krakowa?”</p>
+    <p><span data-i18n="shortestText">Start i cel są ustalone. Nie musisz odwiedzić wszystkich pozostałych miast. Dla sieci dróg z ustalonymi, nieujemnymi kosztami przejazdu znamy wydajne algorytmy wyznaczania najkrótszej ścieżki, np. algorytm Dijkstry.</span><sup><a class="source-ref" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-16-dijkstra/" target="_blank" rel="noopener">[1]</a></sup></p>
+    <span class="science-tag" data-i18n="shortestTag">Sprawne algorytmy znajdują najkrótszą drogę</span>
+   </article>
+   <article class="science-card tsp">
+    <h3 data-i18n="tourTitle">Komiwojażer: odwiedź wszystkie miasta</h3>
+    <p class="science-question" data-i18n="tourQuestion">„W jakiej kolejności odwiedzić wszystkie wymagane miasta?”</p>
+    <p data-i18n="tourText">Tutaj wybierasz kolejność całej podróży. Najbliższe miasto może kusić, ale zostawić bardzo długi odcinek na koniec. Krótkie pojedyncze odcinki nie gwarantują najkrótszej całej trasy.</p>
+    <span class="science-tag"><span data-i18n="tourTag">Szukamy najkrótszej całej trasy</span><sup><a class="source-ref" href="https://www.or.uni-bonn.de/tspbook/book.pdf" target="_blank" rel="noopener">[2]</a></sup></span>
+   </article>
+  </div>
+  <p class="science-maps"><span data-i18n="mapsNote">Wyznaczanie drogi z A do B jest podstawą nawigacji takiej jak Google Maps. Rzeczywista aplikacja uwzględnia też m.in. ruch drogowy, przewidywany czas przejazdu i ograniczenia na drogach.</span><sup><a class="source-ref" href="https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/" target="_blank" rel="noopener">[3]</a></sup></p>
+  <div class="science-growth">
+   <div><h3 data-i18n="growthTitle">Jak szybko przybywa możliwości?</h3><p data-i18n="growthIntro">Dla pętli przez 15 miast istnieje ponad 43 miliardy różnych tras. Sprawdzenie każdej kolejności osobno szybko przestaje być praktyczne.</p><p class="science-growth-note" data-i18n="growthNote">Ustalamy start, odległości są jednakowe w obie strony, a trasę i jej odwrócenie liczymy jako jedną. Dla n miast, wliczając start, daje to (n − 1)! / 2 pętli.</p></div>
+   <table class="tour-counts">
+    <caption data-i18n="growthCaption">Przykład dla zamkniętej trasy</caption>
+    <thead><tr><th scope="col" data-i18n="growthCities">Liczba miast</th><th scope="col" data-i18n="growthTours">Liczba różnych pętli</th></tr></thead>
+    <tbody><tr><td>10</td><td data-tour-count="181440">181 440</td></tr><tr><td>15</td><td data-tour-count="43589145600">43 589 145 600</td></tr><tr><td>20</td><td data-tour-count="60822550204416000">60 822 550 204 416 000</td></tr></tbody>
+   </table>
+  </div>
+  <div class="science-hard"><h3 data-i18n="hardTitle">Łatwo policzyć długość. Trudniej zagwarantować minimum.</h3><p><span data-i18n="hardText">Łatwo sprawdzić długość podanej trasy. Dużo trudniej zagwarantować, że żadna inna nie jest krótsza. Dla dużych zestawów miast nie znamy ogólnej metody, która zawsze zrobi to sprawnie. Małe plansze, takie jak w tej grze, możemy jednak rozwiązywać dokładnie.</span><sup><a class="source-ref" href="https://www.or.uni-bonn.de/tspbook/book.pdf" target="_blank" rel="noopener">[2]</a></sup></p></div>
+  <div class="science-try"><strong data-i18n="tryTitle">Sprawdź własną strategię</strong><p data-i18n="tryText">Najpierw wybieraj najbliższe dostępne miasto. Potem odwiń sznurek i zmień kolejność. Czy uda się skrócić całą trasę?</p></div>
+  <details class="science-details" id="advancedExplanation">
+   <summary data-i18n="advancedTitle">Dla dociekliwych: NP-trudność i aproksymacja</summary>
+   <div class="science-advanced">
+    <p><span data-i18n="complexityPrecise">„Dokładne rozwiązanie” oznacza znalezienie najkrótszej możliwej trasy. „Czas wielomianowy” oznacza, że liczba operacji jest ograniczona przez pewien wielomian rozmiaru danych wejściowych. Dla najkrótszych ścieżek znamy takie algorytmy.</span><sup><a class="source-ref" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-16-dijkstra/" target="_blank" rel="noopener">[1]</a></sup><sup><a class="source-ref" href="https://www.or.uni-bonn.de/tspbook/book.pdf" target="_blank" rel="noopener">[2]</a></sup></p>
+    <h3 data-i18n="npMeaningTitle">Co oznacza NP-trudność?</h3>
+    <p><span data-i18n="npMeaning">NP to klasa problemów decyzyjnych, w których odpowiedź „tak” można potwierdzić świadectwem o wielomianowej długości, sprawdzanym w czasie wielomianowym. NP-trudność TSP oznacza, że każdy problem z NP można sprowadzić w czasie wielomianowym do odpowiedniego zadania TSP. Gdybyśmy umieli znajdować dokładne optimum dla każdego takiego zadania w czasie wielomianowym, umielibyśmy tak rozwiązywać wszystkie problemy z NP. Oznaczałoby to P = NP — czego dotąd ani nie udowodniono, ani nie wykluczono. Jest to stwierdzenie o ogólnym problemie, a nie o trudności każdej małej planszy.</span><sup><a class="source-ref" href="https://www.or.uni-bonn.de/tspbook/book.pdf" target="_blank" rel="noopener">[2]</a></sup></p>
+    <h3 data-i18n="ptasTitle">Na płaszczyźnie możemy zagwarantować prawie optimum</h3>
+    <p><span data-i18n="ptasText">Dla euklidesowego problemu komiwojażera — punktów na płaszczyźnie z odległościami mierzonymi w linii prostej — istnieje PTAS, czyli wielomianowy schemat aproksymacji. Klasyczne wyniki Arory i Mitchella mówią, że dla każdego ustalonego ε &gt; 0 można znaleźć pętlę o długości spełniającej:</span><sup><a class="source-ref" href="https://collaborate.princeton.edu/en/publications/polynomial-time-approximation-schemes-for-euclidean-traveling-sal/" target="_blank" rel="noopener">[4]</a></sup><sup><a class="source-ref" href="https://researchconnect.stonybrook.edu/en/publications/guillotine-subdivisions-approximate-polygonal-subdivisions-a-simp-2/" target="_blank" rel="noopener">[5]</a></sup></p>
+    <div class="ptas-formula" id="ptasFormula" role="math" aria-label="Długość znalezionej trasy jest nie większa niż jeden plus epsilon razy długość trasy optymalnej."><var>L</var><sub>alg</sub> ≤ (1 + ε) <var>L</var><sub>opt</sub></div>
+    <p data-i18n="ptasExample">Na przykład ε = 0,05 daje gwarancję trasy co najwyżej o 5% dłuższej od optymalnej. Gdyby minimum wynosiło 1000 jednostek, wynik miałby najwyżej 1050 jednostek.</p>
+    <p data-i18n="ptasCaveat">Czas jest wielomianowy w liczbie miast dla ustalonej dokładności ε; zwiększanie dokładności może znacznie zwiększać koszt obliczeń. Nie możemy podstawić ε = 0 i otrzymać w ten sposób wielomianowego algorytmu dokładnego. PTAS daje gwarancję jakości, której dowolna heurystyka nie musi mieć.</p>
+    <h3 data-i18n="planarTitle">Co oznacza tutaj „planarny”?</h3>
+    <p><span data-i18n="planarText">Nasza mapa przedstawia euklidesowy TSP na płaszczyźnie. Osobny wariant to TSP w metryce najkrótszych ścieżek nieskierowanego grafu planarnego z nieujemnymi wagami. Dla tego wariantu również istnieje PTAS. Nie utożsamiamy tych dwóch modeli: graf wszystkich połączeń między punktami na płaszczyźnie nie musi być planarny.</span><sup><a class="source-ref" href="https://cs.brown.edu/people/pklein/publications/no-contraction.pdf" target="_blank" rel="noopener">[6]</a></sup></p>
+    <h3 data-i18n="exactTitle">Dlaczego ta gra zna dokładne minimum?</h3>
+    <p data-i18n="exactText">Mamy najwyżej 15 miast. Gra używa dokładnego programowania dynamicznego: zapamiętuje najlepsze częściowe trasy dla zbiorów odwiedzonych miast i ostatniego miasta. Nie przegląda osobno każdej pełnej kolejności. Klasyczny algorytm Held–Karpa ma czas O(n² · 2ⁿ), więc nadal nie jest wielomianowy, ale wystarcza dla naszych małych plansz.</p>
+    <p class="science-small" data-i18n="exactNote">Twierdzenia o PTAS opisane powyżej dotyczą pętli. To objaśnienie matematyczne; przyciski podpowiedzi w tej grze korzystają z obliczenia dokładnego, także w zadaniach z różnymi startem i metą.</p>
+   </div>
+  </details>
+  <details class="science-details science-sources">
+   <summary data-i18n="sourcesTitle">Źródła i dalsza lektura</summary>
+   <ol>
+    <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-16-dijkstra/" target="_blank" rel="noopener">MIT OpenCourseWare · Lecture 16: Dijkstra</a></li>
+    <li><a href="https://www.or.uni-bonn.de/tspbook/book.pdf" target="_blank" rel="noopener">Vera Traub &amp; Jens Vygen · Approximation Algorithms for Traveling Salesman Problems (2024), Preface</a></li>
+    <li><a href="https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/" target="_blank" rel="noopener">Google Maps 101 · How AI helps predict traffic and determine routes</a></li>
+    <li><a href="https://collaborate.princeton.edu/en/publications/polynomial-time-approximation-schemes-for-euclidean-traveling-sal/" target="_blank" rel="noopener">Sanjeev Arora · Polynomial Time Approximation Schemes for Euclidean Traveling Salesman and Other Geometric Problems (1998)</a></li>
+    <li><a href="https://researchconnect.stonybrook.edu/en/publications/guillotine-subdivisions-approximate-polygonal-subdivisions-a-simp-2/" target="_blank" rel="noopener">Joseph S. B. Mitchell · Guillotine Subdivisions Approximate Polygonal Subdivisions: A Simple Polynomial-Time Approximation Scheme for Geometric TSP, k-MST, and Related Problems (1999)</a></li>
+    <li><a href="https://cs.brown.edu/people/pklein/publications/no-contraction.pdf" target="_blank" rel="noopener">Philip N. Klein · A Linear-Time Approximation Scheme for TSP in Undirected Planar Graphs with Edge-Weights</a></li>
+   </ol>
+  </details>
+  <a href="#settings" class="science-return" data-i18n="backToGame">Wróć do planszy</a>
+ </section>
+ <section id="tabletop" class="outreach-tabletop" data-tabletop="tsp"></section>
+<footer class="footer"><span data-i18n="footerModel">Model sznurka napiętego między środkami kołków. Przecięcia nie wiążą sznurka.</span><span id="coordinateAttribution"><span data-i18n="coordinates">Położenia miast</span>: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a>) · <span data-i18n="adapted">uproszczona mapa i rzut</span>.</span></footer>
+</div>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+ <div class="dialog-top"><h2 id="helpTitle" data-i18n="helpTitle">Sznurek, kołki i dobra trasa.</h2><button class="close-dialog" id="closeHelp" aria-label="Zamknij">×</button></div>
+ <ol><li data-i18n="help1">Sznurek jest już przywiązany do startu. Złap pomarańczowy koniec i przeciągnij go do kolejnego miasta. Sznurek zaczepi się o kołek. Możesz też klikać miasta lub ich nazwy pod mapą.</li><li data-i18n="help2">Odwiedź każde miasto dokładnie raz. W trasie zamkniętej wróć na końcu do startu; w trasie otwartej zakończ w wyznaczonym mieście. Meta czeka do ostatniego ruchu.</li><li data-i18n="help3">Wróć końcem sznurka do poprzedniego miasta, aby odwinąć odcinek. Przycisk „Odwiń odcinek” robi to samo. W sekcji „Twoje zaczepy” możesz odwinąć kilka odcinków naraz.</li><li data-i18n="help4">Licznik uwzględnia również fragment trzymany w dłoni. Gdy puścisz koniec poza miastem, luźny fragment wróci na szpulkę. Sznurka nie da się wyciągnąć dalej, niż pozwala jego długość.</li></ol>
+ <h3 data-i18n="helpLengthTitle">Długość i poziom trudności</h3>
+ <p data-i18n="helpLength">Suwak ustala zapas ponad długość najkrótszej możliwej trasy. +30% ułatwia zadanie, a +0% wymaga trasy optymalnej. Możesz dodać sznurek w trakcie gry. Żeby skrócić go poniżej już rozwiniętej długości, najpierw odwiń trasę.</p>
+ <p data-i18n="helpCheck">„Czy wystarczy do końca?” sprawdza, czy da się ukończyć trasę z obecnych zaczepów. Jeśli zabraknie sznurka, podaje najmniejszy brakujący odcinek. „Pokaż najkrótszą trasę” odsłania całe rozwiązanie.</p>
+ <p class="help-note" data-i18n="helpModel">To uproszczona symulacja: długość liczymy po prostych odcinkach między środkami kołków, bez grubości sznurka, obwodów kołków i tarcia. Zapas jest stały przy zmianie rozmiaru ekranu. Jednostki mapy nie są centymetrami fizycznej makiety ani odległościami drogowymi. Minimum obliczamy dokładnie dla tej planszy.</p>
+ <h3 data-i18n="helpScienceTitle">Dlaczego kolejność ma znaczenie?</h3>
+ <p data-i18n="helpScienceText">Dojazd z A do B i wybór kolejności wielu odwiedzin to różne zadania. Tutaj szukamy najkrótszej całej trasy. Pod planszą znajdziesz proste wyjaśnienie, a w części zaawansowanej znaczenie NP-trudności i opis przybliżania optimum.</p>
+ <p><a id="helpScienceLink" href="#why-hard" data-i18n="helpScienceLink">Przeczytaj wyjaśnienie matematyczne</a></p>
+ <p><span data-i18n="keyboardHelp">Klawiatura: wybieraj przyciski klawiszem Tab; Enter zatwierdza, Backspace odwija, Escape puszcza sznurek.</span></p>
+ <button class="button primary" id="playButton" data-i18n="play">Zaczynamy</button>
+</dialog>
+<dialog id="randomDialog" class="random-dialog" aria-labelledby="randomTitle">
+ <div class="dialog-top"><h2 id="randomTitle" data-i18n="randomTitle">Wylosuj nową planszę</h2><button class="close-dialog" id="closeRandom" aria-label="Zamknij">×</button></div>
+ <p class="random-note" data-i18n="randomIntro">Wszystkie 15 miast pozostanie na mapie. Poziom określa zakres liczby wymaganych miast i zapas sznurka; start i metę wylosujemy.</p>
+ <div class="random-fields">
+  <div class="random-field"><label for="randomLevel" data-i18n="randomLevelLabel">Poziom trudności</label><div class="select-wrap"><select id="randomLevel"><option value="40" data-i18n="randomWarmup">Rozgrzewka · zapas 40%</option><option value="30" data-i18n="randomClassic">Klasyczna · zapas 30%</option><option value="10" selected data-i18n="randomHard">Trudna · zapas 10%</option><option value="0" data-i18n="randomExpert">Ekspert · bez zapasu</option></select></div></div>
+  <div class="random-field"><label for="randomCount" data-i18n="randomCountLabel">Miasta do odwiedzenia</label><div class="select-wrap"><select id="randomCount"></select></div></div>
+  <div class="random-field"><label for="randomMode" data-i18n="randomModeLabel">Rodzaj trasy</label><div class="select-wrap"><select id="randomMode"><option value="cycle" data-i18n="cycleMode">Pętla — powrót na start</option><option value="path" selected data-i18n="pathMode">Różne miasta startu i mety</option></select></div></div>
+ </div>
+ <button class="button primary" id="generateButton" data-i18n="generate">Losuj i graj</button>
+</dialog>
+<dialog id="successDialog" class="success-dialog" aria-labelledby="successHeading" aria-describedby="successSummary">
+ <button class="close-dialog success-close" id="closeSuccess" aria-label="Zamknij">×</button>
+ <div class="success-dialog-content">
+  <p class="success-kicker" data-i18n="successKicker">Wynik zadania</p>
+  <h2 id="successHeading" data-i18n="winTitle">Podsumowanie trasy</h2>
+  <p class="success-summary" id="successSummary"></p>
+  <div class="success-award" id="successAward"></div>
+  <div class="success-stats"><div class="success-stat"><span data-i18n="routeLength">Długość trasy</span><strong id="winLength"></strong></div><div class="success-stat"><span data-i18n="remaining">Zostało sznurka</span><strong id="winRemaining"></strong></div></div>
+  <p class="success-efficiency" id="winEfficiency"></p>
+  <div class="success-controls"><button class="button primary" id="nextBoardButton" data-i18n="nextBoard">Kolejna plansza tego poziomu</button><div class="button-row"><button class="button" id="retryButton" data-i18n="retry">Zagraj ponownie</button><button class="button" id="viewRouteButton" data-i18n="viewRoute">Zobacz trasę</button></div></div>
+ </div>
+</dialog>
+
+
+<script src="tsp-core.js"></script>
+<script src="tsp-catalogue.js"></script>
+<script src="tsp-app.js"></script>
+<script src="../shared/tabletop.js"></script>
+</body>
+</html>
