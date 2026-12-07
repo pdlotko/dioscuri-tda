@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1097 107 579 658" role="img" aria-label="Game of Graphs">
+<title>Game of Graphs</title>
+<!-- Original graph symbol from graph_logo_paths.json; lettering remains in the page heading. -->
+<line x1="1365" y1="245" x2="1168" y2="437" stroke="#101915" stroke-width="17" stroke-linecap="round"/>
+<line x1="1168" y1="437" x2="1365" y2="637" stroke="#101915" stroke-width="17" stroke-linecap="round"/>
+<line x1="1365" y1="637" x2="1563" y2="437" stroke="#101915" stroke-width="17" stroke-linecap="round"/>
+<line x1="1563" y1="437" x2="1365" y2="245" stroke="#101915" stroke-width="17" stroke-linecap="round"/>
+<line x1="1168" y1="437" x2="1563" y2="437" stroke="#101915" stroke-width="17" stroke-linecap="round"/>
+<line x1="1365" y1="245" x2="1605" y2="178" stroke="#101915" stroke-width="17" stroke-linecap="round"/>
+<line x1="1365" y1="637" x2="1601" y2="694" stroke="#101915" stroke-width="17" stroke-linecap="round"/>
+<circle cx="1365" cy="245" r="51" fill="#33AD75" stroke="#101915" stroke-width="16"/>
+<circle cx="1168" cy="437" r="51" fill="#33AD75" stroke="#101915" stroke-width="16"/>
+<circle cx="1563" cy="437" r="51" fill="#33AD75" stroke="#101915" stroke-width="16"/>
+<circle cx="1365" cy="637" r="51" fill="#33AD75" stroke="#101915" stroke-width="16"/>
+<circle cx="1605" cy="178" r="51" fill="#D5E744" stroke="#101915" stroke-width="16"/>
+<circle cx="1601" cy="694" r="51" fill="#D5E744" stroke="#101915" stroke-width="16"/>
+</svg>

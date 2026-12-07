@@ -1,5 +1,5 @@
 /*
- * State/event tests for web/app.js with a deliberately small MOCK DOM.
+ * State/event tests for graphs-app.js with a deliberately small MOCK DOM.
  * Run: node tests/test_web_app.cjs
  *
  * This is NOT a browser, a rendering test, or evidence of real pointer-event
@@ -16,6 +16,7 @@ const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const Engine = require(path.join(ROOT, 'graph_engine.js'));
 const APP = fs.readFileSync(path.join(ROOT, 'graphs-app.js'), 'utf8');
+const I18N_SOURCE = fs.readFileSync(path.join(ROOT, 'graphs-i18n.js'), 'utf8');
 const MARKUP = fs.readFileSync(path.join(ROOT, 'page.html'), 'utf8');
 const ENGINE_SOURCE = fs.readFileSync(path.join(ROOT, 'graph_engine.js'), 'utf8');
 const DECK = JSON.parse(fs.readFileSync(path.join(ROOT, 'graphs.json'), 'utf8'));
@@ -41,7 +42,8 @@ class MockElement extends MockEvents {
   constructor(tag, document, namespace = '') {
     super(); this.tagName = tag.toUpperCase(); this.localName = tag.toLowerCase();
     this.document = document; this.namespaceURI = namespace; this.attributes = new Map();
-    this.children = []; this.parentNode = null; this._text = ''; this.style = {};
+    this.children = []; this.parentNode = null; this._text = '';
+    this.style = { setProperty(name, value) { this[name] = String(value); }, getPropertyValue(name) { return this[name] || ''; } };
     this.value = ''; this.checked = false; this.disabled = false; this.files = [];
     this._captures = new Set(); this._svgHidden = undefined;
     this.dataset = new Proxy({}, {
@@ -65,6 +67,10 @@ class MockElement extends MockEvents {
   get textContent() { return this._text + this.children.map(child => child.textContent).join(''); }
   set textContent(value) { this.replaceChildren(); this._text = String(value); }
   get options() { return this.children.filter(child => child.localName === 'option'); }
+  get open() { return this.hasAttribute('open'); }
+  set open(value) { this.toggleAttribute('open', !!value); }
+  get lang() { return this.getAttribute('lang') || ''; }
+  set lang(value) { this.setAttribute('lang', value); }
   get hidden() { return this.namespaceURI ? this._svgHidden : this.hasAttribute('hidden'); }
   set hidden(value) {
     // SVG has no reflected HTMLElement.hidden property. This catches accidental
@@ -102,6 +108,8 @@ class MockElement extends MockEvents {
   matches(selector) {
     if (selector.startsWith('.')) return this.classList.contains(selector.slice(1));
     if (selector.startsWith('#')) return this.getAttribute('id') === selector.slice(1);
+    const compound = /^([a-z][\w-]*)(\[.+\])$/.exec(selector);
+    if (compound) return this.localName === compound[1] && this.matches(compound[2]);
     const attribute = /^\[([^=\]]+)(?:="([^"]*)")?\]$/.exec(selector);
     if (attribute) return this.hasAttribute(attribute[1]) && (attribute[2] === undefined || this.getAttribute(attribute[1]) === attribute[2]);
     return this.localName === selector.toLowerCase();
@@ -118,7 +126,14 @@ class MockElement extends MockEvents {
   closest(selector) { for (let node = this; node; node = node.parentNode) if (node.matches(selector)) return node; return null; }
   focus() { this.document.activeElement = this; }
   scrollIntoView() {}
-  click() { if (!this.disabled) this.dispatchEvent({ type: 'click', target: this }); }
+  click() {
+    if (this.disabled) return;
+    const runDefault = this.dispatchEvent({ type: 'click', target: this });
+    if (runDefault && this.localName === 'summary' && this.parentNode.localName === 'details') {
+      this.parentNode.open = !this.parentNode.open;
+      this.parentNode.dispatchEvent({ type: 'toggle', target: this.parentNode });
+    }
+  }
   getBoundingClientRect() { return { left: 0, top: 0, x: 0, y: 0, width: 800, height: 520, right: 800, bottom: 520 }; }
   setPointerCapture(id) { this._captures.add(id); }
   hasPointerCapture(id) { return this._captures.has(id); }
@@ -150,11 +165,13 @@ class MockDocument extends MockEvents {
       if (!voidTags.has(lower) && !token.endsWith('/>')) stack.push(element);
     }
     this.body = this.root.querySelector('body');
+    this.documentElement = this.root.querySelector('html');
   }
-  getElementById(id) { const result = this.ids.get(id); assert.ok(result, `Mock template is missing #${id}`); return result; }
+  getElementById(id) { return this.ids.get(id) || null; }
   createElement(tag) { return new MockElement(tag, this); }
   createElementNS(namespace, tag) { return new MockElement(tag, this, namespace); }
   querySelectorAll(selector) { return this.root.querySelectorAll(selector); }
+  querySelector(selector) { return this.root.querySelector(selector); }
 }
 
 function mockClock() {
@@ -178,8 +195,9 @@ function mockClock() {
   };
 }
 
-function harness({ workers = false } = {}) {
+function harness({ workers = false, url = 'file:///mock/Game_of_Graphs.html', storedLanguage = null, storageBlocked = false } = {}) {
   const document = new MockDocument(MARKUP), clock = mockClock(), workerInstances = [];
+  const storage = new Map(storedLanguage === null ? [] : [['pawel-dlotko-graphs-language', storedLanguage]]);
   class FakeWorker {
     constructor(url) { this.url = url; this.terminated = false; workerInstances.push(this); }
     postMessage(payload) { this.payload = clone(payload); }
@@ -200,8 +218,14 @@ function harness({ workers = false } = {}) {
   const context = new MockEvents();
   Object.assign(context, {
     document, GraphGameEngine: Engine, console,
-    location: { protocol: 'file:', href: 'file:///mock/Game_of_Graphs.html' },
+    location: { protocol: new URL(url).protocol, href: url, search: new URL(url).search },
+    localStorage: {
+      getItem(key) { if (storageBlocked) throw new Error('Storage unavailable'); return storage.get(key) || null; },
+      setItem(key, value) { if (storageBlocked) throw new Error('Storage unavailable'); storage.set(key, String(value)); }
+    },
+    CustomEvent: class { constructor(type, options = {}) { this.type = type; this.detail = options.detail; } },
     setTimeout: clock.setTimeout, clearTimeout: clock.clearTimeout,
+    requestAnimationFrame: callback => clock.setTimeout(callback, 0), cancelAnimationFrame: clock.clearTimeout,
     performance: { now: clock.now },
     URL,
     Blob: class MockBlob { constructor(parts) { this.parts = parts; } },
@@ -210,7 +234,8 @@ function harness({ workers = false } = {}) {
   context.window = context;
   vm.createContext(context);
   document.currentScript = {src: 'https://example.test/outreach/graphs/graphs-app.js'};
-  vm.runInContext(APP, context, { filename: 'web/app.js' });
+  vm.runInContext(I18N_SOURCE, context, { filename: 'graphs-i18n.js' });
+  vm.runInContext(APP, context, { filename: 'graphs-app.js' });
   const api = context.GraphGameApp, $ = id => document.getElementById(id);
   const emit = (element, type, extra = {}) => element.dispatchEvent({ type, target: element, ...extra });
   const click = id => { const element = typeof id === 'string' ? $(id) : id; assert.ok(!element.disabled, 'Click on a disabled mock control'); element.click(); };
@@ -232,7 +257,7 @@ function harness({ workers = false } = {}) {
       pointClick(...coordinates(b), { target: nodeElement(b) });
     }
   };
-  return { api, $, document, context, clock, workerInstances, emit, click, pointer,
+  return { api, $, document, context, clock, workerInstances, storage, emit, click, pointer,
     pointClick, doubleTap, nodeElement, coordinates, select, check, mode, triangle,
     graph: () => clone(api.getCurrentGraph()), progress: () => clone(api.getProgress()) };
 }
@@ -477,6 +502,156 @@ test('queued worker response is ignored after changing cards or replacing the de
   h.api.loadDeck(DECK); deckStale.answer();
   assert.equal(h.progress().index, 0); assert.equal(h.progress().solved, 0);
   assert.deepEqual(h.graph(), { n: 0, edges: [] });
+});
+
+test('English is selected from the URL or saved preference; storage restrictions do not block play', () => {
+  for (const [options, expected] of [
+    [{ url: 'file:///mock/Game_of_Graphs.html?lang=en', storedLanguage: 'pl' }, 'en'],
+    [{ url: 'file:///mock/Game_of_Graphs.html?lang=pl', storedLanguage: 'en' }, 'pl'],
+    [{ storedLanguage: 'en' }, 'en'],
+    [{ url: 'file:///mock/Game_of_Graphs.html?lang=invalid', storedLanguage: 'en' }, 'en'],
+    [{ url: 'file:///mock/Game_of_Graphs.html?lang=en', storageBlocked: true }, 'en'],
+    [{ storageBlocked: true }, 'pl']
+  ]) {
+    const h = harness(options); h.api.loadDeck(DECK);
+    assert.equal(h.document.documentElement.lang, expected);
+    assert.equal(h.$('lang-' + expected).getAttribute('aria-pressed'), 'true');
+    assert.equal(h.$('check').textContent, expected === 'en' ? 'Check' : 'Sprawdź');
+    assert.match(h.$('printLink').getAttribute('href'), new RegExp('\\?lang=' + expected + '$'));
+    if (expected === 'en') {
+      assert.equal(h.$('previous').textContent, 'Previous');
+      assert.equal(h.$('undo').getAttribute('title'), 'Undo (Ctrl+Z)');
+      assert.equal(h.$('board').getAttribute('aria-label'), 'Graph building board');
+      assert.match(h.$('cardSelect').options[0].textContent, /3 points · 3 edges/);
+      assert.match(h.$('welcomeNote').textContent, /Choose graphs\.json/);
+    }
+  }
+});
+
+test('switching languages during a worker calculation keeps the same task and translates its result', () => {
+  const h = harness({ workers: true }); h.api.loadDeck(DECK); h.triangle(); h.check();
+  const worker = h.workerInstances.at(-1), graph = h.graph(), progress = h.progress();
+  const coordinates = [0, 1, 2].map(h.coordinates), languageEvents = [];
+  h.document.addEventListener('outreach:language', event => languageEvents.push(event.detail.lang));
+  for (const lang of ['en', 'pl', 'en']) {
+    h.click('lang-' + lang);
+    assert.equal(h.workerInstances.length, 1); assert.equal(worker.terminated, false);
+    assert.equal(h.$('check').disabled, true); assert.deepEqual(h.graph(), graph); assert.deepEqual(h.progress(), progress);
+    assert.deepEqual([0, 1, 2].map(h.coordinates), coordinates);
+  }
+  assert.deepEqual(languageEvents, ['en', 'pl', 'en']);
+  assert.equal(h.storage.get('pawel-dlotko-graphs-language'), 'en');
+  assert.equal(h.$('check').textContent, 'Checking…');
+  assert.match(h.$('countStatus').textContent, /^Checking trails, cycles/);
+  worker.answer();
+  assert.equal(h.$('feedbackTitle').textContent, 'Correct!');
+  assert.match(h.$('feedbackText').textContent, /satisfies every condition/);
+  assert.match(h.nodeElement(0).getAttribute('aria-label'), /^Point A/);
+  assert.equal(h.progress().solved, 1);
+  h.click('lang-pl'); assert.match(h.$('feedbackTitle').textContent, /Zgadza/);
+  h.click('lang-en'); assert.equal(h.$('feedbackTitle').textContent, 'Correct!');
+  assert.equal(h.progress().solved, 1); assert.deepEqual(h.progress().found[DECK.cards[0].id], [0]);
+  h.click('undo'); assert.equal(h.graph().edges.length, 2);
+  h.click('lang-pl'); h.click('lang-en'); h.click('redo'); assert.deepEqual(h.graph(), graph);
+});
+
+test('an open solution gallery, found types, active card and redo history survive language changes', () => {
+  const h = harness(); h.api.loadDeck(DECK); h.select(29); h.click('showSolutions');
+  h.click(h.$('solutionGrid').querySelector('[data-solution="0"]')); h.check();
+  const first = h.graph();
+  h.click(h.$('solutionGrid').querySelector('[data-solution="1"]')); const second = h.graph();
+  h.click('undo'); assert.deepEqual(h.graph(), first);
+  const progress = h.progress();
+  for (const lang of ['en', 'pl', 'en']) {
+    h.click('lang-' + lang);
+    assert.equal(h.$('solutionsDetails').open, true); assert.equal(h.$('solutionsPanel').hidden, false);
+    assert.deepEqual(h.graph(), first); assert.deepEqual(h.progress(), progress); assert.equal(h.$('redo').disabled, false);
+  }
+  assert.equal(h.$('solutionsLabel').textContent, 'Solutions');
+  assert.equal(h.$('solutions-count').textContent, '(2)');
+  assert.match(h.$('solutionsHeading').textContent, /challenge 30 \(2\)/);
+  assert.match(h.$('foundCount').textContent, /Found: 1 \/ 2 · with a preview/);
+  assert.equal(h.$('solutionGrid').querySelector('.found-label').textContent, '✓ Found');
+  assert.equal(h.$('solutionGrid').querySelector('[data-solution="1"]').textContent, 'Load onto board');
+  assert.match(h.$('solutionGrid').querySelector('desc').textContent, /labelled A, B, C/);
+  h.click('redo'); assert.deepEqual(h.graph(), second); assert.deepEqual(h.progress(), progress);
+});
+
+test('visible import errors, limits and worker failures translate without exposing Polish text in English', async () => {
+  const h = harness({ workers: true }); h.api.loadDeck(DECK); h.triangle();
+  h.pointClick(700, 400); assert.equal(h.$('toast').hidden, false);
+  h.click('lang-en'); assert.match(h.$('toast').textContent, /^All points for this challenge/);
+  const original = h.graph(), invalid = clone(DECK); invalid.rules.requires_cycle = false;
+  h.$('fileInput').files = [{ name: 'invalid.json', size: 100, text: async () => JSON.stringify(invalid) }];
+  h.emit(h.$('fileInput'), 'change'); await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.$('loadStatus').textContent, 'Invalid rule: requires_cycle.');
+  h.click('lang-pl'); assert.equal(h.$('loadStatus').textContent, 'Niepoprawna reguła requires_cycle.');
+  h.click('lang-en'); assert.equal(h.$('loadStatus').textContent, 'Invalid rule: requires_cycle.');
+  assert.deepEqual(h.graph(), original);
+  for (const [code, errorText, expected] of [
+    ['BUDGET', 'Przekroczono limit obliczeń.', /exceeded this browser’s limit/],
+    ['VALIDATION', 'Każda krawędź musi zawierać dwa końce.', /Every edge must have two endpoints/],
+    ['INTERNAL', 'Nieoczekiwany błąd programu.', /The calculation could not finish/]
+  ]) {
+    h.check(); h.workerInstances.at(-1).onmessage({ data: { ok: false, error: { code, message: errorText } } });
+    assert.match(h.$('countStatus').textContent, expected);
+    assert.equal(h.$('feedbackTitle').textContent, 'The graph could not be checked');
+    assert.equal(h.progress().solved, 0); assert.deepEqual(h.graph(), original);
+    h.click('lang-pl'); h.click('lang-en'); assert.match(h.$('countStatus').textContent, expected);
+  }
+});
+
+test('horizontal signature preserves every target count and cycle condition, with scroll space for large values', () => {
+  const h = harness({ storedLanguage: 'en' }); h.api.loadDeck(DECK);
+  DECK.cards.forEach((card, index) => {
+    h.select(index);
+    const target = h.$('signatureBody').querySelector('.target-row');
+    assert.deepEqual(target.querySelectorAll('td').map(cell => Number(cell.textContent.replace(/,/g, ''))), [card.vertex_count, ...card.trail_counts]);
+    assert.equal(h.$('signatureHead').querySelectorAll('th').length, card.edge_count + 2);
+    assert.equal(h.$('signatureColumns').children.length, card.edge_count + 2);
+    assert.equal(h.$('signatureTable').style.getPropertyValue('--cols'), String(card.edge_count + 1));
+    assert.equal(h.$('targetCycles').textContent, String(card.simple_cycle_count));
+  });
+  const imported = clone(DECK); imported.cards = [imported.cards[0]];
+  imported.cards[0].trail_counts[1] = 12345678; // Schema-valid; deliberately not a truthful graph signature.
+  h.api.loadDeck(imported);
+  assert.equal(h.$('signatureBody').querySelector('.target-row').querySelectorAll('td')[2].textContent, '12,345,678');
+  assert.ok(parseInt(h.$('signatureTable').style.getPropertyValue('--cell-width')) >= '12,345,678'.length * 17 + 10);
+  const scroll = h.$('signatureScroll'); scroll.clientWidth = 300; scroll.scrollWidth = 900;
+  h.clock.advance(0); assert.equal(h.$('signatureScrollHint').hidden, false);
+  scroll.clientWidth = 920; h.context.dispatchEvent({ type: 'resize' }); assert.equal(h.$('signatureScrollHint').hidden, true);
+});
+
+test('cycle count remains a required answer condition even when every signature cell matches', () => {
+  const h = harness({ storedLanguage: 'en' }), imported = clone(DECK);
+  imported.cards = [imported.cards[0]]; imported.cards[0].simple_cycle_count = 2;
+  h.api.loadDeck(imported); h.triangle(); h.check();
+  assert.equal(h.progress().solved, 0);
+  assert.equal(h.$('feedbackText').textContent, 'Simple cycles: 1. Target: 2. Change the connections and try again.');
+  assert.equal(h.$('signatureBody').querySelector('.current-row').querySelectorAll('.miss').length, 0);
+  h.click('lang-pl'); assert.match(h.$('feedbackText').textContent, /Cykli prostych: 1/);
+  h.click('lang-en'); assert.match(h.$('feedbackText').textContent, /^Simple cycles: 1\. Target: 2/);
+});
+
+test('desktop and mobile viewports accept edge clicks and resize the drawing without changing history', () => {
+  for (const [width, height] of [[924, 420], [320, 360]]) {
+    const h = harness(); h.api.loadDeck(DECK);
+    let rect = { left: 30, top: 20, width, height };
+    h.$('board').getBoundingClientRect = () => rect;
+    h.context.dispatchEvent({ type: 'resize' });
+    h.pointClick(rect.left + 5, rect.top + 5);
+    h.pointClick(rect.left + width - 5, rect.top + height - 5);
+    assert.deepEqual(h.coordinates(0), [26, 26]); assert.deepEqual(h.coordinates(1), [width - 26, height - 26]);
+    h.pointer('pointerdown', rect.left + 26, rect.top + 26, { target: h.nodeElement(0) });
+    h.pointer('pointerup', rect.left + width - 26, rect.top + height - 26);
+    const original = h.graph(); assert.deepEqual(original, { n: 2, edges: [[0, 1]] });
+    rect = { left: 0, top: 0, width: 800, height: 520 }; h.context.dispatchEvent({ type: 'resize' });
+    assert.deepEqual(h.coordinates(0), [26, 26]); assert.deepEqual(h.coordinates(1), [774, 494]);
+    assert.deepEqual(h.graph(), original);
+    h.click('undo'); assert.deepEqual(h.graph(), { n: 2, edges: [] });
+    h.pointer('pointerdown', 1, 260); h.pointer('pointerup', -1, 260);
+    assert.equal(h.graph().n, 2); // A real release outside the viewport must not add a point.
+  }
 });
 
 (async () => {

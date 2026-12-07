@@ -3,6 +3,7 @@
 Gra: **`/Game_of_Graphs.html`**. Przeglądanie i druk kart: **`/Karty_grafy.html`**.
 Pliki w katalogu głównym są małymi wejściami. Interfejsy, style, algorytmy,
 dane, generator, notebook i pliki do druku znajdują się w tym katalogu.
+Wspólna warstwa wyglądu gier jest w `outreach/shared/game-ui.css`.
 Adres gry w przeglądarce nie zmienia się na adres z `outreach/`.
 
 ## Co zawiera paczka
@@ -11,10 +12,13 @@ Adres gry w przeglądarce nie zmienia się na adres z `outreach/`.
   Pierwsze 30 zadań zachowują kolejność i identyfikatory poprzedniej talii.
   59 kart ma jedno rozwiązanie, jedna ma dwa rozwiązania. Lista rozwiązań każdej
   zachowanej karty została sprawdzona przez ponowną pełną enumerację.
-- `page.html`, `graphs.css`, `graphs-app.js`: polski interfejs gry.
+- `page.html`, `graphs.css`, `graphs-app.js`, `graphs-i18n.js`: interfejs gry
+  w PL/EN, ze wspólnym układem i stylami Gry w drzewa.
 - `graph_engine.js`, `graph_worker.js`: liczenie i sprawdzanie grafów;
   kosztowne obliczenia są wykonywane w osobnym wątku przeglądarki.
-- `cards.html`, `cards.css`, `cards-app.js`: polska przeglądarka i druk kart.
+- `cards.html`, `cards.css`, `cards-app.js`: przeglądarka i druk kart w PL/EN.
+- `../shared/game-ui.css`: wspólne kolory, typografia, przyciski i układ
+  Gry w drzewa oraz Gry w grafy; przeglądarka kart używa tej samej bazy na ekranie.
 - `graph_generator.py`, `Generator_kart_grafy.ipynb`: wspólny generator
   dokładny; notebook importuje moduł zamiast utrzymywać drugą kopię algorytmów.
 - `render_cards.py`, `fonts/`, `assets/`: generator PDF w PL/EN, fonty z licencją
@@ -46,6 +50,26 @@ Otwarcie pliku HTML przez `file://` nie uruchamia modułowego interfejsu.
 Lokalny serwer potrzebny jest do odczytu plików; po wczytaniu obliczenia
 wykonuje przeglądarka. Python nie jest potrzebny na serwerze strony.
 
+## Wygląd i język interfejsu
+
+Gra używa tego samego układu co Gra w drzewa: nagłówek z przełącznikiem
+**PL / EN**, wybór zadania, pozioma tabela sygnatury nad planszą, liczniki
+pozostałych punktów i krawędzi oraz przyciski **Cofnij, Ponów, Wyczyść, Sprawdź**.
+Pomoc i rozwiązania znajdują się w rozwijanych sekcjach poniżej planszy.
+Liczba cykli prostych pozostaje osobnym, obowiązkowym warunkiem zadania.
+
+Przełącznik języka jest dostępny również w przeglądarce kart. Język jest
+zapamiętywany wspólnie dla obu stron w przeglądarce. Można go wskazać w adresie:
+`Game_of_Graphs.html?lang=en` lub `Karty_grafy.html?lang=pl`; parametr ma
+pierwszeństwo przed zapamiętanym wyborem. Zmiana języka zachowuje bieżącą
+planszę, historię cofania, znalezione rozwiązania oraz wybór kart do druku.
+
+Napisy gry i tłumaczenia komunikatów są w `graphs-i18n.js`; teksty przeglądarki
+kart są w `cards-app.js`. Przy rozbudowie dodawaj od razu obie wersje językowe.
+`graphs.css` importuje `../shared/game-ui.css` i dopisuje tylko różnice potrzebne
+grafom. Aktualizacja wspólnego wyglądu wymaga przesłania również pliku ze
+stylami z `outreach/shared/`.
+
 ## Sterowanie planszą
 
 Podstawowe gesty są takie jak w Grze w drzewa. W domyślnym narzędziu
@@ -62,6 +86,10 @@ Podstawowe gesty są takie jak w Grze w drzewa. W domyślnym narzędziu
   spacja wybierają końce połączenia, a Delete lub Backspace usuwa element.
 - Escape przerywa przeciąganie i przywraca poprzedni układ. Cofnij i Ponów
   obejmują całe przeciągnięcie, a nie każdy drobny ruch wskaźnika.
+
+Dodatkowe przyciski **Rozstaw punkty za mnie**, **Buduj** i **Usuń** są
+w sekcji **Jak grać → Klawiatura i przyciski**. Import własnej talii i powrót
+do podstawowego zestawu znajdują się w **Materiały i własne zadania**.
 
 Zmiana położeń nie zmienia połączeń, liczby szlaków ani cykli. Samo
 przesunięcie rysunku nie jest nowym rozwiązaniem zadania.
@@ -141,8 +169,10 @@ Angielska instrukcja PDF opisuje ogólną grę przy stole; osobne zadanie na pi�
 wierzchołkach z odpowiedzią pozostaje w polskim pliku. To ćwiczenie, a nie
 uniwersalna pusta plansza.
 
-Interfejs gry i przeglądarki kart nadal jest po polsku. Zmiana języka sekcji
-instrukcji nie tłumaczy pobieranego pliku — wybierz PDF z oznaczeniem PL lub EN.
+Interfejs gry i przeglądarki kart jest dostępny w PL/EN. **Drukuj / zapisz PDF**
+w przeglądarce kart używa języka wybranego w jej nagłówku. Język gotowego PDF-u
+wybierz osobno odnośnikiem PL lub EN; zmiana interfejsu nie zmienia zawartości
+tych plików.
 Nie ma natywnego źródła OpenOffice ODG/ODP; źródłami talii są JSON i renderer.
 Starsza angielska instrukcja z 2021 roku dotyczy ścieżek bez powtarzania
 wierzchołków i nie jest instrukcją obecnej talii.

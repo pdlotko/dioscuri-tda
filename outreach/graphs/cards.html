@@ -1,37 +1,65 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Gra w grafy — karty do układania</title>
-<link rel="stylesheet" href="cards.css">
-<link rel="stylesheet" href="../shared/tabletop.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#17362b">
+  <meta name="description" data-card-i18n-content="description" content="Przeglądaj, odsłaniaj i drukuj karty do Gry w grafy.">
+  <title>Game of Graphs — karty</title>
+  <link rel="stylesheet" href="cards.css?v=20261207-1">
+  <link rel="stylesheet" href="../shared/tabletop.css">
 </head>
 <body>
-<main class="shell screen-only">
+<main class="app-shell cards-app screen-only">
   <header class="masthead">
-    <div><div class="eyebrow">Ułóż · policz · odkryj</div><h1>Gra w grafy</h1><p>Ułóż z patyczków graf zawierający co najmniej jeden cykl. Na odwrocie znajdziesz wszystkie różne rozwiązania.</p></div>
-    <div class="load-actions"><button id="loadButton" class="primary" type="button">Wczytaj JSON</button><button id="reloadButton" type="button" title="Wczytaj graphs.json z tego samego folderu">Wczytaj plik domyślny</button><div class="file-label" id="fileLabel">Konfiguracje z zewnętrznego pliku</div></div>
+    <div class="brand"><img src="assets/mark.svg" alt="" width="72" height="41"><h1>Game of Graphs</h1></div>
+    <div class="language" role="group" aria-label="Language / Język"><button id="lang-pl" type="button" lang="pl" aria-pressed="true">PL</button><button id="lang-en" type="button" lang="en" aria-pressed="false">EN</button></div>
   </header>
-<p class="outreach-tabletop-jump screen-only"><a href="#tabletop">Karty i gra przy stole · Print and tabletop play</a></p>
-  <input id="fileInput" class="sr-only" type="file" accept=".json,application/json" tabindex="-1" aria-label="Plik JSON z talią kart">
+  <p class="outreach-tabletop-jump"><a href="#tabletop" data-card-i18n="tabletopJump">Karty i gra przy stole</a></p>
+  <section class="cards-intro" aria-labelledby="cards-heading">
+    <h2 id="cards-heading" data-card-i18n="cardsHeading">Karty</h2>
+    <p data-card-i18n="intro">Ułóż graf z co najmniej jednym cyklem. Na odwrocie karty znajdziesz wszystkie różne rozwiązania.</p>
+    <div class="load-actions"><button id="loadButton" type="button" data-card-i18n="load">Wczytaj JSON</button><button id="reloadButton" type="button" data-card-i18n="loadDefault" data-card-i18n-title="loadDefaultTitle" title="Wczytaj podstawowy plik graphs.json">Zestaw podstawowy</button><span class="file-label" id="fileLabel" data-card-i18n="sourceEmpty">Własne zadania z pliku JSON</span></div>
+  </section>
+  <input id="fileInput" class="sr-only" type="file" accept=".json,application/json" tabindex="-1" data-card-i18n-aria-label="fileLabel" aria-label="Plik JSON z talią kart">
   <div id="status" class="status" role="status" aria-live="polite"></div>
-  <section id="emptyState" class="empty-state"><div><div class="eyebrow">Twoja talia kart</div><h2>Wczytaj konfiguracje</h2><p>Wybierz plik <strong>graphs.json</strong> lub przeciągnij go na tę stronę. Po wczytaniu możesz przeglądać zadania, odsłaniać rozwiązania i drukować wybrane karty.</p><button id="emptyLoadButton" class="primary" type="button">Wybierz plik JSON</button></div></section>
-  <section id="workspace" class="workspace" hidden aria-label="Przeglądarka kart">
-    <aside class="sidebar" aria-label="Lista kart"><div class="sidebar-head"><h2 id="deckTitle">Talia kart</h2><label class="sr-only" for="search">Szukaj karty</label><input id="search" type="search" placeholder="Numer karty lub liczba punktów"><div class="selection-actions"><button class="text-button" id="selectAll" type="button">Zaznacz wszystkie</button><button class="text-button" id="selectNone" type="button">Wyczyść wybór</button></div></div><ul id="cardList" class="card-list"></ul><div id="selectedTotal" class="selected-total"></div></aside>
-    <div class="viewer"><nav class="toolbar" aria-label="Nawigacja po kartach"><div class="navigation"><button class="nav-button" id="previous" type="button" aria-label="Poprzednia karta">←</button><div class="position" id="position"></div><button class="nav-button" id="next" type="button" aria-label="Następna karta">→</button></div><div class="side-actions"><button id="random" type="button">Losuj kartę</button><button id="flip" class="primary" type="button" aria-pressed="false">Pokaż rozwiązania</button></div></nav><article id="cardPreview" class="screen-card" aria-live="polite"></article><p class="below-card">Każdy rysunek na odwrocie przedstawia jeden typ grafu. Zmiana położenia wierzchołków nie tworzy nowego rozwiązania. Więcej niż dwa rozwiązania? Przewiń odwrot, aby obejrzeć kolejne części.</p>
-      <section class="print-panel" aria-labelledby="printTitle"><h2 id="printTitle">Karty do wydrukowania</h2><div class="print-controls"><label class="sr-only" for="printScope">Zakres druku</label><select id="printScope"><option value="all">Cała talia</option><option value="selected">Zaznaczone karty</option><option value="current">Bieżąca karta</option></select><label class="sr-only" for="printMode">Strony do wydrukowania</label><select id="printMode"><option value="duplex">Zadania i rozwiązania</option><option value="fronts">Tylko zadania</option><option value="backs">Tylko rozwiązania</option></select><button id="printButton" class="primary" type="button">Drukuj / zapisz PDF</button></div><p class="print-help"><strong>A4 pionowo, skala 100%, druk dwustronny po długiej krawędzi.</strong> Wyłącz nagłówki i stopki przeglądarki. Na arkuszu są cztery pionowe karty, z marginesem 15 mm. Na odwrocie kolumny są zamienione miejscami, aby każda karta miała właściwe rozwiązania. Wytnij karty wzdłuż jasnych linii. Gdy rozwiązań jest więcej niż dwa, otrzymują numerowane kontynuacje. Wolne miejsca na ostatnim arkuszu wypełniają karty instrukcji.</p><p class="print-help">Przy ręcznym przekładaniu papieru kolejność zależy od drukarki — sprawdź dopasowanie na jednym arkuszu.</p></section>
+  <section id="emptyState" class="cards-empty"><h2 data-card-i18n="emptyTitle">Wczytaj karty</h2><p data-card-i18n="emptyHelp">Wybierz graphs.json lub przeciągnij plik na stronę. Następnie możesz przeglądać zadania, odsłaniać rozwiązania i drukować wybrane karty.</p><button id="emptyLoadButton" type="button" data-card-i18n="chooseJSON">Wybierz plik JSON</button></section>
+  <section id="workspace" class="workspace" hidden aria-label="Przeglądarka kart" data-card-i18n-aria-label="browserLabel">
+    <aside class="sidebar" aria-label="Lista kart" data-card-i18n-aria-label="cardListLabel">
+      <div class="sidebar-head"><h2 id="deckTitle" data-card-i18n="deckTitle">Talia kart</h2><label class="sr-only" for="search" data-card-i18n="searchLabel">Szukaj karty</label><input id="search" type="search" placeholder="Numer karty lub liczba punktów" data-card-i18n-placeholder="searchPlaceholder"><div class="selection-actions"><button class="text-button" id="selectAll" type="button" data-card-i18n="selectAll">Zaznacz wszystkie</button><button class="text-button" id="selectNone" type="button" data-card-i18n="selectNone">Wyczyść wybór</button></div></div>
+      <ul id="cardList" class="card-list"></ul><div id="selectedTotal" class="selected-total"></div>
+    </aside>
+    <div class="viewer">
+      <nav class="toolbar" aria-label="Nawigacja po kartach" data-card-i18n-aria-label="navigation">
+        <div class="navigation"><button id="previous" type="button" aria-label="Poprzednia karta" data-card-i18n="previous" data-card-i18n-aria-label="previousLabel">Poprzednia</button><div class="position" id="position"></div><button id="next" type="button" aria-label="Następna karta" data-card-i18n="next" data-card-i18n-aria-label="nextLabel">Następna</button></div>
+        <div class="side-actions"><button id="random" type="button" data-card-i18n="random">Losuj kartę</button><button id="flip" class="button-primary" type="button" aria-pressed="false" data-card-i18n="showSolutions">Pokaż rozwiązania</button></div>
+      </nav>
+      <article id="cardPreview" class="screen-card" aria-live="polite"></article>
+      <p class="below-card" data-card-i18n="cardNote">Każdy rysunek przedstawia inny typ grafu. Zmiana położenia punktów nie daje nowego rozwiązania. Jeżeli rozwiązań jest więcej niż dwa, przewiń odwrót karty.</p>
+      <section class="print-panel" aria-labelledby="printTitle">
+        <h2 id="printTitle" data-card-i18n="printTitle">Karty do wydrukowania</h2>
+        <div class="print-controls">
+          <label class="sr-only" for="printScope" data-card-i18n="printScope">Zakres druku</label><select id="printScope"><option value="all" data-card-i18n="allCards">Cała talia</option><option value="selected" data-card-i18n="selectedCards">Zaznaczone karty</option><option value="current" data-card-i18n="currentCard">Bieżąca karta</option></select>
+          <label class="sr-only" for="printMode" data-card-i18n="printMode">Strony do wydrukowania</label><select id="printMode"><option value="duplex" data-card-i18n="duplex">Zadania i rozwiązania</option><option value="fronts" data-card-i18n="fronts">Tylko zadania</option><option value="backs" data-card-i18n="backs">Tylko rozwiązania</option></select>
+          <button id="printButton" class="button-primary" type="button" data-card-i18n="printButton">Drukuj / zapisz PDF</button>
+        </div>
+        <p class="print-help"><strong data-card-i18n="printSettings">A4 pionowo, skala 100%, dwustronnie po długiej krawędzi.</strong> <span data-card-i18n="printHelp">Wyłącz nagłówki i stopki przeglądarki. Na arkuszu są cztery karty, z marginesem 15 mm. Kolumny rewersów są zamienione miejscami. Wytnij karty wzdłuż jasnych linii. Dodatkowe rozwiązania mają numerowane kontynuacje; wolne miejsca wypełniają karty instrukcji.</span></p>
+        <p class="print-help" data-card-i18n="manualDuplex">Przy ręcznym przekładaniu papieru kolejność zależy od drukarki. Sprawdź dopasowanie na jednym arkuszu.</p>
+      </section>
     </div>
   </section>
-  <details class="rules-panel"><summary>Zasady gry i sposób liczenia</summary><ol><li>Użyj podanej liczby wierzchołków i krawędzi. Graf ma być spójny i zawierać co najmniej jeden cykl: wszystkie wierzchołki tworzą jedną połączoną całość. W tej talii nie ma drzew.</li><li>Nie dodawaj pętli od wierzchołka do niego samego ani kilku krawędzi między tą samą parą wierzchołków.</li><li>Szlak to trasa bez powtarzania krawędzi. Możesz ponownie odwiedzić ten sam wierzchołek. Długość szlaku to liczba przebytych krawędzi. Wiersze na karcie zaczynają się od długości 2; liczba szlaków długości 1 jest równa liczbie patyczków.</li><li>Liczymy tylko otwarte szlaki: początek i koniec są różne. Trasę i jej odwrócenie liczymy razem raz. Liczymy wszystkie dopuszczalne szlaki, nie tylko najkrótsze.</li><li>Cykl prosty wraca do początku i poza tym nie powtarza wierzchołków. Ten sam cykl liczymy raz, niezależnie od punktu startu i kierunku. Zamkniętych tras nie doliczamy do tabeli szlaków.</li><li>Zadanie jest rozwiązane, gdy zgadzają się wszystkie liczby. Każdy nieizomorficzny graf spełniający warunki znajduje się na odwrocie karty.</li></ol></details>
-  <section id="tabletop" class="outreach-tabletop screen-only" data-tabletop="graphs"></section>
-<footer class="footnote">by Paweł Dłotko · Grafy są rysowane wektorowo. Po wczytaniu pliku strona działa bez połączenia z internetem.</footer>
+  <div class="bottom-help">
+    <details class="rules-panel"><summary data-card-i18n="rulesHeading">Zasady gry i liczenie</summary><div class="help-content"><ol><li data-card-i18n="rule1">Użyj podanej liczby wierzchołków i krawędzi. Graf ma być spójny i zawierać co najmniej jeden cykl. W tej talii nie ma drzew.</li><li data-card-i18n="rule2">Nie łącz wierzchołka z nim samym. Każdą parę różnych wierzchołków można połączyć najwyżej jedną krawędzią.</li><li data-card-i18n="rule3">Szlak nie powtarza krawędzi, ale może ponownie odwiedzać wierzchołki. Długość to liczba przebytych krawędzi. Na karcie zaczynamy od długości 2; liczba szlaków długości 1 jest równa liczbie patyczków.</li><li data-card-i18n="rule4">Liczymy tylko otwarte szlaki: początek i koniec są różne. Szlak i jego odwrócenie liczymy raz. Liczymy wszystkie dopuszczalne szlaki, nie tylko najkrótsze.</li><li data-card-i18n="rule5">Cykl prosty wraca do początku i poza tym nie powtarza wierzchołków. Ten sam cykl liczymy raz, niezależnie od punktu startu i kierunku. Cykle liczymy osobno, poza tabelą otwartych szlaków.</li><li data-card-i18n="rule6">Zadanie jest rozwiązane, gdy zgadzają się wszystkie liczby. Każdy nieizomorficzny graf spełniający warunki znajduje się na odwrocie karty.</li></ol></div></details>
+    <details class="toolkit"><summary data-card-i18n="materialsHeading">Materiały i własne zadania</summary><div class="toolkit-content"><p><a href="../../Game_of_Graphs.html" data-game-link data-card-i18n="backToGame">Wróć do gry</a> · <a href="Generator_kart_grafy.ipynb" download data-card-i18n="notebook">Notebook</a> · <a href="pdf/Gra_w_grafy_60_kart_A4_duplex.pdf" data-card-i18n="pdfPL">60 kart — PDF PL</a> · <a href="pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf" data-card-i18n="pdfEN">60 kart — PDF EN</a> · <a href="pdf/Game_of_Graphs_tabletop_guide_EN.pdf" data-card-i18n="guideEN">Instrukcja — PDF EN</a></p></div></details>
+  </div>
+  <section id="tabletop" class="outreach-tabletop" data-tabletop="graphs"></section>
+  <footer data-card-i18n="footnote">© Paweł Dłotko · Grafy są rysowane wektorowo.</footer>
 </main>
-<div id="dropCover" class="drop-cover" hidden>Upuść plik JSON z kartami</div>
+<div id="dropCover" class="drop-cover" hidden data-card-i18n="dropJSON">Upuść plik JSON z kartami</div>
 <div id="printRoot" aria-hidden="true"></div>
-<script src="cards-app.js"></script>
-<p class="screen-only"><a href="../../Game_of_Graphs.html">Wróć do gry</a> · <a href="Generator_kart_grafy.ipynb" download>Notebook</a> · <a href="pdf/Gra_w_grafy_60_kart_A4_duplex.pdf">60 kart — PDF PL</a> · <a href="pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf">60 kart — PDF EN</a> · <a href="pdf/Game_of_Graphs_tabletop_guide_EN.pdf">Instrukcja — PDF EN</a></p>
+<noscript>Ta strona wymaga JavaScript. / This page needs JavaScript.</noscript>
+<script src="cards-app.js?v=20261207-1"></script>
 <script src="../shared/tabletop.js"></script>
 </body>
 </html>

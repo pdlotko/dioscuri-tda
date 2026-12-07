@@ -1,118 +1,95 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#183d30">
-<meta name="color-scheme" content="light">
-<meta name="description" content="Ułóż graf spełniający warunki karty. Licz szlaki i cykle, odkrywaj wszystkie różne rozwiązania. Gra Pawła Dłotko.">
-<title>Game of Graphs — Gra w grafy</title>
-<link rel="stylesheet" href="graphs.css?v=gestures-2">
-<link rel="stylesheet" href="../shared/tabletop.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17362b">
+  <meta name="description" content="Game of Graphs — build graphs matching open trails and simple cycles. By Paweł Dłotko.">
+  <title>Game of Graphs</title>
+  <link rel="stylesheet" href="graphs.css?v=bilingual-3">
+  <link rel="stylesheet" href="../shared/tabletop.css">
 </head>
 <body>
-<div class="shell">
-  <header class="masthead">
-    <div class="brand" aria-label="Game of Graphs"><img src="assets/logo.svg" alt="Game of Graphs" width="230" height="100"></div>
-    <div class="masthead-actions">
-      <button id="rulesButton" class="quiet" type="button">Jak grać?</button>
-      <button id="loadButton" class="outline" type="button"><span aria-hidden="true">↥</span> Wczytaj talię</button>
-    </div>
-  </header>
-<p class="outreach-tabletop-jump"><a href="#tabletop">Karty i gra przy stole · Print and tabletop play</a></p>
-  <input id="fileInput" class="sr-only" type="file" accept=".json,application/json" tabindex="-1" aria-label="Wybierz plik JSON z zadaniami">
-  <div id="loadStatus" class="load-status" role="status" aria-live="polite"></div>
-
-  <main>
-    <section id="welcome" class="welcome" aria-labelledby="welcomeHeading">
-      <div class="welcome-art" aria-hidden="true">
-        <svg viewBox="0 0 230 180"><path d="M65 125 115 38 165 125Z M165 125 210 150" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g fill="#33ad75" stroke="currentColor" stroke-width="4"><circle cx="65" cy="125" r="13"/><circle cx="115" cy="38" r="13"/><circle cx="165" cy="125" r="13"/><circle cx="210" cy="150" r="13" fill="#d5e744"/></g></svg>
-      </div>
-      <div class="eyebrow">Punkty, patyczki i trochę odkrywania</div>
-      <h1 id="welcomeHeading">Zagraj w grafy</h1>
-      <p>Wczytaj talię, wybierz zadanie i zbuduj graf na planszy.<br>Każdy z naszych grafów zawiera co najmniej jeden cykl.</p>
-      <button id="welcomeLoad" class="primary" type="button">Wybierz graphs.json</button>
-      <p class="welcome-note" id="welcomeNote">Wczytywanie talii 60 zadań…</p>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="brand"><img src="assets/mark.svg" alt="Game of Graphs" width="72" height="41"><h1>Game of Graphs</h1></div>
+      <div class="language" role="group" aria-label="Language / Język"><button id="lang-pl" type="button" lang="pl" aria-pressed="true">PL</button><button id="lang-en" type="button" lang="en" aria-pressed="false">EN</button></div>
+    </header>
+    <p class="outreach-tabletop-jump"><a href="#tabletop" data-i18n="tabletopJump">Karty i gra przy stole</a></p>
+    <input id="fileInput" class="sr-only" type="file" accept=".json,application/json" tabindex="-1" data-i18n-aria-label="fileInputLabel" aria-label="Plik JSON z zadaniami">
+    <section id="welcome" class="catalogue-loading" aria-live="polite">
+      <h2 id="welcomeHeading" data-i18n="welcomeHeading">Wczytaj zadania</h2>
+      <p id="welcomeNote" data-i18n="loadingDeck">Wczytywanie talii…</p>
+      <div class="catalogue-recovery"><button id="welcomeLoad" type="button" data-i18n="chooseFile">Wybierz plik JSON</button></div>
     </section>
+    <p id="loadStatus" class="load-status" role="status" aria-live="polite"></p>
 
-    <section id="game" hidden aria-label="Gra w grafy">
-      <div class="deck-bar">
-        <div class="deck-info"><span class="tiny-dot" aria-hidden="true"></span><span id="deckInfo">Talia zadań</span></div>
-        <div class="progress-info"><span id="progressText">Rozwiązane: 0 / 60</span><span class="progress-track" aria-hidden="true"><span id="progressFill"></span></span></div>
-      </div>
-      <nav class="task-navigation" aria-label="Wybór zadania">
-        <div class="task-picker"><button id="previous" class="square" type="button" aria-label="Poprzednie zadanie">←</button><label class="sr-only" for="cardSelect">Wybierz zadanie</label><select id="cardSelect"></select><button id="next" class="square" type="button" aria-label="Następne zadanie">→</button></div>
-        <button id="random" class="quiet" type="button"><span aria-hidden="true">⤨</span> Losuj zadanie</button>
+    <main id="game" hidden>
+      <nav class="challenge-nav" data-i18n-aria-label="challengesLabel" aria-label="Zadania">
+        <button id="previous" type="button" data-i18n="previous">Poprzednie</button>
+        <label class="sr-only" for="cardSelect" data-i18n="chooseChallenge">Wybierz zadanie</label><select id="cardSelect"></select>
+        <button id="next" type="button" data-i18n="next">Następne</button>
       </nav>
+      <div class="challenge-status"><span id="cardNumber" class="sr-only"></span><span id="deckInfo"></span><span id="progressText"></span><span id="solvedBadge" hidden></span><span id="progressFill" hidden aria-hidden="true"></span></div>
 
-      <div class="play-layout">
-        <aside class="challenge" aria-labelledby="challengeTitle">
-          <div class="challenge-top"><span class="eyebrow" id="cardNumber">Zadanie 01</span><span id="solvedBadge" class="solved-badge" hidden>✓ Rozwiązane</span></div>
-          <h1 id="challengeTitle">Ułóż graf</h1>
-          <p class="challenge-subtitle">Połącz wszystkie punkty w jedną całość.</p>
-          <div class="target-facts"><div><strong id="targetVertices">3</strong><span id="verticesWord">wierzchołki</span></div><div><strong id="targetCycles">1</strong><span id="cyclesWord">cykl prosty</span></div></div>
-          <div class="signature-wrap"><table class="signature"><thead><tr><th scope="col">Długość szlaku</th><th scope="col">Cel</th><th scope="col" class="actual-column" id="actualHeading" hidden>Twój</th></tr></thead><tbody id="signatureBody"></tbody></table></div>
-          <p id="longerTrails" class="longer-trails"></p>
-          <div class="sticks-banner">Użyj <strong id="targetEdges">3</strong> <span id="sticksWord">patyczków</span></div>
-          <div class="challenge-bottom"><span id="solutionCount">1 możliwe rozwiązanie</span><span id="foundCount">Znalezione: 0 / 1</span></div>
-        </aside>
-
-        <section class="board-card" aria-label="Twoja plansza">
-          <div class="board-toolbar">
-            <div class="mode-switch" role="group" aria-label="Narzędzie na planszy">
-              <button type="button" data-mode="connect" class="active" aria-pressed="true" title="Dodawaj i łącz punkty. Przeciągaj punkty lub krawędzie, aby je przesuwać."><span aria-hidden="true">↗</span> Buduj</button>
-              <button type="button" data-mode="erase" aria-pressed="false" title="Usuwaj punkty lub krawędzie pojedynczym kliknięciem albo dotknięciem."><span aria-hidden="true">×</span> Usuń</button>
-            </div>
-            <div class="board-edit"><button id="undo" class="icon-button" type="button" disabled aria-label="Cofnij ostatnią zmianę" title="Cofnij (Ctrl+Z)">↶</button><button id="redo" class="icon-button" type="button" disabled aria-label="Ponów zmianę" title="Ponów (Ctrl+Shift+Z)">↷</button><button id="clear" class="quiet small" type="button">Wyczyść</button></div>
-          </div>
-          <div class="board-stage">
-            <svg id="board" viewBox="0 0 800 520" role="group" tabindex="0" aria-label="Plansza. Kliknij puste miejsce, aby dodać punkt. Przeciągnij punkt w puste miejsce, aby go przesunąć, lub na drugi punkt, aby je połączyć. Przeciągnij krawędź, aby przesunąć oba końce. Dwuklik usuwa." aria-describedby="boardHint">
-              <defs><pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1" fill="#dce5dc"/></pattern></defs>
-              <rect class="board-background" width="800" height="520" fill="url(#dotGrid)"/>
-              <g id="edgeLayer"></g><line id="ghostEdge" hidden/><g id="nodeLayer"></g><g id="cursorLayer"></g>
-            </svg>
-            <div id="boardEmpty" class="board-empty" aria-hidden="true"><span class="empty-point"></span><strong>Zacznij od punktów</strong><span>Kliknij planszę, aby dodać pierwszy.</span></div>
-            <button id="placeVertices" class="place-button" type="button">Rozstaw punkty za mnie</button>
-          </div>
-          <div class="board-status"><span id="remainingVertices">Punkty: 0 / 3</span><span id="remainingEdges">Patyczki: 0 / 3</span><span id="connectivity" class="connectivity"></span></div>
-          <div class="board-hint" id="boardHint">Klik: dodaj punkt · Przeciągnij punkt: połącz lub przesuń · Przeciągnij krawędź: przesuń oba końce · Dwuklik: usuń</div>
-          <div class="check-bar"><label class="switch-label"><input id="liveCounts" type="checkbox"><span class="switch-visual" aria-hidden="true"></span> Licz na bieżąco</label><div class="check-actions"><button id="showSolutions" class="outline" type="button" aria-expanded="false" aria-controls="solutionsPanel">Pokaż rozwiązania</button><button id="check" class="primary" type="button">Sprawdź graf <span aria-hidden="true">→</span></button></div></div>
-          <section id="feedback" class="feedback" aria-live="polite" aria-atomic="true" hidden><div id="feedbackIcon" aria-hidden="true"></div><div><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div><button id="nextAfterSuccess" class="quiet" type="button" hidden>Następne →</button></section>
-          <p id="countStatus" class="count-status" aria-live="polite"></p>
-        </section>
-      </div>
-
-      <section id="solutionsPanel" class="solutions-panel" aria-labelledby="solutionsHeading" hidden>
-        <div class="section-heading"><div><span class="eyebrow">Odkryj możliwości</span><h2 id="solutionsHeading">Wszystkie rozwiązania tego zadania</h2></div><button id="hideSolutions" class="quiet" type="button">Ukryj ×</button></div>
-        <p class="section-note">Każdy rysunek przedstawia inny typ grafu. Przesunięcie lub obrót punktów nie tworzą nowego rozwiązania.</p>
-        <div id="solutionGrid" class="solution-grid"></div>
+      <section class="signature-panel" aria-labelledby="challengeTitle">
+        <div class="signature-heading"><h2 id="challengeTitle" data-i18n="signature">Sygnatura</h2><label class="live-toggle"><input id="liveCounts" type="checkbox"><span data-i18n="liveCounts">Licz na bieżąco</span></label></div>
+        <p class="signature-convention" data-i18n="conventionBrief">Różne końce · bez powtarzania krawędzi</p>
+        <div id="signatureScroll" class="signature-scroll" tabindex="0"><table id="signatureTable" class="signature-table"><caption class="sr-only" data-i18n="signatureCaption">Sygnatura zadania i Twojego grafu według długości otwartego szlaku</caption><colgroup id="signatureColumns"></colgroup><thead id="signatureHead"></thead><tbody id="signatureBody"></tbody></table></div>
+        <p id="signatureScrollHint" class="scroll-hint" data-i18n="scrollSignature" hidden>Przesuń tabelę w bok, aby zobaczyć dalsze długości.</p>
+        <p id="longerTrails" class="signature-tail"></p>
+        <div class="cycle-condition"><span data-i18n="cyclesTarget">Cel: cykle proste</span><strong id="targetCycles">1</strong><span id="cyclesWord" class="sr-only"></span></div>
+        <div class="challenge-completion"><span id="solutionCount"></span><span id="foundCount"></span></div>
       </section>
-    </section>
 
-    <section class="howto" aria-label="Jak korzystać z planszy">
-      <article><span class="step-number">01</span><div><h2>Rozstaw punkty</h2><p>Klikaj puste miejsca na planszy. Licznik podpowie, ile punktów jeszcze potrzebujesz.</p></div></article>
-      <article><span class="step-number">02</span><div><h2>Łącz i przesuwaj</h2><p>Przeciągnij punkt na drugi, aby je połączyć, lub w puste miejsce, aby go przesunąć. Możesz też przeciągać całe krawędzie.</p></div></article>
-      <article><span class="step-number">03</span><div><h2>Sprawdź swój graf</h2><p>Dopasuj liczby szlaków i cykli. Niektóre zadania mają więcej niż jedno rozwiązanie.</p></div></article>
-    </section>
+      <section class="editor" data-i18n-aria-label="boardLabel" aria-label="Plansza do budowania grafu">
+        <div class="resources" role="status" aria-live="polite" aria-atomic="true" data-i18n-aria-label="resourcesLabel" aria-label="Pozostałe punkty i krawędzie">
+          <div class="resource"><span class="resource-label" data-i18n="remainingPoints">Pozostałe punkty</span><span id="remainingVertices" class="resource-value">3 / 3</span></div>
+          <div class="resource"><span class="resource-label" data-i18n="remainingEdges">Pozostałe krawędzie</span><span id="remainingEdges" class="resource-value">3 / 3</span></div>
+        </div>
+        <p id="boardHint" class="gesture-instruction" data-i18n="gestures">Klik: punkt · Przeciągnij: połącz / przesuń · Dwuklik: usuń</p>
+        <div id="boardWrap" class="board-wrap">
+          <svg id="board" viewBox="0 0 800 520" role="group" tabindex="0" data-i18n-aria-label="boardLabel" aria-label="Plansza do budowania grafu" aria-describedby="boardHint"><g id="edgeLayer"></g><line id="ghostEdge" hidden/><g id="nodeLayer"></g><g id="cursorLayer"></g></svg>
+          <p id="boardEmpty" class="empty-state" aria-hidden="true" data-i18n="emptyBoard">Dotknij planszy, aby dodać punkt.</p>
+        </div>
+      </section>
+      <div class="action-bar"><button id="undo" type="button" data-i18n="undo" data-i18n-title="undoTitle" title="Cofnij (Ctrl+Z)" disabled>Cofnij</button><button id="redo" type="button" data-i18n="redo" data-i18n-title="redoTitle" title="Ponów (Ctrl+Shift+Z)" disabled>Ponów</button><button id="clear" type="button" data-i18n="clear">Wyczyść</button><button id="check" class="button-primary" type="button" data-i18n="check">Sprawdź</button></div>
+      <section id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true" hidden><span id="feedbackIcon" aria-hidden="true"></span><div><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div><button id="nextAfterSuccess" type="button" data-i18n="nextAfterSuccess" hidden>Następne</button></section>
+      <p id="countStatus" class="notice" role="status" aria-live="polite"></p>
+      <p id="connectivity" class="notice"></p>
 
-    <details id="rules" class="rules">
-      <summary>Zasady gry i liczenie szlaków</summary>
-      <div class="rules-content">
-        <div><h2>Jaki graf układamy?</h2><p>Wykorzystaj dokładnie tyle punktów i patyczków, ile podaje karta. Połącz wszystkie punkty w jedną całość. Graf musi zawierać co najmniej jeden cykl.</p><p>Każdą parę różnych punktów można połączyć tylko raz. Patyczek nie może łączyć punktu z nim samym. Skrzyżowanie patyczków nie tworzy nowego punktu.</p></div>
-        <div><h2>Jak liczymy szlaki?</h2><p>Każdym patyczkiem przechodzimy najwyżej raz. Do punktu wolno wrócić, ale początek i koniec całej trasy muszą być różne. Długość to liczba przebytych patyczków.</p><p>Trasę i jej odwrócenie liczymy raz. Różne trasy między tą samą parą punktów liczymy osobno. Na karcie zaczynamy od długości 2; szlaków długości 1 jest tyle, ile patyczków.</p></div>
-        <div><h2>A cykle?</h2><p>Cykl prosty wraca do początku i poza tym nie powtarza punktów. Zmiana miejsca startu lub kierunku obchodzenia nie daje nowego cyklu. Cykle liczymy osobno, poza tabelą otwartych szlaków.</p><p>Przykład: trójkąt ma 3 szlaki długości 2, żadnego otwartego szlaku długości 3 i 1 cykl prosty.</p></div>
-        <div><h2>Klawiatura i dotyk</h2><p>Przesuwanie działa od razu w „Buduj”: przeciągnij punkt w puste miejsce albo chwyć krawędź, aby przesunąć oba końce. Punkt przeciągnięty na drugi tworzy połączenie. Możesz też łączyć punkty dwoma kliknięciami lub dotknięciami. Dwuklik albo podwójne dotknięcie usuwa punkt wraz z jego połączeniami lub samą krawędź. „Usuń” pozwala kasować pojedynczym dotknięciem.</p><p>Przycisk „Rozstaw punkty za mnie” przygotuje punkty. Tab wybiera punkt lub krawędź, strzałki przesuwają punkt, a Shift zwiększa krok. W „Buduj” Enter lub spacja wybierają końce połączenia, a w „Usuń” kasują wybrany punkt lub krawędź. Delete lub Backspace usuwa. Escape anuluje przeciąganie. Cofnij: Ctrl+Z. Ponów: Ctrl+Shift+Z.</p></div>
+      <div class="bottom-help">
+        <details id="rules"><summary data-i18n="howToPlay">Jak grać</summary><div class="help-content">
+          <p data-i18n="rules">Zbuduj jeden spójny graf z co najmniej jednym cyklem. Dopasuj całą sygnaturę i podaną liczbę cykli prostych.</p>
+          <p data-i18n="signatureRule">Kolumna 0 podaje liczbę punktów, 1 — liczbę krawędzi, a dalsze kolumny — liczbę otwartych szlaków danej długości.</p>
+          <p data-i18n="pathRule">Otwarty szlak ma dwa różne końce i nie powtarza krawędzi. Punkty mogą się powtarzać. Szlak i jego odwrócenie liczymy raz.</p>
+          <h3 data-i18n="simpleCycles">Cykle proste</h3><p data-i18n="cycleRule">Cykl prosty wraca do początku i poza tym nie powtarza punktów. Liczbę cykli prostych dopasowujemy osobno do karty.</p>
+          <p class="pair-tip" data-i18n="cycleExample">Trójkąt ma 3 szlaki długości 2, żadnego otwartego szlaku długości 3 i 1 cykl prosty.</p>
+          <p data-i18n="gestureRule">Przeciągnij punkt na drugi punkt, aby dodać krawędź, lub w puste miejsce, aby go przesunąć. Dwuklik usuwa punkt lub krawędź.</p>
+          <p data-i18n="geometryRule">Przeciągnięcie krawędzi przesuwa oba jej końce razem. Położenie punktów nie wpływa na wynik.</p>
+          <h3 data-i18n="keyboardTitle">Klawiatura i przyciski</h3><p data-i18n="keyboardHelp">Tab wybiera punkt lub krawędź, strzałki przesuwają punkt, Enter wybiera końce połączenia, a Delete usuwa element.</p>
+          <div class="keyboard-actions"><button id="placeVertices" type="button" data-i18n="placeVertices">Rozstaw punkty za mnie</button><div class="mode-switch" role="group" data-i18n-aria-label="boardLabel" aria-label="Plansza do budowania grafu"><button type="button" data-mode="connect" data-i18n="build" data-i18n-title="buildTitle" aria-pressed="true">Buduj</button><button type="button" data-mode="erase" data-i18n="erase" data-i18n-title="eraseTitle" aria-pressed="false">Usuń</button></div></div>
+        </div></details>
+        <details id="solutionsDetails"><summary id="showSolutions" aria-controls="solutionsPanel"><span id="solutionsLabel" data-i18n="exampleSolutions">Rozwiązania</span> <span id="solutions-count" class="solutions-count"></span></summary><section id="solutionsPanel" class="help-content"><h3 id="solutionsHeading"></h3><div id="solutionGrid" class="solution-grid"></div><p class="solution-note" data-i18n="exampleNote">To wszystkie nieizomorficzne rozwiązania tego zadania. Przesunięcie punktów nie daje nowego rozwiązania.</p><button id="hideSolutions" type="button" data-i18n="hideSolutions">Ukryj rozwiązania</button></section></details>
+        <details id="aboutCatalogue"><summary data-i18n="catalogueHeading">O zadaniach</summary><div class="help-content"><p id="catalogueNote"></p></div></details>
       </div>
-    </details>
-<details class="rules"><summary>Materiały i własne zadania</summary><div class="rules-content"><div><h2>Do pobrania</h2><p><a href="Generator_kart_grafy.ipynb" download>Notebook do generowania kart</a> · <a href="graph_generator.py" download>Generator Python</a></p><p><a href="graphs.json" download>JSON: 60 zadań</a> · <a href="pdf/Gra_w_grafy_60_kart_A4_duplex.pdf">60 kart PL</a> · <a href="pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf">60 kart EN</a> · <a href="pdf/Game_of_Graphs_tabletop_guide_EN.pdf">Instrukcja EN</a> · <a href="pdf/Gra_w_grafy_zasady_i_plansza.pdf">Zasady i przykład PL</a></p><p><a href="README_PL.md">Instrukcja rozbudowy</a> · <a href="JSON_FORMAT.md">Format danych</a> · <a href="../../Game_of_Trees.html">Gra w drzewa</a></p></div></div></details>
-  </main>
-  <section id="tabletop" class="outreach-tabletop" data-tabletop="graphs"></section>
-<footer><span>© Paweł Dłotko · Game of Graphs</span><span>Gra w grafy uzupełnia Grę w drzewa.</span><a id="printLink" href="../../Karty_grafy.html" target="_blank" rel="noopener">Karty do druku ↗</a></footer>
-</div>
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<div id="dropCover" class="drop-cover" hidden>Upuść plik JSON z talią</div>
-<script src="graph_engine.js"></script>
-<script src="graphs-app.js?v=gestures-2"></script>
-<script src="../shared/tabletop.js"></script>
+    </main>
+
+    <details class="toolkit" id="graphsToolkit"><summary data-i18n="toolkit">Materiały i własne zadania</summary><div class="toolkit-content">
+      <p><a href="Generator_kart_grafy.ipynb" download data-i18n="notebook">Notebook: generator grafów</a> · <a href="graph_generator.py" download data-i18n="pythonGenerator">Program Python</a> · <a href="graphs.json" download data-i18n="jsonDeck">JSON: 60 zadań</a> · <a href="README_PL.md" data-i18n="expansionGuide">Instrukcja rozbudowy</a></p>
+      <p><a href="pdf/Gra_w_grafy_60_kart_A4_duplex.pdf" data-i18n="cardsPL">Karty PL (PDF)</a> · <a href="pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf" data-i18n="cardsEN">Karty EN (PDF)</a> · <a href="pdf/Game_of_Graphs_tabletop_guide_EN.pdf" data-i18n="guideEN">Instrukcja EN (PDF)</a></p>
+      <p><a id="printLink" href="../../Karty_grafy.html" data-i18n="cardsBrowser">Przeglądaj karty</a> · <a href="JSON_FORMAT.md" data-i18n="jsonFormat">Format danych</a> · <a id="treesLink" href="../../Game_of_Trees.html" data-language-link data-i18n="treesGame">Gra w drzewa</a> · <a href="../../outreach.html" data-language-link>Outreach</a></p>
+      <div class="keyboard-actions"><button id="loadButton" type="button" data-i18n="loadDeck">Wczytaj talię</button><button id="restoreDefault" type="button" data-i18n="restoreDefault">Przywróć zestaw podstawowy</button><button id="random" type="button" data-i18n="random">Losuj zadanie</button></div>
+    </div></details>
+    <section id="tabletop" class="outreach-tabletop" data-tabletop="graphs"></section>
+    <footer>© Paweł Dłotko</footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="dropCover" class="drop-cover" data-i18n="dropDeck" hidden>Upuść plik JSON z talią</div>
+  <noscript>Ta gra wymaga JavaScript. This game needs JavaScript.</noscript>
+  <script src="graph_engine.js"></script>
+  <script src="graphs-i18n.js?v=bilingual-3"></script>
+  <script src="graphs-app.js?v=bilingual-3"></script>
+  <script src="../shared/tabletop.js"></script>
 </body>
 </html>

@@ -32,7 +32,8 @@ Na zespół: talia, dziewięć znaczników wierzchołków i dziewięć odcinków
 ## Wersje i uwagi
 
 - Talie PDF są w PL i EN. Nie ma źródła ODG/ODP; do rozbudowy służą JSON, notebook i program renderujący PDF, z wyborem języka pl lub en.
-- Interfejs gry internetowej i przeglądarki kart pozostaje po polsku. Angielska instrukcja PDF opisuje ogólne zasady gry przy stole; osobne zadanie na pięciu wierzchołkach z odpowiedzią pozostaje w polskim PDF-ie.
+- Gra internetowa i przeglądarka kart są w PL/EN. Druk z przeglądarki używa języka wybranego w jej nagłówku; gotowy PDF wybierz osobno odnośnikiem PL lub EN.
+- Angielska instrukcja PDF opisuje ogólne zasady gry przy stole. Osobne zadanie na pięciu wierzchołkach z odpowiedzią pozostaje w polskim PDF-ie.
 - Archiwalna angielska instrukcja starszej gry liczy ścieżki bez powtarzania wierzchołków. Nie dotyczy tej talii, dlatego nie podajemy jej jako instrukcji do obecnej gry.
 - Liczba cykli prostych nie jest tym samym co m−n+1. Tutaj liczymy rzeczywiste cykle proste.
 
@@ -72,7 +73,8 @@ Per team: the deck, nine vertex counters and nine pieces for edges — enough fo
 ## Editions and notes
 
 - The PDF decks are available in PL and EN. There is no ODG/ODP source; use the JSON, notebook and PDF renderer to extend the deck, choosing language pl or en.
-- The online game and card browser remain in Polish. The English PDF guide gives general tabletop rules; the separate five-vertex exercise and its answer remain in the Polish PDF.
+- The online game and card browser are available in PL/EN. Browser printing uses the language selected in the card browser header; choose a prebuilt PDF separately using its PL or EN link.
+- The English PDF guide gives general tabletop rules. The separate five-vertex exercise and its answer remain in the Polish PDF.
 - The archival English manual for an older game counts paths without repeated vertices. It does not describe this deck and is not offered as its manual.
 - The number of simple cycles is not the same quantity as m−n+1. This game counts the actual simple cycles.
 
