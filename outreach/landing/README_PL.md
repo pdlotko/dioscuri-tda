@@ -44,7 +44,8 @@ znacznika `<base>` i nie zmieniaj nazw istniejących plików wejściowych.
 
 ## Ważne rozróżnienia w opisie zasobów
 
-- Gra w grafy i przeglądarka kart mają interfejs po polsku; talie PDF są w PL/EN.
+- Gra w grafy i przeglądarka kart mają interfejs w PL/EN; talie PDF również są
+  w PL/EN. Druk z przeglądarki kart używa języka wybranego w jej nagłówku.
   Instrukcja gry przy stole jest dwujęzyczna, a osobny angielski PDF opisuje
   ogólne zasady. Ćwiczenie z pięcioma wierzchołkami i odpowiedzią pozostaje po polsku.
 - Drzewa mają aktualne natywne źródła ODP; MST i TSP mają aktualne źródła ODG.
