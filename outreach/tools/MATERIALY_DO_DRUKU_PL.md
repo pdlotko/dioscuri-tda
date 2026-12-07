@@ -1,6 +1,6 @@
 # Materiały do druku i gry stacjonarnej
 
-Stan sprawdzonych paczek: **6 grudnia 2026**. Zestawienie opisuje pliki dołączone
+Stan zestawienia: **7 grudnia 2026**. Zestawienie opisuje pliki dołączone
 do przygotowanej aktualizacji. Publikacja następuje dopiero po wgraniu paczki
 do repozytorium strony.
 
@@ -47,9 +47,10 @@ Zachowaj kopię oryginału i sprawdź próbny arkusz przed drukiem całej talii.
 - [Zasady i ćwiczenie — PDF PL](../graphs/pdf/Gra_w_grafy_zasady_i_plansza.pdf):
   osobne zadanie na pięciu wierzchołkach i odpowiedź; nie jest częścią angielskiej instrukcji.
 
-Interfejs gry internetowej i przeglądarki kart pozostaje po polsku. Język
-pobieranego PDF-u wybiera się osobno. Talie nie mają źródeł ODG/ODP;
-ich dane i napisy można rozwijać w JSON-ie oraz rendererze Pythona.
+Gra internetowa i przeglądarka kart mają przełącznik PL/EN. Druk z przeglądarki
+kart używa języka wybranego w jej nagłówku; język gotowego PDF-u wybiera się
+osobno odnośnikiem PL lub EN. Talie nie mają źródeł ODG/ODP; ich dane i napisy
+można rozwijać w JSON-ie oraz rendererze Pythona.
 
 ### Aktualne talie TSP i MST
 
