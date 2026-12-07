@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="Ułóż graf spełniający warunki karty. Licz szlaki i cykle, odkrywaj wszystkie różne rozwiązania. Gra Pawła Dłotko.">
 <title>Game of Graphs — Gra w grafy</title>
-<link rel="stylesheet" href="graphs.css">
+<link rel="stylesheet" href="graphs.css?v=gestures-2">
 <link rel="stylesheet" href="../shared/tabletop.css">
 </head>
 <body>
@@ -60,14 +60,13 @@
         <section class="board-card" aria-label="Twoja plansza">
           <div class="board-toolbar">
             <div class="mode-switch" role="group" aria-label="Narzędzie na planszy">
-              <button type="button" data-mode="connect" class="active" aria-pressed="true"><span aria-hidden="true">↗</span> Połącz</button>
-              <button type="button" data-mode="move" aria-pressed="false"><span aria-hidden="true">↔</span> Przesuń</button>
-              <button type="button" data-mode="erase" aria-pressed="false"><span aria-hidden="true">×</span> Usuń</button>
+              <button type="button" data-mode="connect" class="active" aria-pressed="true" title="Dodawaj i łącz punkty. Przeciągaj punkty lub krawędzie, aby je przesuwać."><span aria-hidden="true">↗</span> Buduj</button>
+              <button type="button" data-mode="erase" aria-pressed="false" title="Usuwaj punkty lub krawędzie pojedynczym kliknięciem albo dotknięciem."><span aria-hidden="true">×</span> Usuń</button>
             </div>
             <div class="board-edit"><button id="undo" class="icon-button" type="button" disabled aria-label="Cofnij ostatnią zmianę" title="Cofnij (Ctrl+Z)">↶</button><button id="redo" class="icon-button" type="button" disabled aria-label="Ponów zmianę" title="Ponów (Ctrl+Shift+Z)">↷</button><button id="clear" class="quiet small" type="button">Wyczyść</button></div>
           </div>
           <div class="board-stage">
-            <svg id="board" viewBox="0 0 800 520" role="group" tabindex="0" aria-label="Plansza. Kliknij puste miejsce, aby dodać punkt. Połącz dwa punkty przeciągnięciem albo klikając je kolejno." aria-describedby="boardHint">
+            <svg id="board" viewBox="0 0 800 520" role="group" tabindex="0" aria-label="Plansza. Kliknij puste miejsce, aby dodać punkt. Przeciągnij punkt w puste miejsce, aby go przesunąć, lub na drugi punkt, aby je połączyć. Przeciągnij krawędź, aby przesunąć oba końce. Dwuklik usuwa." aria-describedby="boardHint">
               <defs><pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1" fill="#dce5dc"/></pattern></defs>
               <rect class="board-background" width="800" height="520" fill="url(#dotGrid)"/>
               <g id="edgeLayer"></g><line id="ghostEdge" hidden/><g id="nodeLayer"></g><g id="cursorLayer"></g>
@@ -76,7 +75,7 @@
             <button id="placeVertices" class="place-button" type="button">Rozstaw punkty za mnie</button>
           </div>
           <div class="board-status"><span id="remainingVertices">Punkty: 0 / 3</span><span id="remainingEdges">Patyczki: 0 / 3</span><span id="connectivity" class="connectivity"></span></div>
-          <div class="board-hint" id="boardHint">Kliknij, aby dodać punkt. Przeciągnij między punktami, aby je połączyć.</div>
+          <div class="board-hint" id="boardHint">Klik: dodaj punkt · Przeciągnij punkt: połącz lub przesuń · Przeciągnij krawędź: przesuń oba końce · Dwuklik: usuń</div>
           <div class="check-bar"><label class="switch-label"><input id="liveCounts" type="checkbox"><span class="switch-visual" aria-hidden="true"></span> Licz na bieżąco</label><div class="check-actions"><button id="showSolutions" class="outline" type="button" aria-expanded="false" aria-controls="solutionsPanel">Pokaż rozwiązania</button><button id="check" class="primary" type="button">Sprawdź graf <span aria-hidden="true">→</span></button></div></div>
           <section id="feedback" class="feedback" aria-live="polite" aria-atomic="true" hidden><div id="feedbackIcon" aria-hidden="true"></div><div><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div><button id="nextAfterSuccess" class="quiet" type="button" hidden>Następne →</button></section>
           <p id="countStatus" class="count-status" aria-live="polite"></p>
@@ -92,7 +91,7 @@
 
     <section class="howto" aria-label="Jak korzystać z planszy">
       <article><span class="step-number">01</span><div><h2>Rozstaw punkty</h2><p>Klikaj puste miejsca na planszy. Licznik podpowie, ile punktów jeszcze potrzebujesz.</p></div></article>
-      <article><span class="step-number">02</span><div><h2>Połącz patyczkami</h2><p>Przeciągaj od punktu do punktu albo klikaj pary punktów. Dwuklik usuwa punkt lub krawędź.</p></div></article>
+      <article><span class="step-number">02</span><div><h2>Łącz i przesuwaj</h2><p>Przeciągnij punkt na drugi, aby je połączyć, lub w puste miejsce, aby go przesunąć. Możesz też przeciągać całe krawędzie.</p></div></article>
       <article><span class="step-number">03</span><div><h2>Sprawdź swój graf</h2><p>Dopasuj liczby szlaków i cykli. Niektóre zadania mają więcej niż jedno rozwiązanie.</p></div></article>
     </section>
 
@@ -102,10 +101,10 @@
         <div><h2>Jaki graf układamy?</h2><p>Wykorzystaj dokładnie tyle punktów i patyczków, ile podaje karta. Połącz wszystkie punkty w jedną całość. Graf musi zawierać co najmniej jeden cykl.</p><p>Każdą parę różnych punktów można połączyć tylko raz. Patyczek nie może łączyć punktu z nim samym. Skrzyżowanie patyczków nie tworzy nowego punktu.</p></div>
         <div><h2>Jak liczymy szlaki?</h2><p>Każdym patyczkiem przechodzimy najwyżej raz. Do punktu wolno wrócić, ale początek i koniec całej trasy muszą być różne. Długość to liczba przebytych patyczków.</p><p>Trasę i jej odwrócenie liczymy raz. Różne trasy między tą samą parą punktów liczymy osobno. Na karcie zaczynamy od długości 2; szlaków długości 1 jest tyle, ile patyczków.</p></div>
         <div><h2>A cykle?</h2><p>Cykl prosty wraca do początku i poza tym nie powtarza punktów. Zmiana miejsca startu lub kierunku obchodzenia nie daje nowego cyklu. Cykle liczymy osobno, poza tabelą otwartych szlaków.</p><p>Przykład: trójkąt ma 3 szlaki długości 2, żadnego otwartego szlaku długości 3 i 1 cykl prosty.</p></div>
-        <div><h2>Klawiatura i dotyk</h2><p>Przycisk „Rozstaw punkty za mnie” przygotuje punkty. Klawiszem Tab wybierz punkt, a Enter lub spacją wybierz końce połączenia. Delete usuwa punkt lub krawędź. W trybie „Przesuń” strzałki przesuwają wybrany punkt.</p><p>Na ekranie dotykowym możesz łączyć punkty kolejnymi dotknięciami. Cofnij: Ctrl+Z. Ponów: Ctrl+Shift+Z.</p></div>
+        <div><h2>Klawiatura i dotyk</h2><p>Przesuwanie działa od razu w „Buduj”: przeciągnij punkt w puste miejsce albo chwyć krawędź, aby przesunąć oba końce. Punkt przeciągnięty na drugi tworzy połączenie. Możesz też łączyć punkty dwoma kliknięciami lub dotknięciami. Dwuklik albo podwójne dotknięcie usuwa punkt wraz z jego połączeniami lub samą krawędź. „Usuń” pozwala kasować pojedynczym dotknięciem.</p><p>Przycisk „Rozstaw punkty za mnie” przygotuje punkty. Tab wybiera punkt lub krawędź, strzałki przesuwają punkt, a Shift zwiększa krok. W „Buduj” Enter lub spacja wybierają końce połączenia, a w „Usuń” kasują wybrany punkt lub krawędź. Delete lub Backspace usuwa. Escape anuluje przeciąganie. Cofnij: Ctrl+Z. Ponów: Ctrl+Shift+Z.</p></div>
       </div>
     </details>
-<details class="rules"><summary>Materiały i własne zadania</summary><div class="rules-content"><div><h2>Do pobrania</h2><p><a href="Generator_kart_grafy.ipynb" download>Notebook do generowania kart</a> · <a href="graph_generator.py" download>Generator Python</a></p><p><a href="graphs.json" download>JSON: 60 zadań</a> · <a href="pdf/Gra_w_grafy_60_kart_A4_duplex.pdf">60 kart do druku</a> · <a href="pdf/Gra_w_grafy_zasady_i_plansza.pdf">Zasady i plansza</a></p><p><a href="README_PL.md">Instrukcja rozbudowy</a> · <a href="JSON_FORMAT.md">Format danych</a> · <a href="../../Game_of_Trees.html">Gra w drzewa</a></p></div></div></details>
+<details class="rules"><summary>Materiały i własne zadania</summary><div class="rules-content"><div><h2>Do pobrania</h2><p><a href="Generator_kart_grafy.ipynb" download>Notebook do generowania kart</a> · <a href="graph_generator.py" download>Generator Python</a></p><p><a href="graphs.json" download>JSON: 60 zadań</a> · <a href="pdf/Gra_w_grafy_60_kart_A4_duplex.pdf">60 kart PL</a> · <a href="pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf">60 kart EN</a> · <a href="pdf/Game_of_Graphs_tabletop_guide_EN.pdf">Instrukcja EN</a> · <a href="pdf/Gra_w_grafy_zasady_i_plansza.pdf">Zasady i przykład PL</a></p><p><a href="README_PL.md">Instrukcja rozbudowy</a> · <a href="JSON_FORMAT.md">Format danych</a> · <a href="../../Game_of_Trees.html">Gra w drzewa</a></p></div></div></details>
   </main>
   <section id="tabletop" class="outreach-tabletop" data-tabletop="graphs"></section>
 <footer><span>© Paweł Dłotko · Game of Graphs</span><span>Gra w grafy uzupełnia Grę w drzewa.</span><a id="printLink" href="../../Karty_grafy.html" target="_blank" rel="noopener">Karty do druku ↗</a></footer>
@@ -113,7 +112,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="dropCover" class="drop-cover" hidden>Upuść plik JSON z talią</div>
 <script src="graph_engine.js"></script>
-<script src="graphs-app.js"></script>
+<script src="graphs-app.js?v=gestures-2"></script>
 <script src="../shared/tabletop.js"></script>
 </body>
 </html>

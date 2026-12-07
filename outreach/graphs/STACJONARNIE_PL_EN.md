@@ -1,18 +1,20 @@
 # Karty do druku i gra w grafy przy stole
 
-Aktualna polska talia ma 60 kart i 61 różnych rozwiązań. Każdy graf zawiera cykl. Poniższe instrukcje są dostępne po polsku i angielsku; same karty PDF są obecnie po polsku.
+Talia w językach polskim i angielskim zawiera te same 60 kart i 61 różnych rozwiązań. Każdy graf zawiera cykl. Poniżej są PDF-y obu talii, angielska instrukcja gry przy stole oraz osobne polskie ćwiczenie z odpowiedzią.
 
 ## Pliki do pobrania
 
-- [60 kart do druku](pdf/Gra_w_grafy_60_kart_A4_duplex.pdf) — PDF, PL. 30 stron A4, cztery karty na stronie. Zadania i odpowiadające im rozwiązania są przygotowane do druku dwustronnego.
-- [Zasady i ćwiczenie na papierze](pdf/Gra_w_grafy_zasady_i_plansza.pdf) — PDF, PL. Dwie strony: pierwsza zawiera zasady i zadanie na pięciu punktach A–E; druga pokazuje rozwiązanie. To konkretne ćwiczenie, a nie pusta uniwersalna plansza.
+- [60 kart do druku — polski](pdf/Gra_w_grafy_60_kart_A4_duplex.pdf) — PDF, PL. 30 stron A4, cztery karty na stronie. Zadania i odpowiadające im rozwiązania są przygotowane do druku dwustronnego.
+- [60 kart do druku — angielski](pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf) — PDF, EN. Ta sama talia 60 zadań i 61 rozwiązań co w wersji polskiej. Angielskie napisy; 30 stron A4, cztery karty na stronie, do druku dwustronnego.
+- [Zasady gry przy stole — angielski](pdf/Game_of_Graphs_tabletop_guide_EN.pdf) — PDF, EN. Angielskie zasady dla aktualnej talii: materiały, przygotowanie i liczenie otwartych szlaków oraz cykli prostych.
+- [Zasady i ćwiczenie na papierze — polski](pdf/Gra_w_grafy_zasady_i_plansza.pdf) — PDF, PL. Dwie strony: pierwsza zawiera zasady i zadanie na pięciu punktach A–E; druga pokazuje rozwiązanie. To konkretne ćwiczenie, a nie pusta uniwersalna plansza.
 
 ## Druk i przygotowanie
 
-1. Pobierz PDF z 60 kartami. Ustaw A4 pionowo, skalę 100% oraz druk dwustronny z obrotem po długiej krawędzi.
+1. Pobierz PDF z 60 kartami w wybranym języku. Ustaw A4 pionowo, skalę 100% oraz druk dwustronny z obrotem po długiej krawędzi.
 2. Najpierw wydrukuj strony 1–2 i sprawdź dopasowanie numerów kart oraz odpowiedzi. Pełna talia to 30 stron na 15 arkuszach.
 3. Wytnij po cztery karty z arkusza. Na odwrotach są wszystkie nieizomorficzne rozwiązania warunków danej karty.
-4. Jeżeli używasz dodatkowego ćwiczenia na papierze, wydrukuj jego stronę 1 dla uczestników, a stronę 2 osobno dla prowadzącego.
+4. Jeżeli używasz osobnego polskiego ćwiczenia na papierze, wydrukuj jego stronę 1 dla uczestników, a stronę 2 osobno dla prowadzącego.
 
 ## Potrzebne materiały
 
@@ -29,7 +31,8 @@ Na zespół: talia, dziewięć znaczników wierzchołków i dziewięć odcinków
 
 ## Wersje i uwagi
 
-- Do aktualnych 60 kart nie ma jeszcze angielskiego PDF-u ani źródła ODG/ODP. Ich źródłem do rozbudowy są JSON, notebook i program renderujący PDF.
+- Talie PDF są w PL i EN. Nie ma źródła ODG/ODP; do rozbudowy służą JSON, notebook i program renderujący PDF, z wyborem języka pl lub en.
+- Interfejs gry internetowej i przeglądarki kart pozostaje po polsku. Angielska instrukcja PDF opisuje ogólne zasady gry przy stole; osobne zadanie na pięciu wierzchołkach z odpowiedzią pozostaje w polskim PDF-ie.
 - Archiwalna angielska instrukcja starszej gry liczy ścieżki bez powtarzania wierzchołków. Nie dotyczy tej talii, dlatego nie podajemy jej jako instrukcji do obecnej gry.
 - Liczba cykli prostych nie jest tym samym co m−n+1. Tutaj liczymy rzeczywiste cykle proste.
 
@@ -37,19 +40,21 @@ Na zespół: talia, dziewięć znaczników wierzchołków i dziewięć odcinków
 
 # Printable cards and Game of Graphs at a table
 
-The current Polish deck contains 60 cards and 61 different solutions. Every graph contains a cycle. These instructions are available in Polish and English; the PDF cards themselves are currently in Polish.
+The Polish and English editions contain the same 60 cards and 61 different solutions. Every graph contains a cycle. Downloads include both decks, an English tabletop guide and a separate Polish exercise with its answer.
 
 ## Downloads
 
-- [60 printable cards](pdf/Gra_w_grafy_60_kart_A4_duplex.pdf) — PDF, PL. 30 A4 pages, four cards per page. Challenges and their answers are arranged for double-sided printing.
-- [Rules and a paper exercise](pdf/Gra_w_grafy_zasady_i_plansza.pdf) — PDF, PL. Two pages: the first contains rules and a five-vertex A–E challenge; the second gives the answer. This is a worked exercise, not a universal blank board.
+- [60 printable cards — Polish](pdf/Gra_w_grafy_60_kart_A4_duplex.pdf) — PDF, PL. 30 A4 pages, four cards per page. Challenges and their answers are arranged for double-sided printing.
+- [60 printable cards — English](pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf) — PDF, EN. The same 60 challenges and 61 solutions as the Polish edition, with English labels. 30 A4 pages, four cards per page, arranged for double-sided printing.
+- [Tabletop guide — English](pdf/Game_of_Graphs_tabletop_guide_EN.pdf) — PDF, EN. Rules for the current deck, including materials, preparation and how to count open trails and simple cycles.
+- [Rules and a paper exercise — Polish](pdf/Gra_w_grafy_zasady_i_plansza.pdf) — PDF, PL. Two pages: the first contains rules and a five-vertex A–E challenge; the second gives the answer. This is a worked exercise, not a universal blank board.
 
 ## Printing and preparation
 
-1. Download the 60-card PDF. Select portrait A4, 100% / actual-size scaling, and double-sided printing with a long-edge flip.
+1. Download the 60-card PDF in your chosen language. Select portrait A4, 100% / actual-size scaling, and double-sided printing with a long-edge flip.
 2. Print pages 1–2 first and check the card numbers and matching answers. The full deck has 30 pages on 15 sheets.
 3. Cut four cards from each sheet. The backs contain all non-isomorphic solutions to the conditions on that card.
-4. For the separate paper exercise, print page 1 for participants and page 2 separately for the facilitator.
+4. For the separate Polish paper exercise, print page 1 for participants and page 2 separately for the facilitator.
 
 ## Equipment
 
@@ -66,7 +71,8 @@ Per team: the deck, nine vertex counters and nine pieces for edges — enough fo
 
 ## Editions and notes
 
-- The current 60-card deck does not yet have an English PDF or an ODG/ODP source. Its development sources are the JSON, notebook and PDF renderer.
+- The PDF decks are available in PL and EN. There is no ODG/ODP source; use the JSON, notebook and PDF renderer to extend the deck, choosing language pl or en.
+- The online game and card browser remain in Polish. The English PDF guide gives general tabletop rules; the separate five-vertex exercise and its answer remain in the Polish PDF.
 - The archival English manual for an older game counts paths without repeated vertices. It does not describe this deck and is not offered as its manual.
 - The number of simple cycles is not the same quantity as m−n+1. This game counts the actual simple cycles.
 

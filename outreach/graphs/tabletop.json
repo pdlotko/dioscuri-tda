@@ -5,8 +5,8 @@
     "en": "Printable cards and Game of Graphs at a table"
   },
   "intro": {
-    "pl": "Aktualna polska talia ma 60 kart i 61 różnych rozwiązań. Każdy graf zawiera cykl. Poniższe instrukcje są dostępne po polsku i angielsku; same karty PDF są obecnie po polsku.",
-    "en": "The current Polish deck contains 60 cards and 61 different solutions. Every graph contains a cycle. These instructions are available in Polish and English; the PDF cards themselves are currently in Polish."
+    "pl": "Talia w językach polskim i angielskim zawiera te same 60 kart i 61 różnych rozwiązań. Każdy graf zawiera cykl. Poniżej są PDF-y obu talii, angielska instrukcja gry przy stole oraz osobne polskie ćwiczenie z odpowiedzią.",
+    "en": "The Polish and English editions contain the same 60 cards and 61 different solutions. Every graph contains a cycle. Downloads include both decks, an English tabletop guide and a separate Polish exercise with its answer."
   },
   "downloads": [
     {
@@ -15,12 +15,40 @@
       "language": "pl",
       "editable": false,
       "label": {
-        "pl": "60 kart do druku",
-        "en": "60 printable cards"
+        "pl": "60 kart do druku — polski",
+        "en": "60 printable cards — Polish"
       },
       "description": {
         "pl": "30 stron A4, cztery karty na stronie. Zadania i odpowiadające im rozwiązania są przygotowane do druku dwustronnego.",
         "en": "30 A4 pages, four cards per page. Challenges and their answers are arranged for double-sided printing."
+      }
+    },
+    {
+      "file": "pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf",
+      "format": "PDF",
+      "language": "en",
+      "editable": false,
+      "label": {
+        "pl": "60 kart do druku — angielski",
+        "en": "60 printable cards — English"
+      },
+      "description": {
+        "pl": "Ta sama talia 60 zadań i 61 rozwiązań co w wersji polskiej. Angielskie napisy; 30 stron A4, cztery karty na stronie, do druku dwustronnego.",
+        "en": "The same 60 challenges and 61 solutions as the Polish edition, with English labels. 30 A4 pages, four cards per page, arranged for double-sided printing."
+      }
+    },
+    {
+      "file": "pdf/Game_of_Graphs_tabletop_guide_EN.pdf",
+      "format": "PDF",
+      "language": "en",
+      "editable": false,
+      "label": {
+        "pl": "Zasady gry przy stole — angielski",
+        "en": "Tabletop guide — English"
+      },
+      "description": {
+        "pl": "Angielskie zasady dla aktualnej talii: materiały, przygotowanie i liczenie otwartych szlaków oraz cykli prostych.",
+        "en": "Rules for the current deck, including materials, preparation and how to count open trails and simple cycles."
       }
     },
     {
@@ -29,8 +57,8 @@
       "language": "pl",
       "editable": false,
       "label": {
-        "pl": "Zasady i ćwiczenie na papierze",
-        "en": "Rules and a paper exercise"
+        "pl": "Zasady i ćwiczenie na papierze — polski",
+        "en": "Rules and a paper exercise — Polish"
       },
       "description": {
         "pl": "Dwie strony: pierwsza zawiera zasady i zadanie na pięciu punktach A–E; druga pokazuje rozwiązanie. To konkretne ćwiczenie, a nie pusta uniwersalna plansza.",
@@ -40,16 +68,16 @@
   ],
   "print": {
     "pl": [
-      "Pobierz PDF z 60 kartami. Ustaw A4 pionowo, skalę 100% oraz druk dwustronny z obrotem po długiej krawędzi.",
+      "Pobierz PDF z 60 kartami w wybranym języku. Ustaw A4 pionowo, skalę 100% oraz druk dwustronny z obrotem po długiej krawędzi.",
       "Najpierw wydrukuj strony 1–2 i sprawdź dopasowanie numerów kart oraz odpowiedzi. Pełna talia to 30 stron na 15 arkuszach.",
       "Wytnij po cztery karty z arkusza. Na odwrotach są wszystkie nieizomorficzne rozwiązania warunków danej karty.",
-      "Jeżeli używasz dodatkowego ćwiczenia na papierze, wydrukuj jego stronę 1 dla uczestników, a stronę 2 osobno dla prowadzącego."
+      "Jeżeli używasz osobnego polskiego ćwiczenia na papierze, wydrukuj jego stronę 1 dla uczestników, a stronę 2 osobno dla prowadzącego."
     ],
     "en": [
-      "Download the 60-card PDF. Select portrait A4, 100% / actual-size scaling, and double-sided printing with a long-edge flip.",
+      "Download the 60-card PDF in your chosen language. Select portrait A4, 100% / actual-size scaling, and double-sided printing with a long-edge flip.",
       "Print pages 1–2 first and check the card numbers and matching answers. The full deck has 30 pages on 15 sheets.",
       "Cut four cards from each sheet. The backs contain all non-isomorphic solutions to the conditions on that card.",
-      "For the separate paper exercise, print page 1 for participants and page 2 separately for the facilitator."
+      "For the separate Polish paper exercise, print page 1 for participants and page 2 separately for the facilitator."
     ]
   },
   "equipment": {
@@ -76,12 +104,14 @@
   },
   "notes": {
     "pl": [
-      "Do aktualnych 60 kart nie ma jeszcze angielskiego PDF-u ani źródła ODG/ODP. Ich źródłem do rozbudowy są JSON, notebook i program renderujący PDF.",
+      "Talie PDF są w PL i EN. Nie ma źródła ODG/ODP; do rozbudowy służą JSON, notebook i program renderujący PDF, z wyborem języka pl lub en.",
+      "Interfejs gry internetowej i przeglądarki kart pozostaje po polsku. Angielska instrukcja PDF opisuje ogólne zasady gry przy stole; osobne zadanie na pięciu wierzchołkach z odpowiedzią pozostaje w polskim PDF-ie.",
       "Archiwalna angielska instrukcja starszej gry liczy ścieżki bez powtarzania wierzchołków. Nie dotyczy tej talii, dlatego nie podajemy jej jako instrukcji do obecnej gry.",
       "Liczba cykli prostych nie jest tym samym co m−n+1. Tutaj liczymy rzeczywiste cykle proste."
     ],
     "en": [
-      "The current 60-card deck does not yet have an English PDF or an ODG/ODP source. Its development sources are the JSON, notebook and PDF renderer.",
+      "The PDF decks are available in PL and EN. There is no ODG/ODP source; use the JSON, notebook and PDF renderer to extend the deck, choosing language pl or en.",
+      "The online game and card browser remain in Polish. The English PDF guide gives general tabletop rules; the separate five-vertex exercise and its answer remain in the Polish PDF.",
       "The archival English manual for an older game counts paths without repeated vertices. It does not describe this deck and is not offered as its manual.",
       "The number of simple cycles is not the same quantity as m−n+1. This game counts the actual simple cycles."
     ]

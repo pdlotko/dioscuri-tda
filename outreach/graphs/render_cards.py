@@ -13,6 +13,10 @@ Requires: reportlab and PyMuPDF. The original vector logo is assets/logo.pdf.
 Bundled fonts/DejaVuSans*.ttf take precedence over system fonts. Example::
 
     render_deck('graphs.json', 'karty.pdf')
+    render_deck('graphs.json', 'cards_en.pdf', language='en')
+
+Polish remains the default. Use --lang en for the complete English edition;
+the graph data, card numbers, solutions and duplex placement do not change.
 """
 
 from __future__ import annotations
@@ -58,6 +62,80 @@ WHITE = colors.white
 FONT = 'GraphCardsSans'
 BOLD = 'GraphCardsSans-Bold'
 MAX_SIGNATURE_ROWS = 14
+
+TEXT = {
+    'pl': {
+        'build_graph': 'Ułóż graf',
+        'use_sticks': 'Użyj {count} {noun}',
+        'trail_length': 'Długość szlaku',
+        'length': 'Długość',
+        'count': 'Liczba',
+        'longer_trails': 'Dłuższych szlaków: 0',
+        'no_long_trails': 'Szlaków długości co najmniej 2: <b>0</b>.',
+        'how_to_play': 'Jak grać?',
+        'counting_trails': 'Jak liczyć szlaki?',
+        'steps': [
+            '<b>1. Przygotuj patyczki i wierzchołki.</b> Ich liczby znajdziesz na karcie.',
+            '<b>2. Ułóż graf z co najmniej jednym cyklem.</b> Połącz wszystkie punkty. '
+            'Każdą parę różnych punktów łącz najwyżej raz.',
+            '<b>3. Policz szlaki i cykle.</b> Wszystkie liczby mają zgadzać się z kartą.',
+            '<b>4. Sprawdź odwrotną stronę.</b> Pokazuje wszystkie różne rozwiązania. Ułożenie może być inne.',
+        ],
+        'rules': [
+            'Długość szlaku to liczba użytych patyczków.',
+            'Krawędzi nie powtarzamy. Wierzchołek można odwiedzić ponownie.',
+            'Początek i koniec są różne. Trasę i jej odwrócenie liczymy raz.',
+            'Cykle proste liczymy osobno: bez powtórzeń wierzchołków poza startem.',
+        ],
+        'counting_example': 'Przykład liczenia',
+        'example_hint': (
+            '<b>Ważne</b><br/>'
+            'Szlak może powtarzać wierzchołki, lecz nie krawędzie. '
+            'Końce muszą być różne.<br/><br/>'
+            'A-B-C i C-B-A liczymy raz.<br/><br/>'
+            'Cykl A-B-C-A liczymy raz, niezależnie od startu i kierunku.'
+        ),
+        'example_summary': '5 wierzchołków / 1 cykl prosty',
+        'example_signature': 'Sygnatura: 5, 6, 4, 4, 2',
+        'example_length': 'Długość {length}',
+        'example_count': '{count} szlaki',
+    },
+    'en': {
+        'build_graph': 'Build a graph',
+        'use_sticks': 'Use {count} {noun}',
+        'trail_length': 'Trail length',
+        'length': 'Length',
+        'count': 'Count',
+        'longer_trails': 'Longer trails: 0',
+        'no_long_trails': 'Trails of length at least 2: <b>0</b>.',
+        'how_to_play': 'How to play',
+        'counting_trails': 'How to count trails',
+        'steps': [
+            '<b>1. Prepare sticks and vertices.</b> Use the numbers shown on the card.',
+            '<b>2. Build a graph with a cycle.</b> Connect all vertices. '
+            'Join each pair of distinct vertices at most once.',
+            '<b>3. Count trails and cycles.</b> Match every number on the card.',
+            '<b>4. Check the back.</b> It shows all distinct solutions. Your drawing may look different.',
+        ],
+        'rules': [
+            "A trail's length is the number of sticks used.",
+            'No edge is repeated. A vertex may be visited again.',
+            'The two ends are different. Count a trail and its reverse once.',
+            'Count simple cycles separately: no repeated vertex apart from returning to the start.',
+        ],
+        'counting_example': 'Counting example',
+        'example_hint': (
+            '<b>Remember</b><br/>'
+            'Trails may repeat vertices, but not edges. Their ends must differ.<br/><br/>'
+            'Count A-B-C and C-B-A once.<br/><br/>'
+            'Count the cycle A-B-C-A once, regardless of starting point or direction.'
+        ),
+        'example_summary': '5 vertices / 1 simple cycle',
+        'example_signature': 'Signature: 5, 6, 4, 4, 2',
+        'example_length': 'Length {length}',
+        'example_count': '{count} trails',
+    },
+}
 
 
 class RenderError(ValueError):
@@ -235,8 +313,16 @@ def _visible_counts(card: Mapping[str, Any]) -> list[int]:
 class CardPainter:
     """Draw one portrait card in top-down coordinates, matching the reference."""
 
-    def __init__(self, pdf: canvas.Canvas):
+    def __init__(self, pdf: canvas.Canvas, language: str = 'pl'):
+        if language not in TEXT:
+            raise ValueError('language musi mieć wartość pl lub en.')
         self.c = pdf
+        self.language = language
+        self.labels = TEXT[language]
+
+    def noun(self, n: int, polish: tuple[str, str, str],
+             english: tuple[str, str]) -> str:
+        return _plural(n, *polish) if self.language == 'pl' else english[int(n != 1)]
 
     def text(self, value, x, y, size=9, bold=False, color=INK,
              align='left', max_width=None, min_size=7):
@@ -283,29 +369,29 @@ class CardPainter:
         x,y,w,h=20,CARD_H-49,CARD_W-40,27
         self.c.setFillColor(PALE)
         self.c.roundRect(x,CARD_H-y-h,w,h,7,fill=1,stroke=0)
-        noun='patyczka' if m==1 else 'patyczków'
-        self.text(f'Użyj {m} {noun}',CARD_W/2,y+19,17.1,True,
+        noun=('patyczka' if m==1 else 'patyczków') if self.language=='pl' else ('stick' if m==1 else 'sticks')
+        self.text(self.labels['use_sticks'].format(count=m,noun=noun),CARD_W/2,y+19,17.1,True,
                   align='center',max_width=w-12,min_size=13)
 
     def front(self,physical: PhysicalCard):
         card=physical.card
-        self.text('Ułóż graf',22,103,16.5,True)
+        self.text(self.labels['build_graph'],22,103,16.5,True)
         n,c=card['vertex_count'],card['simple_cycle_count']
-        nv=_plural(n,'wierzchołek','wierzchołki','wierzchołków')
-        cv=_plural(c,'cykl prosty','cykle proste','cykli prostych')
+        nv=self.noun(n,('wierzchołek','wierzchołki','wierzchołków'),('vertex','vertices'))
+        cv=self.noun(c,('cykl prosty','cykle proste','cykli prostych'),('simple cycle','simple cycles'))
         self.text(f'{n} {nv} / {c} {cv}',23,121,8.5,color=MUTED,
                   max_width=CONTENT_W,min_size=8.1)
         counts=_visible_counts(card)
         if counts and len(counts)<=7:
             pitch=min(43,144/len(counts))
             start=156+(144-len(counts)*pitch)/2
-            self.text('Długość szlaku',24,start-13,9.1,color=MUTED)
-            self.text('Liczba',CARD_W-23,start-13,9.1,color=MUTED,align='right')
+            self.text(self.labels['trail_length'],24,start-13,9.1,color=MUTED)
+            self.text(self.labels['count'],CARD_W-23,start-13,9.1,color=MUTED,align='right')
             self.line(23,start-7,CARD_W-23,start-7,.55,LINE)
             for i,count in enumerate(counts):
                 k=i+2
                 y=start+i*pitch
-                noun=_plural(k,'krawędź','krawędzie','krawędzi')
+                noun=self.noun(k,('krawędź','krawędzie','krawędzi'),('edge','edges'))
                 label_size=8.2 if pitch>=28 else 7.6
                 self.text(f'{k} {noun}',25,y+7.5,label_size,color=MUTED)
                 edge_length=min(19,(CARD_W-112)/k)
@@ -319,7 +405,7 @@ class CardPainter:
                 self.text(count,CARD_W-25,y+(22 if pitch>=28 else 19),count_size,
                           True,align='right',max_width=65,min_size=15)
             zero_y=min(start+len(counts)*pitch+16,CARD_H-59)
-            self.text('Dłuższych szlaków: 0',24,zero_y,9.1,color=MUTED)
+            self.text(self.labels['longer_trails'],24,zero_y,9.1,color=MUTED)
         elif counts:
             # Keep long but supported signatures legible in two narrow columns.
             # Every length is displayed, including internal zero values.
@@ -331,13 +417,13 @@ class CardPainter:
             for col in range(2):
                 x0=24+col*(col_w+gap)
                 subset=counts[col*left_rows:(col+1)*left_rows]
-                self.text('Długość',x0,start-13,7.8,color=MUTED)
-                self.text('Liczba',x0+col_w,start-13,7.8,color=MUTED,align='right')
+                self.text(self.labels['length'],x0,start-13,7.8,color=MUTED)
+                self.text(self.labels['count'],x0+col_w,start-13,7.8,color=MUTED,align='right')
                 self.line(x0,start-7,x0+col_w,start-7,.55,LINE)
                 for row,count in enumerate(subset):
                     k=col*left_rows+row+2
                     y=start+row*pitch
-                    noun=_plural(k,'krawędź','krawędzie','krawędzi')
+                    noun=self.noun(k,('krawędź','krawędzie','krawędzi'),('edge','edges'))
                     self.text(f'{k} {noun}',x0+1,y+7.5,7.5,color=MUTED)
                     gy=y+(19 if pitch>=28 else 16.4)
                     edge_length=(col_w-49)/k
@@ -350,9 +436,9 @@ class CardPainter:
                               20 if pitch>=28 else 18,True,align='right',
                               max_width=42,min_size=16)
             zero_y=min(start+left_rows*pitch+16,CARD_H-59)
-            self.text('Dłuższych szlaków: 0',24,zero_y,9.1,color=MUTED)
+            self.text(self.labels['longer_trails'],24,zero_y,9.1,color=MUTED)
         else:
-            self.paragraph('Szlaków długości co najmniej 2: <b>0</b>.',
+            self.paragraph(self.labels['no_long_trails'],
                            24,201,CARD_W-48,9.5,13)
         self.budget(card['edge_count'])
         self.footer(physical)
@@ -399,27 +485,14 @@ class CardPainter:
         self.footer(physical)
 
     def instruction_front(self):
-        self.text('Jak grać?',22,103,16.5,True)
+        self.text(self.labels['how_to_play'],22,103,16.5,True)
         y=118
-        steps=[
-            '<b>1. Przygotuj patyczki i wierzchołki.</b> Ich liczby znajdziesz na karcie.',
-            '<b>2. Ułóż graf z co najmniej jednym cyklem.</b> Połącz wszystkie punkty. '
-            'Każdą parę różnych punktów łącz najwyżej raz.',
-            '<b>3. Policz szlaki i cykle.</b> Wszystkie liczby mają zgadzać się z kartą.',
-            '<b>4. Sprawdź odwrotną stronę.</b> Pokazuje wszystkie różne rozwiązania. Ułożenie może być inne.',
-        ]
-        for step in steps:
+        for step in self.labels['steps']:
             y=self.paragraph(step,22,y,CONTENT_W,8.8,11.3)+5
         y+=5
-        self.text('Jak liczyć szlaki?',22,y,10.8,True)
+        self.text(self.labels['counting_trails'],22,y,10.8,True)
         y+=9
-        rules=[
-            'Długość szlaku to liczba użytych patyczków.',
-            'Krawędzi nie powtarzamy. Wierzchołek można odwiedzić ponownie.',
-            'Początek i koniec są różne. Trasę i jej odwrócenie liczymy raz.',
-            'Cykle proste liczymy osobno: bez powtórzeń wierzchołków poza startem.',
-        ]
-        for rule in rules:
+        for rule in self.labels['rules']:
             y=self.paragraph('• '+rule,22,y,CONTENT_W,8.1,10.4)+2.5
         if y>CARD_H-27:
             raise RenderError(f'Instrukcja nie mieści się na karcie (koniec przy {y:.1f} pt).')
@@ -427,7 +500,7 @@ class CardPainter:
         self.footer(None)
 
     def instruction_back(self):
-        self.text('Przykład liczenia',22,103,16.1,True)
+        self.text(self.labels['counting_example'],22,103,16.1,True)
         points={'A':(28,137),'B':(28,177),'C':(63,157),'D':(63,187),'E':(63,217)}
         for a,b in [('A','B'),('A','C'),('B','C'),('C','D'),('D','E')]:
             self.line(*points[a],*points[b],2.2)
@@ -436,26 +509,20 @@ class CardPainter:
             self.dot(*p,5.1)
             dx,dy=offsets[v]
             self.text(v,p[0]+dx,p[1]+dy,9.0,True)
-        hint=(
-            '<b>Ważne</b><br/>'
-            'Szlak może powtarzać wierzchołki, lecz nie krawędzie. '
-            'Końce muszą być różne.<br/><br/>'
-            'A-B-C i C-B-A liczymy raz.<br/><br/>'
-            'Cykl A-B-C-A liczymy raz, niezależnie od startu i kierunku.'
-        )
+        hint=self.labels['example_hint']
         end=self.paragraph(hint,103,117,CARD_W-125,8.1,10.3)
         if end>224:
             raise RenderError('Wyjaśnienie przykładu nachodzi na wykaz szlaków.')
-        self.text('5 wierzchołków / 1 cykl prosty',22,233,8.1,color=MUTED)
-        self.text('Sygnatura: 5, 6, 4, 4, 2',22,246,9.0,True)
+        self.text(self.labels['example_summary'],22,233,8.1,color=MUTED)
+        self.text(self.labels['example_signature'],22,246,9.0,True)
         left=['A-B-C-D-E','B-A-C-D-E','C-A-B-C-D','C-B-A-C-D']
         right=['C-A-B-C-D-E','C-B-A-C-D-E']
         for x,length,count,paths in [(22,4,4,left),(137,5,2,right)]:
-            self.text(f'Długość {length}',x,262,9.7,True)
-            self.text(f'{count} szlaki',x,274,8.3,color=MUTED)
+            self.text(self.labels['example_length'].format(length=length),x,262,9.7,True)
+            self.text(self.labels['example_count'].format(count=count),x,274,8.3,color=MUTED)
             for i,path in enumerate(paths):
                 self.text(path,x,284+10.5*i,8.4,max_width=CARD_W-x-20,min_size=8.1)
-        self.text('Dłuższych szlaków: 0',22,326,7.7,color=MUTED)
+        self.text(self.labels['longer_trails'],22,326,7.7,color=MUTED)
         self.budget(5)
         self.footer(None)
 
@@ -483,14 +550,19 @@ def render_deck(deck: Mapping[str, Any] | str | Path,
                 output: str | Path,
                 mode: str = 'duplex',
                 max_solutions_per_side: int | None = None,
-                font_dir: str | Path | None = None) -> dict[str, Any]:
+                font_dir: str | Path | None = None,
+                language: str = 'pl') -> dict[str, Any]:
     """Render complete cards in the Game of Trees 2x2 layout.
 
     Defaults: 90 x 133.5 mm cards, 15 mm outer A4 margins, at most two
     vertically stacked solutions per back. Extra solutions get continuation
     cards. Empty positions in the final group of four hold instruction cards.
     For duplex printing, backs are mirrored left-right: [2,1,4,3].
+    language='pl' preserves the original Polish layout; 'en' translates all
+    card text without changing tasks, counts, graph drawings or placements.
     """
+    if language not in TEXT:
+        raise ValueError('language musi mieć wartość pl lub en.')
     if isinstance(deck,(str,Path)):
         with Path(deck).open(encoding='utf-8-sig') as source:
             deck=json.load(source)
@@ -513,7 +585,7 @@ def render_deck(deck: Mapping[str, Any] | str | Path,
     raw=io.BytesIO()
     pdf=canvas.Canvas(raw,pagesize=(CARD_W,CARD_H),pageCompression=1)
     pdf.setAuthor('Paweł Dłotko')
-    painter=CardPainter(pdf)
+    painter=CardPainter(pdf,language=language)
     placements=[]
     logos=[]
     for i,card in enumerate(physical):
@@ -545,12 +617,20 @@ def render_deck(deck: Mapping[str, Any] | str | Path,
                 page.show_pdf_page(_slot_rect(slot),cards,pair[back])
             _guides(page)
             page_count+=1
-    whole.set_metadata({
+    metadata={
         'title':str(deck.get('title','Gra w grafy'))+' - karty do gry',
         'author':'Paweł Dłotko',
         'subject':'4 karty na A4, 15 mm marginesu. Druk 100%, pionowo, długi bok. '
                   'Odwroty odbijają kolumny. Wszystkie rozwiązania na odwrocie.',
-    })
+    }
+    if language=='en':
+        metadata.update(
+            title='Game of Graphs - playing cards',
+            subject='4 cards per A4 sheet, 15 mm margins. Print at 100%, portrait, '
+                    'flip on the long edge. Back-side columns are mirrored. '
+                    'All solutions are shown on the backs.',
+        )
+    whole.set_metadata(metadata)
     destination=Path(output)
     destination.parent.mkdir(parents=True,exist_ok=True)
     temporary=destination.with_name(destination.name+'.tmp')
@@ -566,6 +646,7 @@ def render_deck(deck: Mapping[str, Any] | str | Path,
     return {
         'output':str(destination.resolve()),
         'mode':mode,
+        'language':language,
         'layout':'game-of-trees-2x2',
         'logical_card_count':len(deck['cards']),
         'task_card_count':len(physical),
@@ -593,13 +674,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument('json_file',type=Path,help='Plik JSON talii.')
     parser.add_argument('--output','-o',type=Path,default=Path('Gra_w_grafy_karty.pdf'))
     parser.add_argument('--mode',choices=['duplex','fronts','backs'],default='duplex')
+    parser.add_argument('--lang',choices=['pl','en'],default='pl',
+                        help='Język wszystkich napisów na kartach; domyślnie pl.')
     parser.add_argument('--max-solutions-per-side',type=int,choices=[1,2],default=None,
                         help='Domyślnie 2. Większe zbiory mają oznaczone kontynuacje.')
     parser.add_argument('--font-dir',type=Path,help='Katalog z fontami DejaVuSans regular/bold.')
     args=parser.parse_args(argv)
     try:
         result=render_deck(args.json_file,args.output,args.mode,
-                           args.max_solutions_per_side,args.font_dir)
+                           args.max_solutions_per_side,args.font_dir,language=args.lang)
     except (ValueError,TypeError,KeyError,OSError) as exc:
         parser.exit(2,f'Błąd: {exc}\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))

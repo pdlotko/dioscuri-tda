@@ -11,21 +11,24 @@ Adres gry w przeglądarce nie zmienia się na adres z `outreach/`.
   Pierwsze 30 zadań zachowują kolejność i identyfikatory poprzedniej talii.
   59 kart ma jedno rozwiązanie, jedna ma dwa rozwiązania. Lista rozwiązań każdej
   zachowanej karty została sprawdzona przez ponowną pełną enumerację.
-- `page.html`, `graphs.css`, `graphs-app.js`: interfejs gry.
+- `page.html`, `graphs.css`, `graphs-app.js`: polski interfejs gry.
 - `graph_engine.js`, `graph_worker.js`: liczenie i sprawdzanie grafów;
   kosztowne obliczenia są wykonywane w osobnym wątku przeglądarki.
-- `cards.html`, `cards.css`, `cards-app.js`: przeglądarka i druk kart.
+- `cards.html`, `cards.css`, `cards-app.js`: polska przeglądarka i druk kart.
 - `graph_generator.py`, `Generator_kart_grafy.ipynb`: wspólny generator
   dokładny; notebook importuje moduł zamiast utrzymywać drugą kopię algorytmów.
-- `render_cards.py`, `fonts/`, `assets/`: generator PDF, fonty z licencją
-  i źródłowe pliki logo. `pdf/` zawiera gotowe 60 kart oraz osobne zasady i planszę.
+- `render_cards.py`, `fonts/`, `assets/`: generator PDF w PL/EN, fonty z licencją
+  i źródłowe pliki logo. `pdf/` zawiera talie 60 kart PL/EN, angielską instrukcję
+  gry przy stole oraz osobne polskie ćwiczenie z odpowiedzią.
 - `JSON_FORMAT.md`, `graphs.schema.json`: opis formatu i schemat strukturalny.
 - `tests/`: niezależne kontrole matematyczne oraz testy zdarzeń na imitacji DOM.
 
 ## Uruchomienie lokalne i wgranie na stronę
 
-1. Rozpakuj ZIP, zachowując `Game_of_Graphs.html`, `Karty_grafy.html` i folder
-   `outreach` na tym samym poziomie. Nie przenoś samych plików HTML.
+1. W lokalnej kopii repozytorium pozostaw `Game_of_Graphs.html`,
+   `Karty_grafy.html` i folder `outreach` na tym samym poziomie. Paczka
+   aktualizacji istniejącej strony może zawierać tylko folder `outreach`;
+   wtedy publiczne pliki wejściowe są już na stronie.
 2. W katalogu rozpakowanej paczki uruchom:
 
    ```bash
@@ -35,12 +38,33 @@ Adres gry w przeglądarce nie zmienia się na adres z `outreach/`.
    Alternatywnie: `python -m http.server 8000`, następnie
    `http://localhost:8000/Game_of_Graphs.html`.
 3. Na stronie produkcyjnej prześlij pliki paczki z zachowaniem ścieżek.
-   **Ta paczka nie zawiera `index.html` ani `outreach.html`**.
+   Zawartość folderu `outreach` połącz z istniejącą; aktualizacja modułu
+   nie wymaga usuwania innych gier ani zmiany publicznych plików wejściowych.
 4. Gra automatycznie wczyta `outreach/graphs/graphs.json`.
 
 Otwarcie pliku HTML przez `file://` nie uruchamia modułowego interfejsu.
 Lokalny serwer potrzebny jest do odczytu plików; po wczytaniu obliczenia
 wykonuje przeglądarka. Python nie jest potrzebny na serwerze strony.
+
+## Sterowanie planszą
+
+Podstawowe gesty są takie jak w Grze w drzewa. W domyślnym narzędziu
+**Buduj** nie trzeba osobno włączać przesuwania:
+
+- Kliknięcie lub dotknięcie pustego miejsca dodaje punkt.
+- Przeciągnięcie punktu w puste miejsce przesuwa go wraz z końcami jego krawędzi.
+- Przeciągnięcie punktu na drugi punkt dodaje krawędź; oba punkty zostają
+  na swoich pierwotnych miejscach. Można też kolejno kliknąć jej dwa końce.
+- Przeciągnięcie krawędzi przesuwa oba jej końce razem.
+- Dwuklik lub podwójne dotknięcie usuwa punkt z jego krawędziami albo samą
+  krawędź. Narzędzie **Usuń** pozwala usuwać pojedynczym kliknięciem.
+- Klawisz Tab wybiera element. Strzałki przesuwają wybrany punkt, Enter lub
+  spacja wybierają końce połączenia, a Delete lub Backspace usuwa element.
+- Escape przerywa przeciąganie i przywraca poprzedni układ. Cofnij i Ponów
+  obejmują całe przeciągnięcie, a nie każdy drobny ruch wskaźnika.
+
+Zmiana położeń nie zmienia połączeń, liczby szlaków ani cykli. Samo
+przesunięcie rysunku nie jest nowym rozwiązaniem zadania.
 
 ## Rozbudowa w notebooku
 
@@ -57,6 +81,8 @@ wybierz **Run All**. Domyślne `n=6, m=6` daje 13 zadań. Wynik zapisuje się do
 `nowe_karty.json`; domyślne `graphs.json` pozostaje bez zmian. W grze wybierz
 **Wczytaj talię**, aby sprawdzić własne zadania. W Colab trzeba przesłać także
 `graph_generator.py`; opcjonalny eksport PDF wymaga pełnych zasobów renderera.
+W sekcji eksportu ustaw `EXPORT_PDF = True` i `PDF_LANGUAGE = "pl"` lub `"en"`.
+Kod języka jest częścią nazwy wyjściowego PDF-u; język nie zmienia danych talii.
 
 ## Generowanie i scalanie z terminala
 
@@ -100,24 +126,47 @@ Schemat JSON sprawdza strukturę. Do sprawdzania sygnatur i kompletności służ
 Sekcja **Karty i gra przy stole** na obu stronach modułu udostępnia PDF-y,
 instrukcje pobierania, drukowania i gry stacjonarnej w PL/EN. Te same treści są
 w [STACJONARNIE_PL_EN.md](STACJONARNIE_PL_EN.md), generowanym z `tabletop.json`.
-Gotowe 60 kart i osobny przykład są po polsku; nie ma jeszcze pasującej talii
-PDF po angielsku ani natywnego źródła OpenOffice ODG/ODP. Angielska instrukcja
-na stronie nie zmienia języka plików do pobrania. Starsza instrukcja EN z 2021
-roku dotyczy innej definicji ścieżki i nie jest instrukcją tej talii.
+Obie talie PDF odpowiadają tym samym 60 kartom i 61 rozwiązaniom z `graphs.json`:
 
-Gotowy plik `pdf/Gra_w_grafy_60_kart_A4_duplex.pdf` odpowiada tej samej talii
-60 kart co gra. Drukuj A4 pionowo, skalę 100%, dwustronnie z obrotem po długiej
-krawędzi. Najpierw wykonaj próbę pierwszego arkusza. Całość ma 30 stron na
-15 arkuszach. Osobny dwustronicowy PDF zawiera zasady i konkretne zadanie
-z pięcioma wierzchołkami oraz odpowiedź; nie jest uniwersalną pustą planszą.
+| Materiał | Język | Zawartość |
+|---|---|---|
+| [60 kart — PDF PL](pdf/Gra_w_grafy_60_kart_A4_duplex.pdf) | Polski | Zadania i wszystkie ich nieizomorficzne rozwiązania. |
+| [60 kart — PDF EN](pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf) | Angielski | Te same zadania, sygnatury i rozwiązania, z angielskimi napisami. |
+| [Instrukcja gry przy stole — PDF EN](pdf/Game_of_Graphs_tabletop_guide_EN.pdf) | Angielski | Materiały, przygotowanie i reguły liczenia otwartych szlaków oraz cykli prostych. |
+| [Zasady i ćwiczenie — PDF PL](pdf/Gra_w_grafy_zasady_i_plansza.pdf) | Polski | Dwie strony: konkretne zadanie z pięcioma wierzchołkami oraz odpowiedź. |
+
+Każda talia ma 30 stron na 15 arkuszach. Drukuj A4 pionowo, skalę 100%,
+dwustronnie z obrotem po długiej krawędzi. Najpierw wykonaj próbę stron 1–2.
+Angielska instrukcja PDF opisuje ogólną grę przy stole; osobne zadanie na pięciu
+wierzchołkach z odpowiedzią pozostaje w polskim pliku. To ćwiczenie, a nie
+uniwersalna pusta plansza.
+
+Interfejs gry i przeglądarki kart nadal jest po polsku. Zmiana języka sekcji
+instrukcji nie tłumaczy pobieranego pliku — wybierz PDF z oznaczeniem PL lub EN.
+Nie ma natywnego źródła OpenOffice ODG/ODP; źródłami talii są JSON i renderer.
+Starsza angielska instrukcja z 2021 roku dotyczy ścieżek bez powtarzania
+wierzchołków i nie jest instrukcją obecnej talii.
 
 Nową talię można wydrukować przez `Karty_grafy.html` po wczytaniu jej JSON.
 Do tworzenia PDF w Pythonie zainstaluj wymagania z `requirements.txt` i użyj:
 
 ```python
 from render_cards import render_deck
-render_deck('nowe_karty.json', 'nowe_karty.pdf', mode='duplex')
+render_deck('nowe_karty.json', 'nowe_karty_PL.pdf', mode='duplex', language='pl')
+render_deck('nowe_karty.json', 'nowe_karty_EN.pdf', mode='duplex', language='en')
 ```
+
+Z terminala, w katalogu `outreach/graphs/`:
+
+```bash
+python render_cards.py nowe_karty.json --output nowe_karty_EN.pdf --mode duplex --lang en
+```
+
+Domyślny język renderera to `pl`; `--lang en` zmienia napisy PDF-u, zachowując
+sygnatury, rozwiązania i układ druku.
+
+Angielską instrukcję gry przy stole odtworzysz z katalogu `outreach/graphs/`
+poleceniem `python build_tabletop_guide_en.py`.
 
 ## Kolejne moduły
 

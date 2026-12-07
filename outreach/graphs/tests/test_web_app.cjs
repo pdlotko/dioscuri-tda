@@ -161,6 +161,7 @@ function mockClock() {
   let now = 0, sequence = 0;
   const pending = new Map();
   return {
+    now: () => now,
     setTimeout(callback, delay = 0) { const id = ++sequence; pending.set(id, { at: now + Number(delay), callback }); return id; },
     clearTimeout(id) { pending.delete(id); },
     advance(milliseconds) {
@@ -201,6 +202,7 @@ function harness({ workers = false } = {}) {
     document, GraphGameEngine: Engine, console,
     location: { protocol: 'file:', href: 'file:///mock/Game_of_Graphs.html' },
     setTimeout: clock.setTimeout, clearTimeout: clock.clearTimeout,
+    performance: { now: clock.now },
     URL,
     Blob: class MockBlob { constructor(parts) { this.parts = parts; } },
     Worker: workers ? FakeWorker : undefined
@@ -214,6 +216,7 @@ function harness({ workers = false } = {}) {
   const click = id => { const element = typeof id === 'string' ? $(id) : id; assert.ok(!element.disabled, 'Click on a disabled mock control'); element.click(); };
   const pointer = (type, x, y, extra = {}) => emit($('board'), type, { clientX: x, clientY: y, pointerId: 1, pointerType: 'mouse', button: 0, ...extra });
   const pointClick = (x, y, extra = {}) => { pointer('pointerdown', x, y, extra); pointer('pointerup', x, y, extra); };
+  const doubleTap = (x, y, extra = {}) => { pointClick(x, y, extra); clock.advance(100); pointClick(x, y, extra); };
   const nodeElement = id => $('nodeLayer').querySelector(`[data-node="${id}"]`);
   const coordinates = id => {
     const circle = nodeElement(id).querySelector('.vertex');
@@ -230,7 +233,7 @@ function harness({ workers = false } = {}) {
     }
   };
   return { api, $, document, context, clock, workerInstances, emit, click, pointer,
-    pointClick, nodeElement, coordinates, select, check, mode, triangle,
+    pointClick, doubleTap, nodeElement, coordinates, select, check, mode, triangle,
     graph: () => clone(api.getCurrentGraph()), progress: () => clone(api.getProgress()) };
 }
 
@@ -253,49 +256,151 @@ test('load 60 cyclic cards; create a triangle through pointer handlers; check vi
 test('deleting a vertex removes its incident edges; undo/redo restore consistent snapshots', () => {
   const h = harness(); h.api.loadDeck(DECK); h.triangle();
   const original = h.graph();
-  h.emit(h.$('board'), 'dblclick', { clientX: 200, clientY: 150 });
+  h.doubleTap(200, 150);
   assert.deepEqual(h.graph(), { n: 2, edges: [[0, 1]] });
   h.click('undo'); assert.deepEqual(h.graph(), original);
   h.click('redo'); assert.equal(h.graph().n, 2);
   h.click('undo'); assert.deepEqual(h.graph(), original);
 });
 
-test('move and cancel do not change graph topology; ghost line uses the SVG hidden attribute', () => {
+test('default drag moves points; undo/redo and cancellation preserve topology and counts', () => {
   const h = harness(); h.api.loadDeck(DECK); h.triangle();
+  h.check();
   const original = h.graph(), before = h.coordinates(0);
-  h.mode('move'); h.pointer('pointerdown', ...before, { target: h.nodeElement(0) });
+  h.pointer('pointerdown', ...before, { target: h.nodeElement(0) });
   h.pointer('pointermove', before[0] + 35, before[1] + 40);
   h.pointer('pointerup', before[0] + 35, before[1] + 40);
   assert.deepEqual(h.graph(), original); assert.notDeepEqual(h.coordinates(0), before);
+  assert.equal(h.progress().solved, 1);
+  assert.match(h.$('connectivity').textContent, /Jedna całość/);
   h.click('undo'); assert.deepEqual(h.coordinates(0), before);
-  h.mode('connect'); h.pointer('pointerdown', ...before, { target: h.nodeElement(0) });
+  assert.match(h.$('connectivity').textContent, /Jedna całość/);
+  h.click('redo'); assert.deepEqual(h.coordinates(0), [before[0] + 35, before[1] + 40]);
+  h.click('undo');
+  h.pointer('pointerdown', ...before, { target: h.nodeElement(0) });
   h.pointer('pointermove', 300, 240);
   assert.equal(h.$('ghostEdge').hasAttribute('hidden'), false);
   h.pointer('pointercancel', 300, 240);
   assert.equal(h.$('ghostEdge').hasAttribute('hidden'), true);
   assert.deepEqual(h.graph(), original);
+  assert.deepEqual(h.coordinates(0), before);
 });
 
 test('structural edits terminate a gesture; a later move event cannot revive or crash it', () => {
-  const h = harness(); h.api.loadDeck(DECK); h.triangle(); h.mode('move');
+  const h = harness(); h.api.loadDeck(DECK); h.triangle();
   h.pointer('pointerdown', 200, 150, { target: h.nodeElement(0) });
   h.pointer('pointermove', 230, 160);
   h.click('clear');
   assert.doesNotThrow(() => h.pointer('pointermove', 260, 200));
   h.pointer('pointerup', 260, 200);
   assert.deepEqual(h.graph(), { n: 0, edges: [] });
-  h.mode('connect'); h.pointClick(350, 250); assert.equal(h.graph().n, 1);
+  h.click('undo'); assert.deepEqual(h.coordinates(0), [200, 150]);
+  h.click('clear'); h.pointClick(350, 250); assert.equal(h.graph().n, 1);
 });
 
 test('vertex hit-area selects instead of adding a duplicate; an outside release ends empty-space gestures', () => {
   const h = harness(); h.api.loadDeck(DECK); h.pointClick(200, 150);
   h.pointClick(221, 150, { target: h.nodeElement(0) });
   assert.equal(h.graph().n, 1);
-  h.pointClick(200, 150, { target: h.nodeElement(0) }); // Deselect.
+  h.emit(h.$('board'), 'keydown', { key: 'Escape' });
   h.pointer('pointerdown', 500, 300);
   assert.equal(h.$('board').hasPointerCapture(1), true);
   h.pointer('pointerup', -200, -200);
   h.pointClick(500, 300); assert.equal(h.graph().n, 2);
+});
+
+test('dropping on another point connects without moving either endpoint, even without pointermove', () => {
+  const h = harness(); h.api.loadDeck(DECK); h.pointClick(200, 150); h.pointClick(600, 150);
+  h.pointer('pointerdown', 210, 150, { target: h.nodeElement(0) });
+  h.pointer('pointerup', 600, 150);
+  assert.deepEqual(h.graph(), { n: 2, edges: [[0, 1]] });
+  assert.deepEqual(h.coordinates(0), [200, 150]); assert.deepEqual(h.coordinates(1), [600, 150]);
+  assert.equal(h.$('ghostEdge').hasAttribute('hidden'), true);
+  h.click('undo'); assert.deepEqual(h.graph(), { n: 2, edges: [] });
+  h.click('redo'); assert.deepEqual(h.graph(), { n: 2, edges: [[0, 1]] });
+});
+
+test('dragging an edge translates both ends together and stops the entire edge at the board boundary', () => {
+  const h = harness(); h.api.loadDeck(DECK); h.triangle(); const topology = h.graph();
+  const other = h.coordinates(2);
+  h.pointer('pointerdown', 400, 150);
+  h.pointer('pointermove', 1000, 230);
+  h.pointer('pointerup', 1000, 230);
+  assert.deepEqual(h.coordinates(0), [374, 230]); assert.deepEqual(h.coordinates(1), [774, 230]);
+  assert.deepEqual(h.coordinates(2), other); assert.deepEqual(h.graph(), topology);
+  h.click('undo'); assert.deepEqual(h.coordinates(0), [200, 150]); assert.deepEqual(h.coordinates(1), [600, 150]);
+  h.click('redo'); assert.deepEqual(h.coordinates(0), [374, 230]);
+});
+
+test('rejected drops preserve coordinates and do not add an undo step or leave drag highlights', () => {
+  for (const fullBudget of [false, true]) {
+    const h = harness(); h.api.loadDeck(DECK);
+    if (fullBudget) {
+      h.select(1);
+      for (const p of [[150, 150], [650, 150], [650, 400], [150, 400]]) h.pointClick(...p);
+      for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0]]) {
+        h.pointClick(...h.coordinates(a)); h.pointClick(...h.coordinates(b));
+      }
+    } else h.triangle();
+    const before = h.coordinates(0), target = fullBudget ? 2 : 1, topology = h.graph();
+    h.pointer('pointerdown', ...before, { target: h.nodeElement(0) });
+    h.pointer('pointermove', ...h.coordinates(target));
+    h.pointer('pointerup', ...h.coordinates(target));
+    assert.deepEqual(h.graph(), topology); assert.deepEqual(h.coordinates(0), before);
+    assert.equal(h.$('board').classList.contains('dragging'), false);
+    assert.equal(h.$('nodeLayer').querySelectorAll('.connection-target').length, 0);
+    assert.equal(h.$('nodeLayer').querySelectorAll('.dragging').length, 0);
+    h.click('undo'); assert.equal(h.graph().edges.length, topology.edges.length - 1);
+  }
+});
+
+test('Escape and lost capture roll back previews; unrelated pointers cannot cancel or complete a drag', () => {
+  const h = harness(); h.api.loadDeck(DECK); h.triangle();
+  const before = h.coordinates(0);
+  h.pointer('pointerdown', ...before);
+  h.pointer('pointermove', 250, 190);
+  h.pointer('pointercancel', 250, 190, { pointerId: 2 });
+  assert.deepEqual(h.coordinates(0), [250, 190]);
+  assert.equal(h.$('board').hasPointerCapture(1), true);
+  h.pointer('pointerup', 280, 210, { pointerId: 2 });
+  assert.deepEqual(h.coordinates(0), [250, 190]);
+  h.emit(h.$('board'), 'keydown', { key: 'Escape' });
+  assert.deepEqual(h.coordinates(0), before);
+  h.pointer('pointerup', 280, 210); assert.deepEqual(h.coordinates(0), before);
+  h.pointer('pointerdown', ...before); h.pointer('pointermove', 240, 180);
+  h.$('board').releasePointerCapture(1);
+  assert.deepEqual(h.coordinates(0), before);
+});
+
+test('touch dragging and semantic double-tap work without a native double-click event', () => {
+  const h = harness(); h.api.loadDeck(DECK); h.pointClick(200, 150); h.pointClick(600, 150);
+  const touch = { pointerType: 'touch' };
+  h.pointer('pointerdown', 200, 150, touch); h.pointer('pointerup', 240, 200, touch);
+  assert.deepEqual(h.coordinates(0), [240, 200]);
+  h.pointer('pointerdown', 240, 200, touch); h.pointer('pointerup', 600, 150, touch);
+  assert.deepEqual(h.graph(), { n: 2, edges: [[0, 1]] });
+  h.doubleTap(240, 200, touch);
+  assert.deepEqual(h.graph(), { n: 1, edges: [] });
+  h.click('undo'); assert.deepEqual(h.graph(), { n: 2, edges: [[0, 1]] });
+});
+
+test('native dblclick after semantic deletion cannot also remove an edge below the deleted point', () => {
+  const h = harness(); h.api.loadDeck(DECK);
+  h.pointClick(400, 200); h.pointClick(200, 200); h.pointClick(600, 200);
+  h.pointClick(200, 200); h.pointClick(600, 200);
+  h.doubleTap(400, 200);
+  assert.deepEqual(h.graph(), { n: 2, edges: [[0, 1]] });
+  h.emit(h.$('board'), 'dblclick', { clientX: 400, clientY: 200 });
+  assert.deepEqual(h.graph(), { n: 2, edges: [[0, 1]] });
+});
+
+test('keyboard arrows move a focused point in the default tool, and Shift changes the step', () => {
+  const h = harness(); h.api.loadDeck(DECK); h.triangle(); const topology = h.graph();
+  h.emit(h.$('board'), 'keydown', { target: h.nodeElement(0), key: 'ArrowRight' });
+  assert.deepEqual(h.coordinates(0), [210, 150]);
+  h.emit(h.$('board'), 'keydown', { target: h.nodeElement(0), key: 'ArrowDown', shiftKey: true });
+  assert.deepEqual(h.coordinates(0), [210, 180]); assert.deepEqual(h.graph(), topology);
+  h.click('undo'); assert.deepEqual(h.coordinates(0), [210, 150]);
 });
 
 test('drafts stay separate between cards and retain each card\'s undo stack', () => {
@@ -341,7 +446,7 @@ test('live counting updates counts but does not award an unchecked discovery', (
   assert.equal(h.$('actualHeading').hidden, false);
   assert.match(h.$('connectivity').textContent, /Jedna całość/);
   assert.equal(h.progress().solved, 0);
-  h.emit(h.$('board'), 'dblclick', { clientX: 400, clientY: 150 }); // Edge midpoint.
+  h.doubleTap(400, 150); // Edge midpoint.
   h.clock.advance(200);
   assert.equal(h.graph().edges.length, 2);
   assert.equal(h.progress().solved, 0);
@@ -352,7 +457,7 @@ test('live counting updates counts but does not award an unchecked discovery', (
 test('queued stale worker response cannot solve an edited graph or stop the new calculation', () => {
   const h = harness({ workers: true }); h.api.loadDeck(DECK); h.triangle(); h.check();
   const stale = h.workerInstances.at(-1);
-  h.emit(h.$('board'), 'dblclick', { clientX: 400, clientY: 150 }); h.check();
+  h.doubleTap(400, 150); h.check();
   const current = h.workerInstances.at(-1);
   assert.notEqual(current, stale); assert.equal(stale.terminated, true);
   stale.answer();

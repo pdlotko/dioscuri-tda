@@ -9,7 +9,7 @@
     deck: null, index: 0, boards: new Map(), mode: 'connect', selected: null,
     live: false, revision: 0, analysis: null, showCounts: false, worker: null,
     timer: null, deadline: null, task: 0, importToken: 0, pointer: null, busy: false,
-    solutionLimit: 12, toastTimer: null, dragDepth: 0
+    solutionLimit: 12, toastTimer: null, dragDepth: 0, lastTap: null
   };
   function node(tag, attrs, content) {
     const element = document.createElementNS(NS, tag);
@@ -46,8 +46,10 @@
     const b = board();
     b.nodes = s.nodes.map(p => ({ ...p })); b.edges = s.edges.map(e => [...e]); b.nextId = s.nextId;
   }
-  function remember(before = snapshot()) {
-    const b = board(); b.undo.push(before); if (b.undo.length > 100) b.undo.shift(); b.redo = [];
+  function remember(before) {
+    // A command during a drag starts from the committed board, not its preview.
+    endGesture(true); state.lastTap = null;
+    const b = board(); b.undo.push(before || snapshot()); if (b.undo.length > 100) b.undo.shift(); b.redo = [];
   }
   function toast(message) {
     clearTimeout(state.toastTimer); $('toast').textContent = message; $('toast').hidden = false;
@@ -145,20 +147,21 @@
   }
   function setMode(mode) {
     endGesture(true);
-    state.mode = mode; state.selected = null;
+    state.mode = mode === 'erase' ? 'erase' : 'connect'; state.selected = null; state.lastTap = null;
     document.querySelectorAll('[data-mode]').forEach(button => {
-      const active = button.dataset.mode === mode;
+      const active = button.dataset.mode === state.mode;
       button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
     });
-    $('board').setAttribute('class', 'mode-' + mode);
-    $('boardHint').textContent = mode === 'move' ? 'Przeciągnij punkt, aby zmienić rysunek. Połączenia i wynik pozostają te same.'
-      : mode === 'erase' ? 'Kliknij punkt lub patyczek, aby go usunąć. Punkt znika razem ze swoimi połączeniami.'
-      : 'Kliknij, aby dodać punkt. Przeciągnij między punktami lub kliknij dwa punkty kolejno.';
+    $('board').setAttribute('class', 'mode-' + state.mode);
+    $('boardHint').textContent = state.mode === 'erase'
+      ? 'Kliknij lub dotknij punktu albo patyczka, aby go usunąć. Wróć do „Buduj”, aby dodawać, łączyć i przesuwać.'
+      : 'Klik: dodaj punkt · Przeciągnij punkt: połącz lub przesuń · Przeciągnij krawędź: przesuń oba końce · Dwuklik: usuń';
     if (card()) renderBoard();
   }
   function selectCard(index) {
     if (!state.deck || index < 0 || index >= state.deck.cards.length) return;
     endGesture(true);
+    state.lastTap = null;
     cancelCalculation(); state.revision += 1; state.index = index; state.selected = null; state.pointer = null;
     state.analysis = null; state.showCounts = state.live; state.solutionLimit = 12;
     $('ghostEdge').setAttribute('hidden', ''); $('feedback').hidden = true; $('solutionsPanel').hidden = true;
@@ -168,7 +171,7 @@
   }
   function loadDeck(raw, filename = 'graphs.json') {
     const validated = E.validateDeck(raw); // Keep the current game untouched if validation fails.
-    endGesture(false);
+    endGesture(false); state.lastTap = null;
     cancelCalculation(); state.importToken += 1; state.deck = validated; state.boards = new Map(); state.index = 0;
     state.revision += 1; state.selected = null; state.pointer = null;
     const options = $('cardSelect'); options.replaceChildren();
@@ -222,14 +225,14 @@
       y: (event.clientY - rect.top - (rect.height - HEIGHT * scale) / 2) / scale };
   }
   function clampPoint(p) { return { x: Math.max(26, Math.min(WIDTH - 26, p.x)), y: Math.max(26, Math.min(HEIGHT - 26, p.y)) }; }
-  function nearest(p, touch = false) {
+  function nearest(p, touch = false, ignore = null) {
     let best = null, distance = Math.max(22, (touch ? 23 : 21) / boardScale());
-    for (const v of board().nodes) { const d = Math.hypot(v.x - p.x, v.y - p.y); if (d < distance) { best = v.id; distance = d; } }
+    for (const v of board().nodes) { if (v.id === ignore) continue; const d = Math.hypot(v.x - p.x, v.y - p.y); if (d < distance) { best = v.id; distance = d; } }
     return best;
   }
   function nearestEdge(p) {
     const b = board(), points = new Map(b.nodes.map(v => [v.id, v]));
-    let best = null, distance = 9 / boardScale();
+    let best = null, distance = 22 / boardScale();
     for (const [a, z] of b.edges) {
       const u = points.get(a), v = points.get(z), dx = v.x - u.x, dy = v.y - u.y;
       const t = Math.max(0, Math.min(1, ((p.x - u.x) * dx + (p.y - u.y) * dy) / (dx * dx + dy * dy || 1)));
@@ -241,8 +244,9 @@
   function endGesture(restore) {
     const p = state.pointer; state.pointer = null;
     $('ghostEdge').setAttribute('hidden', '');
+    $('board').classList.remove('dragging');
     if (p && $('board').hasPointerCapture && $('board').hasPointerCapture(p.id)) $('board').releasePointerCapture(p.id);
-    if (restore && p && p.before && p.moved && card()) loadSnapshot(p.before);
+    if (restore && p && p.before && p.moved && card()) { loadSnapshot(p.before); state.selected = p.selectedBefore; }
   }
   function focusedGraphItem() {
     const active = document.activeElement;
@@ -255,13 +259,15 @@
     const radius = Math.max(12, 9.5 / boardScale()), hit = Math.max(22, 21 / boardScale());
     for (const [a, z] of b.edges) {
       const p = vertices.get(a), q = vertices.get(z), key = [a, z].sort((x, y) => x - y).join(':');
-      const group = node('g', { class: 'edge-group', 'data-edge': key, tabindex: 0, role: 'button',
-        'aria-label': `Patyczek między punktami ${b.nodes.findIndex(v => v.id === a) + 1} i ${b.nodes.findIndex(v => v.id === z) + 1}. Delete usuwa.` });
+      const group = node('g', { class: 'edge-group' + (state.pointer && state.pointer.moved && state.pointer.edge === key ? ' dragging' : ''), 'data-edge': key, tabindex: 0, role: 'button',
+        'aria-label': `Patyczek między punktami ${b.nodes.findIndex(v => v.id === a) + 1} i ${b.nodes.findIndex(v => v.id === z) + 1}. ${state.mode === 'erase' ? 'Enter lub spacja usuwa.' : 'Przeciągnięcie przesuwa oba końce.'} Delete usuwa.` });
       group.append(node('line', { x1: p.x, y1: p.y, x2: q.x, y2: q.y, class: 'graph-edge' }), node('line', { x1: p.x, y1: p.y, x2: q.x, y2: q.y, class: 'edge-hit' }));
       edges.append(group);
     }
     b.nodes.forEach((p, i) => {
-      const group = node('g', { class: 'vertex-group' + (state.selected === p.id ? ' selected' : ''), 'data-node': p.id, tabindex: 0, role: 'button', 'aria-pressed': String(state.selected === p.id), 'aria-label': `Punkt ${i + 1}${state.selected === p.id ? ', wybrany' : ''}. Enter wybiera, Delete usuwa.` });
+      const dragging = state.pointer && state.pointer.moved && state.pointer.ids.includes(p.id);
+      const target = state.pointer && state.pointer.target === p.id;
+      const group = node('g', { class: 'vertex-group' + (state.selected === p.id ? ' selected' : '') + (dragging ? ' dragging' : '') + (target ? ' connection-target' : ''), 'data-node': p.id, tabindex: 0, role: 'button', 'aria-pressed': String(state.selected === p.id), 'aria-label': `Punkt ${i + 1}${state.selected === p.id ? ', wybrany' : ''}. Strzałki przesuwają. Enter lub spacja ${state.mode === 'erase' ? 'usuwa punkt' : 'wybiera koniec połączenia'}. Delete usuwa.` });
       group.append(node('circle', { cx: p.x, cy: p.y, r: hit, class: 'vertex-hit' }), node('circle', { cx: p.x, cy: p.y, r: radius, class: 'vertex' }));
       nodes.append(group);
     });
@@ -283,17 +289,17 @@
     $('connectivity').classList.toggle('complete', !!state.analysis && state.analysis.connected && b.nodes.length === c.vertex_count);
   }
   function renderSelection() {
-    // Keep the actual SVG targets alive between the two clicks of a dblclick.
+    // Selection changes do not need to rebuild the SVG or lose keyboard focus.
     $('nodeLayer').querySelectorAll('[data-node]').forEach((group, i) => {
       const selected = Number(group.getAttribute('data-node')) === state.selected;
       group.classList.toggle('selected', selected);
       group.setAttribute('aria-pressed', String(selected));
-      group.setAttribute('aria-label', `Punkt ${i + 1}${selected ? ', wybrany' : ''}. Enter wybiera, Delete usuwa.`);
+      group.setAttribute('aria-label', `Punkt ${i + 1}${selected ? ', wybrany' : ''}. Strzałki przesuwają. Enter lub spacja ${state.mode === 'erase' ? 'usuwa punkt' : 'wybiera koniec połączenia'}. Delete usuwa.`);
     });
   }
   function addVertex(point) {
     const b = board(), c = card();
-    if (b.nodes.length >= c.vertex_count) { toast('Masz już wszystkie punkty. Połącz je patyczkami.'); return; }
+    if (b.nodes.length >= c.vertex_count) { toast('Masz już wszystkie punkty. Możesz je łączyć, przesuwać lub usuwać.'); return; }
     remember(); b.nodes.push({ id: b.nextId++, ...clampPoint(point) }); changed();
   }
   function addEdge(a, z) {
@@ -305,7 +311,6 @@
   }
   function chooseVertex(id) {
     if (state.mode === 'erase') { removeVertex(id); return; }
-    if (state.mode === 'move') { state.selected = id; renderSelection(); return; }
     if (state.selected === null) { state.selected = id; renderSelection(); }
     else if (state.selected === id) { state.selected = null; renderSelection(); }
     else addEdge(state.selected, id);
@@ -342,91 +347,132 @@
     changed();
   }
   function undo(redo = false) {
+    endGesture(true); state.lastTap = null;
     const b = board(), source = redo ? b.redo : b.undo, dest = redo ? b.undo : b.redo;
-    if (!source.length) return; dest.push(snapshot()); loadSnapshot(source.pop()); changed();
+    if (!source.length) { renderBoard(); return; }
+    const current = snapshot(), previous = source.pop();
+    const topology = s => JSON.stringify([s.nodes.map(p => p.id), s.edges]);
+    dest.push(current); loadSnapshot(previous); changed(topology(current) !== topology(previous));
   }
   function clearBoard() {
     const b = board(); if (!b.nodes.length) return;
     remember(); b.nodes = []; b.edges = []; b.nextId = 0; changed();
   }
   function pointerDown(event) {
-    if (!card() || event.button > 0 || state.pointer) return;
+    if (!card() || event.button > 0 || event.isPrimary === false || state.pointer) return;
     const point = pointFromEvent(event), vertex = event.target.closest && event.target.closest('[data-node]');
     const id = vertex ? Number(vertex.getAttribute('data-node')) : nearest(point, event.pointerType === 'touch');
     const edge = event.target.closest && event.target.closest('[data-edge]');
-    state.pointer = { id: event.pointerId, node: id, edge: edge && edge.getAttribute('data-edge'), start: point, moved: false,
-      before: state.mode === 'move' && id !== null ? snapshot() : null, touch: event.pointerType === 'touch' };
-    if (id !== null) {
-      if (state.mode === 'move') state.selected = id;
-    }
+    const edgeKey = id === null ? (edge ? edge.getAttribute('data-edge') : nearestEdge(point)) : null;
+    state.pointer = { id: event.pointerId, node: id, edge: edgeKey, start: point,
+      cx: event.clientX, cy: event.clientY, moved: false, before: snapshot(), selectedBefore: state.selected,
+      touch: event.pointerType === 'touch', pointerType: event.pointerType || 'mouse', target: null,
+      ids: id !== null ? [id] : edgeKey ? edgeKey.split(':').map(Number) : [] };
+    const focus = id !== null ? $('nodeLayer').querySelector(`[data-node="${id}"]`)
+      : edgeKey ? $('edgeLayer').querySelector(`[data-edge="${edgeKey}"]`) : $('board');
+    if (focus) focus.focus({ preventScroll: true });
+    if (id === null && !edgeKey) state.lastTap = null;
     if ($('board').setPointerCapture) $('board').setPointerCapture(event.pointerId);
     event.preventDefault();
   }
-  function pointerMove(event) {
+  function updateGesture(event) {
     const pointer = state.pointer;
     if (!pointer || event.pointerId !== pointer.id) return;
     const p = pointFromEvent(event);
-    if (Math.hypot(p.x - pointer.start.x, p.y - pointer.start.y) * boardScale() > 5) pointer.moved = true;
-    if (!pointer.moved || pointer.node === null) return;
-    if (state.mode === 'move') {
-      const target = board().nodes.find(v => v.id === pointer.node); if (!target) { endGesture(false); return; }
-      Object.assign(target, clampPoint(p)); renderBoard();
-    } else if (state.mode === 'connect') {
-      const origin = board().nodes.find(v => v.id === pointer.node), ghost = $('ghostEdge');
-      if (!origin) { endGesture(false); return; }
+    if (Math.hypot(event.clientX - pointer.cx, event.clientY - pointer.cy) > 6) pointer.moved = true;
+    if (!pointer.moved) return;
+    state.lastTap = null;
+    if (state.mode !== 'connect' || !pointer.ids.length) return;
+    const original = pointer.before.nodes.filter(v => pointer.ids.includes(v.id));
+    if (original.length !== pointer.ids.length) { endGesture(true); renderBoard(); return; }
+    let dx = p.x - pointer.start.x, dy = p.y - pointer.start.y;
+    dx = Math.max(26 - Math.min(...original.map(v => v.x)), Math.min(dx, WIDTH - 26 - Math.max(...original.map(v => v.x))));
+    dy = Math.max(26 - Math.min(...original.map(v => v.y)), Math.min(dy, HEIGHT - 26 - Math.max(...original.map(v => v.y))));
+    state.selected = null;
+    const b = board();
+    b.nodes = pointer.before.nodes.map(v => pointer.ids.includes(v.id) ? { ...v, x: v.x + dx, y: v.y + dy } : { ...v });
+    pointer.target = pointer.node === null ? null : nearest(p, pointer.touch, pointer.node);
+    if (pointer.node !== null) {
+      const origin = original[0], ghost = $('ghostEdge');
+      if (pointer.target !== null) b.nodes = pointer.before.nodes.map(v => ({ ...v }));
+      const destination = b.nodes.find(v => v.id === (pointer.target === null ? pointer.node : pointer.target));
       ghost.setAttribute('x1', origin.x); ghost.setAttribute('y1', origin.y);
-      ghost.setAttribute('x2', p.x); ghost.setAttribute('y2', p.y); ghost.removeAttribute('hidden');
+      ghost.setAttribute('x2', destination.x); ghost.setAttribute('y2', destination.y); ghost.removeAttribute('hidden');
     }
+    $('board').classList.add('dragging'); renderBoard();
+  }
+  function pointerMove(event) {
+    if (!state.pointer || event.pointerId !== state.pointer.id) return;
+    updateGesture(event);
     event.preventDefault();
+  }
+  function tapEntity(p, event) {
+    const identity = p.node !== null ? `node:${p.node}` : p.edge ? `edge:${p.edge}` : null;
+    if (!identity) { state.lastTap = null; return; }
+    const time = performance.now(), last = state.lastTap;
+    if (last && last.identity === identity && last.pointerType === p.pointerType && time - last.time <= 420
+      && Math.hypot(event.clientX - last.x, event.clientY - last.y) <= 24) {
+      state.lastTap = null;
+      if (p.node !== null) removeVertex(p.node); else removeEdge(p.edge);
+      $('board').focus({ preventScroll: true });
+    } else {
+      state.lastTap = { identity, time, x: event.clientX, y: event.clientY, pointerType: p.pointerType };
+      if (p.node !== null) chooseVertex(p.node);
+    }
   }
   function pointerUp(event) {
-    const p = state.pointer;
-    if (!p || event.pointerId !== p.id) return;
-    state.pointer = null; $('ghostEdge').setAttribute('hidden', '');
-    if ($('board').hasPointerCapture && $('board').hasPointerCapture(event.pointerId)) $('board').releasePointerCapture(event.pointerId);
+    if (!state.pointer || event.pointerId !== state.pointer.id) return;
+    // The final release may arrive without an intervening pointermove.
+    updateGesture(event);
+    const p = state.pointer; if (!p) return;
+    endGesture(false);
     const point = pointFromEvent(event);
-    if (state.mode === 'move' && p.node !== null && p.moved) { remember(p.before); changed(false); return; }
-    if (state.mode === 'erase') { if (p.node !== null) removeVertex(p.node); else if (p.edge) removeEdge(p.edge); return; }
-    if (p.node !== null && p.moved && state.mode === 'connect') {
-      const end = nearest(point, p.touch);
-      if (end !== null && end !== p.node) addEdge(p.node, end);
-      else { state.selected = p.node; renderBoard(); }
-    } else if (!p.moved && p.node !== null) chooseVertex(p.node);
-    else if (!p.moved && !p.edge && state.mode === 'connect') {
-      if (state.selected !== null) { state.selected = null; renderBoard(); }
-      else if (point.x >= 0 && point.x <= WIDTH && point.y >= 0 && point.y <= HEIGHT) addVertex(point);
+    if (p.moved) {
+      state.lastTap = null;
+      if (state.mode === 'connect' && p.node !== null && p.target !== null) {
+        loadSnapshot(p.before); addEdge(p.node, p.target); renderBoard();
+      } else if (state.mode === 'connect' && p.ids.length && JSON.stringify(board().nodes) !== JSON.stringify(p.before.nodes)) {
+        remember(p.before); changed(false);
+      } else renderBoard();
+    } else if (state.mode === 'erase') {
+      if (p.node !== null) removeVertex(p.node); else if (p.edge) removeEdge(p.edge);
+    } else if (p.node !== null || p.edge) tapEntity(p, event);
+    else {
+      state.selected = null; renderSelection();
+      if (point.x >= 0 && point.x <= WIDTH && point.y >= 0 && point.y <= HEIGHT) addVertex(point);
     }
     event.preventDefault();
   }
-  function pointerCancel() {
-    endGesture(true); if (card()) renderBoard();
+  function pointerCancel(event) {
+    if (event && state.pointer && event.pointerId !== state.pointer.id) return;
+    endGesture(true); state.lastTap = null; if (card()) renderBoard();
   }
   function doubleClick(event) {
-    if (!card()) return;
-    const vertex = event.target.closest && event.target.closest('[data-node]');
-    const edge = event.target.closest && event.target.closest('[data-edge]');
-    const point = pointFromEvent(event), id = vertex ? Number(vertex.getAttribute('data-node')) : nearest(point);
-    const edgeKey = edge ? edge.getAttribute('data-edge') : nearestEdge(point);
-    if (id !== null) removeVertex(id);
-    else if (edgeKey) removeEdge(edgeKey);
-    event.preventDefault();
+    // Semantic pointer taps support both mouse and touch even after SVG redraws.
+    // A native dblclick after the second tap must not delete another element.
+    event.preventDefault(); event.stopPropagation();
   }
   function boardKeyboard(event) {
     if (!card()) return;
     const vertex = event.target.closest && event.target.closest('[data-node]'), edge = event.target.closest && event.target.closest('[data-edge]');
-    if (event.key === 'Escape') { state.selected = null; renderBoard(); event.preventDefault(); return; }
+    if (event.key === 'Escape') { pointerCancel(); state.selected = null; renderBoard(); event.preventDefault(); return; }
     if ((event.key === 'Delete' || event.key === 'Backspace') && (vertex || edge)) {
       if (vertex) removeVertex(Number(vertex.getAttribute('data-node'))); else removeEdge(edge.getAttribute('data-edge'));
       $('board').focus(); event.preventDefault(); return;
     }
     if ((event.key === 'Enter' || event.key === ' ') && vertex) {
+      pointerCancel();
       chooseVertex(Number(vertex.getAttribute('data-node'))); event.preventDefault(); return;
     }
     if (state.mode === 'erase' && (event.key === 'Enter' || event.key === ' ') && edge) { removeEdge(edge.getAttribute('data-edge')); event.preventDefault(); return; }
-    if (state.mode === 'move' && vertex && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+    if (vertex && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      pointerCancel();
       const id = Number(vertex.getAttribute('data-node')), target = board().nodes.find(p => p.id === id), step = event.shiftKey ? 30 : 10;
-      remember(); Object.assign(target, clampPoint({ x: target.x + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), y: target.y + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0) }));
-      changed(false); event.preventDefault();
+      if (target) {
+        const next = clampPoint({ x: target.x + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), y: target.y + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0) });
+        if (next.x !== target.x || next.y !== target.y) { remember(); Object.assign(target, next); changed(false); }
+      }
+      event.preventDefault();
     }
   }
 
@@ -589,7 +635,7 @@
   $('clear').addEventListener('click', clearBoard);
   $('undo').addEventListener('click', () => undo(false));
   $('redo').addEventListener('click', () => undo(true));
-  $('check').addEventListener('click', () => calculate(true));
+  $('check').addEventListener('click', () => { pointerCancel(); calculate(true); });
   $('liveCounts').addEventListener('change', event => {
     state.live = event.target.checked;
     if (state.live) calculate(false);
@@ -601,11 +647,12 @@
   $('board').addEventListener('pointermove', pointerMove);
   $('board').addEventListener('pointerup', pointerUp);
   $('board').addEventListener('pointercancel', pointerCancel);
-  $('board').addEventListener('lostpointercapture', () => { if (state.pointer) pointerCancel(); });
+  $('board').addEventListener('lostpointercapture', event => { if (state.pointer) pointerCancel(event); });
   $('board').addEventListener('dblclick', doubleClick);
   $('board').addEventListener('keydown', boardKeyboard);
   document.addEventListener('keydown', event => {
     if (!card() || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
+    if (event.key === 'Escape') { pointerCancel(); state.selected = null; renderBoard(); event.preventDefault(); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { undo(event.shiftKey); event.preventDefault(); }
     else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') { undo(true); event.preventDefault(); }
   });
