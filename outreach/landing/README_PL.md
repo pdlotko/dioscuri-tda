@@ -44,7 +44,9 @@ znacznika `<base>` i nie zmieniaj nazw istniejących plików wejściowych.
 
 ## Ważne rozróżnienia w opisie zasobów
 
-- Gra w grafy i jej talia są obecnie po polsku; instrukcja gry przy stole jest PL/EN.
+- Gra w grafy i przeglądarka kart mają interfejs po polsku; talie PDF są w PL/EN.
+  Instrukcja gry przy stole jest dwujęzyczna, a osobny angielski PDF opisuje
+  ogólne zasady. Ćwiczenie z pięcioma wierzchołkami i odpowiedzią pozostaje po polsku.
 - Drzewa mają aktualne natywne źródła ODP; MST i TSP mają aktualne źródła ODG.
 - Galton, harmonograf i Ramsey nie mają obecnie dołączonych talii kart PDF.
 - Każdy notebook korzysta z innych plików swojego modułu. Do rozbudowy najlepiej
