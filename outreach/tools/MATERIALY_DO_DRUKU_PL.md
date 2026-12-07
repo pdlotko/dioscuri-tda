@@ -9,7 +9,7 @@ do repozytorium strony.
 | Gra | PDF do druku PL | PDF do druku EN | Natywny edytowalny OpenOffice |
 |---|---|---|---|
 | Gra w drzewa | Tak: 45 zadań + 3 karty instrukcji | Tak: ta sama talia | Tak: pasujące ODP PL i EN dla Impress; osobno starszy ODG dla Draw |
-| Gra w grafy — obecna talia | Tak: 60 kart oraz osobne ćwiczenie z odpowiedzią | Brak pasującej talii | Brak ODG/ODP; źródłami są JSON i generator |
+| Gra w grafy — obecna talia | Tak: 60 kart oraz osobne ćwiczenie z odpowiedzią | Tak: ta sama talia 60 kart oraz ogólna instrukcja gry przy stole | Brak ODG/ODP; źródłami są JSON i generator |
 | MST | Tak: 12 kart z odpowiedziami na odwrotach | Tak: ta sama talia | Tak: ODG PL i EN dla Draw |
 | TSP | Tak: 16 kart; długości sznurków w cm do uzupełnienia | Tak: ta sama talia | Tak: ODG PL i EN dla Draw; osobno archiwalne źródło 4 kart PL |
 | Ramsey | Nie znaleziono gotowej talii | Nie znaleziono | Nie znaleziono |
@@ -36,6 +36,20 @@ dokument zamiast go zapisać, użyj przycisku pobierania w jej podglądzie PDF.
 Źródło ODP otwórz w OpenOffice Impress, a ODG — w OpenOffice Draw; po zmianach
 wyeksportuj nowy PDF. Można także użyć odpowiadających im programów LibreOffice.
 Zachowaj kopię oryginału i sprawdź próbny arkusz przed drukiem całej talii.
+
+### Grafy — talie PL/EN i instrukcje
+
+- [60 kart — PDF PL](../graphs/pdf/Gra_w_grafy_60_kart_A4_duplex.pdf) /
+  [60 kart — PDF EN](../graphs/pdf/Game_of_Graphs_60_cards_EN_A4_duplex.pdf):
+  te same 60 zadań i 61 nieizomorficznych rozwiązań, z napisami w wybranym języku.
+- [Instrukcja gry przy stole — PDF EN](../graphs/pdf/Game_of_Graphs_tabletop_guide_EN.pdf):
+  materiały, przygotowanie oraz liczenie otwartych szlaków i cykli prostych.
+- [Zasady i ćwiczenie — PDF PL](../graphs/pdf/Gra_w_grafy_zasady_i_plansza.pdf):
+  osobne zadanie na pięciu wierzchołkach i odpowiedź; nie jest częścią angielskiej instrukcji.
+
+Interfejs gry internetowej i przeglądarki kart pozostaje po polsku. Język
+pobieranego PDF-u wybiera się osobno. Talie nie mają źródeł ODG/ODP;
+ich dane i napisy można rozwijać w JSON-ie oraz rendererze Pythona.
 
 ### Aktualne talie TSP i MST
 
@@ -76,8 +90,8 @@ Nieużywane kołki można wyjmować, aby nie wymuszały zakrętów sznurka.
 | Materiał | Ustawienia | Liczba stron i arkuszy |
 |---|---|---|
 | Drzewa PL lub EN | A4 pionowo, 100%, dwustronnie po długiej krawędzi | 24 strony / 12 arkuszy; po wycięciu 48 kart, w tym 3 instrukcje |
-| Grafy — 60 kart | A4 pionowo, 100%, dwustronnie po długiej krawędzi | 30 stron / 15 arkuszy; po wycięciu 60 kart |
-| Grafy — ćwiczenie z zasadami | Pierwsza strona dla uczestnika, druga z odpowiedzią dla prowadzącego | 2 strony drukowane osobno |
+| Grafy — 60 kart PL lub EN | A4 pionowo, 100%, dwustronnie po długiej krawędzi | 30 stron / 15 arkuszy; po wycięciu 60 kart |
+| Grafy — ćwiczenie z zasadami PL | Pierwsza strona dla uczestnika, druga z odpowiedzią dla prowadzącego | 2 strony drukowane osobno |
 | MST — aktualne 12 kart PL lub EN | A4 pionowo, 100%, dwustronnie po długiej krawędzi | 12 stron / 6 arkuszy; po wycięciu 12 kart |
 | TSP — aktualne 16 kart PL lub EN | A4 pionowo, 100%, dwustronnie po długiej krawędzi | 16 stron / 8 arkuszy; po wycięciu 16 kart |
 | TSP — wzornik na cztery A4 | A4, 100% / 1:1, jednostronnie, bez ponownego dzielenia na kafle | 4 arkusze; zakładki 10 mm, belka kontrolna 100 mm |
@@ -170,7 +184,9 @@ Zmiana położeń punktów lub owijanie kołków może zmienić najlepszą kolej
   wszystkich 24 stron w każdej wersji. ODP zawierają edytowalne pola tekstowe,
   linie i kształty; nie są zestawem obrazów stron. Starszy ODG ma inny układ
   i angielskie etykiety, więc jest udostępniony jako archiwalny projekt Draw.
-- **Grafy:** archiwalna angielska instrukcja z 2021 roku liczy ścieżki bez
+- **Grafy:** aktualna talia 60 kart jest dostępna w PDF PL/EN, z tymi samymi
+  sygnaturami i rozwiązaniami. Nowy angielski PDF z zasadami opisuje obecną grę.
+  Archiwalna angielska instrukcja z 2021 roku liczy ścieżki bez
   powtarzania wierzchołków. Obecna talia liczy szlaki bez powtarzania krawędzi.
   Dlatego starszego tekstu nie dołączono jako instrukcji EN do nowej talii.
 - **MST:** nowa talia PL/EN zawiera 12 podstawowych grafów z odpowiedziami na
