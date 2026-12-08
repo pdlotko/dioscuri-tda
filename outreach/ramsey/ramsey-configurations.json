@@ -2,12 +2,12 @@
   "schema": "ramsey-lab/v1",
   "id": "ramsey-starter-20261129",
   "title": {
-    "pl": "Ramsey: trójkąty, cykle i sympleksy",
-    "en": "Ramsey: triangles, cycles and simplices"
+    "pl": "Ramsey: wzory, pojedynki i własne grafy",
+    "en": "Ramsey: patterns, duels and custom graphs"
   },
   "description": {
-    "pl": "Zadania do eksperymentów, analizy własnych decyzji i gry Sim. Każde zadanie określa wzór, którego unikamy.",
-    "en": "Tasks for experiments, analysing your own choices and playing Sim. Each task specifies the pattern to avoid."
+    "pl": "Zadania z konkretnymi celami: kolorowanie, wyszukiwanie wzorów, unikanie lub budowanie wzorów w pojedynkach, oraz pełny schemat dowodu.",
+    "en": "Tasks with explicit goals: colouring, finding targets, avoiding or building targets in duels, and the complete proof map."
   },
   "tasks": [
     {
@@ -17,8 +17,8 @@
         "en": "Warm-up: four points"
       },
       "description": {
-        "pl": "Pokoloruj wszystkie krawędzie bez jednobarwnego trójkąta.",
-        "en": "Colour every edge without a single-colour triangle."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy trójkąt C₃.",
+        "en": "Colour the edges red or blue to avoid a monochromatic triangle C₃."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -35,6 +35,14 @@
           "completion_count": 18,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -45,8 +53,8 @@
         "en": "Five points"
       },
       "description": {
-        "pl": "Przewidź, czy da się dokończyć planszę bez jednobarwnego trójkąta.",
-        "en": "Predict whether this board can be completed without a single-colour triangle."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy trójkąt C₃.",
+        "en": "Colour the edges red or blue to avoid a monochromatic triangle C₃."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -63,6 +71,14 @@
           "completion_count": 12,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -73,8 +89,8 @@
         "en": "Revisit an earlier choice"
       },
       "description": {
-        "pl": "Czy możesz zachować trzy czerwone krawędzie i poprawnie dokończyć kolorowanie?",
-        "en": "Can you keep the three red edges and complete the colouring?"
+        "pl": "Napraw początek: usuń możliwie mało kolorów, a potem pokoloruj wszystkie krawędzie tak, aby nie powstał jednokolorowy trójkąt C₃.",
+        "en": "Repair the starting position: erase as few colours as possible, then colour every edge while avoiding a monochromatic triangle C₃."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -95,6 +111,15 @@
           "completion_count": 0,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 1
+        },
+        "lockInitial": false,
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -105,8 +130,8 @@
         "en": "What changes with a sixth point?"
       },
       "description": {
-        "pl": "Porównaj z pięcioma punktami, a potem przejdź do dowodu.",
-        "en": "Compare with five points, then explore the proof."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy trójkąt C₃. Sprawdź swoją próbę i wyjaśnij, dlaczego na sześciu punktach nie da się osiągnąć celu.",
+        "en": "Colour the edges red or blue to avoid a monochromatic triangle C₃. Check your attempt and explain why six vertices make the goal impossible."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -123,6 +148,14 @@
           "completion_count": 0,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": null
+        },
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -133,8 +166,8 @@
         "en": "Sim: two players"
       },
       "description": {
-        "pl": "Czerwony zaczyna. Własny jednobarwny trójkąt oznacza przegraną.",
-        "en": "Red starts. A triangle in your own colour means you lose."
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Czerwony zaczyna. Graj tak, aby nie powstał jednokolorowy trójkąt C₃ w twoim kolorze: jego utworzenie oznacza przegraną.",
+        "en": "Take turns colouring one unused edge. Red starts. You lose if you create a monochromatic triangle C₃ in your own colour."
       },
       "mode": "sim",
       "target": "triangle",
@@ -158,8 +191,8 @@
         "en": "Sim: against the computer"
       },
       "description": {
-        "pl": "Grasz czerwonym i zaczynasz. Unikaj własnego trójkąta.",
-        "en": "You play red and move first. Avoid a triangle in your colour."
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Czerwony zaczyna. Graj tak, aby nie powstał jednokolorowy trójkąt C₃ w twoim kolorze: jego utworzenie oznacza przegraną.",
+        "en": "Take turns colouring one unused edge. Red starts. You lose if you create a monochromatic triangle C₃ in your own colour."
       },
       "mode": "sim",
       "target": "triangle",
@@ -277,8 +310,8 @@
         "en": "Triangles: 4 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy trójkąt C₃. Zachowaj kolory początkowych krawędzi.",
+        "en": "Colour the edges red or blue to avoid a monochromatic triangle C₃. Keep the initially assigned colours."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -299,6 +332,15 @@
           "completion_count": 5,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "lockInitial": true,
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -309,8 +351,8 @@
         "en": "Triangles: 5 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy trójkąt C₃. Zachowaj kolory początkowych krawędzi.",
+        "en": "Colour the edges red or blue to avoid a monochromatic triangle C₃. Keep the initially assigned colours."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -332,6 +374,15 @@
           "completion_count": 1,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "lockInitial": true,
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -342,8 +393,8 @@
         "en": "Triangles: 5 points · 2"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy trójkąt C₃. Zachowaj kolory początkowych krawędzi.",
+        "en": "Colour the edges red or blue to avoid a monochromatic triangle C₃. Keep the initially assigned colours."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -365,6 +416,15 @@
           "completion_count": 1,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "lockInitial": true,
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -375,8 +435,8 @@
         "en": "Triangles: 5 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy trójkąt C₃. Zachowaj kolory początkowych krawędzi.",
+        "en": "Colour the edges red or blue to avoid a monochromatic triangle C₃. Keep the initially assigned colours."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -398,6 +458,15 @@
           "completion_count": 0,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 1
+        },
+        "lockInitial": true,
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -408,8 +477,8 @@
         "en": "Triangles: 5 points · 1"
       },
       "description": {
-        "pl": "Sprawdź wzory na planszy i znajdź najmniejszy zestaw nadanych kolorów do usunięcia, aby odzyskać możliwość dokończenia.",
-        "en": "Inspect the patterns and find a smallest set of assigned colours to erase so that a completion becomes possible."
+        "pl": "Napraw początek: usuń możliwie mało kolorów, a potem pokoloruj wszystkie krawędzie tak, aby nie powstał jednokolorowy trójkąt C₃.",
+        "en": "Repair the starting position: erase as few colours as possible, then colour every edge while avoiding a monochromatic triangle C₃."
       },
       "mode": "experiment",
       "target": "triangle",
@@ -432,6 +501,15 @@
           "completion_count": 0,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 2
+        },
+        "lockInitial": false,
+        "teaching": {
+          "pl": "Jednokolorowy trójkąt wymaga trzech różnych wierzchołków i trzech krawędzi tego samego koloru. Na K₅ można go uniknąć: czerwony pięciokąt i niebieskie przekątne są dwoma cyklami C₅.",
+          "en": "A monochromatic triangle requires three distinct vertices and three edges in one colour. K₅ can avoid it: a red pentagon and blue diagonals form two C₅ cycles."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -536,8 +614,8 @@
         "en": "Sim · Triangles"
       },
       "description": {
-        "pl": "Czerwony zaczyna. Utworzenie wybranego wzoru we własnym kolorze oznacza przegraną; pełna plansza bez wzoru daje remis.",
-        "en": "Red starts. Creating the selected pattern in your own colour loses; a full board without a pattern is a draw."
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Czerwony zaczyna. Graj tak, aby nie powstał jednokolorowy trójkąt C₃ w twoim kolorze: jego utworzenie oznacza przegraną.",
+        "en": "Take turns colouring one unused edge. Red starts. You lose if you create a monochromatic triangle C₃ in your own colour."
       },
       "mode": "sim",
       "target": "triangle",
@@ -568,8 +646,8 @@
         "en": "Four-cycles: 4 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy cykl C₄.",
+        "en": "Colour the edges red or blue to avoid a monochromatic cycle C₄."
       },
       "mode": "experiment",
       "target": "cycle4",
@@ -586,6 +664,14 @@
           "completion_count": 44,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "teaching": {
+          "pl": "Cykl C₄ tworzą cztery różne wierzchołki i cztery krawędzie zamykające pętlę. Przekątne mogą mieć dowolny kolor. Przecięcie narysowanych krawędzi nie jest nowym wierzchołkiem.",
+          "en": "A C₄ uses four distinct vertices and four edges closing a loop. Diagonals may have any colour. A crossing of drawn edges is not a new vertex."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -596,8 +682,8 @@
         "en": "Four-cycles: 5 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy cykl C₄. Zachowaj kolory początkowych krawędzi.",
+        "en": "Colour the edges red or blue to avoid a monochromatic cycle C₄. Keep the initially assigned colours."
       },
       "mode": "experiment",
       "target": "cycle4",
@@ -625,6 +711,15 @@
           "completion_count": 1,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "lockInitial": true,
+        "teaching": {
+          "pl": "Cykl C₄ tworzą cztery różne wierzchołki i cztery krawędzie zamykające pętlę. Przekątne mogą mieć dowolny kolor. Przecięcie narysowanych krawędzi nie jest nowym wierzchołkiem.",
+          "en": "A C₄ uses four distinct vertices and four edges closing a loop. Diagonals may have any colour. A crossing of drawn edges is not a new vertex."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -635,8 +730,8 @@
         "en": "Four-cycles: 5 points · 1"
       },
       "description": {
-        "pl": "Sprawdź wzory na planszy i znajdź najmniejszy zestaw nadanych kolorów do usunięcia, aby odzyskać możliwość dokończenia.",
-        "en": "Inspect the patterns and find a smallest set of assigned colours to erase so that a completion becomes possible."
+        "pl": "Napraw początek: usuń możliwie mało kolorów, a potem pokoloruj wszystkie krawędzie tak, aby nie powstał jednokolorowy cykl C₄.",
+        "en": "Repair the starting position: erase as few colours as possible, then colour every edge while avoiding a monochromatic cycle C₄."
       },
       "mode": "experiment",
       "target": "cycle4",
@@ -659,6 +754,15 @@
           "completion_count": 0,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 1
+        },
+        "lockInitial": false,
+        "teaching": {
+          "pl": "Cykl C₄ tworzą cztery różne wierzchołki i cztery krawędzie zamykające pętlę. Przekątne mogą mieć dowolny kolor. Przecięcie narysowanych krawędzi nie jest nowym wierzchołkiem.",
+          "en": "A C₄ uses four distinct vertices and four edges closing a loop. Diagonals may have any colour. A crossing of drawn edges is not a new vertex."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -669,8 +773,8 @@
         "en": "Four-cycles: 6 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstał jednokolorowy cykl C₄. Sprawdź swoją próbę i wyjaśnij, dlaczego na sześciu punktach nie da się osiągnąć celu.",
+        "en": "Colour the edges red or blue to avoid a monochromatic cycle C₄. Check your attempt and explain why six vertices make the goal impossible."
       },
       "mode": "experiment",
       "target": "cycle4",
@@ -687,6 +791,14 @@
           "completion_count": 0,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": null
+        },
+        "teaching": {
+          "pl": "Cykl C₄ tworzą cztery różne wierzchołki i cztery krawędzie zamykające pętlę. Przekątne mogą mieć dowolny kolor. Przecięcie narysowanych krawędzi nie jest nowym wierzchołkiem.",
+          "en": "A C₄ uses four distinct vertices and four edges closing a loop. Diagonals may have any colour. A crossing of drawn edges is not a new vertex."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -697,8 +809,8 @@
         "en": "Sim · Four-cycles"
       },
       "description": {
-        "pl": "Czerwony zaczyna. Utworzenie wybranego wzoru we własnym kolorze oznacza przegraną; pełna plansza bez wzoru daje remis.",
-        "en": "Red starts. Creating the selected pattern in your own colour loses; a full board without a pattern is a draw."
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Czerwony zaczyna. Graj tak, aby nie powstał jednokolorowy cykl C₄ w twoim kolorze: jego utworzenie oznacza przegraną.",
+        "en": "Take turns colouring one unused edge. Red starts. You lose if you create a monochromatic cycle C₄ in your own colour."
       },
       "mode": "sim",
       "target": "cycle4",
@@ -722,8 +834,8 @@
         "en": "K4 cliques / 3-simplices: 4 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstała jednokolorowa klika K₄.",
+        "en": "Colour the edges red or blue to avoid a monochromatic clique K₄."
       },
       "mode": "experiment",
       "target": "clique4",
@@ -740,6 +852,14 @@
           "completion_count": 62,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "teaching": {
+          "pl": "Klika K₄ wymaga wszystkich sześciu krawędzi między czterema wierzchołkami. Cztery krawędzie cyklu nie wystarczą.",
+          "en": "A K₄ clique requires all six edges between four vertices. The four edges of a cycle are not enough."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -750,8 +870,8 @@
         "en": "K4 cliques / 3-simplices: 5 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstała jednokolorowa klika K₄. Zachowaj kolory początkowych krawędzi.",
+        "en": "Colour the edges red or blue to avoid a monochromatic clique K₄. Keep the initially assigned colours."
       },
       "mode": "experiment",
       "target": "clique4",
@@ -774,6 +894,15 @@
           "completion_count": 30,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "lockInitial": true,
+        "teaching": {
+          "pl": "Klika K₄ wymaga wszystkich sześciu krawędzi między czterema wierzchołkami. Cztery krawędzie cyklu nie wystarczą.",
+          "en": "A K₄ clique requires all six edges between four vertices. The four edges of a cycle are not enough."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -784,8 +913,8 @@
         "en": "K4 cliques / 3-simplices: 6 points · 1"
       },
       "description": {
-        "pl": "Sprawdź wzory na planszy i znajdź najmniejszy zestaw nadanych kolorów do usunięcia, aby odzyskać możliwość dokończenia.",
-        "en": "Inspect the patterns and find a smallest set of assigned colours to erase so that a completion becomes possible."
+        "pl": "Napraw początek: usuń możliwie mało kolorów, a potem pokoloruj wszystkie krawędzie tak, aby nie powstała jednokolorowa klika K₄.",
+        "en": "Repair the starting position: erase as few colours as possible, then colour every edge while avoiding a monochromatic clique K₄."
       },
       "mode": "experiment",
       "target": "clique4",
@@ -811,6 +940,15 @@
           "completion_count": 0,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 1
+        },
+        "lockInitial": false,
+        "teaching": {
+          "pl": "Klika K₄ wymaga wszystkich sześciu krawędzi między czterema wierzchołkami. Cztery krawędzie cyklu nie wystarczą.",
+          "en": "A K₄ clique requires all six edges between four vertices. The four edges of a cycle are not enough."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -821,8 +959,8 @@
         "en": "K4 cliques / 3-simplices: 6 points · 1"
       },
       "description": {
-        "pl": "Zachowaj nadane kolory. Przewidź, czy można dokończyć planszę bez wybranego jednobarwnego wzoru.",
-        "en": "Keep the assigned colours. Predict whether the board can be completed without the selected single-colour pattern."
+        "pl": "Pokoloruj krawędzie na czerwono lub niebiesko tak, aby nie powstała jednokolorowa klika K₄. Zachowaj kolory początkowych krawędzi.",
+        "en": "Colour the edges red or blue to avoid a monochromatic clique K₄. Keep the initially assigned colours."
       },
       "mode": "experiment",
       "target": "clique4",
@@ -846,6 +984,15 @@
           "completion_count": 348,
           "count_method": "exact enumeration of all full colourings",
           "minimum_erases": 0
+        },
+        "lockInitial": true,
+        "teaching": {
+          "pl": "Klika K₄ wymaga wszystkich sześciu krawędzi między czterema wierzchołkami. Cztery krawędzie cyklu nie wystarczą.",
+          "en": "A K₄ clique requires all six edges between four vertices. The four edges of a cycle are not enough."
+        },
+        "nextStep": {
+          "pl": "Zmień jedno połączenie. Co zmieniło się w wykrytych wzorach?",
+          "en": "Change one connection. What changed in the detected patterns?"
         }
       }
     },
@@ -856,8 +1003,8 @@
         "en": "Sim · K4 cliques / 3-simplices"
       },
       "description": {
-        "pl": "Czerwony zaczyna. Utworzenie wybranego wzoru we własnym kolorze oznacza przegraną; pełna plansza bez wzoru daje remis.",
-        "en": "Red starts. Creating the selected pattern in your own colour loses; a full board without a pattern is a draw."
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Czerwony zaczyna. Graj tak, aby nie powstała jednokolorowa klika K₄ w twoim kolorze: jego utworzenie oznacza przegraną.",
+        "en": "Take turns colouring one unused edge. Red starts. You lose if you create a monochromatic clique K₄ in your own colour."
       },
       "mode": "sim",
       "target": "clique4",
@@ -873,11 +1020,1007 @@
         "seed": 20261129,
         "next_player": "red"
       }
+    },
+    {
+      "id": "path3-warmup",
+      "title": {
+        "pl": "Dwie krawędzie, dwa kolory",
+        "en": "Two edges, two colours"
+      },
+      "description": {
+        "pl": "Pokoloruj dwie krawędzie tak, aby nie powstała jednokolorowa ścieżka P₃. Wybierz kolor, a potem krawędź.",
+        "en": "Colour the two edges to avoid a monochromatic P₃ path. Choose a colour, then an edge."
+      },
+      "mode": "experiment",
+      "target": "path3",
+      "difficulty": 1,
+      "n": 3,
+      "edges": {},
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "path3",
+          "coloured_edges": 0,
+          "board_edges": 2,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": 2,
+          "count_method": "exact enumeration of all colourings of the present board edges",
+          "minimum_erases": 0
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "P₃ ma trzy wierzchołki i dwie krawędzie. Tutaj wystarczy nadać krawędziom różne kolory. Dodaj trzecią krawędź AC: czy cel nadal jest osiągalny?",
+          "en": "P₃ has three vertices and two edges. Different colours solve this board. Add the third edge AC: is the goal still possible?"
+        }
+      },
+      "boardEdges": [
+        "AB",
+        "BC"
+      ]
+    },
+    {
+      "id": "path4-warmup",
+      "title": {
+        "pl": "Ścieżka o trzech krokach",
+        "en": "A three-edge path"
+      },
+      "description": {
+        "pl": "Pokoloruj wszystkie krawędzie tak, aby nie powstała jednokolorowa ścieżka P₄: trzy kolejne krawędzie na czterech różnych wierzchołkach.",
+        "en": "Colour every edge to avoid a monochromatic P₄: three consecutive edges on four distinct vertices."
+      },
+      "mode": "experiment",
+      "target": "path4",
+      "difficulty": 1,
+      "n": 4,
+      "edges": {},
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "path4",
+          "coloured_edges": 0,
+          "board_edges": 6,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": 8,
+          "count_method": "exact enumeration of all colourings of the present board edges",
+          "minimum_erases": 0
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "Ścieżka P₄ nie musi być prosta na rysunku. Na K₄ czerwony trójkąt i niebieska gwiazda nie zawierają P₄. Dodatkowe krawędzie między wybranymi wierzchołkami nie usuwają znalezionej ścieżki.",
+          "en": "A P₄ need not look straight in the drawing. A red triangle and blue star on K₄ avoid P₄. Additional edges between the selected vertices do not invalidate a path."
+        }
+      }
+    },
+    {
+      "id": "star3-warmup",
+      "title": {
+        "pl": "Trzy ramiona gwiazdy",
+        "en": "A three-arm star"
+      },
+      "description": {
+        "pl": "Pokoloruj wszystkie krawędzie tak, aby z żadnego wierzchołka nie wychodziły trzy krawędzie jednego koloru.",
+        "en": "Colour every edge so that no vertex has three incident edges in the same colour."
+      },
+      "mode": "experiment",
+      "target": "star3",
+      "difficulty": 1,
+      "n": 4,
+      "edges": {},
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "star3",
+          "coloured_edges": 0,
+          "board_edges": 6,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": 18,
+          "count_method": "exact enumeration of all colourings of the present board edges",
+          "minimum_erases": 0
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "Gwiazda K₁,₃ ma jeden środek, trzy liście i trzy wymagane krawędzie. Połączenia między liśćmi są dozwolone.",
+          "en": "K₁,₃ has one centre, three leaves and three required edges. Connections between leaves are allowed."
+        }
+      }
+    },
+    {
+      "id": "cycle5-warmup",
+      "title": {
+        "pl": "Pętla z pięciu krawędzi",
+        "en": "A five-edge loop"
+      },
+      "description": {
+        "pl": "Pokoloruj wszystkie krawędzie tak, aby nie powstał jednokolorowy cykl C₅. Cykl musi odwiedzić pięć różnych wierzchołków i wrócić do początku.",
+        "en": "Colour every edge to avoid a monochromatic C₅. The cycle must visit five distinct vertices and return to the start."
+      },
+      "mode": "experiment",
+      "target": "cycle5",
+      "difficulty": 2,
+      "n": 5,
+      "edges": {},
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "cycle5",
+          "coloured_edges": 0,
+          "board_edges": 10,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": 600,
+          "count_method": "exact enumeration of all colourings of the present board edges",
+          "minimum_erases": 0
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "Skrzyżowania na rysunku nie są wierzchołkami cyklu. Liczą się kolejne połączenia i ich kolory, a nie kształt pięciokąta.",
+          "en": "Crossings in the drawing are not cycle vertices. Consecutive connections and colours matter, not the shape of the pentagon."
+        }
+      }
+    },
+    {
+      "id": "cycle5-eight",
+      "title": {
+        "pl": "Osiem punktów bez C₅",
+        "en": "Eight vertices without C₅"
+      },
+      "description": {
+        "pl": "Pokoloruj wszystkie 28 krawędzi tak, aby nie powstał jednokolorowy cykl C₅. Spróbuj podzielić osiem punktów na dwie grupy po cztery.",
+        "en": "Colour all 28 edges to avoid a monochromatic C₅. Try splitting the eight vertices into two groups of four."
+      },
+      "mode": "experiment",
+      "target": "cycle5",
+      "difficulty": 3,
+      "n": 8,
+      "edges": {},
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "cycle5",
+          "coloured_edges": 0,
+          "board_edges": 28,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": null,
+          "minimum_erases": null,
+          "count_method": "not computed: exhaustive completion analysis is limited to 3..6 vertices"
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "Pokoloruj połączenia wewnątrz obu grup na czerwono, a między grupami na niebiesko. Czerwone składowe mają tylko cztery wierzchołki. Niebieski graf jest dwudzielny, więc każdy jego cykl ma parzystą długość.",
+          "en": "Colour edges within each group red and between groups blue. Red components have only four vertices. The blue graph is bipartite, so every blue cycle has even length."
+        }
+      }
+    },
+    {
+      "id": "cycle5-eight-witness",
+      "title": {
+        "pl": "Sprawdź podział 4 + 4",
+        "en": "Check the 4 + 4 partition"
+      },
+      "description": {
+        "pl": "Sprawdź, że to pełne kolorowanie nie zawiera jednokolorowego cyklu C₅. Wskaż dwie czerwone grupy i wyjaśnij, dlaczego niebieski cykl musi mieć parzystą długość.",
+        "en": "Check that this complete colouring contains no monochromatic C₅. Identify the two red groups and explain why every blue cycle has even length."
+      },
+      "mode": "experiment",
+      "target": "cycle5",
+      "difficulty": 3,
+      "n": 8,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "red",
+        "AE": "blue",
+        "AF": "blue",
+        "AG": "blue",
+        "AH": "blue",
+        "BC": "red",
+        "BD": "red",
+        "BE": "blue",
+        "BF": "blue",
+        "BG": "blue",
+        "BH": "blue",
+        "CD": "red",
+        "CE": "blue",
+        "CF": "blue",
+        "CG": "blue",
+        "CH": "blue",
+        "DE": "blue",
+        "DF": "blue",
+        "DG": "blue",
+        "DH": "blue",
+        "EF": "red",
+        "EG": "red",
+        "EH": "red",
+        "FG": "red",
+        "FH": "red",
+        "GH": "red"
+      },
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "cycle5",
+          "coloured_edges": 28,
+          "board_edges": 28,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": null,
+          "minimum_erases": null,
+          "count_method": "not computed: exhaustive completion analysis is limited to 3..6 vertices"
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "To konkretny przykład unikający C₅ na ośmiu wierzchołkach. Sam przykład nie dowodzi, co dzieje się na większych planszach.",
+          "en": "This is a concrete C₅-free colouring on eight vertices. This example alone does not establish what happens on larger boards."
+        }
+      }
+    },
+    {
+      "id": "custom-paw",
+      "title": {
+        "pl": "Własny wzór: trójkąt z ogonkiem",
+        "en": "Custom target: triangle with a tail"
+      },
+      "description": {
+        "pl": "Pokoloruj krawędzie tak, aby nie powstał jednokolorowy trójkąt z dołączoną czwartą krawędzią prowadzącą do nowego wierzchołka.",
+        "en": "Colour the edges to avoid a monochromatic triangle with a fourth edge leading from the triangle to a new vertex."
+      },
+      "mode": "experiment",
+      "target": {
+        "id": "custom",
+        "n": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "name": {
+          "pl": "trójkąt z ogonkiem",
+          "en": "triangle with a tail"
+        }
+      },
+      "difficulty": 2,
+      "n": 5,
+      "edges": {},
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": {
+            "id": "custom",
+            "n": 4,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "name": {
+              "pl": "trójkąt z ogonkiem",
+              "en": "triangle with a tail"
+            }
+          },
+          "coloured_edges": 0,
+          "board_edges": 10,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": 32,
+          "count_method": "exact enumeration of all colourings of the present board edges",
+          "minimum_erases": 0
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "Ten własny wzór ma cztery wierzchołki i cztery wymagane krawędzie. Szukamy kopii nieindukowanej: dodatkowe połączenia między jego wierzchołkami są dozwolone.",
+          "en": "This custom target has four vertices and four required edges. Copies are non-induced: extra edges between its vertices are allowed."
+        }
+      }
+    },
+    {
+      "id": "host-house",
+      "title": {
+        "pl": "Własna plansza: domek",
+        "en": "Custom board: a house"
+      },
+      "description": {
+        "pl": "Pokoloruj sześć widocznych krawędzi domku tak, aby nie powstał jednokolorowy trójkąt. Nie dodawaj brakujących połączeń.",
+        "en": "Colour the six visible edges of the house to avoid a monochromatic triangle. Do not add the missing connections."
+      },
+      "mode": "experiment",
+      "target": "triangle",
+      "difficulty": 1,
+      "n": 5,
+      "edges": {},
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "triangle",
+          "coloured_edges": 0,
+          "board_edges": 6,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": 48,
+          "count_method": "exact enumeration of all colourings of the present board edges",
+          "minimum_erases": 0
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "Graf planszy i zakazany wzór to dwa różne obiekty. Na tej planszy kolorujemy tylko sześć obecnych krawędzi; nieobecne połączenia nie są krawędziami czekającymi na kolor.",
+          "en": "The board graph and the forbidden target are different objects. Only the six present edges are coloured; absent connections are not uncoloured edges waiting for a colour."
+        }
+      },
+      "boardEdges": [
+        "AB",
+        "AD",
+        "BC",
+        "BE",
+        "CD",
+        "CE"
+      ]
+    },
+    {
+      "id": "clique4-seventeen",
+      "title": {
+        "pl": "17 punktów: przykład bez K₄",
+        "en": "17 vertices: a K₄-free example"
+      },
+      "description": {
+        "pl": "Sprawdź to pełne kolorowanie 17 punktów: nie ma w nim jednokolorowej kliki K₄. Wybierz dowolne cztery punkty i porównaj sześć łączących je krawędzi.",
+        "en": "Inspect this complete colouring of 17 vertices: it has no monochromatic K₄. Choose any four vertices and compare the six connecting edges."
+      },
+      "mode": "experiment",
+      "target": "clique4",
+      "difficulty": 4,
+      "n": 17,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "blue",
+        "AE": "red",
+        "AF": "blue",
+        "AG": "blue",
+        "AH": "blue",
+        "AI": "red",
+        "AJ": "red",
+        "AK": "blue",
+        "AL": "blue",
+        "AM": "blue",
+        "AN": "red",
+        "AO": "blue",
+        "AP": "red",
+        "AQ": "red",
+        "BC": "red",
+        "BD": "red",
+        "BE": "blue",
+        "BF": "red",
+        "BG": "blue",
+        "BH": "blue",
+        "BI": "blue",
+        "BJ": "red",
+        "BK": "red",
+        "BL": "blue",
+        "BM": "blue",
+        "BN": "blue",
+        "BO": "red",
+        "BP": "blue",
+        "BQ": "red",
+        "CD": "red",
+        "CE": "red",
+        "CF": "blue",
+        "CG": "red",
+        "CH": "blue",
+        "CI": "blue",
+        "CJ": "blue",
+        "CK": "red",
+        "CL": "red",
+        "CM": "blue",
+        "CN": "blue",
+        "CO": "blue",
+        "CP": "red",
+        "CQ": "blue",
+        "DE": "red",
+        "DF": "red",
+        "DG": "blue",
+        "DH": "red",
+        "DI": "blue",
+        "DJ": "blue",
+        "DK": "blue",
+        "DL": "red",
+        "DM": "red",
+        "DN": "blue",
+        "DO": "blue",
+        "DP": "blue",
+        "DQ": "red",
+        "EF": "red",
+        "EG": "red",
+        "EH": "blue",
+        "EI": "red",
+        "EJ": "blue",
+        "EK": "blue",
+        "EL": "blue",
+        "EM": "red",
+        "EN": "red",
+        "EO": "blue",
+        "EP": "blue",
+        "EQ": "blue",
+        "FG": "red",
+        "FH": "red",
+        "FI": "blue",
+        "FJ": "red",
+        "FK": "blue",
+        "FL": "blue",
+        "FM": "blue",
+        "FN": "red",
+        "FO": "red",
+        "FP": "blue",
+        "FQ": "blue",
+        "GH": "red",
+        "GI": "red",
+        "GJ": "blue",
+        "GK": "red",
+        "GL": "blue",
+        "GM": "blue",
+        "GN": "blue",
+        "GO": "red",
+        "GP": "red",
+        "GQ": "blue",
+        "HI": "red",
+        "HJ": "red",
+        "HK": "blue",
+        "HL": "red",
+        "HM": "blue",
+        "HN": "blue",
+        "HO": "blue",
+        "HP": "red",
+        "HQ": "red",
+        "IJ": "red",
+        "IK": "red",
+        "IL": "blue",
+        "IM": "red",
+        "IN": "blue",
+        "IO": "blue",
+        "IP": "blue",
+        "IQ": "red",
+        "JK": "red",
+        "JL": "red",
+        "JM": "blue",
+        "JN": "red",
+        "JO": "blue",
+        "JP": "blue",
+        "JQ": "blue",
+        "KL": "red",
+        "KM": "red",
+        "KN": "blue",
+        "KO": "red",
+        "KP": "blue",
+        "KQ": "blue",
+        "LM": "red",
+        "LN": "red",
+        "LO": "blue",
+        "LP": "red",
+        "LQ": "blue",
+        "MN": "red",
+        "MO": "red",
+        "MP": "blue",
+        "MQ": "red",
+        "NO": "red",
+        "NP": "red",
+        "NQ": "blue",
+        "OP": "red",
+        "OQ": "red",
+        "PQ": "red"
+      },
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "clique4",
+          "coloured_edges": 136,
+          "board_edges": 136,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": null,
+          "minimum_erases": null,
+          "count_method": "not computed: exhaustive completion analysis is limited to 3..6 vertices"
+        },
+        "extension": true,
+        "teaching": {
+          "pl": "Wierzchołkom A–Q przypisano liczby 0–16. Różnice modulo 17 należące do {1,2,4,8,9,13,15,16} dają czerwone krawędzie, pozostałe niebieskie. Sprawdzenie wszystkich 2380 czwórek potwierdza brak jednokolorowego K₄. Jest to dolne ograniczenie dla liczby Ramseya, a nie dowód ograniczenia górnego.",
+          "en": "Assign 0–16 to A–Q. Differences modulo 17 in {1,2,4,8,9,13,15,16} give red edges; the others give blue edges. Checking all 2380 four-vertex subsets confirms there is no monochromatic K₄. This is a lower-bound example, not a proof of an upper bound."
+        }
+      }
+    },
+    {
+      "id": "clique4-eighteen",
+      "title": {
+        "pl": "Dodaj osiemnasty punkt",
+        "en": "Add an eighteenth vertex"
+      },
+      "description": {
+        "pl": "Zachowaj kolory krawędzi między A–Q. Pokoloruj 17 nowych połączeń z punktem R i obserwuj pojawiające się jednokolorowe kliki K₄.",
+        "en": "Keep the colours between A–Q. Colour the 17 new edges incident to R and inspect any monochromatic K₄ cliques that appear."
+      },
+      "mode": "experiment",
+      "target": "clique4",
+      "difficulty": 4,
+      "n": 18,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "blue",
+        "AE": "red",
+        "AF": "blue",
+        "AG": "blue",
+        "AH": "blue",
+        "AI": "red",
+        "AJ": "red",
+        "AK": "blue",
+        "AL": "blue",
+        "AM": "blue",
+        "AN": "red",
+        "AO": "blue",
+        "AP": "red",
+        "AQ": "red",
+        "BC": "red",
+        "BD": "red",
+        "BE": "blue",
+        "BF": "red",
+        "BG": "blue",
+        "BH": "blue",
+        "BI": "blue",
+        "BJ": "red",
+        "BK": "red",
+        "BL": "blue",
+        "BM": "blue",
+        "BN": "blue",
+        "BO": "red",
+        "BP": "blue",
+        "BQ": "red",
+        "CD": "red",
+        "CE": "red",
+        "CF": "blue",
+        "CG": "red",
+        "CH": "blue",
+        "CI": "blue",
+        "CJ": "blue",
+        "CK": "red",
+        "CL": "red",
+        "CM": "blue",
+        "CN": "blue",
+        "CO": "blue",
+        "CP": "red",
+        "CQ": "blue",
+        "DE": "red",
+        "DF": "red",
+        "DG": "blue",
+        "DH": "red",
+        "DI": "blue",
+        "DJ": "blue",
+        "DK": "blue",
+        "DL": "red",
+        "DM": "red",
+        "DN": "blue",
+        "DO": "blue",
+        "DP": "blue",
+        "DQ": "red",
+        "EF": "red",
+        "EG": "red",
+        "EH": "blue",
+        "EI": "red",
+        "EJ": "blue",
+        "EK": "blue",
+        "EL": "blue",
+        "EM": "red",
+        "EN": "red",
+        "EO": "blue",
+        "EP": "blue",
+        "EQ": "blue",
+        "FG": "red",
+        "FH": "red",
+        "FI": "blue",
+        "FJ": "red",
+        "FK": "blue",
+        "FL": "blue",
+        "FM": "blue",
+        "FN": "red",
+        "FO": "red",
+        "FP": "blue",
+        "FQ": "blue",
+        "GH": "red",
+        "GI": "red",
+        "GJ": "blue",
+        "GK": "red",
+        "GL": "blue",
+        "GM": "blue",
+        "GN": "blue",
+        "GO": "red",
+        "GP": "red",
+        "GQ": "blue",
+        "HI": "red",
+        "HJ": "red",
+        "HK": "blue",
+        "HL": "red",
+        "HM": "blue",
+        "HN": "blue",
+        "HO": "blue",
+        "HP": "red",
+        "HQ": "red",
+        "IJ": "red",
+        "IK": "red",
+        "IL": "blue",
+        "IM": "red",
+        "IN": "blue",
+        "IO": "blue",
+        "IP": "blue",
+        "IQ": "red",
+        "JK": "red",
+        "JL": "red",
+        "JM": "blue",
+        "JN": "red",
+        "JO": "blue",
+        "JP": "blue",
+        "JQ": "blue",
+        "KL": "red",
+        "KM": "red",
+        "KN": "blue",
+        "KO": "red",
+        "KP": "blue",
+        "KQ": "blue",
+        "LM": "red",
+        "LN": "red",
+        "LO": "blue",
+        "LP": "red",
+        "LQ": "blue",
+        "MN": "red",
+        "MO": "red",
+        "MP": "blue",
+        "MQ": "red",
+        "NO": "red",
+        "NP": "red",
+        "NQ": "blue",
+        "OP": "red",
+        "OQ": "red",
+        "PQ": "red"
+      },
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "clique4",
+          "coloured_edges": 136,
+          "board_edges": 153,
+          "patternCount": 0,
+          "pattern_count_exact": true,
+          "completion_count": null,
+          "minimum_erases": null,
+          "count_method": "not computed: exhaustive completion analysis is limited to 3..6 vertices"
+        },
+        "extension": true,
+        "lockInitial": true,
+        "teaching": {
+          "pl": "Znaleziony K₄ jest świadkiem dla danego kolorowania. Przejrzenie kilku prób nie jest dowodem dotyczącym wszystkich kolorowań.",
+          "en": "A detected K₄ is a witness for that colouring. Trying several colourings is not a proof about all colourings."
+        }
+      }
+    },
+    {
+      "id": "sim-path4",
+      "title": {
+        "pl": "Pojedynek: unikaj ścieżki P₄",
+        "en": "Duel: avoid a P₄ path"
+      },
+      "description": {
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Czerwony zaczyna. Graj tak, aby nie powstała jednokolorowa ścieżka P₄ w twoim kolorze: jego utworzenie oznacza przegraną.",
+        "en": "Take turns colouring one unused edge. Red starts. You lose if you create a monochromatic path P₄ in your own colour."
+      },
+      "mode": "sim",
+      "target": "path4",
+      "difficulty": 2,
+      "n": 6,
+      "moves": [],
+      "settings": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": null,
+        "next_player": "red",
+        "extension": true
+      }
+    },
+    {
+      "id": "sim-star3",
+      "title": {
+        "pl": "Pojedynek: unikaj gwiazdy",
+        "en": "Duel: avoid a star"
+      },
+      "description": {
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Czerwony zaczyna. Graj tak, aby nie powstała jednokolorowa gwiazda K₁,₃ w twoim kolorze: jego utworzenie oznacza przegraną.",
+        "en": "Take turns colouring one unused edge. Red starts. You lose if you create a monochromatic star K₁,₃ in your own colour."
+      },
+      "mode": "sim",
+      "target": "star3",
+      "difficulty": 2,
+      "n": 6,
+      "moves": [],
+      "settings": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": null,
+        "next_player": "red",
+        "extension": true
+      }
+    },
+    {
+      "id": "sim-cycle5-large",
+      "title": {
+        "pl": "Pojedynek na ośmiu punktach",
+        "en": "Duel on eight vertices"
+      },
+      "description": {
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Czerwony zaczyna. Graj tak, aby nie powstał jednokolorowy cykl C₅ w twoim kolorze: jego utworzenie oznacza przegraną.",
+        "en": "Take turns colouring one unused edge. Red starts. You lose if you create a monochromatic cycle C₅ in your own colour."
+      },
+      "mode": "sim",
+      "target": "cycle5",
+      "difficulty": 2,
+      "n": 8,
+      "moves": [],
+      "settings": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": null,
+        "next_player": "red",
+        "extension": true
+      }
+    },
+    {
+      "id": "make-path4",
+      "title": {
+        "pl": "Zbuduj ścieżkę przed przeciwnikiem",
+        "en": "Be first to build a P₄"
+      },
+      "description": {
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Wygrywa osoba, która jako pierwsza utworzy we własnym kolorze ścieżkę P₄ (trzy krawędzie, cztery różne punkty). Czerwony zaczyna.",
+        "en": "Take turns colouring one unused edge. The first player to create a P₄ path (three edges, four distinct vertices) in their own colour wins. Red starts."
+      },
+      "mode": "sim",
+      "target": "path4",
+      "difficulty": 2,
+      "n": 6,
+      "moves": [],
+      "settings": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": null,
+        "next_player": "red",
+        "extension": true,
+        "playRule": "make",
+        "teaching": {
+          "pl": "Tutaj utworzenie wzoru daje zwycięstwo. Porównaj swoje decyzje z wariantem, w którym ten sam wzór oznacza przegraną.",
+          "en": "Here, creating the target wins. Compare your choices with the variant where the same target loses."
+        }
+      }
+    },
+    {
+      "id": "make-cycle4",
+      "title": {
+        "pl": "Zbuduj cykl przed przeciwnikiem",
+        "en": "Be first to build a C₄"
+      },
+      "description": {
+        "pl": "Kolorujcie po jednej wolnej krawędzi na zmianę. Wygrywa osoba, która jako pierwsza utworzy we własnym kolorze cykl C₄ (cztery krawędzie zamykające pętlę). Czerwony zaczyna.",
+        "en": "Take turns colouring one unused edge. The first player to create a C₄ cycle (four edges closing a loop) in their own colour wins. Red starts."
+      },
+      "mode": "sim",
+      "target": "cycle4",
+      "difficulty": 2,
+      "n": 6,
+      "moves": [],
+      "settings": {
+        "opponent": "local",
+        "humanColor": "red",
+        "aiLevel": 2
+      },
+      "metadata": {
+        "seed": null,
+        "next_player": "red",
+        "extension": true,
+        "playRule": "make",
+        "teaching": {
+          "pl": "Tutaj utworzenie wzoru daje zwycięstwo. Porównaj swoje decyzje z wariantem, w którym ten sam wzór oznacza przegraną.",
+          "en": "Here, creating the target wins. Compare your choices with the variant where the same target loses."
+        }
+      }
+    },
+    {
+      "id": "hunt-cycle4-crossed",
+      "title": {
+        "pl": "Znajdź cykl, który się przecina",
+        "en": "Find a crossing cycle"
+      },
+      "description": {
+        "pl": "Zaznacz dokładnie cztery czerwone krawędzie tworzące jeden cykl C₄, a następnie sprawdź wybór. Przecięcie na rysunku nie jest dodatkowym wierzchołkiem.",
+        "en": "Select exactly four red edges forming one C₄, then check your choice. A crossing in the drawing is not an extra vertex."
+      },
+      "mode": "experiment",
+      "target": "cycle4",
+      "difficulty": 2,
+      "n": 4,
+      "edges": {
+        "AB": "blue",
+        "AC": "red",
+        "AD": "red",
+        "BC": "red",
+        "BD": "red",
+        "CD": "red"
+      },
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": "cycle4",
+          "coloured_edges": 6,
+          "board_edges": 6,
+          "patternCount": 1,
+          "pattern_count_exact": true,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all colourings of the present board edges",
+          "minimum_erases": 1
+        },
+        "extension": true,
+        "activity": "hunt",
+        "teaching": {
+          "pl": "A–C–B–D–A jest czerwonym cyklem C₄. Jego przekątne AB i CD mają różne kolory; to nie usuwa cyklu.",
+          "en": "A–C–B–D–A is a red C₄. Its diagonals AB and CD have different colours; this does not invalidate the cycle."
+        }
+      }
+    },
+    {
+      "id": "hunt-paw",
+      "title": {
+        "pl": "Znajdź trójkąt z ogonkiem",
+        "en": "Find a triangle with a tail"
+      },
+      "description": {
+        "pl": "Zaznacz dokładnie cztery krawędzie jednego koloru: trzy tworzące trójkąt oraz czwartą prowadzącą z niego do nowego wierzchołka. Sprawdź wybór.",
+        "en": "Select exactly four edges in one colour: three forming a triangle and one leading from the triangle to a new vertex. Check your choice."
+      },
+      "mode": "experiment",
+      "target": {
+        "id": "custom",
+        "n": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "name": {
+          "pl": "trójkąt z ogonkiem",
+          "en": "triangle with a tail"
+        }
+      },
+      "difficulty": 2,
+      "n": 5,
+      "edges": {
+        "AB": "red",
+        "AC": "red",
+        "AD": "blue",
+        "AE": "blue",
+        "BC": "red",
+        "BD": "blue",
+        "BE": "blue",
+        "CD": "red",
+        "CE": "blue",
+        "DE": "blue"
+      },
+      "metadata": {
+        "category": "extension",
+        "seed": null,
+        "analysis": {
+          "target": {
+            "id": "custom",
+            "n": 4,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "name": {
+              "pl": "trójkąt z ogonkiem",
+              "en": "triangle with a tail"
+            }
+          },
+          "coloured_edges": 10,
+          "board_edges": 10,
+          "patternCount": 7,
+          "pattern_count_exact": true,
+          "completion_count": 0,
+          "count_method": "exact enumeration of all colourings of the present board edges",
+          "minimum_erases": 2
+        },
+        "extension": true,
+        "activity": "hunt",
+        "teaching": {
+          "pl": "Czerwone krawędzie AB, AC, BC tworzą trójkąt, a CD jest ogonkiem. Położenie wierzchołków i dodatkowe krawędzie nie zmieniają tego dopasowania.",
+          "en": "Red edges AB, AC and BC form a triangle; CD is the tail. Vertex positions and extra edges do not change this match."
+        }
+      }
     }
   ],
   "metadata": {
     "generator": "Ramsey_generator.ipynb",
-    "generator_version": "1.1",
+    "generator_version": "2.0",
     "seed": 20261129,
     "generated_targets": [
       "triangle",
@@ -939,6 +2082,7 @@
       "sim-clique4": 2
     },
     "ai_level": 2,
-    "scope": "4–6 labelled vertices; red/blue edges; triangle, noninduced C4 or K4"
+    "scope": "3–18 vertices; non-induced connected targets; exact completion for n<=6",
+    "version": "2026-12-07"
   }
 }

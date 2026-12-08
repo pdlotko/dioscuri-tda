@@ -1,349 +1,254 @@
-RAMSEY — WŁASNE ZADANIA, FORMAT JSON I GENERATOR
-Format: ramsey-lab/v1 • Generator: 1.1
-Instrukcja polska; English quick guide below.
+RAMSEY — FORMAT ZADAŃ I GENERATOR
+Aktualizacja: 7 grudnia 2026
+Format danych: ramsey-lab/v1 (rozszerzony, zgodny z wcześniejszymi plikami)
 
-1. PLIKI I SPOSÓB PRACY
+1. CO MOŻNA ZMIENIĆ BEZ EDYCJI HTML
 
-Ramsey.html jest samodzielną aplikacją edukacyjną działającą w przeglądarce bez internetu. Można badać kolorowania grafów, rozgrywać pojedynki w unikanie wzoru i przejść przez dowód R(3,3) = 6.
+• Liczbę wierzchołków planszy: od 3 do 18, oznaczanych literami A–R.
+• Graf planszy: wszystkie pary lub dowolny podzbiór krawędzi.
+• Zakazany/szukany wzór: jeden z siedmiu gotowych albo własny prosty,
+  spójny graf o 2–6 wierzchołkach.
+• Początkowe kolory, kolejność ruchów Sim, poziom zadania i teksty PL/EN.
+• Zadanie polegające na znalezieniu wzoru w gotowym kolorowaniu.
+• Pojedynek, w którym utworzenie własnego wzoru oznacza przegraną,
+  albo wariant, w którym oznacza zwycięstwo.
+• Krótkie wyjaśnienie po zadaniu i propozycję dalszego eksperymentu.
 
-ramsey-configurations.json zawiera 26 gotowych zadań. Wczytaj plik lub wklej jego treść w obszarze importu konfiguracji aplikacji. Wybrane zadanie określa planszę, tryb, wzór i zapisane ustawienia. Ponowne rozpoczęcie zadania przywraca jego stan początkowy.
+Nowa aplikacja odczytuje poprzednie pliki. Starsza aplikacja może odrzucić nowe
+wzory, większe plansze i pole boardEdges, dlatego aktualizuj cały moduł.
 
-Ramsey_generator.ipynb jest samodzielnym notatnikiem Jupyter z objaśnieniami, generatorem, walidatorem i niezależną analizą matematyczną w Pythonie. Obliczenia wymagają tylko biblioteki standardowej Pythona 3: nie pobierają danych, nie korzystają z sieci i niczego nie instalują przez pip. Do interfejsu notatnika potrzebne jest środowisko Jupyter.
+2. DWA GRAFY: PLANSZA I WZÓR
 
-Aby przygotować własny pakiet:
-  1) Zmień parametry w pierwszej komórce kodu notatnika.
-  2) Opcjonalnie dodaj zadania w sekcji CUSTOM_TASKS.
-  3) Wykonaj wszystkie komórki od początku do końca.
-  4) Wczytaj wynikowy ramsey-configurations.json w aplikacji.
+Graf planszy określa, które połączenia wolno kolorować. Pole n podaje liczbę
+wierzchołków. Gdy nie ma boardEdges, plansza jest grafem pełnym K_n. Gdy pole
+boardEdges występuje, kolorujemy wyłącznie wymienione w nim krawędzie.
+Nieobecne połączenie nie jest pustą krawędzią. Przykład:
 
-Eksport zapisuje plik w bieżącym katalogu roboczym notatnika. Zastępuje plik o tej samej nazwie. Aby zachować kilka wersji, zmień EXPORT_FILENAME albo nazwę poprzedniego pliku. Aplikacja nie wykonuje Pythona.
+  "n": 5,
+  "boardEdges": ["AB", "BC", "CD", "AD", "BE", "CE"]
 
-2. GRAF I TRZY RODZAJE WZORÓW
+Wzór target jest małym grafem, którego jednokolorowej kopii szukamy. Kopie
+są NIEINDUKOWANE: wszystkie wymagane krawędzie mają jeden kolor, lecz między
+wybranymi wierzchołkami mogą być dodatkowe krawędzie dowolnego koloru.
+Przekątne nie usuwają cyklu C4. Przecięcie linii na rysunku nie dodaje wierzchołka.
 
-Plansza ma 4, 5 albo 6 oznaczonych punktów A–F. Każda para punktów może mieć jedną krawędź. Graf zawierający wszystkie takie krawędzie nazywamy grafem pełnym K_n. Liczba krawędzi wynosi n(n−1)/2, czyli odpowiednio 6, 10 i 15. Krawędź kolorujemy na czerwono albo niebiesko; pozostawione puste miejsce nie jest trzecim kolorem.
+Gotowe wartości target:
 
-Przecięcia narysowanych linii NIE są dodatkowymi wierzchołkami. Długości, kąty, odległości i orientacja rysunku nie wpływają na wynik. Liczą się połączenia między oznaczonymi punktami i ich kolory. Czerwona linia ciągła i niebieska przerywana pomagają odczytać planszę także bez rozpoznawania samej barwy.
+  triangle   C3       3 wierzchołki, 3 krawędzie trójkąta
+  cycle4     C4       4 wierzchołki, 4 krawędzie zamykające pętlę
+  clique4    K4       4 wierzchołki, wszystkie 6 krawędzi
+  path3      P3       3 wierzchołki, 2 kolejne krawędzie
+  path4      P4       4 wierzchołki, 3 kolejne krawędzie
+  star3      K1,3     środek, 3 liście, 3 ramiona
+  cycle5     C5       5 wierzchołków, 5 krawędzi zamykających pętlę
 
-Pole target wybiera jeden z trzech wzorów:
+Własny wzór, tutaj trójkąt z ogonkiem:
 
-triangle — trójkąt K3: trzy punkty i wszystkie trzy krawędzie między nimi, np. AB, AC, BC. Wzór jest jednobarwny, gdy wszystkie trzy mają ten sam kolor. Trójkąt nie musi być mały ani stanowić jednej pustej powierzchni rysunku.
+  "target": {
+    "id": "custom",
+    "n": 4,
+    "edges": [[0, 1], [1, 2], [0, 2], [2, 3]],
+    "name": {"pl": "trójkąt z ogonkiem", "en": "triangle with a tail"}
+  }
 
-cycle4 — cykl C4: cztery RÓŻNE punkty i cztery krawędzie tworzące zamknięty obwód, np. AB, BC, CD, AD, w jednym kolorze. To grafowy cykl, niekoniecznie kwadrat w sensie geometrii. Nie wymagamy kątów prostych ani równych boków. Przekątne AC i BD nie należą do tego cyklu: mogą być czerwone, niebieskie albo puste. Szukamy podgrafu, a nie podgrafu indukowanego. Na czterech wybranych punktach są trzy różne zestawy krawędzi tworzące C4.
+Indeksy we wzorze zaczynają się od zera; nie są etykietami konkretnych punktów
+planszy. Aplikacja szuka dowolnego osadzenia wzoru. Własny wzór musi mieć 2–6
+wierzchołków, być spójny, bez pętli, powtórzonych krawędzi i izolowanych punktów.
+Nazwa name jest opcjonalna. Przestawienie nazw wierzchołków nie zmienia grafu.
 
-clique4 — klika K4: cztery punkty i WSZYSTKIE SZEŚĆ krawędzi między nimi, w jednym kolorze. To szkielet krawędziowy 3-sympleksu, czyli czworościanu. Aplikacja sprawdza połączenia, a nie bryłę: nie wymaga przestrzennego rozmieszczenia ani objętości. Sam obwód czterech krawędzi nie wystarcza do uzyskania K4.
+3. STRUKTURA ZESTAWU
 
-3. TRYBY I WYNIKI ANALIZY
+Wymagane pola korzenia:
+  schema: "ramsey-lab/v1"
+  id: krótki unikalny identyfikator
+  title: tekst lub obiekt {"pl": "...", "en": "..."}
+  tasks: tablica 1–200 zadań
 
-experiment — eksperyment
-Gracz dysponuje oboma kolorami i może nadawać, zmieniać oraz usuwać kolory. Badamy, czy można pokolorować wszystkie krawędzie bez wybranego wzoru w obu kolorach. Przy analizie dokończenia wszystkie obecnie nadane kolory pozostają ustalone.
+Opcjonalne: description i metadata. Maksymalny rozmiar: 1 MiB UTF-8 JSON.
+Nieznane pola strukturalne są odrzucane. Dodatkowe informacje umieszczaj
+w metadata. Teksty są wyświetlane jako tekst, nie jako HTML lub kod.
 
-Trzeba rozróżnić trzy sytuacje:
-  • Wzór już istnieje: na planszy jest jednobarwna kopia wybranego wzoru.
-  • Wzoru jeszcze nie ma, ale bez zmiany nadanych kolorów nie istnieje żadne pełne dokończenie bez wzoru.
-  • Co najmniej jedno pełne dokończenie bez wzoru istnieje. Nie oznacza to, że każdy kolejny ruch będzie dobry.
+Identyfikatory spełniają [a-z][a-z0-9_-]{0,63}. Id zadań muszą być unikalne
+w obrębie zestawu. Tytuły mają najwyżej 160 znaków, opisy 4000 znaków.
 
-Przykład drugiego stanu: wybierz triangle na pięciu punktach i nadaj czerwony kolor AB, AC, AD. Trójkąta jeszcze nie ma. Aby go uniknąć, wszystkie BC, BD i CD musiałyby być niebieskie, lecz wtedy powstałby niebieski trójkąt BCD. Cofnięcie jednego z trzech czerwonych przypisań wystarcza, aby odzyskać możliwość dokończenia.
+Wymagane pola zadania:
+  id, title, mode, difficulty, n
 
-sim — pojedynek w unikanie wzoru
-Dwaj gracze mają różne kolory. Zaczyna czerwony. W turze koloruje się jedną pustą krawędź swoim kolorem. Utworzenie wybranego wzoru we własnym kolorze kończy partię przegraną wykonującego ruch. Podczas normalnej gry nie zmienia się wcześniejszych kolorów.
+Opcjonalne:
+  description, target (domyślnie triangle), boardEdges, metadata
+  oraz edges w eksperymencie/dowodzie albo moves i settings w Sim.
 
-Klasyczny Sim dotyczy trójkątów na sześciu punktach; C4 i K4 są wariantami tej zasady. Na sześciu punktach nie można zapełnić planszy bez jednobarwnego trójkąta ani bez jednobarwnego C4, więc te warianty nie kończą się remisem. Dla K4 pełna plansza bez wzoru jest możliwa i oznacza remis. Przegrana ma pierwszeństwo: ostatni ruch tworzący własny wzór przegrywa, nawet jeżeli także zapełnia planszę.
+difficulty to poziom pedagogiczny 1–4, a nie obietnica trudności obliczeniowej.
 
-proof — dowód
-Działa tylko dla triangle, n = 6, na całkowicie pokolorowanej planszy. Znalezienie jednego trójkąta na konkretnym rysunku nie dowodzi jeszcze twierdzenia o wszystkich kolorowaniach. Argument uniwersalny ma dwa przypadki:
-  1) Od wybranego punktu wychodzi pięć krawędzi. Co najmniej trzy mają ten sam kolor. Bierzemy trzy ich końce.
-  2) Jeżeli jakaś krawędź między tymi końcami ma ten sam kolor, tworzy trójkąt z punktem wyjściowym. Jeżeli nie, wszystkie trzy krawędzie między końcami mają drugi kolor i same tworzą trójkąt.
-To obejmuje każdą możliwość. Zapisane zadania pokazują oba przypadki; wybór punktu może zmienić to, który przypadek widać na danej planszy.
+4. TRYBY
 
-4. TWIERDZENIA I DOKŁADNE OBLICZENIA
+experiment — kolorowanie i badanie planszy, n = 3..18.
+  edges przypisuje początkowe kolory, np. {"AB":"red","AC":"blue"}.
+  Brak nazwy krawędzi oznacza, że jej kolor nie jest jeszcze nadany.
+  Każda pokolorowana krawędź musi być obecna w boardEdges, jeśli je podano.
 
-R(3,3) = 6. Każde pełne dwukolorowanie K6 zawiera jednobarwny trójkąt. Dla K5 można go uniknąć: jeden kolor tworzy obwód pięciokąta, drugi jego pięć przekątnych.
+sim — gra naprzemienna, n = 3..18.
+  moves to kolejność dotychczasowych ruchów, np. ["AB","AC","BC"].
+  Kolory są naprzemienne: czerwony, niebieski, czerwony itd.
+  Ruchy muszą używać różnych obecnych krawędzi i nie mogą obejmować pozycji
+  już zakończonej utworzeniem wzoru albo zapełnieniem całej planszy.
+  Początek w moves jest pozycją startową, do której wraca przycisk resetowania.
 
-R(C4,C4) = 6. Każde pełne dwukolorowanie K6 zawiera jednobarwny cykl czterokrawędziowy. Na pięciu punktach można go uniknąć. To twierdzenie o połączeniach, a nie gwarancja geometrycznego kwadratu.
+  settings:
+    opponent: "local" albo "ai" (domyślnie local)
+    humanColor: "red" albo "blue" (domyślnie red)
+    aiLevel: liczba całkowita 1..4 (domyślnie 2)
 
-R(4,4) = 18. Gwarancja jednobarwnej kliki K4 w każdym pełnym dwukolorowaniu zaczyna się dopiero przy osiemnastu punktach. Aplikacja ma najwyżej sześć punktów: służy tu do konstruowania i rozpoznawania K4 oraz badania częściowych stanów. Brak gwarancji nie oznacza braku K4 na konkretnej planszy. Nie ma tu interaktywnej planszy 17- lub 18-punktowej ani generatora dla tych rozmiarów.
+  Przeciwnik komputerowy obsługuje pełny K6 i zwykłą regułę unikania wzoru.
+  Większe plansze, grafy z brakującymi krawędziami oraz budowanie wzoru są
+  przeznaczone do gry lokalnej. Ograniczone przeszukiwanie komputera nie jest
+  deklaracją idealnej strategii.
 
-Notatnik niezależnie przegląda wszystkie pełne kolorowania dla każdej pary (n, target), najwyżej 2^15 = 32 768 kolorowań. Zapamiętuje otrzymane katalogi. Liczby kolorowań unikających danego wzoru:
+proof — dowód R(3,3)=6, tylko target="triangle", n=6 i pełny K6.
+  edges musi przypisywać kolor wszystkim 15 krawędziom.
+  Schemat pokazuje dolne ograniczenie na K5 oraz oba przypadki na K6.
+  Przejście jednej gałęzi jest ilustracją jednej części argumentu.
 
-  liczba punktów      triangle       cycle4       clique4
-        4                 18             44            62
-        5                 12             72           892
-        6                  0              0        22 484
+5. DODATKOWE ZASADY W METADATA
 
-Punkty są tu oznaczone, a kolory rozróżnione. Nie utożsamiamy kolorowań przez obrót, zmianę nazw ani zamianę czerwonego z niebieskim. To wyniki obliczeń dołączonego kodu; notebook sprawdza je bez korzystania z kodu aplikacji przeglądarkowej.
+metadata.lockInitial: true
+  W zwykłym eksperymencie zachowaj kolory początkowych krawędzi. Używaj,
+  gdy polecenie wymaga kontynuowania danej pozycji. Nie ustawiaj w zadaniu
+  naprawiania, które wymaga zmiany początkowych kolorów.
 
-completion_count to liczba pełnych kolorowań zgodnych ze wszystkimi obecnymi przypisaniami i unikających wybranego wzoru. Dla pełnej poprawnej planszy wynosi 1: jedynym zgodnym dokończeniem jest ta plansza.
+metadata.activity: "hunt"
+  Zadanie experiment: zaznacz dokładne krawędzie jednej jednokolorowej kopii
+  target w gotowym kolorowaniu. Kolory pozostają stałe. lockInitial nie jest
+  tu potrzebne. Krawędzie wyboru muszą tworzyć cały wzór — same wierzchołki,
+  dodatkowa krawędź albo tylko fragment wzoru nie wystarczają.
 
-minimum_erases oznacza najmniejszą liczbę nadanych kolorów, które trzeba usunąć, aby pozostały stan dał się dokończyć bez wzoru. Usunięte krawędzie można potem pokolorować ponownie. To nie liczba ruchów pojedynku. 0 oznacza, że dokończenie już istnieje. Dodatnia liczba oznacza konieczną naprawę. null oznacza, że nie pomaga nawet usunięcie wszystkich kolorów, ponieważ dla tej pary (n, target) nie istnieje żadne poprawne pełne kolorowanie. Przy n = 6 dla triangle i cycle4 nie jest to limit czasu ani wynik heurystyki; wynika również z twierdzeń.
+metadata.playRule: "make"
+  Zadanie sim dla dwóch osób: pierwszy własny jednokolorowy wzór daje wygraną.
+  Zwykła reguła (brak pola albo "avoid") oznacza przegraną po jego utworzeniu.
 
-patternCount zlicza już obecne jednobarwne kopie wybranego wzoru według różnych zestawów krawędzi. Całe czerwone K4 zawiera cztery trójkąty, trzy C4 i jedną klikę K4; target określa, którą liczbę podajemy.
+metadata.teaching: {"pl":"...", "en":"..."}
+  Krótka obserwacja lub wyjaśnienie związane z konkretnym zadaniem.
 
-5. GOTOWE ZADANIA I POZIOMY
+metadata.nextStep: {"pl":"...", "en":"..."}
+  Propozycja dalszego eksperymentu.
 
-Domyślny pakiet ma 26 zadań: 17 eksperymentów, 5 pojedynków i 4 plansze dowodu. Według target: 16 triangle, 5 cycle4, 5 clique4. Wszystkie tytuły i opisy mają wersję polską i angielską.
+Metadata.analysis jest informacją generatora. Aplikacja sprawdza aktualny stan
+planszy samodzielnie; zadeklarowany wynik w metadata nie zastępuje obliczenia.
 
-Osiem stałych zadań podstawowych (wszystkie triangle):
-  warmup          pusty K4, poziom 1
-  five            pusty K5, poziom 2
-  repair          K5 z czerwonymi AB, AC, AD, poziom 3
-  six             pusty K6, poziom 4
-  sim-local       klasyczny Sim dla dwóch osób
-  sim-computer    klasyczny Sim przeciw komputerowi
-  proof-same      pełna plansza pierwszego przypadku dowodu
-  proof-opposite  pełna plansza drugiego przypadku przy punkcie A
-
-Dalsze osiem generowanych zadań triangle obejmuje częściowy K4 i dwa częściowe K5 z możliwością dokończenia, zablokowany K5 bez trójkąta, K5 do naprawy z trójkątem, dwie losowe pełne plansze dowodu K6 i bezpieczne otwarcie pojedynku. Ich ID zaczynają się od generated-.
-
-Stałe ID nowych wariantów:
-  cycle4-warmup   pusty K4 do badania C4
-  cycle4-five     pełny K5 bez jednobarwnego C4
-  cycle4-repair   częściowy K5 do naprawy
-  cycle4-six      pusty K6 do badania granicy możliwości
-  sim-cycle4      pojedynek w unikanie C4
-  clique4-warmup  pusty K4 do badania K4
-  clique4-five    częściowy K5 z możliwością dokończenia bez K4
-  clique4-repair  częściowy K6 do naprawy
-  clique4-six     częściowy K6 z możliwością dokończenia bez K4
-  sim-clique4     pojedynek w unikanie K4, z możliwością remisu
-
-difficulty to dydaktyczna etykieta 1–4. Poziom 1 oswaja z regułą, 2 ćwiczy konstrukcję i rozpoznawanie, 3 analizę ograniczeń i naprawę, 4 trudniejszą argumentację lub przewidywanie. Liczba punktów sama nie określa poziomu. To nie formalna miara złożoności obliczeniowej ani wynik pomiaru trudności na uczestnikach.
-
-settings.aiLevel to oddzielna liczba 1–4 wybierająca sposób gry komputera. Nie zmienia reguł, target ani liczby punktów. Komputer korzysta z heurystyk i ograniczonego przeszukiwania; wyższy poziom nie jest obietnicą gry idealnej. difficulty = 4 nie włącza automatycznie aiLevel = 4.
-
-6. FORMAT JSON
-
-Plik: UTF-8, maksymalnie 1 MiB (1 048 576 bajtów).
-Wymagane pola pakietu: schema, id, title, tasks.
-Opcjonalne pola pakietu: description, metadata.
-schema musi być dokładnie "ramsey-lab/v1". tasks jest listą od 1 do 200 zadań.
-
-Identyfikatory pakietu i zadań mają 1–64 znaki. Pierwszy to mała litera a–z. Następne mogą być małymi literami a–z, cyframi, podkreśleniem lub łącznikiem. Wzorzec: ^[a-z][a-z0-9_-]{0,63}$. ID zadań w pakiecie są unikalne.
-
-title i description to napis albo obiekt zawierający pl, en lub oba klucze. Obiekt lokalizacji nie może być pusty, a wartości muszą być napisami. Inne języki nie są dozwolone. Puste napisy są technicznie akceptowane, ale warto wpisywać znaczące tytuły. Limit tytułu: 160 znaków; opisu: 4000 znaków w każdej wersji. Te same reguły dotyczą pakietu i zadania. Generator przygotowuje obie wersje językowe.
-
-W każdym zadaniu wymagane są id, title, mode, difficulty, n.
-Opcjonalne wspólne pola: description, metadata, target.
-Brak target oznacza triangle. Dozwolone wartości: triangle, cycle4, clique4.
-
-experiment:
-  n = 4, 5 lub 6; dowolny target.
-  edges: opcjonalny obiekt, domyślnie {}.
-  moves i settings niedozwolone.
-
-proof:
-  n = 6 i target = triangle.
-  edges musi zawierać wszystkie 15 krawędzi, każdą z kolorem red lub blue.
-  moves i settings niedozwolone.
-  Nie można otrzymać dowodu dla C4 lub K4 przez zmianę samego target.
-
-sim:
-  n = 6; dowolny target.
-  moves: opcjonalna lista ruchów, domyślnie [].
-  settings: opcjonalny obiekt, domyślnie {}.
-  edges niedozwolone.
-
-difficulty i settings.aiLevel to całkowite wartości od 1 do 4. n również musi być całkowite. Liczba JSON 4.0 jest akceptowana tak jak 4. Liczba 4.5, true, false i napis "4" nie są zamiennikami liczby całkowitej.
-
-Nieznane klucze na poziomie pakietu, zadania i settings są odrzucane. Własne notatki umieszczaj w metadata: musi to być obiekt JSON i może mieć zagnieżdżone dane. Program ignoruje je jako reguły i polecenia. Nie ma pola goal. Wpisanie target do metadata nie zmieni wzoru gry.
-
-Przykład kompletnego pakietu:
+6. MINIMALNY PEŁNY PRZYKŁAD
 
 {
   "schema": "ramsey-lab/v1",
   "id": "moj-zestaw",
-  "title": {"pl": "Trzy rodzaje wzorów", "en": "Three kinds of patterns"},
+  "title": {"pl": "Moje zadania", "en": "My tasks"},
   "tasks": [
     {
-      "id": "moj-cykl",
-      "title": {"pl": "Cztery krawędzie w cyklu", "en": "A four-edge cycle"},
-      "mode": "experiment", "target": "cycle4", "difficulty": 1, "n": 4,
-      "edges": {}
-    },
-    {
-      "id": "moj-trojkat",
-      "title": {"pl": "Czy da się dokończyć?", "en": "Can it be completed?"},
-      "mode": "experiment", "target": "triangle", "difficulty": 3, "n": 5,
-      "edges": {"AB": "red", "AC": "red", "AD": "red"}
-    },
-    {
-      "id": "moja-klika",
-      "title": {"pl": "Sześć połączeń", "en": "Six connections"},
-      "mode": "experiment", "target": "clique4", "difficulty": 2, "n": 5,
-      "edges": {"AB": "red", "BC": "red", "CD": "red", "AD": "red"}
-    },
-    {
-      "id": "moj-pojedynek",
-      "title": {"pl": "Unikamy K4", "en": "Avoiding K4"},
-      "mode": "sim", "target": "clique4", "difficulty": 2, "n": 6,
-      "moves": ["AB", "AC", "BC", "DE"],
-      "settings": {"opponent": "local", "humanColor": "red", "aiLevel": 2}
+      "id": "dwie-krawedzie",
+      "title": {"pl": "Dwa kolory", "en": "Two colours"},
+      "description": {
+        "pl": "Pokoloruj obie krawędzie tak, aby nie powstała jednokolorowa ścieżka P3.",
+        "en": "Colour both edges to avoid a monochromatic P3 path."
+      },
+      "mode": "experiment",
+      "target": "path3",
+      "difficulty": 1,
+      "n": 3,
+      "boardEdges": ["AB", "BC"],
+      "edges": {},
+      "metadata": {
+        "teaching": {
+          "pl": "Ścieżka P3 ma trzy wierzchołki i dwie krawędzie.",
+          "en": "A P3 path has three vertices and two edges."
+        }
+      }
     }
-  ],
-  "metadata": {"author_note": "Przykład do samodzielnej zmiany"}
+  ]
 }
 
-JSON nie dopuszcza komentarzy, końcowych przecinków ani wartości NaN i Infinity. Notatnik eksportuje poprawny zapis automatycznie.
+7. DOKŁADNOŚĆ I LIMITY OBLICZEŃ
 
-7. KRAWĘDZIE, HISTORIA I USTAWIENIA SIM
+Dla n=3..6 completion_analysis / completionAnalysis przegląda wszystkie pełne
+kolorowania obecnych krawędzi zgodne z aktualnymi kolorami. Wynik count jest
+DOKŁADNY. Nieobecne krawędzie nie zwiększają liczby dokończeń. minimum_repair
+wyznacza najmniejszą liczbę kolorów wymagających usunięcia, aby możliwe było
+jakieś poprawne dokończenie; bez rozwiązania zwraca None/null.
 
-Nazwa krawędzi zawiera dwie różne WIELKIE litery w kolejności alfabetycznej: AB, nie BA; CF, nie FC. Używaj tylko punktów obecnych na planszy.
+Dla n>6 aplikacja wykrywa konkretne jednokolorowe wzory. Nie podaje liczby
+wszystkich dokończeń ani minimalnej naprawy. Wynik wyszukiwania jest ograniczony
+liczbą dopasowań i nakładem pracy. Flaga complete=false oznacza przerwanie:
+  • znaleziona kopia nadal jest poprawnym świadkiem;
+  • lista może być niepełna, więc jej długość jest tylko dolnym oszacowaniem;
+  • brak kopii na niepełnej liście nie jest dowodem nieistnienia.
 
-  n4: AB AC AD BC BD CD
-  n5: AB AC AD AE BC BD BE CD CE DE
-  n6: AB AC AD AE AF BC BD BE BF CD CE CF DE DF EF
+Python: matches = monochromatic_patterns(n, edges, target)
+Sprawdzaj matches.complete. Duże listy mają domyślny limit 100 znalezionych
+kopii i 250000 odwiedzonych stanów. Małe plansze są sprawdzane dokładnie.
+Funkcje completion_analysis i minimum_repair odmawiają analizy n>6.
 
-W edges wartością jest dokładnie "red" lub "blue". Krawędź pominięta jest pusta; nie wpisuj null, "empty", "none" ani 0. Obiekt edges nie zachowuje historii powstawania kolorowania.
+Kolorowanie K17 z nowego zestawu jest niezależnie sprawdzone przez przegląd
+wszystkich 2380 czwórek wierzchołków. Samo pokazanie tego przykładu nie stanowi
+dowodu, że na K18 wzór jest nieunikniony. Wielkość planszy i ramseyowskie
+twierdzenie o wszystkich kolorowaniach to odrębne informacje.
 
-moves to lista samych nazw krawędzi w kolejności ruchów. Pierwszy ruch jest czerwony, drugi niebieski itd. Każda krawędź występuje najwyżej raz. Przykład ["AB", "AC", "BC", "DE"] daje czerwone AB i BC oraz niebieskie AC i DE. Następny gracz jest czerwony. humanColor nie zmienia zasady, że czerwony rozpoczyna partię.
+8. GENERATOR W PYTHONIE I NOTEBOOK
 
-Wczytywane otwarcie musi być nieterminalne. Walidator odtwarza KAŻDY prefiks i odrzuca historię, w której już powstał własny wybrany wzór. Odrzuca też pełną planszę bez wzoru: to zakończony remis, a nie otwarcie. Końcowy stan można zapisać jako experiment z edges. Lista moves może mieć zatem najwyżej 14 elementów, lecz nie każda długość i nie każdy układ są osiągalne bez wcześniejszej przegranej.
+Wymagania: Python 3.10+; wyłącznie biblioteka standardowa. Notebook potrzebuje
+środowiska Jupyter i modułu ramsey_generator.py w tym samym katalogu.
 
-settings przyjmuje tylko:
-  opponent    "local" lub "ai"; domyślnie "local"
-  humanColor  "red" lub "blue"; domyślnie "red"
-  aiLevel     liczba całkowita 1–4; domyślnie 2
+Polecenia:
+  python ramsey_generator.py generate --seed 20261207 --output moje-zadania.json
+  python ramsey_generator.py validate moje-zadania.json
 
-Brak settings działa jak {}. Każde brakujące pole otrzymuje swoją wartość domyślną. humanColor i aiLevel mają znaczenie dla przeciwnika komputerowego, ale można je zapisać także przy opponent = local.
+Jeśli cel istnieje, wybierz nową nazwę albo świadomie użyj --force.
+W notebooku odpowiada temu overwrite=True. Zapis jest atomowy.
 
-8. PARAMETRY GENERATORA
+Domyślny generator tworzy 43 zadania: 26 wcześniejszych i 17 nowych.
+Wszystkie dawne identyfikatory są zachowane. Nowe aktywności obejmują P3, P4,
+K1,3, C5, własny wzór i planszę, K17/K18, nowe pojedynki, budowanie wzoru
+oraz wyszukiwanie C4 i trójkąta z ogonkiem.
 
-SEED ustala początkowy stan generatora pseudolosowego. Ten sam seed, parametry i kod dają ten sam pakiet. Dołączony zestaw używa 20261129. Eksport nie dodaje zmiennego znacznika czasu, więc powtórzenie daje identyczny JSON.
+build_pack(seed, enabled, counts, fixed, difficulty, ai_level,
+           include_extensions=True)
 
-GENERATED_TARGETS wybiera targety kategorii generowanych; domyślnie ['triangle', 'cycle4', 'clique4']. Osiem bazowych zadań triangle pozostaje niezależnie od tej listy. Jeśli potrzebny jest zupełnie inny zestaw, można w sekcji własnych zadań samodzielnie zmienić pack['tasks'] i wywołać validate_pack(pack).
+Parametry COUNTS, FIXED_EDGES i DIFFICULTY zachowują poprzednie kategorie.
+Losowe zadania budowane są na małych planszach. extension_tasks(ai_level)
+przygotowuje deterministyczne nowe aktywności. include_extensions=False
+pomija nowe aktywności, pozostawiając dawny układ generatora.
 
-COUNTS określa liczbę zadań każdej kategorii; zero wyłącza kategorię. FIXED_EDGES wybiera liczbę nadanych krawędzi, a w Sim długość otwarcia. DIFFICULTY przypisuje poziom dydaktyczny kategorii. AI_LEVEL wybiera osobny poziom komputera. EXPORT_FILENAME to nazwa pliku wynikowego.
+Przykład własnego zadania:
 
-Domyślne kategorie (liczba zadań; początkowe krawędzie/ruchy; poziom):
-  completable_k4      triangle, n4    1;  3; 1
-  completable_k5      triangle, n5    2;  4; 2
-  blocked_k5          triangle, n5    1;  4; 3
-  triangle_k5         triangle, n5    1;  5; 2
-  proof_k6           triangle, n6    2; 15; 3
-  sim_opening        triangle, n6    1;  6; 4
-  cycle4-warmup      cycle4, n4      1;  0; 1
-  cycle4-five        cycle4, n5      1; 10; 2
-  cycle4-repair      cycle4, n5      1;  5; 3
-  cycle4-six         cycle4, n6      1;  0; 4
-  sim-cycle4        cycle4, n6      1;  0; 2
-  clique4-warmup     clique4, n4     1;  0; 1
-  clique4-five       clique4, n5     1;  5; 2
-  clique4-repair     clique4, n6     1;  8; 4
-  clique4-six        clique4, n6     1;  6; 3
-  sim-clique4       clique4, n6     1;  0; 2
+  import ramsey_generator as rg
+  wzor = {"id":"custom", "n":4,
+          "edges":[[0,1],[1,2],[0,2],[2,3]],
+          "name":{"pl":"trójkąt z ogonkiem","en":"triangle with a tail"}}
+  zadanie = rg.experiment_task(
+      "moj-graf", rg.bi("Moja plansza", "My board"),
+      rg.bi("Pokoloruj krawędzie bez trójkąta z ogonkiem.",
+            "Colour the edges without a triangle with a tail."),
+      8, {}, 2, wzor,
+      board_edges=["AB","BC","CD","DE","EF","FG","GH","AH"])
+  rg.validate_task(zadanie)
 
-W nazwach completable_k4 i completable_k5 końcówka oznacza graf PLANSZY, nie target clique4. Obie te kategorie dotyczą trójkątów. Nowe kategorie wskazują target jawnie.
+Konstruktor experiment_task i sim_task zachowuje wcześniejsze argumenty.
+Nowe opcjonalne argumenty: board_edges, a w sim_task również n (domyślnie 6).
+Funkcje exact completion/repair przyjmują board_edges jako ostatni argument.
+Nazwy Python stosują podkreślenia; JSON używa boardEdges.
 
-Ważne ograniczenia parametrów:
-  • Puste zadania wymagają FIXED_EDGES = 0.
-  • Pełny K5 ma 10 krawędzi, a pełna plansza dowodu K6 ma 15.
-  • Naprawa z gotowym wzorem wymaga co najmniej 3, 4 lub 6 nadanych krawędzi, zależnie od target.
-  • Bezpieczne otwarcie Sim musi istnieć i być nieterminalne. Generator ma limit przeszukiwania. Jeżeli go osiągnie, zgłasza problem z parametrami; to nie jest dowód nieistnienia takiego otwarcia.
-  • Zablokowany K5 bez gotowego trójkąta nie istnieje dla każdej liczby nadanych kolorów; ten przypadek generator sprawdza dokładnie.
+9. WDROŻENIE
 
-Parametry określają konkretne rodzaje konstrukcji, nie gwarantują dowolnej liczby dowolnie trudnych zadań. Przy większej liczbie próbek mogą się powtarzać plansze; ID pozostają różne. Jeśli kategoria nowych wariantów ma liczbę >1, pierwsze zadanie zachowuje stałe ID, a kolejne dostają przyrostek.
+Wczytaj zestaw przyciskiem Wczytaj JSON i otwórz wybrane zadanie. Aby uczynić
+go domyślnym, zastąp outreach/ramsey/ramsey-configurations.json z zachowaniem
+kopii poprzedniej wersji. Przestrzegaj wielkości liter nazw plików i etykiet.
 
-CUSTOM_TASKS zawiera miejsce na własne obiekty zadań. Nadaj im nowe ID. Komórka sprawdza cały pakiet i pokazuje listę; kolejna go eksportuje. Ręcznie zmieniony JSON można wczytać i sprawdzić przez load_pack(path).
+Gra jest statyczna. GitHub Pages nie uruchamia generatora ani Pythona.
+Generator jest narzędziem przygotowywania danych; przeglądarka używa JavaScript.
+Do lokalnego uruchomienia strony użyj serwera HTTP wskazanego w README_PL.md.
 
-Nie zwiększaj n poza 4–6. Walidator celowo odrzuca takie rozmiary. Nowy rodzaj podgrafu wymaga definicji wzoru, odpowiedniej analizy i interfejsu oraz uzgodnionego rozszerzenia formatu. Samo dodanie nazwy target albo wpisu metadata nie rozszerza silnika.
 
-9. METADATA, WYKONANIE I KONTROLE
-
-metadata pakietu zawiera m.in. wersję generatora, seed i parametry. Zadania mogą mieć kategorię i analysis: target, coloured_edges, patternCount, completion_count, count_method, minimum_erases. To informacje dla autora i kontroli wyniku. Mogą zdradzać odpowiedź, więc nie są tytułami zagadek. Aplikacja analizuje rzeczywiste kolory i nie traktuje metadata jako źródła reguł. Po ręcznej zmianie edges usuń stare metadata albo przelicz analysis_metadata(n, edges, target). Metadata jest opcjonalne; można je całkowicie usunąć.
-
-Dołączony notatnik ma rzeczywiście wykonane komórki i zapisane wyniki. Środowisko przygotowania pliku nie zawierało kernela wykonawczego Jupytera. Komórki wykonano kolejno w jednym interpreterze Pythona i zachowano ich prawdziwe wyjścia; nie była to sesja Jupyter Run All. Kod nie ma magii ani zewnętrznych plików pomocniczych. Po otwarciu można wykonać normalne Run All we własnym Jupyterze. Opcjonalny FileLink tylko ułatwia pobranie wyniku w tym środowisku.
-
-Kontrole notatnika obejmują:
-  • wszystkie 9 katalogów z tabeli i rozróżnienie C4/K4;
-  • C4 przy dowolnie pokolorowanych przekątnych;
-  • brak wzoru bez możliwości dokończenia;
-  • dokładną minimalną naprawę oraz sytuacje, gdy naprawa nie istnieje;
-  • argument dowodu dla wszystkich 32 768 kolorowań K6 przy punkcie A i próbkę innych punktów;
-  • naprzemienność, powtórzone ruchy, porażkę i końcowy remis K4;
-  • ograniczenia formatu, wartości domyślne, generowane stany i metadata;
-  • powtarzalność seeda oraz ponowny odczyt wyeksportowanego JSON.
-
-Typowe problemy:
-  Nieznane pole — popraw literówkę albo przenieś komentarz do metadata.
-  Nieprawidłowa krawędź — wielkie litery, kolejność alfabetyczna i punkty z tej planszy.
-  Nieprawidłowy kolor — użyj red/blue; pustą krawędź pomiń.
-  Powtórzone ID — nadaj nowemu zadaniu inne id.
-  Niepełny dowód — proof wymaga wszystkich 15 krawędzi i target triangle.
-  Zakończona historia Sim — usuń końcowy ruch i późniejsze ruchy albo badaj stan jako experiment; pełny remis też jest zakończeniem.
-  Brak dokończenia — to może być zamierzona treść zadania, nie błąd formatu.
-  Brak możliwej naprawy przy K6/triangle lub K6/cycle4 — poprawny wniosek matematyczny, nie awaria obliczeń.
-
-10. ŹRÓDŁA I AUTORSTWO
-
-R(s,t) oznacza najmniejszą liczbę punktów gwarantującą czerwoną klikę K_s lub niebieską klikę K_t w każdym pełnym dwukolorowaniu. Dla innych grafów R(G,H) oznacza analogiczną gwarancję czerwonej kopii G lub niebieskiej kopii H.
-
-Robert E. Greenwood, Andrew M. Gleason (1955), Combinatorial Relations and Chromatic Graphs, Canadian Journal of Mathematics 7, 1–7. DOI 10.4153/CJM-1955-001-4. Pierwotne źródło m.in. R(4,4) = 18, zawiera również argument R(3,3).
-https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BF0DEBC881488344266BCD77CBBCD86B/S0008414X00030091a.pdf/div-class-title-combinatorial-relations-and-chromatic-graphs-div.pdf
-
-Václav Chvátal, Frank Harary (1972), Generalized Ramsey Theory for Graphs. II. Small Diagonal Numbers, Proceedings of the American Mathematical Society 32(2), 389–394. Pierwotne źródło R(C4,C4) = 6 wraz z dowodem.
-https://www.cs.umd.edu/~gasarch/TOPICS/ERT/c4paper.pdf
-
-Materiały kursowe University of Chicago o teorii Ramseya:
-https://people.cs.uchicago.edu/~laci/19graphs/geoff14.pdf
-
-Triad — strona gry Sim, zasady i informacja historyczna:
-https://triadsim.com/
-
-Klasyczny Sim został opisany przez Gustava Simmonsa w 1969 roku. Twierdzenia i podstawowa gra nie są nowymi odkryciami projektu. Autorskie jest to wykonanie dydaktyczne: wspólna praca z trzema wzorami, przejście od makiety do zapisu, analiza częściowych stanów i napraw, zestawy zadań oraz objaśnienia i narzędzia. Nie jest to deklaracja historycznego pierwszeństwa każdej funkcji.
-
-======================================================================
-ENGLISH QUICK GUIDE
-======================================================================
-
-Files and workflow
-Ramsey.html is a self-contained offline educational application. Import ramsey-configurations.json or paste its contents in the configuration area. The starter pack contains 26 tasks: 17 experiments, 5 games and 4 proof boards; by target, 16 triangle, 5 cycle4 and 5 clique4.
-
-Ramsey_generator.ipynb is a standalone Python 3 notebook. Its calculations use only the standard library, require no network and install nothing. A Jupyter environment is needed for the notebook UI. Edit the first parameter cell, optionally add CUSTOM_TASKS, and run all cells. The last cell exports JSON in the notebook's working directory, overwriting a file with that name. Change EXPORT_FILENAME to keep separate packs.
-
-Three targets
-The graph has 4, 5 or 6 labelled vertices. A line crossing is not an extra vertex. Geometry, lengths, angles and drawing orientation do not affect the result.
-triangle: three vertices and all three edges between them in one colour.
-cycle4: four distinct vertices and four cyclic edges in one colour. This is not necessarily a Euclidean square. Diagonals may have either colour or remain blank: the cycle need not be induced. A quartet has three distinct C4 edge sets.
-clique4: four vertices and all six edges between them in one colour. This is the edge skeleton of a 3-simplex or tetrahedron; no spatial volume is required. A four-edge cycle alone is not a K4.
-
-R(3,3) = 6 and R(C4,C4) = 6: a full red/blue colouring on six vertices cannot avoid the relevant target. R(4,4) = 18: our boards of at most six vertices do not have that universal K4 guarantee. There is no interactive 17- or 18-vertex board. Primary sources are linked in section 10 above.
-
-Modes
-experiment gives the user both colours. Analysis distinguishes an existing pattern, a pattern-free partial board without a valid completion, and a partial board with a valid full completion. All currently assigned colours are preserved when counting completions.
-sim alternates one blank edge per turn, red first. Creating your own selected target loses. Triangle is classic Sim; C4/K4 are variants of that rule. On six vertices triangle and C4 cannot draw, while K4 can end in a full-board draw. A losing final move remains a loss even if it fills the board.
-proof requires a full K6 and target triangle. At a selected vertex, three of the five incident edges share a colour. If an edge between their three other endpoints has that colour, it completes a triangle with the selected vertex. Otherwise those three endpoints form a triangle in the other colour. These two cases prove the universal statement; finding a triangle on one particular board is not enough.
-
-Exact analysis
-The notebook independently enumerates at most 2^15 = 32,768 full colourings per (n, target). Counts avoiding each target, with labels and colours distinguished:
-  n4: triangle 18; cycle4 44; clique4 62
-  n5: triangle 12; cycle4 72; clique4 892
-  n6: triangle 0; cycle4 0; clique4 22,484
-completion_count counts target-free full extensions preserving current assignments. minimum_erases is the fewest assignments to erase so that such a completion becomes possible. null means no valid full colouring exists even after erasing everything, not a timeout. patternCount counts existing copies by their edge sets: all-red K4 has 4 triangles, 3 C4s and 1 K4.
-
-JSON contract
-Root required: schema, id, title, tasks. Optional: description, metadata. schema is exactly "ramsey-lab/v1". UTF-8 file, at most 1 MiB; 1–200 tasks with unique IDs. IDs match ^[a-z][a-z0-9_-]{0,63}$.
-Task required: id, title, mode, difficulty, n. Optional common fields: description, metadata, target. target is triangle, cycle4 or clique4; omitted means triangle.
-Titles have at most 160 Unicode characters; descriptions at most 4000. Localized values are strings or nonempty objects containing pl and/or en, each a string. Other language keys are rejected. Empty strings are technically accepted; meaningful bilingual text is recommended.
-
-experiment: n = 4, 5 or 6; optional edges, default {}.
-proof: n = 6, target triangle, all 15 edges coloured.
-sim: n = 6; optional moves (default []) and settings (default {}); edges forbidden. Experiment/proof forbid moves/settings.
-
-edges maps canonical uppercase names, such as AB, to "red" or "blue". Names use distinct letters in alphabetical order and only vertices on the board. BA is invalid; F is invalid for n5. An omitted edge is blank; do not assign null, 0 or "empty".
-moves lists unique edge names in turn order. Colours alternate red/blue, starting with red regardless of humanColor. Every prefix must be target-free. Imported openings must remain nonterminal: a full 15-edge draw is also rejected. Store a finished board as an experiment with edges to examine it.
-
-settings permits opponent ("local" or "ai", default "local"), humanColor ("red" or "blue", default "red") and aiLevel (integer 1–4, default 2). Each omitted field receives its own default.
-difficulty is a separate pedagogical label from 1 to 4, not a formal complexity measure or AI level. The computer uses heuristics and limited search; perfect play is not claimed.
-Integral JSON numbers such as 4.0 are accepted where integers are required. Booleans, fractional numbers and numeric strings are rejected.
-Unknown root, task and settings keys are rejected. metadata must be an object and does not change runtime rules. There is no goal field. Inventing a target name or adding metadata does not extend the engine.
-
-Generator parameters
-SEED controls deterministic generation; the supplied pack uses 20261129. Identical code and parameters reproduce identical JSON. GENERATED_TARGETS selects generated categories; the eight baseline triangle tasks remain. COUNTS gives the number per category (0 disables it), FIXED_EDGES the assigned-edge count or Sim opening length, DIFFICULTY the pedagogical label, and AI_LEVEL the separate opponent level. Default values and stable IDs are listed in sections 5/8 and the first notebook code cell.
-The legacy names completable_k4 and completable_k5 refer to board size; both use the triangle target. New categories explicitly use cycle4-... and clique4-... names. Empty/full constructions require their corresponding edge counts. Not every requested blocked state or opening exists. A limited opening search reports failure honestly; a search limit is not a proof of impossibility. Larger sample counts may repeat boards, with different IDs.
-Add task dictionaries to CUSTOM_TASKS with fresh IDs, then run validate_pack(pack). load_pack(path) checks a manually edited file. Board sizes outside 4–6 and other target patterns are unsupported without extending the engine and format contract.
-
-Metadata and verification
-Metadata may record seed, parameters and exact-analysis answers; it is optional and can reveal solutions. The application computes from actual edges. After manually changing edges, remove stale metadata or regenerate it with analysis_metadata(n, edges, target).
-The notebook checks all nine catalogue counts, exact repair, C4 diagonals, K4/draw behaviour, defaults, seeded reproducibility, all 32,768 K6 triangle proof boards at pivot A and a sample of other pivots. It validates and rereads the exported file.
-The supplied notebook contains actual captured outputs. The build environment lacked a Jupyter execution kernel, so cells were executed sequentially in one Python namespace; this was not a Jupyter Run All session. The notebook uses no magics or external helper files and can run normally in an installed Jupyter environment. Optional IPython FileLink only makes the exported file easier to download there.
-
-Classic Sim dates to Gustav Simmons (1969). The established game and Ramsey theorems are not new discoveries here. This project contributes an educational implementation and its task, analysis and explanation workflow, without claiming historical priority for each individual feature.
+DODATEK: ZAPIS BIEŻĄCEGO STANU
+Kod RAMSEY3: zawiera obiekt zestawu JSON, w tym własny wzór, boardEdges i regułę gry.
+Przy eksporcie kolory zablokowane pierwotnie zapisuje metadata.lockedEdges jako
+listę kanonicznych nazw krawędzi. To pozwala nie blokować dodatkowo ruchów
+wykonanych później przez uczestnika. metadata.lockInitial oznacza natomiast
+zablokowanie wszystkich kolorów początkowych danego zadania.
+Snapshot nie zapisuje całej historii eksperymentu ani postępu dowodu.

@@ -12,7 +12,7 @@
   const SLUG=/^[a-z][a-z0-9_-]{0,63}$/;
   const own=function (obj,key) {return Object.prototype.hasOwnProperty.call(obj,key);};
   const ROOT_KEYS=['schema','id','title','description','tasks','metadata'];
-  const TASK_KEYS=['id','title','description','mode','target','difficulty','n','edges','moves','settings','metadata'];
+  const TASK_KEYS=['id','title','description','mode','target','difficulty','n','boardEdges','edges','moves','settings','metadata'];
   const SETTINGS_KEYS=['opponent','humanColor','aiLevel'];
   const DEFAULT_SETTINGS=Object.freeze({opponent:'local',humanColor:'red',aiLevel:2});
 
@@ -38,7 +38,7 @@
 
   // Clone only genuine JSON data. An iterative walk avoids recursion limits,
   // never invokes getters/toJSON, and keeps metadata keys such as __proto__
-  // inert. Metadata is copied, never evaluated or used for game behaviour.
+  // inert. Metadata is copied as data; only documented activity flags affect the UI.
   function cloneJSON(input) {
     const holder={};
     const ancestors=new Set();
@@ -100,9 +100,19 @@
   function metadata(value,path) {if(!object(value))fail('INVALID_METADATA',path,'Metadata must be a JSON object.');return value;}
   function edgeNames(n) {return Core.makeEdges(n).map(function (pair) {return String.fromCharCode(65+pair[0])+String.fromCharCode(65+pair[1]);});}
 
-  function edges(value,n,path,complete) {
+  function boardEdges(value,n,path) {
+    if(!Array.isArray(value))fail('INVALID_TYPE',path,'Board edges must be an array of canonical edge names.');
+    const names=edgeNames(n),allowed=new Set(names),seen=new Set();
+    for(let i=0;i<value.length;i++){
+      if(typeof value[i]!=='string'||!allowed.has(value[i]))fail('INVALID_EDGE',at(path,i),'Use a canonical uppercase edge name on this board.');
+      if(seen.has(value[i]))fail('DUPLICATE_EDGE',at(path,i),'A board edge may occur only once.');
+      seen.add(value[i]);
+    }
+    return names.filter(function (name) {return seen.has(name);});
+  }
+  function edges(value,n,path,complete,presentEdges) {
     requireObject(value,path);
-    const names=edgeNames(n),allowed=new Set(names),result={};
+    const names=edgeNames(n),allowed=new Set(presentEdges===undefined?names:presentEdges),result={};
     for(const name of Object.keys(value)){
       if(!allowed.has(name))fail('INVALID_EDGE',at(path,name),'Use a canonical uppercase edge name between vertices on this board, such as AB.');
       if(value[name]!=='red' && value[name]!=='blue')fail('INVALID_COLOR',at(path,name),'An edge colour must be red or blue; omit an edge to leave it blank.');
@@ -128,16 +138,19 @@
     }
     return result;
   }
-  function moves(value,path,target) {
+  function moves(value,path,target,n,presentEdges) {
     if(!Array.isArray(value))fail('INVALID_TYPE',path,'Sim moves must be an array of canonical edge names.');
-    const names=edgeNames(6),seen=new Set(),colours=Array(15).fill(0),result=[];
+    const names=edgeNames(n),allowed=new Set(presentEdges===undefined?names:presentEdges),seen=new Set(),colours=Array(names.length).fill(0),result=[];
+    if(!allowed.size)fail('TERMINAL_SIM',path,'A Sim board requires at least one edge.');
     for(let i=0;i<value.length;i++){
       const name=value[i],where=at(path,i),edge=names.indexOf(name);
-      if(typeof name!=='string' || edge<0)fail('INVALID_MOVE',where,'A Sim move must be a canonical uppercase edge name on K6.');
+      if(typeof name!=='string' || edge<0 || !allowed.has(name))fail('INVALID_MOVE',where,'A Sim move must be a present canonical uppercase edge name.');
       if(seen.has(name))fail('DUPLICATE_MOVE',where,'A Sim edge may only be played once.');
       seen.add(name);colours[edge]=i%2===0?1:2;
-      if(Core.patterns(6,colours,target).length)fail('TERMINAL_SIM',where,'The saved Sim sequence already ends the game with a monochromatic target.');
-      if(i===14)fail('TERMINAL_SIM',where,'A fully coloured Sim board is a terminal draw, not a position to continue.');
+      const matches=Core.patterns(n,colours,target);
+      if(matches.length)fail('TERMINAL_SIM',where,'The saved Sim sequence already ends the game with a monochromatic target.');
+      if(matches.complete===false)fail('UNCERTAIN_SIM',where,'The search budget was exhausted while checking this Sim position. Its legality was not established.');
+      if(seen.size===allowed.size)fail('TERMINAL_SIM',where,'A fully coloured Sim board is a terminal draw, not a position to continue.');
       result.push(name);
     }
     return result;
@@ -149,22 +162,28 @@
     const result={id:identifier(value.id,at(path,'id')),title:localized(value.title,at(path,'title'),160),description:own(value,'description')?localized(value.description,at(path,'description'),4000):''};
     if(!['experiment','proof','sim'].includes(value.mode))fail('INVALID_MODE',at(path,'mode'),'The mode must be experiment, proof or sim.');
     result.mode=value.mode;
-    result.target=own(value,'target')?value.target:'triangle';
-    if(!['triangle','cycle4','clique4'].includes(result.target) || (result.mode==='proof' && result.target!=='triangle'))fail('INVALID_TARGET',at(path,'target'),'The target must be triangle, cycle4 or clique4; interactive proof tasks support triangle only.');
+    try{result.target=Core.validateTarget(own(value,'target')?value.target:'triangle');}catch(error){fail('INVALID_TARGET',at(path,'target'),error.message);}
+    if(result.mode==='proof'&&result.target!=='triangle')fail('INVALID_TARGET',at(path,'target'),'Interactive proof tasks support triangle only.');
     if(!Number.isInteger(value.difficulty) || value.difficulty<1 || value.difficulty>4)fail('INVALID_DIFFICULTY',at(path,'difficulty'),'Task difficulty must be an integer from 1 to 4.');
     result.difficulty=value.difficulty;
-    if(!Number.isInteger(value.n) || (value.mode==='experiment'?![4,5,6].includes(value.n):value.n!==6))fail('INVALID_N',at(path,'n'),'Experiments support 4, 5 or 6 vertices; proof and Sim tasks require 6.');
+    if(!Number.isInteger(value.n) || value.n<3 || value.n>18 || (value.mode==='proof'&&value.n!==6))fail('INVALID_N',at(path,'n'),'Experiments and local Sim support 3–18 vertices; proof tasks require 6.');
     result.n=value.n;
+    if(own(value,'boardEdges')){
+      if(value.mode==='proof')fail('FORBIDDEN_FIELD',at(path,'boardEdges'),'Proof tasks use the complete graph K6.');
+      result.boardEdges=boardEdges(value.boardEdges,value.n,at(path,'boardEdges'));
+    }
     if(value.mode==='sim'){
       if(own(value,'edges'))fail('FORBIDDEN_FIELD',at(path,'edges'),'Sim tasks use moves rather than a free edge colouring.');
-      result.moves=moves(own(value,'moves')?value.moves:[],at(path,'moves'),result.target);
       result.settings=settings(own(value,'settings')?value.settings:{},at(path,'settings'));
+      if(result.settings.opponent==='ai'&&(result.n!==6||(result.boardEdges!==undefined&&result.boardEdges.length!==15)))fail('INVALID_SETTING',at(path,'settings'),'The computer opponent requires the complete six-vertex board. Use a local opponent on other boards.');
+      result.moves=moves(own(value,'moves')?value.moves:[],at(path,'moves'),result.target,result.n,result.boardEdges);
     }else{
       for(const key of ['moves','settings'])if(own(value,key))fail('FORBIDDEN_FIELD',at(path,key),'Only Sim tasks accept '+key+'.');
       if(value.mode==='proof')required(value,'edges',path);
-      result.edges=edges(own(value,'edges')?value.edges:{},value.n,at(path,'edges'),value.mode==='proof');
+      result.edges=edges(own(value,'edges')?value.edges:{},value.n,at(path,'edges'),value.mode==='proof',result.boardEdges);
     }
     if(own(value,'metadata'))result.metadata=metadata(value.metadata,at(path,'metadata'));
+    if(result.mode==='sim'&&result.settings.opponent==='ai'&&result.metadata&&result.metadata.playRule==='make')fail('INVALID_SETTING',at(path,'settings'),'The computer opponent supports avoidance only. First-to-create games require a local opponent.');
     return result;
   }
 

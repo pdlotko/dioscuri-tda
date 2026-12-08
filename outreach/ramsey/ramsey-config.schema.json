@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Ramsey Lab challenge pack — ramsey-lab/v1",
-  "description": "Portable challenge packs for the offline Ramsey Lab. Targets are a triangle, a simple 4-cycle (C4, diagonals ignored), or the six-edge skeleton K4 of a 3-simplex. Colours belong to edges between vertices A–F. Metadata has no behavioural meaning.",
-  "$comment": "The RamseyConfig runtime validator is authoritative. In addition to this schema it enforces a maximum of 1 MiB of UTF-8 JSON, unique task identifiers, and nonterminal Sim replay: moves alternate red/blue beginning with red, and no prefix may contain a monochromatic target or fill all 15 edges (a draw is terminal too). A leading UTF-8 BOM is accepted by parse(). Titles and descriptions use Unicode character counts. Missing descriptions normalize to an empty string; missing target to triangle; missing experiment edges to {}; missing Sim moves to []; missing or partial Sim settings to local/red/2. Only experiment and proof tasks allow edges; only Sim tasks allow moves and settings. Interactive proof tasks support triangle only. No goal field is supported.",
+  "description": "Portable Ramsey Lab challenge packs. Experiments and local Sim use 3–18 vertices A–R, optional custom board edges, and built-in or connected custom forbidden subgraphs. Copies need not be induced. Interactive proof and computer Sim use K6.",
+  "$comment": "The RamseyConfig runtime validator is authoritative. It additionally checks 1 MiB UTF-8 size, unique task IDs, custom target connectivity, no loops or reversed duplicate edges, consistency of boardEdges with initial colours and moves, and nonterminal Sim replay. A bounded matching search that is inconclusive is rejected for imported Sim positions. Colours alternate red/blue. Exact completion counts are available only for 3–6 vertices. Documented task metadata flags select activity, play rule, fixed initial edges, and contextual teaching text; other metadata is descriptive.",
   "type": "object",
   "required": [
     "schema",
@@ -104,104 +104,20 @@
     "metadata": {
       "type": "object",
       "additionalProperties": true,
-      "description": "Arbitrary JSON metadata. The application does not execute or interpret metadata as game instructions."
+      "description": "JSON metadata. Documented task fields activity, playRule, lockInitial, lockedEdges, teaching and nextStep are used by the interface. They are data, never executed as code."
     },
     "edgeMap": {
       "type": "object",
-      "properties": {
-        "AB": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "AC": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "AD": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "AE": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "AF": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "BC": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "BD": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "BE": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "BF": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "CD": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "CE": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "CF": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "DE": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "DF": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        },
-        "EF": {
-          "enum": [
-            "red",
-            "blue"
-          ]
-        }
+      "propertyNames": {
+        "$ref": "#/$defs/edgeName"
       },
-      "additionalProperties": false,
-      "description": "Canonical uppercase edge names only. Omit an edge to leave it blank; each pair is written in alphabetical order."
+      "additionalProperties": {
+        "enum": [
+          "red",
+          "blue"
+        ]
+      },
+      "description": "Only present edges may be coloured. Omit an edge to leave it uncoloured; absence is controlled by boardEdges."
     },
     "simSettings": {
       "type": "object",
@@ -267,27 +183,45 @@
           "const": "experiment"
         },
         "n": {
-          "enum": [
-            4,
-            5,
-            6
-          ]
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 18
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "boardEdges": {
+          "$ref": "#/$defs/boardEdges"
         },
         "edges": {
           "$ref": "#/$defs/edgeMap",
           "default": {}
-        },
-        "target": {
-          "enum": [
-            "triangle",
-            "cycle4",
-            "clique4"
-          ],
-          "default": "triangle",
-          "description": "A cycle4 is a simple cycle on four distinct vertices, regardless of diagonal colours. clique4 requires all six edges among four vertices."
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-C]|BC)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-C]|BC)$"
+                }
+              }
+            }
+          }
+        },
         {
           "if": {
             "properties": {
@@ -298,16 +232,14 @@
           },
           "then": {
             "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-D]|B[C-D]|CD)$"
+                }
+              },
               "edges": {
                 "propertyNames": {
-                  "enum": [
-                    "AB",
-                    "AC",
-                    "AD",
-                    "BC",
-                    "BD",
-                    "CD"
-                  ]
+                  "pattern": "^(?:A[B-D]|B[C-D]|CD)$"
                 }
               }
             }
@@ -323,27 +255,320 @@
           },
           "then": {
             "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-E]|B[C-E]|C[D-E]|DE)$"
+                }
+              },
               "edges": {
                 "propertyNames": {
-                  "enum": [
-                    "AB",
-                    "AC",
-                    "AD",
-                    "AE",
-                    "BC",
-                    "BD",
-                    "BE",
-                    "CD",
-                    "CE",
-                    "DE"
-                  ]
+                  "pattern": "^(?:A[B-E]|B[C-E]|C[D-E]|DE)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 6
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-F]|B[C-F]|C[D-F]|D[E-F]|EF)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-F]|B[C-F]|C[D-F]|D[E-F]|EF)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 7
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-G]|B[C-G]|C[D-G]|D[E-G]|E[F-G]|FG)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-G]|B[C-G]|C[D-G]|D[E-G]|E[F-G]|FG)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-H]|B[C-H]|C[D-H]|D[E-H]|E[F-H]|F[G-H]|GH)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-H]|B[C-H]|C[D-H]|D[E-H]|E[F-H]|F[G-H]|GH)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 9
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-I]|B[C-I]|C[D-I]|D[E-I]|E[F-I]|F[G-I]|G[H-I]|HI)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-I]|B[C-I]|C[D-I]|D[E-I]|E[F-I]|F[G-I]|G[H-I]|HI)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 10
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-J]|B[C-J]|C[D-J]|D[E-J]|E[F-J]|F[G-J]|G[H-J]|H[I-J]|IJ)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-J]|B[C-J]|C[D-J]|D[E-J]|E[F-J]|F[G-J]|G[H-J]|H[I-J]|IJ)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 11
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-K]|B[C-K]|C[D-K]|D[E-K]|E[F-K]|F[G-K]|G[H-K]|H[I-K]|I[J-K]|JK)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-K]|B[C-K]|C[D-K]|D[E-K]|E[F-K]|F[G-K]|G[H-K]|H[I-K]|I[J-K]|JK)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 12
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-L]|B[C-L]|C[D-L]|D[E-L]|E[F-L]|F[G-L]|G[H-L]|H[I-L]|I[J-L]|J[K-L]|KL)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-L]|B[C-L]|C[D-L]|D[E-L]|E[F-L]|F[G-L]|G[H-L]|H[I-L]|I[J-L]|J[K-L]|KL)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 13
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-M]|B[C-M]|C[D-M]|D[E-M]|E[F-M]|F[G-M]|G[H-M]|H[I-M]|I[J-M]|J[K-M]|K[L-M]|LM)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-M]|B[C-M]|C[D-M]|D[E-M]|E[F-M]|F[G-M]|G[H-M]|H[I-M]|I[J-M]|J[K-M]|K[L-M]|LM)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 14
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-N]|B[C-N]|C[D-N]|D[E-N]|E[F-N]|F[G-N]|G[H-N]|H[I-N]|I[J-N]|J[K-N]|K[L-N]|L[M-N]|MN)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-N]|B[C-N]|C[D-N]|D[E-N]|E[F-N]|F[G-N]|G[H-N]|H[I-N]|I[J-N]|J[K-N]|K[L-N]|L[M-N]|MN)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 15
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-O]|B[C-O]|C[D-O]|D[E-O]|E[F-O]|F[G-O]|G[H-O]|H[I-O]|I[J-O]|J[K-O]|K[L-O]|L[M-O]|M[N-O]|NO)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-O]|B[C-O]|C[D-O]|D[E-O]|E[F-O]|F[G-O]|G[H-O]|H[I-O]|I[J-O]|J[K-O]|K[L-O]|L[M-O]|M[N-O]|NO)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 16
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-P]|B[C-P]|C[D-P]|D[E-P]|E[F-P]|F[G-P]|G[H-P]|H[I-P]|I[J-P]|J[K-P]|K[L-P]|L[M-P]|M[N-P]|N[O-P]|OP)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-P]|B[C-P]|C[D-P]|D[E-P]|E[F-P]|F[G-P]|G[H-P]|H[I-P]|I[J-P]|J[K-P]|K[L-P]|L[M-P]|M[N-P]|N[O-P]|OP)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 17
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-Q]|B[C-Q]|C[D-Q]|D[E-Q]|E[F-Q]|F[G-Q]|G[H-Q]|H[I-Q]|I[J-Q]|J[K-Q]|K[L-Q]|L[M-Q]|M[N-Q]|N[O-Q]|O[P-Q]|PQ)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-Q]|B[C-Q]|C[D-Q]|D[E-Q]|E[F-Q]|F[G-Q]|G[H-Q]|H[I-Q]|I[J-Q]|J[K-Q]|K[L-Q]|L[M-Q]|M[N-Q]|N[O-Q]|O[P-Q]|PQ)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 18
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-R]|B[C-R]|C[D-R]|D[E-R]|E[F-R]|F[G-R]|G[H-R]|H[I-R]|I[J-R]|J[K-R]|K[L-R]|L[M-R]|M[N-R]|N[O-R]|O[P-R]|P[Q-R]|QR)$"
+                }
+              },
+              "edges": {
+                "propertyNames": {
+                  "pattern": "^(?:A[B-R]|B[C-R]|C[D-R]|D[E-R]|E[F-R]|F[G-R]|G[H-R]|H[I-R]|I[J-R]|J[K-R]|K[L-R]|L[M-R]|M[N-R]|N[O-R]|O[P-R]|P[Q-R]|QR)$"
                 }
               }
             }
           }
         }
       ],
-      "$comment": "Only edges whose endpoints occur among the first n vertices A–F are allowed. Experiments may be incomplete or impossible to extend without the selected monochromatic target; that is part of the activity."
+      "$comment": "Initial colouring may already contain the target or have no target-free completion; the activity diagnoses such cases. Runtime enforces that all coloured edges are present."
     },
     "proofTask": {
       "type": "object",
@@ -381,8 +606,13 @@
         "n": {
           "const": 6
         },
+        "target": {
+          "const": "triangle",
+          "default": "triangle"
+        },
         "edges": {
           "$ref": "#/$defs/edgeMap",
+          "default": {},
           "required": [
             "AB",
             "AC",
@@ -399,14 +629,29 @@
             "DE",
             "DF",
             "EF"
-          ]
-        },
-        "target": {
-          "const": "triangle",
-          "default": "triangle"
+          ],
+          "propertyNames": {
+            "enum": [
+              "AB",
+              "AC",
+              "AD",
+              "AE",
+              "AF",
+              "BC",
+              "BD",
+              "BE",
+              "BF",
+              "CD",
+              "CE",
+              "CF",
+              "DE",
+              "DF",
+              "EF"
+            ]
+          }
         }
       },
-      "$comment": "Every one of the 15 K6 edges must be coloured. Every such colouring has a monochromatic triangle. The step-by-step proof is specifically for triangles; target cycle4 and clique4 are rejected."
+      "$comment": "All 15 edges of K6 must be coloured. The interactive proof is for triangles only."
     },
     "simTask": {
       "type": "object",
@@ -441,47 +686,654 @@
           "const": "sim"
         },
         "n": {
-          "const": 6
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 18
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "boardEdges": {
+          "$ref": "#/$defs/boardEdges",
+          "minItems": 1
         },
         "moves": {
           "type": "array",
           "items": {
-            "enum": [
-              "AB",
-              "AC",
-              "AD",
-              "AE",
-              "AF",
-              "BC",
-              "BD",
-              "BE",
-              "BF",
-              "CD",
-              "CE",
-              "CF",
-              "DE",
-              "DF",
-              "EF"
-            ]
+            "$ref": "#/$defs/edgeName"
           },
           "uniqueItems": true,
-          "maxItems": 14,
+          "maxItems": 152,
           "default": []
         },
         "settings": {
           "$ref": "#/$defs/simSettings"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-C]|BC)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-C]|BC)$"
+                }
+              }
+            }
+          }
         },
-        "target": {
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-D]|B[C-D]|CD)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-D]|B[C-D]|CD)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-E]|B[C-E]|C[D-E]|DE)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-E]|B[C-E]|C[D-E]|DE)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 6
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-F]|B[C-F]|C[D-F]|D[E-F]|EF)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-F]|B[C-F]|C[D-F]|D[E-F]|EF)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 7
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-G]|B[C-G]|C[D-G]|D[E-G]|E[F-G]|FG)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-G]|B[C-G]|C[D-G]|D[E-G]|E[F-G]|FG)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-H]|B[C-H]|C[D-H]|D[E-H]|E[F-H]|F[G-H]|GH)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-H]|B[C-H]|C[D-H]|D[E-H]|E[F-H]|F[G-H]|GH)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 9
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-I]|B[C-I]|C[D-I]|D[E-I]|E[F-I]|F[G-I]|G[H-I]|HI)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-I]|B[C-I]|C[D-I]|D[E-I]|E[F-I]|F[G-I]|G[H-I]|HI)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 10
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-J]|B[C-J]|C[D-J]|D[E-J]|E[F-J]|F[G-J]|G[H-J]|H[I-J]|IJ)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-J]|B[C-J]|C[D-J]|D[E-J]|E[F-J]|F[G-J]|G[H-J]|H[I-J]|IJ)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 11
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-K]|B[C-K]|C[D-K]|D[E-K]|E[F-K]|F[G-K]|G[H-K]|H[I-K]|I[J-K]|JK)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-K]|B[C-K]|C[D-K]|D[E-K]|E[F-K]|F[G-K]|G[H-K]|H[I-K]|I[J-K]|JK)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 12
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-L]|B[C-L]|C[D-L]|D[E-L]|E[F-L]|F[G-L]|G[H-L]|H[I-L]|I[J-L]|J[K-L]|KL)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-L]|B[C-L]|C[D-L]|D[E-L]|E[F-L]|F[G-L]|G[H-L]|H[I-L]|I[J-L]|J[K-L]|KL)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 13
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-M]|B[C-M]|C[D-M]|D[E-M]|E[F-M]|F[G-M]|G[H-M]|H[I-M]|I[J-M]|J[K-M]|K[L-M]|LM)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-M]|B[C-M]|C[D-M]|D[E-M]|E[F-M]|F[G-M]|G[H-M]|H[I-M]|I[J-M]|J[K-M]|K[L-M]|LM)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 14
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-N]|B[C-N]|C[D-N]|D[E-N]|E[F-N]|F[G-N]|G[H-N]|H[I-N]|I[J-N]|J[K-N]|K[L-N]|L[M-N]|MN)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-N]|B[C-N]|C[D-N]|D[E-N]|E[F-N]|F[G-N]|G[H-N]|H[I-N]|I[J-N]|J[K-N]|K[L-N]|L[M-N]|MN)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 15
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-O]|B[C-O]|C[D-O]|D[E-O]|E[F-O]|F[G-O]|G[H-O]|H[I-O]|I[J-O]|J[K-O]|K[L-O]|L[M-O]|M[N-O]|NO)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-O]|B[C-O]|C[D-O]|D[E-O]|E[F-O]|F[G-O]|G[H-O]|H[I-O]|I[J-O]|J[K-O]|K[L-O]|L[M-O]|M[N-O]|NO)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 16
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-P]|B[C-P]|C[D-P]|D[E-P]|E[F-P]|F[G-P]|G[H-P]|H[I-P]|I[J-P]|J[K-P]|K[L-P]|L[M-P]|M[N-P]|N[O-P]|OP)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-P]|B[C-P]|C[D-P]|D[E-P]|E[F-P]|F[G-P]|G[H-P]|H[I-P]|I[J-P]|J[K-P]|K[L-P]|L[M-P]|M[N-P]|N[O-P]|OP)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 17
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-Q]|B[C-Q]|C[D-Q]|D[E-Q]|E[F-Q]|F[G-Q]|G[H-Q]|H[I-Q]|I[J-Q]|J[K-Q]|K[L-Q]|L[M-Q]|M[N-Q]|N[O-Q]|O[P-Q]|PQ)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-Q]|B[C-Q]|C[D-Q]|D[E-Q]|E[F-Q]|F[G-Q]|G[H-Q]|H[I-Q]|I[J-Q]|J[K-Q]|K[L-Q]|L[M-Q]|M[N-Q]|N[O-Q]|O[P-Q]|PQ)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 18
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "boardEdges": {
+                "items": {
+                  "pattern": "^(?:A[B-R]|B[C-R]|C[D-R]|D[E-R]|E[F-R]|F[G-R]|G[H-R]|H[I-R]|I[J-R]|J[K-R]|K[L-R]|L[M-R]|M[N-R]|N[O-R]|O[P-R]|P[Q-R]|QR)$"
+                }
+              },
+              "moves": {
+                "items": {
+                  "pattern": "^(?:A[B-R]|B[C-R]|C[D-R]|D[E-R]|E[F-R]|F[G-R]|G[H-R]|H[I-R]|I[J-R]|J[K-R]|K[L-R]|L[M-R]|M[N-R]|N[O-R]|O[P-R]|P[Q-R]|QR)$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "settings"
+            ],
+            "properties": {
+              "settings": {
+                "required": [
+                  "opponent"
+                ],
+                "properties": {
+                  "opponent": {
+                    "const": "ai"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "n": {
+                "const": 6
+              },
+              "boardEdges": {
+                "minItems": 15,
+                "maxItems": 15,
+                "items": {
+                  "enum": [
+                    "AB",
+                    "AC",
+                    "AD",
+                    "AE",
+                    "AF",
+                    "BC",
+                    "BD",
+                    "BE",
+                    "BF",
+                    "CD",
+                    "CE",
+                    "CF",
+                    "DE",
+                    "DF",
+                    "EF"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "metadata"
+            ],
+            "properties": {
+              "metadata": {
+                "required": [
+                  "playRule"
+                ],
+                "properties": {
+                  "playRule": {
+                    "const": "make"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "settings": {
+                "properties": {
+                  "opponent": {
+                    "const": "local"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "Moves start red and alternate. Runtime rejects every terminal prefix, including a full draw, absent edges, or a search whose budget did not establish legality. AI requires a full K6 host. First-to-create (metadata.playRule=make) supports a local opponent only."
+    },
+    "edgeName": {
+      "type": "string",
+      "pattern": "^(?:A[B-R]|B[C-R]|C[D-R]|D[E-R]|E[F-R]|F[G-R]|G[H-R]|H[I-R]|I[J-R]|J[K-R]|K[L-R]|L[M-R]|M[N-R]|N[O-R]|O[P-R]|P[Q-R]|QR)$"
+    },
+    "boardEdges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edgeName"
+      },
+      "uniqueItems": true,
+      "maxItems": 153,
+      "description": "Present edges of the host graph. If omitted, the board is complete. An empty list is allowed for experiments only."
+    },
+    "target": {
+      "oneOf": [
+        {
           "enum": [
             "triangle",
             "cycle4",
-            "clique4"
-          ],
-          "default": "triangle",
-          "description": "A cycle4 is a simple cycle on four distinct vertices, regardless of diagonal colours. clique4 requires all six edges among four vertices."
+            "clique4",
+            "path3",
+            "path4",
+            "star3",
+            "cycle5"
+          ]
+        },
+        {
+          "$ref": "#/$defs/customTarget"
+        }
+      ],
+      "default": "triangle",
+      "description": "The forbidden subgraph. Extra edges between its vertices do not invalidate a match."
+    },
+    "customTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "n",
+        "edges"
+      ],
+      "properties": {
+        "id": {
+          "const": "custom"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "name": {
+          "$ref": "#/$defs/localizedTitle"
         }
       },
-      "$comment": "Move colours are implicit: red first, then blue, alternating. After every prefix the board must contain no monochromatic target and must still have an uncoloured edge. A full target-free board is a terminal draw. The runtime checks these semantic rules. The next turn is determined by the length of moves."
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "edges": {
+                "items": {
+                  "items": {
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "edges": {
+                "items": {
+                  "items": {
+                    "maximum": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "edges": {
+                "items": {
+                  "items": {
+                    "maximum": 3
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "edges": {
+                "items": {
+                  "items": {
+                    "maximum": 4
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 6
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "edges": {
+                "items": {
+                  "items": {
+                    "maximum": 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "Runtime requires a connected simple graph without isolated vertices. Edge endpoint order is normalized."
     }
   }
 }

@@ -36,97 +36,200 @@
     return graph(n).edges.map(function (edge) { return edge.slice(); });
   }
 
-  function targetName(target) {
-    if(target===undefined)target='triangle';
-    if(!['triangle','cycle4','clique4'].includes(target))throw new RangeError('The target must be triangle, cycle4 or clique4.');
-    return target;
-  }
+  const BUILTIN_TARGETS = Object.freeze({
+    triangle:{id:'triangle',n:3,edges:[[0,1],[1,2],[2,0]],symbol:'C₃'},
+    cycle4:{id:'cycle4',n:4,edges:[[0,1],[1,2],[2,3],[3,0]],symbol:'C₄'},
+    clique4:{id:'clique4',n:4,edges:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],symbol:'K₄'},
+    path3:{id:'path3',n:3,edges:[[0,1],[1,2]],symbol:'P₃'},
+    path4:{id:'path4',n:4,edges:[[0,1],[1,2],[2,3]],symbol:'P₄'},
+    star3:{id:'star3',n:4,edges:[[0,1],[0,2],[0,3]],symbol:'K₁,₃'},
+    cycle5:{id:'cycle5',n:5,edges:[[0,1],[1,2],[2,3],[3,4],[4,0]],symbol:'C₅'}
+  });
 
-  function patternDefinitions(n,target) {
-    target=targetName(target);
-    const key=n+':'+target;
-    if(patternCache.has(key))return patternCache.get(key);
-    const g=graph(n),defs=[];
-    if(target==='triangle') {
-      for(const triple of g.triples)defs.push({vertices:triple.vertices.slice(),edges:triple.edges.slice()});
-    }else{
-      for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let d=c+1;d<n;d++){
-        if(target==='clique4')defs.push({vertices:[a,b,c,d],edges:[[a,b],[a,c],[a,d],[b,c],[b,d],[c,d]].map(function (pair) {return g.index[pair[0]][pair[1]];})});
-        else for(const cycle of [[a,b,c,d],[a,b,d,c],[a,c,b,d]])defs.push({vertices:cycle,edges:cycle.map(function (v,i) {return g.index[v][cycle[(i+1)%4]];})});
+  function validateTarget(target) {
+    if(target===undefined)target='triangle';
+    if(typeof target==='string'){
+      if(!Object.prototype.hasOwnProperty.call(BUILTIN_TARGETS,target))throw new RangeError('Unknown forbidden graph.');
+      return target;
+    }
+    if(!target || typeof target!=='object' || Array.isArray(target) || target.id!=='custom')throw new RangeError('Use a built-in target or a custom graph descriptor.');
+    if(Object.keys(target).some(function (key) {return !['id','n','edges','name'].includes(key);}))throw new RangeError('Unknown custom target property.');
+    if(!Number.isInteger(target.n) || target.n<2 || target.n>6)throw new RangeError('A custom target must have between 2 and 6 vertices.');
+    if(!Array.isArray(target.edges) || !target.edges.length || target.edges.length>15)throw new RangeError('A custom target requires a nonempty edge list.');
+    const seen=new Set(),adj=Array.from({length:target.n},function () {return [];});
+    const pairs=target.edges.map(function (pair) {
+      if(!Array.isArray(pair) || pair.length!==2 || pair.some(function (v) {return !Number.isInteger(v)||v<0||v>=target.n;}) || pair[0]===pair[1])throw new RangeError('Custom target edges must join two different vertices.');
+      const a=Math.min(pair[0],pair[1]),b=Math.max(pair[0],pair[1]),key=a+':'+b;
+      if(seen.has(key))throw new RangeError('Custom target edges must be unique.');
+      seen.add(key);adj[a].push(b);adj[b].push(a);return [a,b];
+    }).sort(function (a,b) {return a[0]-b[0]||a[1]-b[1];});
+    const reached=new Set([0]),queue=[0];
+    for(let i=0;i<queue.length;i++)for(const v of adj[queue[i]])if(!reached.has(v)){reached.add(v);queue.push(v);}
+    if(reached.size!==target.n)throw new RangeError('A custom target must be connected and have no isolated vertices.');
+    let name={pl:'Własny graf',en:'Custom graph'};
+    if(target.name!==undefined){
+      if(typeof target.name==='string'){
+        if(Array.from(target.name).length>160)throw new RangeError('Target name is too long.');
+        name=target.name;
+      }else{
+        if(!target.name || typeof target.name!=='object' || Array.isArray(target.name) || !Object.keys(target.name).length || Object.keys(target.name).some(function (k) {return !['pl','en'].includes(k) || typeof target.name[k]!=='string' || Array.from(target.name[k]).length>160;}))throw new RangeError('Target name must be text or pl/en text.');
+        name=Object.assign({},target.name);
       }
     }
-    if(g.edges.length<=30)for(const def of defs)def.mask=def.edges.reduce(function (mask,e) {return mask|(1<<e);},0);
-    patternCache.set(key,defs);
-    return defs;
+    return {id:'custom',n:target.n,edges:pairs,name:name};
+  }
+
+  function targetDefinition(target) {
+    const checked=validateTarget(target),def=typeof checked==='string'?BUILTIN_TARGETS[checked]:checked;
+    return {id:def.id,n:def.n,edges:def.edges.map(function (e) {return e.slice();}),name:def.name,symbol:def.symbol||'G'};
+  }
+  function targetKey(target) {
+    const checked=validateTarget(target);
+    return typeof checked==='string'?checked:'custom:'+checked.n+':'+checked.edges.map(function (e) {return e.join('-');}).join(',');
+  }
+  function targetSymbol(target) {return targetDefinition(target).symbol;}
+  // Retained internally to keep the six-vertex AI compatible with custom targets.
+  function targetName(target) {return validateTarget(target);}
+
+  // Exact placements on small complete graphs, deduplicated by their edge sets.
+  // Extra host edges do not matter: copies are subgraphs, not induced subgraphs.
+  function patternDefinitions(n,target) {
+    const key=n+':'+targetKey(target);
+    if(patternCache.has(key))return patternCache.get(key);
+    if(n>6)throw new RangeError('Full pattern catalogues are restricted to at most 6 vertices. Use patterns() on larger boards.');
+    const g=graph(n),def=targetDefinition(target),defs=[],seen=new Set(),mapping=Array(def.n).fill(-1),used=Array(n).fill(false);
+    function place(depth){
+      if(depth===def.n){
+        const edgeIds=def.edges.map(function (e) {return g.index[mapping[e[0]]][mapping[e[1]]];}),edgeKey=edgeIds.slice().sort(function (a,b) {return a-b;}).join(',');
+        if(!seen.has(edgeKey)){seen.add(edgeKey);defs.push({vertices:mapping.slice(),edges:edgeIds,mask:edgeIds.reduce(function (mask,e) {return mask|(1<<e);},0)});}
+        return;
+      }
+      for(let v=0;v<n;v++)if(!used[v]){mapping[depth]=v;used[v]=true;place(depth+1);used[v]=false;}
+    }
+    if(def.n<=n)place(0);
+    patternCache.set(key,defs);return defs;
   }
 
   function makePatterns(n,target) {
     return patternDefinitions(n,target).map(function (pattern) {return {vertices:pattern.vertices.slice(),edges:pattern.edges.slice()};});
   }
 
-  function patterns(n, colours, target) {
-    const values = coloursFor(n,colours);
-    return patternDefinitions(n,target).filter(function (pattern) {
-      const c = values[pattern.edges[0]];
-      return c!==0 && pattern.edges.every(function (e) {return values[e]===c;});
-    }).map(function (pattern) {
-      return {vertices:pattern.vertices.slice(),edges:pattern.edges.slice(),color:values[pattern.edges[0]]};
-    });
+  function matchResult(items,complete,nodes) {
+    Object.defineProperties(items,{complete:{value:complete},nodes:{value:nodes||0}});
+    return items;
+  }
+
+  // Large-board matching is bounded. An empty array with complete=false is
+  // UNKNOWN, never evidence that the colouring avoids the target.
+  function patterns(n, colours, target, options) {
+    const values=coloursFor(n,colours),def=targetDefinition(target),g=graph(n),result=[];
+    options=options||{};
+    const maxResults=options.maxResults===undefined?100:options.maxResults;
+    const maxNodes=options.maxNodes===undefined?300000:options.maxNodes;
+    if(!Number.isInteger(maxResults)||maxResults<1||!Number.isInteger(maxNodes)||maxNodes<1)throw new RangeError('Matching budgets must be positive integers.');
+    if(def.n>n)return matchResult([],true,0);
+    if(n<=6){
+      const defs=patternDefinitions(n,target);
+      for(let i=0;i<defs.length;i++){
+        const p=defs[i],color=values[p.edges[0]];
+        if(color && p.edges.every(function (e) {return values[e]===color;})){
+          if(result.length===maxResults)return matchResult(result,false,i+1);
+          result.push({vertices:p.vertices.slice(),edges:p.edges.slice(),color:color});
+        }
+      }
+      return matchResult(result,true,defs.length);
+    }
+    const adj=Array.from({length:def.n},function () {return [];});
+    for(const e of def.edges){adj[e[0]].push(e[1]);adj[e[1]].push(e[0]);}
+    const order=[],remaining=new Set(Array.from({length:def.n},function (_,i) {return i;}));
+    while(remaining.size){
+      const next=Array.from(remaining).sort(function (a,b) {
+        return adj[b].filter(function (v) {return !remaining.has(v);}).length-adj[a].filter(function (v) {return !remaining.has(v);}).length || adj[b].length-adj[a].length || a-b;
+      })[0];order.push(next);remaining.delete(next);
+    }
+    let nodes=0,stopped=false;
+    const mapping=Array(def.n).fill(-1),used=Array(n).fill(false),seen=new Set();
+    for(const color of [1,2]){
+      const hostNeighbors=Array.from({length:n},function () {return [];});
+      for(let i=0;i<values.length;i++)if(values[i]===color){const e=g.edges[i];hostNeighbors[e[0]].push(e[1]);hostNeighbors[e[1]].push(e[0]);}
+      if(hostNeighbors.reduce(function (s,a) {return s+a.length;},0)<2*def.edges.length)continue;
+      function search(depth){
+        if(stopped)return;
+        if(depth===def.n){
+          const ids=def.edges.map(function (e) {return g.index[mapping[e[0]]][mapping[e[1]]];}),key=ids.slice().sort(function (a,b) {return a-b;}).join(',');
+          if(!seen.has(key)){
+            seen.add(key);
+            if(result.length===maxResults){stopped=true;return;}
+            result.push({vertices:mapping.slice(),edges:ids,color:color});
+          }
+          return;
+        }
+        const v=order[depth],previous=adj[v].filter(function (w) {return mapping[w]>=0;});
+        const anchor=previous.length?previous.reduce(function (a,b) {return hostNeighbors[mapping[a]].length<=hostNeighbors[mapping[b]].length?a:b;}):null;
+        const candidates=anchor===null?Array.from({length:n},function (_,i) {return i;}):hostNeighbors[mapping[anchor]];
+        for(const candidate of candidates){
+          if(++nodes>maxNodes){stopped=true;return;}
+          if(used[candidate] || hostNeighbors[candidate].length<adj[v].length || previous.some(function (w) {return values[g.index[candidate][mapping[w]]]!==color;}))continue;
+          mapping[v]=candidate;used[candidate]=true;search(depth+1);used[candidate]=false;mapping[v]=-1;
+          if(stopped)return;
+        }
+      }
+      search(0);if(stopped)break;
+    }
+    return matchResult(result,!stopped,Math.min(nodes,maxNodes));
   }
 
   function triangles(n,colours) {return patterns(n,colours,'triangle');}
+  function countColored(colours) {return Array.from(colours).reduce(function (count,c) {return count+(c===1 || c===2?1:0);},0);}
 
-  function countColored(colours) {
-    return Array.from(colours).reduce(function (count,c) { return count+(c===1 || c===2 ? 1 : 0); },0);
+  function activeIndices(n,activeEdges) {
+    const m=graph(n).edges.length;
+    if(activeEdges===undefined)return Array.from({length:m},function (_,i) {return i;});
+    if(!Array.isArray(activeEdges) || activeEdges.some(function (e) {return !Number.isInteger(e)||e<0||e>=m;}) || new Set(activeEdges).size!==activeEdges.length)throw new RangeError('Present edges must be unique valid edge indices.');
+    return activeEdges.slice().sort(function (a,b) {return a-b;});
   }
-
-  function catalogue(n,target) {
-    if (n!==4 && n!==5 && n!==6) throw new RangeError('Exact completion catalogues support 4, 5 or 6 vertices.');
-    target=targetName(target);
-    const key=n+':'+target;
-    if (goodColourings.has(key)) return goodColourings.get(key);
-    const g=graph(n), good=[], full=(1<<g.edges.length)-1, defs=patternDefinitions(n,target);
-    for (let red=0; red<=full; red++) {
-      const blue=full^red;
-      const bad=defs.some(function (pattern) {
-        return (red&pattern.mask)===pattern.mask || (blue&pattern.mask)===pattern.mask;
-      });
-      if (!bad) good.push(red);
-    }
-    const compact=new Uint32Array(good);
-    goodColourings.set(key,compact);
-    return compact;
+  function exactBoard(n,colours,activeEdges) {
+    if(!Number.isInteger(n)||n<3||n>6)throw new RangeError('Exact completion analysis supports 3–6 vertices.');
+    const values=coloursFor(n,colours),active=activeIndices(n,activeEdges),set=new Set(active);
+    if(values.some(function (c,i) {return c!==0&&!set.has(i);}))throw new RangeError('Absent board edges cannot be coloured.');
+    return {values:values,active:active,mask:active.reduce(function (m,e) {return m|(1<<e);},0)};
   }
-
-  function fullColours(redMask,length) {return Array.from({length:length},function (_,i) {return redMask&(1<<i)?1:2;});}
+  function catalogue(n,target,activeMask) {
+    const key=n+':'+targetKey(target)+':'+activeMask;
+    if(goodColourings.has(key))return goodColourings.get(key);
+    const good=[],defs=patternDefinitions(n,target).filter(function (p) {return (p.mask&activeMask)===p.mask;});
+    let red=0;
+    do{
+      const blue=activeMask^red;
+      if(!defs.some(function (p) {return (red&p.mask)===p.mask || (blue&p.mask)===p.mask;}))good.push(red);
+      red=(red-activeMask)&activeMask;
+    }while(red!==0);
+    const compact=new Uint32Array(good);goodColourings.set(key,compact);return compact;
+  }
+  function fullColours(redMask,length,activeMask) {return Array.from({length:length},function (_,i) {return !(activeMask&(1<<i))?0:redMask&(1<<i)?1:2;});}
   function colourMasks(values) {
     let red=0,blue=0;
     for(let i=0;i<values.length;i++){if(values[i]===1)red|=1<<i;else if(values[i]===2)blue|=1<<i;}
     return {red:red,blue:blue};
   }
   function bitCount(bits) {let count=0;while(bits){bits&=bits-1;count++;}return count;}
-
-  function completionAnalysis(n, colours, target) {
-    if (n!==4 && n!==5 && n!==6) throw new RangeError('Completion analysis supports 4, 5 or 6 vertices.');
-    const values=coloursFor(n,colours);
-    const totalFreeCompletions=Math.pow(2,values.length-countColored(values));
-    const masks=colourMasks(values);
+  function completionAnalysis(n,colours,target,activeEdges) {
+    const board=exactBoard(n,colours,activeEdges),values=board.values,masks=colourMasks(values);
     let count=0,witnessMask=null;
-    for(const candidate of catalogue(n,target))if((candidate&masks.red)===masks.red && (candidate&masks.blue)===0){count++;if(witnessMask===null)witnessMask=candidate;}
-    return {count:count,witness:witnessMask===null?null:fullColours(witnessMask,values.length),totalFreeCompletions:totalFreeCompletions};
+    for(const candidate of catalogue(n,target,board.mask))if((candidate&masks.red)===masks.red && (candidate&masks.blue)===0){count++;if(witnessMask===null)witnessMask=candidate;}
+    return {count:count,witness:witnessMask===null?null:fullColours(witnessMask,values.length,board.mask),totalFreeCompletions:Math.pow(2,board.active.length-countColored(values)),exact:true};
   }
-
-  function minimalRepair(n, colours, target) {
-    const values=coloursFor(n,colours),masks=colourMasks(values);
+  function minimalRepair(n,colours,target,activeEdges) {
+    const board=exactBoard(n,colours,activeEdges),values=board.values,masks=colourMasks(values);
     let bestMask=null,bestChanges=0,distance=Infinity;
-    for(const candidate of catalogue(n,target)){
+    for(const candidate of catalogue(n,target,board.mask)){
       const conflicts=(masks.red&~candidate)|(masks.blue&candidate),count=bitCount(conflicts);
       if(count<distance){bestMask=candidate;bestChanges=conflicts;distance=count;if(count===0)break;}
     }
     if(bestMask===null)return null;
     const changes=[];
     for(let i=0;i<values.length;i++)if(bestChanges&(1<<i))changes.push(i);
-    return {changes:changes,witness:fullColours(bestMask,values.length),distance:distance};
+    return {changes:changes,witness:fullColours(bestMask,values.length,board.mask),distance:distance};
   }
 
   function proofWitness(colours,pivot,chosenNeighbors) {
@@ -161,11 +264,11 @@
 
   const FULL=(1<<15)-1,simClosings=new Map();
   function closingMasks(target) {
-    target=targetName(target);
-    if(simClosings.has(target))return simClosings.get(target);
+    const key=targetKey(target);
+    if(simClosings.has(key))return simClosings.get(key);
     const result=Array.from({length:15},function () {return [];});
     for(const pattern of patternDefinitions(6,target))for(const e of pattern.edges)result[e].push(pattern.mask^(1<<e));
-    simClosings.set(target,result);return result;
+    simClosings.set(key,result);return result;
   }
 
   function playerNumber(player) {
@@ -270,7 +373,7 @@
     return {edge:bestEdge,depth:completedDepth,nodes:Math.min(context.nodes,LIMIT),exact:exact};
   }
 
-  const api=Object.freeze({makeEdges:makeEdges,makePatterns:makePatterns,patterns:patterns,triangles:triangles,countColored:countColored,completionAnalysis:completionAnalysis,minimalRepair:minimalRepair,proofWitness:proofWitness,dangerousEdges:dangerousEdges,aiMove:aiMove});
+  const api=Object.freeze({validateTarget:validateTarget,targetDefinition:targetDefinition,targetKey:targetKey,targetSymbol:targetSymbol,makeEdges:makeEdges,makePatterns:makePatterns,patterns:patterns,triangles:triangles,countColored:countColored,completionAnalysis:completionAnalysis,minimalRepair:minimalRepair,proofWitness:proofWitness,dangerousEdges:dangerousEdges,aiMove:aiMove});
   root.RamseyCore=api;
   if(typeof module==='object' && module.exports) module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
