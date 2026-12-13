@@ -1,16 +1,24 @@
 # Matematyczne zębatki / Gear Lab na stronie Dioscuri
 
-Wersja z układem na telefon z 13 grudnia 2026 r. · koncepcja gry Paweł Dłotko
+Wersja z wyborem układu planszy z 13 grudnia 2026 r. · koncepcja gry Paweł Dłotko
 
 ## Jeśli gra jest już na stronie
 
-1. Rozpakuj GearLab_Dioscuri_mobile.zip. Sam układ mobilny i nowa nazwa gry wymagają tylko podmiany pliku `GearLab.html` w katalogu głównym. Ten sam plik obsługuje oba języki i obie orientacje ekranu. Nie zmieniaj nazw plików ani adresów. Nie trzeba wgrywać ponownie własnych zestawów JSON.
+1. Rozpakuj GearLab_Dioscuri_PL_EN.zip. Zmiany układu planszy wymagają tylko podmiany pliku `GearLab.html` w katalogu głównym. Ten sam plik obsługuje oba języki i obie orientacje ekranu. Nie zmieniaj nazw plików ani adresów. Nie trzeba wgrywać ponownie własnych zestawów JSON.
 2. Aby uaktualnić też polską nazwę w katalogu, użyj plików `outreach/landing/page.html` i `outreach.html`. Jeżeli od ostatniej wersji katalogu dodano inne materiały, zachowaj je. W aktualnym pliku katalogu podmień tylko wpisy o identyfikatorach `gearlab` oraz `gearlab-data`. W głównym pliku `outreach.html` są odnośniki zapasowe. Zachowaj istniejące zachowanie pozostałych gier i strony głównej.
-3. Po publikacji sprawdź grę w obu językach. Na wąskim ekranie wyjście i wzorzec powinny być u góry, niżej przekładnia i bezpośrednio pod nią wybór zębatek. Na szerokim ekranie przekładnia pozostaje po lewej, a tarcze po prawej. Na ekranach o małej wysokości można przewijać stronę, przeciągając tło. Przy przeciąganiu koła do krawędzi telefon przewinie widok do planszy. Można też wskazać koło i oś dwoma stuknięciami.
+3. Po publikacji sprawdź grę w obu językach. Na telefonie wyjście i wzorzec powinny być u góry, niżej przekładnia i bezpośrednio pod nią wybór zębatek. Na komputerze przekładnia pozostaje po lewej, a tarcze po prawej. Na ekranach o małej wysokości można przewijać stronę, przeciągając tło. Przy przeciąganiu koła do krawędzi telefon przewinie widok do planszy. Można też wskazać koło i oś dwoma stuknięciami.
+
+## Widok planszy
+
+W menu **Widok** (EN **Layout**) wybierz **Komputer** (Desktop), **Telefon** (Phone) lub **Automatycznie** (Automatic). Zmiana układu zachowuje ułożone koła. Przeglądarka zapamiętuje ręczny wybór, jeśli pozwala na zapis lokalny. Opcja automatyczna usuwa zapamiętany wybór.
+
+W trybie automatycznym laptop z myszą lub gładzikiem zachowuje dwie kolumny od szerokości 560 pikseli CSS. Przy mniejszej szerokości okna gra umieszcza tarcze nad planszą. Na urządzeniach z obsługą dotykową bez dokładnego wskaźnika układ pionowy działa do 960 pikseli CSS, także po obróceniu telefonu. Na laptopie z ekranem dotykowym możesz wymusić układ dwukolumnowy.
+
+Do sprawdzenia konkretnego widoku służą adresy `GearLab.html?layout=desktop` i `GearLab.html?layout=phone&lang=en`. Parametr ustawia układ przy otwarciu linku. Nie zmienia zapisanego wyboru. Do gry używaj pliku `GearLab.html`. Dawny plik `GearLab_podglad.html` służył do symulacji ekranu telefonu.
 
 ## Pierwsze wgranie na istniejącą stronę Dioscuri
 
-1. Rozpakuj `GearLab_Dioscuri_mobile.zip`. W środku są `GearLab.html`, `outreach.html` i katalog `outreach`. Paczka uzupełnia stronę korzystającą ze wspólnych skryptów i stylów Dioscuri. Sama gra uruchamia się też lokalnie po otwarciu `GearLab.html`.
+1. Rozpakuj `GearLab_Dioscuri_PL_EN.zip`. W środku są `GearLab.html`, `outreach.html` i katalog `outreach`. Paczka uzupełnia stronę korzystającą ze wspólnych skryptów i stylów Dioscuri. Sama gra uruchamia się też lokalnie po otwarciu `GearLab.html`.
 2. Otwórz [repozytorium pdlotko/dioscuri-tda](https://github.com/pdlotko/dioscuri-tda) w głównym katalogu gałęzi `master`. Możesz od razu przejść do [formularza wgrywania](https://github.com/pdlotko/dioscuri-tda/upload/master).
 3. Wybierz **Add file → Upload files**. Przeciągnij z rozpakowanej paczki pliki `GearLab.html`, `outreach.html` i katalog `outreach`. Wyślij te elementy z wnętrza paczki, bez nadrzędnego katalogu i bez samego ZIP-a. Zachowaj istniejący katalog `outreach` i wszystkie pozostałe gry.
 4. Sprawdź osiem ścieżek z tabeli. Zachowaj wszelkie nowsze zmiany w katalogu, zwłaszcza w wykazie gier.
