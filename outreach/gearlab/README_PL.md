@@ -1,19 +1,26 @@
-# Gear Lab na stronie Dioscuri
+# Matematyczne zębatki / Gear Lab na stronie Dioscuri
 
-Wersja prototypowa z 13 grudnia 2026 r. · koncepcja gry Paweł Dłotko
+Wersja z układem na telefon z 13 grudnia 2026 r. · koncepcja gry Paweł Dłotko
 
-## Pierwsze wgranie
+## Jeśli gra jest już na stronie
 
-1. Rozpakuj `GearLab_Dioscuri.zip`. W środku są plik `GearLab.html` i katalog `outreach`.
+1. Rozpakuj GearLab_Dioscuri_mobile.zip. Sam układ mobilny i nowa nazwa gry wymagają tylko podmiany pliku `GearLab.html` w katalogu głównym. Ten sam plik obsługuje oba języki i obie orientacje ekranu. Nie zmieniaj nazw plików ani adresów. Nie trzeba wgrywać ponownie własnych zestawów JSON.
+2. Aby uaktualnić też polską nazwę w katalogu, użyj plików `outreach/landing/page.html` i `outreach.html`. Jeżeli od ostatniej wersji katalogu dodano inne materiały, zachowaj je. W aktualnym pliku katalogu podmień tylko wpisy o identyfikatorach `gearlab` oraz `gearlab-data`. W głównym pliku `outreach.html` są odnośniki zapasowe. Zachowaj istniejące zachowanie pozostałych gier i strony głównej.
+3. Po publikacji sprawdź grę w obu językach. Na wąskim ekranie wyjście i wzorzec powinny być u góry, niżej przekładnia i bezpośrednio pod nią wybór zębatek. Na szerokim ekranie przekładnia pozostaje po lewej, a tarcze po prawej. Na ekranach o małej wysokości można przewijać stronę, przeciągając tło. Przy przeciąganiu koła do krawędzi telefon przewinie widok do planszy. Można też wskazać koło i oś dwoma stuknięciami.
+
+## Pierwsze wgranie na istniejącą stronę Dioscuri
+
+1. Rozpakuj `GearLab_Dioscuri_mobile.zip`. W środku są `GearLab.html`, `outreach.html` i katalog `outreach`. Paczka uzupełnia stronę korzystającą ze wspólnych skryptów i stylów Dioscuri. Sama gra uruchamia się też lokalnie po otwarciu `GearLab.html`.
 2. Otwórz [repozytorium pdlotko/dioscuri-tda](https://github.com/pdlotko/dioscuri-tda) w głównym katalogu gałęzi `master`. Możesz od razu przejść do [formularza wgrywania](https://github.com/pdlotko/dioscuri-tda/upload/master).
-3. Wybierz **Add file → Upload files**. Przeciągnij z rozpakowanej paczki równocześnie `GearLab.html` oraz katalog `outreach`. Wyślij oba elementy z wnętrza paczki, bez nadrzędnego katalogu i bez samego ZIP-a. Zachowaj istniejący katalog `outreach` i wszystkie pozostałe gry.
-4. Sprawdź listę siedmiu ścieżek w tabeli poniżej. Jeśli wcześniej wgrałeś pierwszy prototyp, `GearLab.html` i `outreach/landing/page.html` zostaną zaktualizowane. Plik główny `outreach.html` pozostaje bez zmian.
+3. Wybierz **Add file → Upload files**. Przeciągnij z rozpakowanej paczki pliki `GearLab.html`, `outreach.html` i katalog `outreach`. Wyślij te elementy z wnętrza paczki, bez nadrzędnego katalogu i bez samego ZIP-a. Zachowaj istniejący katalog `outreach` i wszystkie pozostałe gry.
+4. Sprawdź osiem ścieżek z tabeli. Zachowaj wszelkie nowsze zmiany w katalogu, zwłaszcza w wykazie gier.
 5. Wpisz opis zmiany, np. `Add bilingual Gear Lab with JSON puzzles and Jupyter generator`. Wybierz **Commit changes** na gałęzi `master`. Jeśli repozytorium wymaga pull requestu, scal go do gałęzi publikowanej przez GitHub Pages.
 6. Po zakończeniu publikacji sprawdź [Outreach po polsku](https://dioscuri-tda.org/outreach.html?lang=pl) i [Outreach po angielsku](https://dioscuri-tda.org/outreach.html?lang=en). W razie potrzeby odśwież stronę przez Ctrl+F5 lub Cmd+Shift+R.
 
 | Ścieżka w repozytorium | Rola |
 |---|---|
 | `GearLab.html` | Gra PL/EN z wbudowanym zestawem zapasowym |
+| `outreach.html` | Strona wejściowa z odnośnikami zapasowymi |
 | `outreach/landing/page.html` | Katalog gier i tabela „Generatory i dane” |
 | `outreach/gearlab/gearlab.json` | Domyślny zestaw 120 zadań |
 | `outreach/gearlab/gearlab_plus.json` | 80 zadań zaawansowanych |
