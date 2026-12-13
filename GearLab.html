@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-layout="desktop">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matematyczne zębatki · Dopasuj prędkość</title>
@@ -122,8 +122,8 @@ nav{height:62px}.intro{padding:18px 0}.board{min-height:366px}#machine{min-heigh
 }
 @media(max-width:1100px){.wrap{width:94%}#gears{gap:5px}.introtools{gap:5px}.main{gap:14px}.gear i{display:none}.result{padding:16px}.introtools button{padding:8px 10px}.multi .names{gap:7px;font-size:12px}.multi .names div{gap:4px}}
 @media(max-width:900px){
-.main{grid-template-columns:100%}.board{min-height:354px}#machine{min-height:234px}.intro{padding:18px 0;align-items:flex-start}.introtools{flex-direction:column;align-items:stretch}.progress span,.track{display:none}nav{gap:5px;height:62px}.progress{padding-right:14px}
-.result{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto 1fr auto;gap:7px 20px;padding:12px 20px}.reshead{grid-column:2}.reshead h2{display:none}.reshead{justify-content:center}.dials{grid-column:1;grid-row:1/4}.dials svg{width:78px;margin:0}.dials b{font-size:21px}.dials small{font-size:12px}.dialname{font-size:14px}#state{min-height:50px}.action{min-height:36px}
+.board{min-height:354px}#machine{min-height:234px}.intro{padding:18px 0;align-items:flex-start}.introtools{flex-direction:column;align-items:stretch}.progress span,.track{display:none}nav{gap:5px;height:62px}.progress{padding-right:14px}
+.result{gap:7px 20px;padding:12px 20px}.reshead{grid-column:2}.reshead h2{display:none}.reshead{justify-content:center}.dials{grid-column:1;grid-row:1/4}.dials svg{width:78px;margin:0}.dials b{font-size:21px}.dials small{font-size:12px}.dialname{font-size:14px}#state{min-height:50px}.action{min-height:36px}
 .tray{margin-top:14px;padding:14px}.trayhead{margin-bottom:12px}#gears{grid-template-columns:repeat(6,1fr);gap:7px}.gear{padding:3px 0 5px}.gear span{height:46px}.gear i{display:inline}
 }
 @media(max-width:620px){
@@ -338,9 +338,7 @@ footer a:hover{text-decoration:underline}
   html:lang(pl) .navbtn{font-size:13px;padding-inline:4px}
 }
 @media(max-width:900px){
-  .main{grid-template-areas:"speeds" "train";reading-flow:grid-rows}
-  .main>.result{grid-area:speeds}
-  .main>.board{grid-area:train;min-width:0}
+  .main>.board{min-width:0}
   .result,.dials,.dials>div,#state,#next{min-width:0}
   .reshead label{min-height:30px}
   .tools button,.navbtn,.introtools button,#steps button,#inventory{touch-action:manipulation}
@@ -441,9 +439,9 @@ footer a:hover{text-decoration:underline}
   .guide button{min-height:26px}
 }
 @media(min-width:621px) and (max-width:960px) and (max-height:520px){
-  .main{grid-template-columns:100%;grid-template-areas:"speeds" "train";gap:9px}
-  .main>.result{grid-area:speeds;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto 1fr auto;gap:3px 14px;padding:6px 16px}
-  .main>.board{grid-area:train;min-height:0}
+  .main{gap:9px}
+  .main>.result{gap:3px 14px;padding:6px 16px}
+  .main>.board{min-height:0}
   .reshead{grid-column:2;justify-content:center}.reshead h2{display:none}
   .dials{grid-column:1;grid-row:1/4}.dials svg{width:66px;margin:0}.dials b{font-size:18px}
   #state{min-height:40px;padding:4px}#next{min-height:33px;padding:5px}
@@ -454,13 +452,163 @@ footer a:hover{text-decoration:underline}
   .toolbar{padding-top:7px}.names{margin-bottom:7px}
   .tray{margin-top:9px}
 }
+/* Screen width controls spacing. Board order follows the chosen layout. */
+html[data-layout=phone] .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"speeds" "train";reading-flow:grid-rows}
+html[data-layout=phone] .main>.board{grid-area:train;min-width:0}
+html[data-layout=phone] .main>.result{grid-area:speeds;display:grid;grid-template-rows:auto 1fr auto}
+@media(min-width:621px){
+ html[data-layout=phone] .result{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}
+@media(min-width:901px){
+ html[data-layout=phone] main.wrap{max-width:860px}
+ html[data-layout=phone] .main>.result{padding:10px 18px;gap:6px 18px}
+ html[data-layout=phone] .reshead{grid-column:2;justify-content:center}
+ html[data-layout=phone] .reshead h2{display:none}
+ html[data-layout=phone] .dials{grid-column:1;grid-row:1/4}
+ html[data-layout=phone] .dials svg{width:90px}
+ html[data-layout=phone] #state{min-height:48px}
+}
+#details .layoutOption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;text-align:left}
+.layoutOption span{font-size:14px;font-weight:450;color:#40576a;grid-column:1}
+.layoutOption[aria-pressed=true]:after{content:"✓";grid-row:1/3;grid-column:2;align-self:center;color:#006c63;font-size:21px}
+@media(max-width:1360px){.progress span,.progress .track{display:none}.progress{padding-right:8px}nav.wrap{gap:6px}}
+@media(max-width:940px){.progress,.navbtn svg{display:none}.navbtn{font-size:13px;padding-inline:5px}}
+@media(max-width:720px){nav.wrap{gap:2px}.navbtn{padding-inline:3px}.brand svg{display:none}}
+@media(max-width:620px){
+ nav.wrap{grid-template-columns:repeat(4,auto);gap:1px 3px}
+ .brand{grid-column:1/-1}.brand svg{display:block}.languages{grid-column:3/-1}
+ .navbtn{padding-inline:1px}
+}
+@media(max-width:355px){.navbtn{font-size:12px}}
+@media(max-width:960px){
+ html[data-layout=desktop] .main{grid-template-columns:minmax(0,1fr) clamp(186px,34%,296px);gap:10px}
+ html[data-layout=desktop] .main>.result{padding:12px;gap:10px}
+ html[data-layout=desktop] .dials{gap:4px}
+ html[data-layout=desktop] .dials svg{width:100%;max-width:114px;margin:4px 0}
+ html[data-layout=desktop] .dials b{overflow-wrap:anywhere}
+ html[data-layout=desktop] .reshead{justify-content:center}
+ html[data-layout=desktop] .reshead h2{display:none}
+ html[data-layout=desktop] .toolbar{padding:10px 11px 0}
+ html[data-layout=desktop] #machine:not(.joined){padding-inline:10px}
+ html[data-layout=desktop] .formula{padding:9px 10px;justify-content:center;min-height:40px}
+ html[data-layout=desktop] #equation{font-size:14px;text-align:center;overflow-wrap:anywhere}
+ html[data-layout=desktop] #used{display:none}
+ html[data-layout=desktop] #machine.joined{min-height:clamp(222px,34vw,306px)}
+ html[data-layout=desktop] .guide{gap:2px 6px}
+ html[data-layout=desktop] .names{font-size:13px;gap:12px;flex-wrap:wrap}
+ html[data-layout=desktop] .names small{font-size:12px}
+ html[data-layout=desktop] .board{min-height:0}
+ html[data-layout=desktop] #machine.longTrain{max-height:370px}
+}
+@media(min-width:750px) and (max-width:900px){
+ html[data-layout=desktop] #gears{grid-template-columns:repeat(min(12,var(--gearCols,12)),minmax(0,1fr));gap:4px}
+ html[data-layout=desktop] .gear i{display:none}
+}
+@media(max-width:760px){
+ html[data-layout=desktop] .main>.result{padding:9px 7px;gap:7px}
+ html[data-layout=desktop] .dials b{font-size:18px}
+ html[data-layout=desktop] .dials b[title*="/"]{font-size:14px}
+ html[data-layout=desktop] #state{padding:6px 3px;font-size:13px;line-height:1.3}
+ html[data-layout=desktop] #state b{font-size:14px}
+ html[data-layout=desktop] #next{font-size:13px;padding:7px 3px;white-space:normal}
+ html[data-layout=desktop] .steps{gap:5px;font-size:12px}
+ html[data-layout=desktop] #steps button{min-width:28px}
+ html[data-layout=desktop] .tools{gap:1px}
+ html[data-layout=desktop] .tools button{padding:5px}
+ html[data-layout=desktop] #pause{margin-left:2px;font-size:0;gap:0}
+ html[data-layout=desktop] .guide:has(#separate:not([hidden])) #axisSummary{order:-1;width:100%}
+ html[data-layout=desktop] #machine.longTrain{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:559px){
+ html[data-layout=desktop] .main{grid-template-columns:minmax(0,1fr) clamp(106px,32%,177px);gap:5px}
+ html[data-layout=desktop] .dials{flex-direction:column;justify-content:center;gap:9px}
+ html[data-layout=desktop] .dials>div{width:100%;flex:0}
+ html[data-layout=desktop] .dials svg{width:70px;margin:1px 0}
+ html[data-layout=desktop] .reshead label{font-size:11px;gap:2px;flex-wrap:wrap;justify-content:center}
+ html[data-layout=desktop] .toolbar{padding:6px 4px 0;flex-wrap:wrap;justify-content:space-evenly}
+ html[data-layout=desktop] .steps span,html[data-layout=desktop] .names small{display:none}
+ html[data-layout=desktop] .multi .stage{display:flex;padding-inline:1px}
+ html[data-layout=desktop] #machine.multi:not(.joined){grid-auto-rows:minmax(164px,1fr)}
+ html[data-layout=desktop] .multi .scene{width:100%}
+ html[data-layout=desktop] .multi .names{flex-direction:row;margin:0}
+ html[data-layout=desktop] .dials b{font-size:15px}
+ html[data-layout=desktop] #state,html[data-layout=desktop] #state b{font-size:12px}
+ html[data-layout=desktop] #state button{white-space:normal;font-size:12px;max-width:100%;padding:3px}
+ html[data-layout=desktop] #machine.joined{min-height:275px}
+}
+/* Keep the tray in reach on short laptop screens. */
+@media(min-width:621px) and (max-height:850px){
+ html[data-layout=desktop] nav.wrap{height:54px}
+ html[data-layout=desktop] .intro{padding-block:12px;align-items:center}
+ html[data-layout=desktop] .intro>div:first-child{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
+ html[data-layout=desktop] h1{order:-1;margin:0;font-size:clamp(23px,2.4vw,32px)}
+ html[data-layout=desktop] .quickPlay{flex-basis:100%;margin-top:3px;gap:2px;font-size:15px}
+ html[data-layout=desktop] .board{min-height:0}
+ html[data-layout=desktop] .toolbar{padding-top:9px}
+ html[data-layout=desktop] .guide{padding-top:4px}
+ html[data-layout=desktop] .formula{min-height:37px;padding-block:6px}
+ html[data-layout=desktop] #machine:not(.joined):not(.longTrain){min-height:clamp(155px,calc(100svh - 511px),244px)}
+ html[data-layout=desktop] #machine.joined{min-height:clamp(222px,calc(100svh - 478px),326px)}
+ html[data-layout=desktop] .main>.result{padding-block:11px;gap:8px}
+ html[data-layout=desktop] #state{min-height:52px;padding-block:6px}
+ html[data-layout=desktop] .tray{margin-top:11px;padding:8px 13px 10px}
+ html[data-layout=desktop] .trayhead{margin-bottom:6px}
+ html[data-layout=desktop] .gear span{height:clamp(36px,calc(10svh - 28px),55px)}
+ html[data-layout=desktop] .gear{padding-block:3px;gap:1px}
+}
+@media(min-width:621px) and (max-height:705px){
+ html[data-layout=desktop] .intro{padding-block:8px}
+ html[data-layout=desktop] .dials svg{max-width:90px}
+ html[data-layout=desktop] .dials b:not([title*="/"]){font-size:20px}
+ html[data-layout=desktop] .main>.result{padding-block:8px;gap:6px}
+ html[data-layout=desktop] #next{min-height:36px}
+}
+html[data-layout=desktop] .wideHelp{display:inline}
+html[data-layout=desktop] .touchHelp{display:none}
+@media(max-width:355px){.brand svg{display:none}}
 </style>
+<script>
+const boardLayout=(()=>{
+ const key='gearLab-layout-v2', modes=['auto','desktop','phone'];
+ const narrow=matchMedia('(max-width:559px)');
+ const touch=matchMedia('(max-width:960px) and (pointer:coarse) and (hover:none)');
+ const precise=matchMedia('(any-pointer:fine)');
+ function automatic(){return narrow.matches||(touch.matches&&!precise.matches)?'phone':'desktop'}
+ let mode=new URLSearchParams(location.search).get('layout');
+ if(!modes.includes(mode)){
+   try{mode=localStorage.getItem(key)}catch{}
+   if(!modes.includes(mode))mode='auto';
+ }
+ function apply(){
+   const layout=mode==='auto'?automatic():mode;
+   if(document.documentElement.dataset.layout!==layout)document.documentElement.dataset.layout=layout;
+ }
+ function choose(next){
+   if(!modes.includes(next))return;
+   mode=next;
+   apply();
+   try{if(mode==='auto')localStorage.removeItem(key);else localStorage.setItem(key,mode)}catch{}
+   const u=new URL(location.href);
+   if(u.searchParams.has('layout')){
+     u.searchParams.delete('layout');
+     try{history.replaceState(null,'',u)}catch{}
+   }
+ }
+ window.addEventListener('resize',apply);
+ for(const m of [narrow,touch,precise]){
+   if(m.addEventListener)m.addEventListener('change',apply);
+   else m.addListener(apply);
+ }
+ apply();
+ return {choose,automatic,get mode(){return mode}};
+})();
+</script>
 </head>
 <body>
 <header><nav class="wrap">
 <div class="brand"><svg id="logo" viewBox="-25 -25 50 50" width="38" height="38" aria-hidden="true"></svg><strong>Matematyczne <span>zębatki</span></strong></div>
 <div class="progress"><div class="track"><div id="fill"></div></div><b id="score">0/120</b><span>ukończonych</span></div>
-<button class="navbtn" id="list" data-icon="grid">Zadania</button><button class="navbtn" id="theory">Matematyka</button><button class="navbtn" id="help" data-icon="help">Jak grać?</button>
+<button class="navbtn" id="list" data-icon="grid">Zadania</button><button class="navbtn" id="theory">Matematyka</button><button class="navbtn" id="help" data-icon="help">Jak grać?</button><button class="navbtn" id="view" aria-haspopup="dialog">Widok</button>
 <div class="languages" role="group" aria-label="Język"><button data-lang="pl" lang="pl" title="Polski" aria-label="Polski">PL</button><button data-lang="en" lang="en" title="English" aria-label="English">EN</button></div>
 </nav></header>
 <main class="wrap">
@@ -537,6 +685,7 @@ function startingLanguage(){
 let language=startingLanguage();
 function tr(pl,en){return language==='en'?en:pl}
 const staticText={
+ 'Widok':'Layout',
  'Dopasuj tempo wyjścia do wzorca.':'Match the output speed to the target.',
  'Przeciągnij koło lub stuknij koło i oś.':'Drag a gear or tap it, then tap a shaft.',
  'Matematyczne zębatki · Dopasuj prędkość':'Gear Lab · Match the speed',
@@ -918,9 +1067,9 @@ function animate(){
  outHand.setAttribute('transform','rotate('+(beat*output*6%360)+')');
  outHand.style.display=output?'':'none'
 }
-const compactLayout=matchMedia('(max-width:900px), (max-width:960px) and (max-height:520px)');
+
 function followDrag(dt){
- if(!drag?.ghost||!drag.pointer||!compactLayout.matches)return;
+ if(!drag?.ghost||!drag.pointer||document.documentElement.dataset.layout!=='phone')return;
  const e=drag.pointer,m=$('machine'),r=m.getBoundingClientRect(),y=e.clientY;
  const band=Math.min(48,innerHeight*.1),step=Math.max(2,Math.min(14,dt*.48));
  let moved=false;
@@ -1525,6 +1674,20 @@ function inventory(){
  for(let id of ['mini','eco','full'])$(id).onclick=()=>{if(mode!==id){mode=id;start(index)}closeDialog()}
 }
 $('close').onclick=closeDialog;$('modal').onclick=e=>{if(e.target===$('modal')){const b=$('modal').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeDialog()}};
+$('view').onclick=()=>{
+ const labels={desktop:tr('Komputer','Desktop'),phone:tr('Telefon','Phone'),auto:tr('Automatycznie','Automatic')};
+ const notes={
+  auto:tr('Wykryty układ','Detected layout')+' · '+labels[boardLayout.automatic()],
+  desktop:tr('Przekładnia po lewej, tarcze po prawej.','Gears on the left, dials on the right.'),
+  phone:tr('Tarcze u góry, pod nimi przekładnia.','Dials at the top, gears below.')
+ };
+ dialog(tr('Widok planszy','Board layout'),['auto','desktop','phone'].map(mode=>
+  '<button class="pickset layoutOption" data-mode="'+mode+'" aria-pressed="'+(mode===boardLayout.mode)+'"><strong>'+labels[mode]+'</strong><span>'+notes[mode]+'</span></button>'
+ ).join(''));
+ for(const b of $('details').querySelectorAll('[data-mode]'))b.onclick=()=>{
+  boardLayout.choose(b.dataset.mode);closeDialog();requestAnimationFrame(locate);
+ };
+};
 $('list').onclick=taskList;$('help').onclick=help;$('math').onclick=math;$('theory').onclick=math;$('inventory').onclick=inventory;
 $('hint').onclick=hint;$('restart').onclick=()=>start(index);
 $('next').onclick=()=>index===tasks.length-1?taskList():start(index+1);
