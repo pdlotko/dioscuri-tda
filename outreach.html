@@ -4,15 +4,36 @@
   <meta charset="utf-8">
   <meta name="description" content="Dioscuri TDA: mathematics games, printable cards and generators.">
   <title>Outreach · Dioscuri TDA</title>
-  <!-- The public URL stays outreach.html. Page content, styles and behaviour live in outreach/landing/. -->
   <script defer src="outreach/shared/entry.js" data-page="outreach/landing/page.html"></script>
 </head>
 <body>
   <p role="status">Loading outreach activities… / Wczytywanie gier i materiałów…</p>
+  <p><strong>Gear Lab</strong> · <a href="GearLab.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="GearLab.html?lang=en" lang="en">Play in English</a></p>
   <noscript>
     <h1>Dioscuri TDA — Outreach</h1>
-    <p>This page uses JavaScript to load its content. / Ta strona używa JavaScript do wczytania treści.</p>
+    <p>The games require JavaScript. / Gry wymagają JavaScriptu.</p>
     <p><a href="outreach/landing/page.html">Read the catalogue without JavaScript / Otwórz katalog bez JavaScript</a></p>
   </noscript>
+
+  <template id="gear-lab-entry">
+    <li id="gearlab">
+      <strong><span data-lang="en" lang="en"><a href="GearLab.html?lang=en">Gear Lab</a></span><span data-lang="pl" lang="pl"><a href="GearLab.html?lang=pl">Gear Lab</a></span></strong>
+      <span class="outreach-language-label">(PL / EN)</span>
+      <span class="outreach-description"><span data-lang="en" lang="en">Arrange gears to match the target speed. Compare the two rhythms by ear.</span><span data-lang="pl" lang="pl">Dobierz koła zębate tak, aby uzyskać prędkość wzorca. Porównaj oba rytmy na słuch.</span></span>
+    </li>
+  </template>
+  <script>
+    // The shared loader replaces the body. Keep the entry for older catalogues.
+    (function () {
+      const item = document.getElementById('gear-lab-entry').content;
+      document.addEventListener('outreach:ready', function () {
+        const games = document.querySelector('#games .outreach-games');
+        if (!games || games.querySelector('#gearlab, a[href*="GearLab.html"]')) return;
+        const ramsey = games.querySelector('#ramsey');
+        if (ramsey) ramsey.after(item.cloneNode(true));
+        else games.append(item.cloneNode(true));
+      }, {once: true});
+    })();
+  </script>
 </body>
 </html>
