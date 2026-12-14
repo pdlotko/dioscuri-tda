@@ -10,7 +10,14 @@
 <body>
   <p role="status">Loading outreach activities… / Wczytywanie gier i materiałów…</p>
   <p><strong><span lang="pl">Matematyczne zębatki</span> / Gear Lab</strong> · <a href="GearLab.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="GearLab.html?lang=en" lang="en">Play in English</a></p>
+  <p><strong>Counter</strong> · <a href="Counter.html?lang=en" lang="en">Open in English</a> · <a href="Counter.html?lang=pl" lang="pl">Otwórz po polsku</a></p>
   <noscript>
+    <p><strong>Counter</strong> · 96 cards / 96 kart
+      <a href="outreach/counter/Counter_96_cards_EN.pdf" download>EN</a> ·
+      <a href="outreach/counter/Counter_96_cards_PL.pdf" download>PL</a> ·
+      <a href="outreach/counter/Counter_generator.ipynb" download>Generator (Jupyter)</a> ·
+      <a href="outreach/counter/Counter_exercises.json" download>JSON</a>
+    </p>
     <h1>Dioscuri TDA — Outreach</h1>
     <p>The games require JavaScript. / Gry wymagają JavaScriptu.</p>
     <p><a href="outreach/landing/page.html">Read the catalogue without JavaScript / Otwórz katalog bez JavaScript</a></p>
@@ -23,16 +30,41 @@
       <span class="outreach-description"><span data-lang="en" lang="en">Discover the maths behind gears! Arrange them to match the target speed. Compare the two rhythms by ear.</span><span data-lang="pl" lang="pl">Odkryj matematykę ukrytą w przekładniach! Dobierz koła tak, aby dopasować prędkość wyjścia do wzorca. Porównaj oba rytmy na słuch.</span></span>
     </li>
   </template>
+  <template id="counter-entries">
+    <ul>
+      <li id="counter"><strong><span data-lang="en" lang="en"><a href="Counter.html?lang=en">Counter</a></span><span data-lang="pl" lang="pl"><a href="Counter.html?lang=pl">Counter</a></span></strong> <span class="outreach-language-label">(PL / EN)</span><span class="outreach-description"><span data-lang="en" lang="en">When does a marble move to the next tube? Change the capacities and see how the same number can be written in different ways.</span><span data-lang="pl" lang="pl">Kiedy kulka przechodzi do następnej rurki? Zmień progi licznika kulkowego i sprawdź, jak zmienia się zapis tej samej liczby.</span></span></li>
+    </ul>
+    <table><tbody>
+      <tr id="counter-print"><th scope="row"><span data-lang="en" lang="en">Counter</span><span data-lang="pl" lang="pl">Counter</span></th><td><a href="outreach/counter/Counter_96_cards_PL.pdf" download>PL</a> · <a href="outreach/counter/Counter_96_cards_EN.pdf" download>EN</a></td><td>—</td><td><span data-lang="en" lang="en"><a href="Counter.html?lang=en#resources">Print and use 96 cards</a></span><span data-lang="pl" lang="pl"><a href="Counter.html?lang=pl#resources">Jak wydrukować i wykorzystać 96 kart</a></span></td></tr>
+      <tr id="counter-data"><th scope="row"><span data-lang="en" lang="en">Counter</span><span data-lang="pl" lang="pl">Counter</span></th><td><a href="outreach/counter/Counter_generator.ipynb" download>.ipynb</a></td><td><a href="outreach/counter/Counter_exercises.json" download>JSON</a></td><td>—</td><td><a href="outreach/counter/README_PL.txt" download>PL</a> · <a href="outreach/counter/README_EN.txt" download>EN</a></td></tr>
+    </tbody></table>
+  </template>
   <script>
-    // The shared loader replaces the body. Keep the entry for older catalogues.
+    // The shared loader replaces the body. Keep references to the fallback entries.
     (function () {
-      const item = document.getElementById('gear-lab-entry').content;
+      const gears = document.getElementById('gear-lab-entry').content;
+      const items = document.getElementById('counter-entries').content;
       document.addEventListener('outreach:ready', function () {
         const games = document.querySelector('#games .outreach-games');
-        if (!games || games.querySelector('#gearlab, a[href*="GearLab.html"]')) return;
-        const ramsey = games.querySelector('#ramsey');
-        if (ramsey) ramsey.after(item.cloneNode(true));
-        else games.append(item.cloneNode(true));
+        if (games && !games.querySelector('#gearlab, a[href*="GearLab.html"]')) {
+          const ramsey = games.querySelector('#ramsey');
+          if (ramsey) ramsey.after(gears.cloneNode(true));
+          else games.append(gears.cloneNode(true));
+        }
+
+        // Newer catalogues already provide these rows. Keep their wording and order.
+        function addIfMissing(parent, id, link) {
+          if (!parent || parent.querySelector('#' + id + ', a[href*="' + link + '"]')) return;
+          const item = items.querySelector('#' + id).cloneNode(true);
+          const gear = id === 'counter' ? parent.querySelector('#gearlab') : null;
+          if (gear) gear.after(item);
+          else parent.append(item);
+        }
+        addIfMissing(games, 'counter', 'Counter.html');
+        addIfMissing(document.querySelector('#print .outreach-resources tbody'),
+                     'counter-print', 'Counter_96_cards_');
+        addIfMissing(document.querySelector('#extend .outreach-resources tbody'),
+                     'counter-data', 'Counter_generator.ipynb');
       }, {once: true});
     })();
   </script>
