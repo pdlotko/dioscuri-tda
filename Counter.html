@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6f5">
+<meta name="exercise-bank" content="./outreach/counter/Counter_exercises.json">
+<title>Counter</title>
+<meta name="description" content="Explore place value and carrying with marbles, choose a different base for each tube and try 96 exercises.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='8' fill='%23173d36'/%3E%3Cg fill='white'%3E%3Ccircle cx='10' cy='10' r='4.4'/%3E%3Ccircle cx='10' cy='21' r='4.4'/%3E%3Ccircle cx='10' cy='32' r='4.4'/%3E%3C/g%3E%3Cg fill='%2389d9be'%3E%3Ccircle cx='21' cy='21' r='4.4'/%3E%3Ccircle cx='21' cy='32' r='4.4'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.4' fill='%23ffae79'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./outreach/counter/counter.css">
+</head>
+<body>
+<header>
+<div class="frame bar">
+  <div class="brand">
+    <svg aria-hidden="true" class="logo" viewBox="0 0 42 41">
+      <g fill="#f0f8f3"><circle cx="7" cy="7" r="5.8"/><circle cx="7" cy="20.5" r="5.8"/><circle cx="7" cy="34" r="5.8"/></g>
+      <g fill="#89d9be"><circle cx="21" cy="20.5" r="5.8"/><circle cx="21" cy="34" r="5.8"/></g>
+      <circle cx="35" cy="34" r="5.8" fill="#ffae79"/>
+    </svg>
+    <div><h1 data-t="title">Counter</h1><p class="subtitle" data-t="subtitle">Place value and carrying</p></div>
+  </div>
+  <nav id="paths" aria-label="Tryby pracy">
+  <button type="button" data-view="free" data-icon="counter" aria-pressed="true"><span>Licznik</span></button>
+  <button type="button" data-view="practice" data-icon="book" aria-pressed="false"><span>Ćwiczenia</span></button>
+  <button type="button" data-view="test" data-icon="quiz" aria-pressed="false"><span>Quiz przed i po</span></button>
+  <button type="button" data-view="advanced" aria-pressed="false" data-icon="blocks"><span>Grupowanie</span></button>
+  </nav>
+  <div class="headActions">
+    <div class="headAux"><button id="help" type="button" data-a="help" data-icon="help"><span data-t="help">Jak to działa?</span></button></div>
+    <div class="switcher" id="languages" role="group" data-a="langs">
+      <button lang="pl" aria-label="Polski" data-language="pl" aria-pressed="true">PL</button>
+      <button lang="en" aria-label="English" data-language="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+</header>
+<main class="frame">
+<section class="card counter" data-a="machine">
+  <div class="stage">
+    <div id="sceneLabel" hidden></div>
+    <svg id="machine" role="img" viewBox="0 0 720 452" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="viewRange" hidden>
+      <button id="lower" data-a="lower" data-icon="left"></button><span id="which"></span><button id="higher" data-a="higher" data-icon="right"></button>
+    </div>
+    <button type="button" class="viewTool" id="hide" aria-pressed="false"></button>
+    <div class="smallTools">
+      <button type="button" class="glyph" id="sound" aria-pressed="false"></button>
+      <button type="button" class="glyph" id="expand" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div id="status"><span id="statusIcon" aria-hidden="true"></span><span id="message" aria-live="polite" aria-atomic="true"></span></div>
+  <section class="learn" id="trialTools" hidden></section>
+  <div class="keys">
+    <button id="add" type="button" class="key primary"></button>
+    <button id="play" type="button" class="key"></button>
+    <button type="button" id="undo" class="key" data-a="back" data-icon="undo"></button>
+    <button type="button" id="reset" class="key" data-a="reset" data-icon="reset"><span data-t="reset">Wyzeruj</span></button>
+  </div>
+  <div class="series">
+    <form id="seriesForm" novalidate>
+      <label data-t="series" for="batchInput"></label>
+      <input id="batchInput" inputmode="numeric" type="text" value="5" autocomplete="off" aria-describedby="batchError">
+      <button id="pour" type="submit" data-t="pour"></button>
+      <button id="return" type="button" data-icon="undo" data-a="restore" disabled></button>
+    </form>
+    <button id="arrange" type="button" data-icon="edit" data-t="arrange"></button>
+    <p class="error" id="batchError" role="alert"></p>
+  </div>
+</section>
+<aside class="card panel" data-a="settings">
+  <section class="readout">
+    <div id="cover" hidden>
+      <h2 data-t="only"></h2>
+      <p data-t="observe"></p>
+      <button type="button" class="action" data-preset data-t="try"></button>
+    </div>
+    <div id="disclosed"><div class="numbers" id="numbers">
+      <div>
+        <div class="label" data-t="decimal">Dziesiętnie</div>
+        <button id="edit" type="button" class="number" aria-haspopup="dialog"><span id="decimal"></span><span data-icon="edit"></span></button>
+      </div>
+      <span class="equals">=</span>
+      <div class="rhs"><div id="radix" class="label"></div><button type="button" id="baseNumber" class="number" aria-haspopup="dialog"></button></div>
+    </div>
+    <button type="button" id="formula" data-a="details" aria-haspopup="dialog"></button><p id="legend"></p></div>
+  </section>
+  <section class="settings">
+    <div>
+      <form id="baseForm" novalidate>
+        <label id="baseTitle" class="controlName" for="baseInput" data-t="base">Podstawa systemu</label>
+        <div class="choose">
+          <input type="text" inputmode="numeric" id="baseInput" value="4" autocomplete="off" spellcheck="false" aria-describedby="baseError">
+          <button type="submit" id="useBase" data-icon="accept" data-a="use"></button>
+        </div>
+      </form>
+      <p class="error" id="baseError" role="alert"></p>
+      <div class="switcher" id="bases" role="group" aria-labelledby="baseTitle">
+        <button data-b="2">2</button><button data-b="3">3</button><button data-b="4" aria-pressed="true">4</button><button data-b="5">5</button><button data-b="10">10</button><button data-b="16">16</button>
+      </div>
+      <button type="button" class="row" id="mixed" aria-haspopup="dialog"><span id="mixTitle"></span><span id="mixValues"></span><span data-icon="edit"></span></button>
+      <p id="lockLabel"><span id="keepLabelText" data-t="keep"></span></p>
+      <div class="switcher" id="locks" role="group" aria-labelledby="lockLabel">
+        <button type="button" data-t="keepValue" id="byValue" aria-pressed="true"></button>
+        <button type="button" data-t="keepLayout" id="byLayout" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div>
+      <div class="row"><label for="speed" class="controlName" data-t="speed">Tempo animacji</label><output for="speed" id="speedLabel"></output></div>
+      <input id="speed" type="range" min="0" max="4" step="1" value="2">
+    </div>
+    <button id="step" class="row controlName" type="button" role="switch" aria-checked="false"><span data-t="step">Krok po kroku</span><span class="toggle"></span></button>
+  </section>
+  <section class="examples">
+    <h2 data-t="examples">Pokaż przeniesienie</h2>
+    <div id="examples"></div>
+  </section>
+</aside>
+<section id="lesson" class="learn card" hidden></section>
+</main>
+<details class="frame card" id="guide"><summary id="guideTitle"></summary><div id="guideBody" class="guide"></div></details>
+<details class="frame card bilingual" id="resources">
+  <summary><span lang="pl">Karty do druku i materiały dla prowadzących</span><span lang="en">Printable cards and teaching resources</span></summary>
+  <div id="resGrid">
+    <section><h3><span lang="pl">Karty z rozwiązaniami</span><span lang="en">Cards with solutions</span></h3><p><span lang="pl">Drukuj dwustronnie na A4 w skali 100%. Odwracaj po długiej krawędzi. Na arkuszu mieszczą się cztery karty.</span><span lang="en">Print double-sided on A4 at 100%. Flip on the long edge. Each sheet makes four cards.</span></p>
+      <a download href="./outreach/counter/Counter_96_cards_PL.pdf"><span lang="pl">96 kart po polsku · PDF</span><span lang="en">96 cards in Polish · PDF</span></a>
+      <a download href="./outreach/counter/Counter_96_cards_EN.pdf"><span lang="pl">96 kart po angielsku · PDF</span><span lang="en">96 cards in English · PDF</span></a>
+      <a download href="./outreach/counter/Counter_time_and_capacities_PL.pdf"><span lang="pl">Czas i progi · 8 kart PL · PDF</span><span lang="en">Time and capacities · 8 cards PL · PDF</span></a>
+      <a download href="./outreach/counter/Counter_time_and_capacities_EN.pdf"><span lang="pl">Czas i progi · 8 kart EN · PDF</span><span lang="en">Time and capacities · 8 cards EN · PDF</span></a>
+    </section>
+    <section><h3><span lang="pl">Zajęcia i pomiar postępów</span><span lang="en">Teaching and assessment</span></h3><p><span lang="pl">W pakiecie znajdziesz również karty do druku jednostronnego i osobny klucz. Rozpakuj ZIP i otwórz Counter.html.</span><span lang="en">The kit includes single-sided cards and a separate answer key. Extract the ZIP and open Counter.html.</span></p>
+      <a download href="./outreach/counter/Counter_96_PL_EN.zip"><span lang="pl">Pełny pakiet offline · PL / EN · ZIP</span><span lang="en">Full offline kit · PL / EN · ZIP</span></a>
+      <a download href="./outreach/counter/README_PL.txt"><span lang="pl">Instrukcja po polsku · TXT</span><span lang="en">Guide in Polish · TXT</span></a>
+      <a download href="./outreach/counter/README_EN.txt"><span lang="pl">Instrukcja po angielsku · TXT</span><span lang="en">Guide in English · TXT</span></a>
+      <a download href="./outreach/counter/Counter_assessment_ABC_PL.pdf"><span lang="pl">Pomiar przed, po i po tygodniu · PL · PDF</span><span lang="en">Before, after and one week later · PL · PDF</span></a>
+    </section>
+    <section><h3><span lang="pl">Własne ćwiczenia</span><span lang="en">Custom exercises</span></h3><p><span lang="pl">Pobierz bank i generator do tego samego folderu. Gotowe zadania dodasz w zakładce „Ćwiczenia” przez „Bank ćwiczeń” i „Dołącz JSON”.</span><span lang="en">Save the bank and generator in the same folder. In Practice, open the exercise bank and choose “Import JSON” to add your tasks.</span></p>
+      <a download href="./outreach/counter/Counter_exercises.json"><span lang="pl">Bank 96 ćwiczeń · JSON</span><span lang="en">96 exercises · JSON</span></a>
+      <a download href="./outreach/counter/Counter_generator.ipynb"><span lang="pl">Generator ćwiczeń · Jupyter</span><span lang="en">Exercise generator · Jupyter</span></a>
+      <a download href="./outreach/counter/Counter_group_analysis.ipynb"><span lang="pl">Analiza wyników quizu · Jupyter</span><span lang="en">Quiz results analysis · Jupyter</span></a>
+    </section>
+  </div>
+</details>
+<footer class="frame bilingual" id="returnLink">
+  <a lang="pl" href="./outreach.html?lang=pl#counter">← Wszystkie aktywności Dioscuri TDA</a>
+  <a lang="en" href="./outreach.html?lang=en#counter">← All Dioscuri TDA activities</a>
+</footer>
+<section id="grouping" hidden class="frame learn"></section>
+<dialog id="profileBox" class="learn" aria-labelledby="profileTitle"></dialog>
+<section id="exam" class="learn" hidden></section>
+<dialog id="bankBox" class="learn" aria-labelledby="bankTitle"></dialog>
+<dialog id="leave" class="learn" aria-labelledby="exitTitle"><div class="stack"><h2 id="exitTitle"></h2><p id="exitText"></p><div class="spread"><button class="key primary" id="continueQuiz"></button><button class="key" id="leaveQuiz"></button></div></div></dialog>
+<dialog id="mixDialog" aria-labelledby="mixHeader">
+  <form id="mixForm" novalidate>
+    <div class="row"><h2 id="mixHeader" data-t="configure"></h2><button class="glyph" type="button" data-close data-a="close" data-icon="close"></button></div>
+    <label for="mixInput" data-t="mixHint"></label>
+    <input id="mixInput" type="text" autocomplete="off" aria-describedby="mixError mixPreview" spellcheck="false">
+    <p class="error" id="mixError" role="alert"></p>
+    <div class="presets"><button type="button" class="action" data-list="2 3 4">2 · 3 · 4</button><button type="button" class="action" data-list="2 3 5">2 · 3 · 5</button><button type="button" class="action" data-list="2 3 4 5">2 · 3 · 4 · 5</button><button type="button" class="action" data-list="60 60 24">60 · 60 · 24</button><button type="button" class="action" data-list="60 60 24 7">60 · 60 · 24 · 7</button></div>
+    <p id="mixPreview" aria-live="polite"></p><p data-t="mixInfo"></p>
+    <button class="key primary" type="submit" data-t="apply"></button>
+  </form>
+</dialog>
+<dialog id="setup" aria-labelledby="setupTitle">
+  <form id="setupForm" novalidate>
+    <div class="row"><h2 id="setupTitle" data-t="arrange"></h2><button class="glyph" type="button" data-close data-a="close" data-icon="close"></button></div>
+    <label for="stackInput" id="stackHint"></label>
+    <input id="stackInput" type="text" autocomplete="off" aria-describedby="stackError" spellcheck="false">
+    <p class="error" id="stackError" role="alert"></p>
+    <button type="submit" class="key primary" data-t="apply"></button>
+    <div id="trial"><h3 data-t="trial"></h3><p data-t="testHint"></p>
+    <button type="button" class="action" data-preset data-t="try"></button></div>
+  </form>
+</dialog>
+<dialog id="info" aria-labelledby="helpTitle">
+  <div class="row"><h2 id="helpTitle" data-t="help">Jak to działa?</h2><button class="glyph" data-a="close" data-icon="close" data-close></button></div>
+  <div id="explain"></div>
+  <a id="download" class="offline" href="./outreach/counter/Counter_96_PL_EN.zip" download data-icon="download"><span data-t="offline">Pobierz wersję offline</span></a>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <form id="numberForm" novalidate>
+    <div class="row"><h2 id="editTitle" data-t="set">Ustaw liczbę</h2><button type="button" class="glyph" data-a="close" data-icon="close" data-close></button></div>
+    <div class="switcher" id="format" role="group" data-a="format">
+      <button type="button" id="asDecimal" data-t="decimal"></button>
+      <button type="button" id="asRadix"></button>
+    </div>
+    <label id="range" for="numInput"></label>
+    <input id="numInput" type="text" inputmode="numeric" spellcheck="false" autocomplete="off" aria-describedby="numError">
+    <p id="numError" class="error" role="alert"></p>
+    <button type="submit" class="key primary" id="accept" data-t="apply">Ustaw</button>
+  </form>
+</dialog>
+<dialog id="details" aria-labelledby="breakdownTitle">
+  <div class="row"><h2 id="breakdownTitle" data-t="details"></h2><button class="glyph" data-a="close" data-icon="close" data-close></button></div>
+  <div id="fullNumber"></div>
+  <div id="decomposition"></div>
+  <div id="tableBox"><table><thead id="tableHead"></thead><tbody id="rows"></tbody></table></div>
+  <div id="detailsFoot"><button id="prev" data-t="previous"></button><span id="pageNo"></span><button id="nextPage" data-t="following"></button></div>
+</dialog>
+<script src="./outreach/counter/counter.js"></script>
+</body>
+</html>
