@@ -1,0 +1,1321 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "id": "L01",
+      "kind": "read",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "L08",
+      "kind": "read",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K03",
+      "kind": "read",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K04",
+      "kind": "read",
+      "thresholds": [
+        5
+      ],
+      "stacks": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "L09",
+      "kind": "add",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "L02",
+      "kind": "add",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "seria-42-001",
+      "kind": "add",
+      "thresholds": [
+        3,
+        2,
+        7
+      ],
+      "stacks": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "L03",
+      "kind": "add",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "K09",
+      "kind": "weight",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K10",
+      "kind": "weight",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "K11",
+      "kind": "weight",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K12",
+      "kind": "weight",
+      "thresholds": [
+        5
+      ],
+      "stacks": [
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K13",
+      "kind": "encode",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K14",
+      "kind": "encode",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K15",
+      "kind": "encode",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "K16",
+      "kind": "encode",
+      "thresholds": [
+        5
+      ],
+      "stacks": [
+        4,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "K17",
+      "kind": "batch",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "K18",
+      "kind": "batch",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "K19",
+      "kind": "batch",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "K20",
+      "kind": "batch",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "K21",
+      "kind": "take",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K22",
+      "kind": "take",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K23",
+      "kind": "take",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "K24",
+      "kind": "take",
+      "thresholds": [
+        5
+      ],
+      "stacks": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "K25",
+      "kind": "change",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "stacks": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K26",
+      "kind": "change",
+      "thresholds": [
+        3,
+        2,
+        4
+      ],
+      "stacks": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K27",
+      "kind": "change",
+      "thresholds": [
+        2,
+        4,
+        5
+      ],
+      "stacks": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K28",
+      "kind": "change",
+      "thresholds": [
+        4,
+        3,
+        5
+      ],
+      "stacks": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "K29",
+      "kind": "convert",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        1,
+        1,
+        0
+      ],
+      "target": 4
+    },
+    {
+      "id": "K30",
+      "kind": "convert",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        0,
+        1,
+        1
+      ],
+      "target": 4
+    },
+    {
+      "id": "K31",
+      "kind": "convert",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        3,
+        1,
+        0
+      ],
+      "target": 2
+    },
+    {
+      "id": "K32",
+      "kind": "convert",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        2,
+        2,
+        0
+      ],
+      "target": 9
+    },
+    {
+      "id": "L18",
+      "kind": "read",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "L11",
+      "kind": "read",
+      "thresholds": [
+        6
+      ],
+      "stacks": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "lab-05",
+      "kind": "read",
+      "thresholds": [
+        8
+      ],
+      "stacks": [
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "seria-42-009",
+      "kind": "read",
+      "thresholds": [
+        7,
+        6,
+        3
+      ],
+      "stacks": [
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L10",
+      "kind": "add",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "lab-01",
+      "kind": "add",
+      "thresholds": [
+        3,
+        4,
+        5
+      ],
+      "stacks": [
+        2,
+        3,
+        2
+      ],
+      "text": {
+        "pl": "Do której rurki dotrze kulka?",
+        "en": "Which tube will the marble reach?"
+      }
+    },
+    {
+      "id": "seria-42-006",
+      "kind": "add",
+      "thresholds": [
+        4,
+        3,
+        9
+      ],
+      "stacks": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "L17",
+      "kind": "add",
+      "thresholds": [
+        10
+      ],
+      "stacks": [
+        9,
+        9,
+        1
+      ]
+    },
+    {
+      "id": "L04",
+      "kind": "weight",
+      "thresholds": [
+        2,
+        3,
+        5
+      ],
+      "stacks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "L14",
+      "kind": "weight",
+      "thresholds": [
+        4,
+        3,
+        2
+      ],
+      "stacks": [
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "lab-04",
+      "kind": "weight",
+      "thresholds": [
+        3,
+        5,
+        4
+      ],
+      "stacks": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "seria-42-012",
+      "kind": "weight",
+      "thresholds": [
+        5,
+        7,
+        4
+      ],
+      "stacks": [
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "K45",
+      "kind": "encode",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K46",
+      "kind": "encode",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "K47",
+      "kind": "encode",
+      "thresholds": [
+        5
+      ],
+      "stacks": [
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "K48",
+      "kind": "encode",
+      "thresholds": [
+        8
+      ],
+      "stacks": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "L07",
+      "kind": "batch",
+      "thresholds": [
+        5
+      ],
+      "stacks": [
+        2,
+        3,
+        0
+      ],
+      "text": {
+        "pl": "Ostatnia kulka ma uruchomić pierwsze przeniesienie do trzeciej rurki.",
+        "en": "The last marble should trigger the first carry into tube 3."
+      }
+    },
+    {
+      "id": "lab-03",
+      "kind": "batch",
+      "thresholds": [
+        6
+      ],
+      "stacks": [
+        3,
+        4,
+        0
+      ]
+    },
+    {
+      "id": "L12",
+      "kind": "batch",
+      "thresholds": [
+        3,
+        4,
+        5
+      ],
+      "stacks": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "K52",
+      "kind": "batch",
+      "thresholds": [
+        5,
+        2,
+        4
+      ],
+      "stacks": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "K53",
+      "kind": "take",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K54",
+      "kind": "take",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K55",
+      "kind": "take",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "K56",
+      "kind": "take",
+      "thresholds": [
+        10
+      ],
+      "stacks": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "L06",
+      "kind": "change",
+      "thresholds": [
+        2,
+        3,
+        5
+      ],
+      "stacks": [
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "L13",
+      "kind": "change",
+      "thresholds": [
+        3,
+        2,
+        4
+      ],
+      "stacks": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "lab-02",
+      "kind": "change",
+      "thresholds": [
+        4,
+        2,
+        5
+      ],
+      "stacks": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "K60",
+      "kind": "change",
+      "thresholds": [
+        3,
+        5,
+        2
+      ],
+      "stacks": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "K61",
+      "kind": "convert",
+      "thresholds": [
+        2
+      ],
+      "stacks": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "target": 4
+    },
+    {
+      "id": "K62",
+      "kind": "convert",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        2,
+        2,
+        0
+      ],
+      "target": 2
+    },
+    {
+      "id": "K63",
+      "kind": "convert",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        2,
+        2,
+        1
+      ],
+      "target": 9
+    },
+    {
+      "id": "K64",
+      "kind": "convert",
+      "thresholds": [
+        9
+      ],
+      "stacks": [
+        2,
+        2,
+        0
+      ],
+      "target": 3
+    },
+    {
+      "id": "seria-42-014",
+      "kind": "read",
+      "thresholds": [
+        5,
+        7,
+        4
+      ],
+      "stacks": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "seria-42-004",
+      "kind": "read",
+      "thresholds": [
+        5,
+        7,
+        8
+      ],
+      "stacks": [
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "K67",
+      "kind": "read",
+      "thresholds": [
+        2,
+        4,
+        3,
+        5
+      ],
+      "stacks": [
+        1,
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "K68",
+      "kind": "read",
+      "thresholds": [
+        60,
+        60,
+        24,
+        7
+      ],
+      "stacks": [
+        9,
+        5,
+        2,
+        1
+      ],
+      "text": {
+        "pl": "Ile sekund upłynęło? Od lewej mamy sekundy, minuty, godziny i dni.",
+        "en": "How many seconds have elapsed? From the left we have seconds, minutes, hours and days."
+      }
+    },
+    {
+      "id": "L05",
+      "kind": "add",
+      "thresholds": [
+        2,
+        3,
+        5
+      ],
+      "stacks": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "L15",
+      "kind": "add",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "stacks": [
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "seria-42-011",
+      "kind": "add",
+      "thresholds": [
+        9,
+        7,
+        4
+      ],
+      "stacks": [
+        8,
+        6,
+        3
+      ]
+    },
+    {
+      "id": "K72",
+      "kind": "add",
+      "thresholds": [
+        60,
+        60,
+        24,
+        7
+      ],
+      "stacks": [
+        59,
+        59,
+        23,
+        0
+      ],
+      "text": {
+        "pl": "Do północy została sekunda. Od lewej mamy sekundy, minuty, godziny i dni.",
+        "en": "One second to midnight. From the left we have seconds, minutes, hours and days."
+      }
+    },
+    {
+      "id": "seria-42-007",
+      "kind": "weight",
+      "thresholds": [
+        7,
+        8,
+        4
+      ],
+      "stacks": [
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "id": "seria-42-002",
+      "kind": "weight",
+      "thresholds": [
+        3,
+        7,
+        8
+      ],
+      "stacks": [
+        2,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "K75",
+      "kind": "weight",
+      "thresholds": [
+        2,
+        5,
+        3,
+        4
+      ],
+      "stacks": [
+        1,
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "L16",
+      "kind": "weight",
+      "thresholds": [
+        60,
+        60,
+        24
+      ],
+      "stacks": [
+        12,
+        3,
+        1
+      ],
+      "text": {
+        "pl": "Sekundy, minuty, godziny. Policz czas w sekundach.",
+        "en": "Seconds, minutes, hours. Count the time in seconds."
+      }
+    },
+    {
+      "id": "K77",
+      "kind": "encode",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "stacks": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K78",
+      "kind": "encode",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "stacks": [
+        1,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "K79",
+      "kind": "encode",
+      "thresholds": [
+        5,
+        2,
+        4,
+        3
+      ],
+      "stacks": [
+        4,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "K80",
+      "kind": "encode",
+      "thresholds": [
+        60,
+        60,
+        24,
+        7
+      ],
+      "stacks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "text": {
+        "pl": "Rozłóż czas na jednostki. Od lewej mamy sekundy, minuty, godziny i dni.",
+        "en": "Split the duration into units. From the left we have seconds, minutes, hours and days."
+      }
+    },
+    {
+      "id": "seria-42-003",
+      "kind": "batch",
+      "thresholds": [
+        2,
+        9,
+        8
+      ],
+      "stacks": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "seria-42-008",
+      "kind": "batch",
+      "thresholds": [
+        9,
+        6,
+        2
+      ],
+      "stacks": [
+        6,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "seria-42-013",
+      "kind": "batch",
+      "thresholds": [
+        5,
+        3,
+        9
+      ],
+      "stacks": [
+        3,
+        1,
+        8
+      ]
+    },
+    {
+      "id": "K84",
+      "kind": "batch",
+      "thresholds": [
+        60,
+        60,
+        24,
+        7
+      ],
+      "stacks": [
+        53,
+        59,
+        23,
+        6
+      ],
+      "text": {
+        "pl": "Zbliża się koniec tygodnia. Od lewej mamy sekundy, minuty, godziny i dni.",
+        "en": "The week is nearly over. From the left we have seconds, minutes, hours and days."
+      }
+    },
+    {
+      "id": "K85",
+      "kind": "take",
+      "thresholds": [
+        2,
+        3,
+        5
+      ],
+      "stacks": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K86",
+      "kind": "take",
+      "thresholds": [
+        5,
+        2,
+        3
+      ],
+      "stacks": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "K87",
+      "kind": "take",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "stacks": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "K88",
+      "kind": "take",
+      "thresholds": [
+        60,
+        60,
+        24,
+        7
+      ],
+      "stacks": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "text": {
+        "pl": "Cofnij zegar o sekundę. Od lewej mamy sekundy, minuty, godziny i dni.",
+        "en": "Go back one second. From the left we have seconds, minutes, hours and days."
+      }
+    },
+    {
+      "id": "seria-42-005",
+      "kind": "change",
+      "thresholds": [
+        9,
+        6,
+        4
+      ],
+      "stacks": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "seria-42-010",
+      "kind": "change",
+      "thresholds": [
+        5,
+        8,
+        4
+      ],
+      "stacks": [
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "seria-42-015",
+      "kind": "change",
+      "thresholds": [
+        7,
+        5,
+        4
+      ],
+      "stacks": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "id": "K92",
+      "kind": "change",
+      "thresholds": [
+        4,
+        7,
+        3,
+        2
+      ],
+      "stacks": [
+        3,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "K93",
+      "kind": "convert",
+      "thresholds": [
+        4
+      ],
+      "stacks": [
+        3,
+        2,
+        1
+      ],
+      "target": 16
+    },
+    {
+      "id": "K94",
+      "kind": "convert",
+      "thresholds": [
+        16
+      ],
+      "stacks": [
+        13,
+        2,
+        0
+      ],
+      "target": 4
+    },
+    {
+      "id": "K95",
+      "kind": "convert",
+      "thresholds": [
+        3
+      ],
+      "stacks": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "target": 9
+    },
+    {
+      "id": "K96",
+      "kind": "convert",
+      "thresholds": [
+        9
+      ],
+      "stacks": [
+        0,
+        6,
+        0
+      ],
+      "target": 3
+    }
+  ]
+}
