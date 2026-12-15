@@ -8,7 +8,7 @@
 <title>Counter</title>
 <meta name="description" content="Explore place value and carrying with marbles, choose a different base for each tube and try 96 exercises.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='8' fill='%23173d36'/%3E%3Cg fill='white'%3E%3Ccircle cx='10' cy='10' r='4.4'/%3E%3Ccircle cx='10' cy='21' r='4.4'/%3E%3Ccircle cx='10' cy='32' r='4.4'/%3E%3C/g%3E%3Cg fill='%2389d9be'%3E%3Ccircle cx='21' cy='21' r='4.4'/%3E%3Ccircle cx='21' cy='32' r='4.4'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.4' fill='%23ffae79'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./outreach/counter/counter.css">
+<link rel="stylesheet" href="./outreach/counter/counter.css?v=2">
 </head>
 <body>
 <header>
@@ -22,6 +22,7 @@
     <div><h1 data-t="title">Counter</h1><p class="subtitle" data-t="subtitle">Place value and carrying</p></div>
   </div>
   <nav id="paths" aria-label="Tryby pracy">
+  <button type="button" data-view="intro" data-icon="bulb" aria-pressed="false"><span>Od kulek do liczby</span></button>
   <button type="button" data-view="free" data-icon="counter" aria-pressed="true"><span>Licznik</span></button>
   <button type="button" data-view="practice" data-icon="book" aria-pressed="false"><span>Ćwiczenia</span></button>
   <button type="button" data-view="test" data-icon="quiz" aria-pressed="false"><span>Quiz przed i po</span></button>
@@ -119,6 +120,7 @@
 </aside>
 <section id="lesson" class="learn card" hidden></section>
 </main>
+<section id="fromMarbles" hidden class="frame" aria-label="Od kulek do liczby"></section>
 <details class="frame card" id="guide"><summary id="guideTitle"></summary><div id="guideBody" class="guide"></div></details>
 <details class="frame card bilingual" id="resources">
   <summary><span lang="pl">Karty do druku i materiały dla prowadzących</span><span lang="en">Printable cards and teaching resources</span></summary>
@@ -198,6 +200,6 @@
   <div id="tableBox"><table><thead id="tableHead"></thead><tbody id="rows"></tbody></table></div>
   <div id="detailsFoot"><button id="prev" data-t="previous"></button><span id="pageNo"></span><button id="nextPage" data-t="following"></button></div>
 </dialog>
-<script src="./outreach/counter/counter.js"></script>
+<script src="./outreach/counter/counter.js?v=2"></script>
 </body>
 </html>
