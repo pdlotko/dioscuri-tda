@@ -1,5 +1,20 @@
 COUNTER   /   96 exercise cards
 
+First activity • From marbles to numbers
+
+Start with 11 marbles in base 3. Add three marbles and ask what a marble
+in the next tube will be worth. Watch the two exchanges on the ninth
+marble. After eleven, read the stacks from right to left. One nine, zero
+threes and two units give 102 in base 3. Repeat with base 4. Use Show
+answer to skip the question and see the explanation.
+
+Choose 5, 8, 11, 14, 23 or 27, or enter a number from 1 to 100. Try 23
+and 27 with capacities 2, 3, 4. The weights are 1, 2, 6 and 24. For 27
+enter 1 0 1 1, highest place first. This activity supports fixed bases 2–10
+or 2–5 capacities from 2 to 60. Extra tubes repeat the final capacity.
+These examples are independent of the profiles and 96 cards.
+Use the Counter tab or ?mode=free to open the original counter.
+
 Online, visit https://dioscuri-tda.org/Counter.html
 For offline use, download Counter_96_PL_EN.zip.
 

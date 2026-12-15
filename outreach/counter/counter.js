@@ -262,7 +262,7 @@ function numberGuide(){
  <div class="guideBtns">${mixButtons}</div>`
 }
 function explainSystems(){
- const h=numberGuide();
+ const h=tr('<h3>Od kulek do liczby</h3><p>Wybierz liczbę i progi. Wpuść wszystkie kulki z pojemnika. Pełną rurkę wymień na jedną kulkę w następnej. Liczba jednostek się nie zmienia. Na koniec zacznij zapis od prawej zajętej rurki i idź w lewo, także przez zera. Powtórz pokaz z tą samą liczbą, zmieniając podstawę.</p>','<h3>From marbles to numbers</h3><p>Choose a number and capacities. Empty the tray one marble at a time. Trade a full tube for one marble in the next tube. The value stays the same. Read from the rightmost occupied tube towards the left, including zeros. Try the same number in another base.</p>')+numberGuide();
  $('guideBody').innerHTML=h;
  $('guideTitle').textContent=tr('Systemy liczbowe i zapis pozycyjny','Number systems and place value');
  const old=$('explain').innerHTML;
@@ -271,6 +271,7 @@ function explainSystems(){
 function demoSelected(e){
  const btn=e.target.closest('[data-demo]');if(!btn)return;
  const x=btn.dataset.demo;
+ if(tutor.active())tutor.open('free');
  if($('info').open)$('info').close();
  const mode={nine:[4,9],binary:[2,9],carry:[4,15],first:[2,27,[2,3,5]],second:[3,28,[3,2,5]]}[x];
  base=BigInt(mode[0]);pattern=mode[2]?.map(BigInt)||null;
@@ -1045,7 +1046,7 @@ $('sound').onclick=()=>{
  }catch(e){$('sound').hidden=true}
 };
 function dialog(id){stopFrame();$(id).showModal()}
-$('help').onclick=()=>{dialog('info');$('info').scrollTop=0};
+$('help').onclick=()=>{tutor.pauseIntro();dialog('info');$('info').scrollTop=0};
 all('dialog').forEach(d=>{
  d.addEventListener('close',schedule);
  d.addEventListener('click',e=>{
@@ -1100,7 +1101,7 @@ const validate=f=>{
 const matches=(x,y)=>/^[0-9]+$/.test(x||'')&&Number(x)===Number(y);
 let view='free', free=null, session=null, stage='intro', pending=null, practice=null, exitTo=null, memo={};
 const randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
-const navTitles=()=>[L('Licznik','Counter'),L('Ćwiczenia','Practice'),L('Quiz przed i po','Before & after'),L('Grupowanie','Grouping')];
+const navTitles=()=>[L('Od kulek do liczby','From marbles'),L('Licznik','Counter'),L('Ćwiczenia','Practice'),L('Quiz przed i po','Before & after'),L('Grupowanie','Grouping')];
 function headings(){
  $('paths').setAttribute('aria-label',L('Tryby pracy','Modes'));
  all('[data-view]').forEach((el,i)=>{
@@ -1112,7 +1113,8 @@ function display(){
  lessonPlaces=3;
  root.classList.toggle('studying',view==='practice'||view==='guided');
  root.classList.toggle('testing',view==='test');
- machine.hidden=view==='test'||view==='advanced';
+ machine.hidden=view==='test'||view==='advanced'||view==='intro';
+ $('fromMarbles').hidden=view!=='intro';
  root.classList.toggle('groupMode',view==='advanced');
  groupPanel.hidden=view!=='advanced';
  $('trialTools').hidden=true;root.classList.remove('probing');
@@ -1155,14 +1157,16 @@ function navigate(dest,force=false){
  stopFrame();
  if(stage==='ask'||view==='guided'){stage='intro';session=null;memo={};exam.innerHTML=''}
  if(dest==='practice')bank=joinSets(defaultSet,custom);
+ if(view==='intro')firstLesson.leave();
  endGroupFilm();view=dest;practice=null;display();
  try{
    const url=new URL(location.href);
-   if(dest==='free')url.searchParams.set('mode','free');else url.searchParams.set('mode',dest==='test'?'quiz':dest);
+   if(dest==='intro'&&!url.hash)url.searchParams.delete('mode');else if(dest==='free')url.searchParams.set('mode','free');else url.searchParams.set('mode',dest==='test'?'quiz':dest);
    if(url.href!==location.href)history.replaceState(null,'',url.href)
  }catch{}
  if(dest==='free'){restore();toTop(null);return}
  snapshot();run=null;lastResult=null;
+ if(dest==='intro'){firstLesson.open();toTop(null);return}
  if(dest==='advanced'){paintGroups();toTop(groupPanel);return}
  if(dest==='test'){paintExam();toTop(exam)}
  else {startRoute()}
@@ -1174,6 +1178,337 @@ function stacks(n,caps,len=3){
  const a=[];do{let b=caps[Math.min(a.length,caps.length-1)];a.push(n%b);n=Math.floor(n/b)}while(a.length<len||n);
  return a
 }
+// The tray counts original units; each tube stores counters of its own place value.
+const firstLesson=(()=>{
+ const box=$('fromMarbles'), numbers=[5,8,11,14,23,27], fixed=[2,3,4,5,10];
+ const mixes=[[2,3,4],[3,2,5],[60,60,24]];
+ const st={n:11,b:3,mixed:false,radices:[2,3,4],used:0,piles:[],auto:false,rate:1,seen:false,attempt:'',feedback:'',answerOK:false,prior:null};
+ let frame=0, motion=null, frozen=false, mark=0, idle=0, layout=null;
+ const def=definitions.replaceAll('id="','id="fm-').replaceAll('url(#','url(#fm-');
+ const caps=()=>st.mixed?st.radices:[st.b];
+ const cap=i=>caps()[Math.min(i,caps().length-1)];
+ const weight=i=>i?cap(i-1)*weight(i-1):1;
+ const full=()=>st.piles.findIndex((v,i)=>v===cap(i));
+ const finished=()=>st.used===st.n&&full()<0&&!motion;
+ const clean=a=>{let b=a.slice().reverse();while(b.length>1&&b[0]===0)b.shift();return b};
+ const ink=i=>colors[i%colors.length][0];
+ const times=(v,w)=>v+' × '+w;
+ const badge=i=>'<span class="fmOrb" style="--fm-ink:'+ink(i)+';--fm-light:'+colors[i%8][1]+'"></span>';
+ const pic=(i,x,y,r,o=1)=>'<use href="#fm-orb'+(i%8)+'" transform="translate('+x+' '+y+') scale('+(r/50)+')" opacity="'+o+'"/>';
+ const txt=(x,y,s,size=21,fill='#254c43',bold=640)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+bold+'" text-anchor="middle">'+s+'</text>';
+ const unitTag=()=>st.mixed?L('Progi ','Capacities ')+st.radices.join(' · '):baseText(st.b);
+ const notation=(d,mode=st.mixed,b=st.b)=>mode?d.map(v=>'['+v+']').join(''):d.join('')+'<sub>'+b+'</sub>';
+ function readAnswer(text,ds,mixed){
+  const s=text.trim(),digits=clean(ds);
+  if(!s)return 'empty';
+  let values;
+  if(/^\s*(\[\d+\]\s*)+$/.test(s))values=s.match(/\d+/g).map(Number);
+  else if(/^\d+(?:[ ,·]+\d+)+$/.test(s))values=s.split(/[ ,·]+/).map(Number);
+  else if(/^\d+$/.test(s))values=mixed&&digits.length===1?[Number(s)]:Array.from(s,Number);
+  else return 'format';
+  while(values.length>1&&!values[0])values.shift();
+  if(String(values)===String(digits))return 'ok';
+  if(String(values)===String(digits.slice().reverse()))return 'reverse';
+  if(String(values)===String(digits.filter(x=>x)))return 'zero';
+  return 'retry'
+ }
+ function initPiles(){
+  st.piles=stacks(st.n,caps(),Math.max(3,st.mixed?st.radices.length:3)).map(()=>0);
+ }
+ function countLine(){
+  const p=st.piles;
+  return p.map((v,i)=>times(v,weight(i))).join(', ');
+ }
+ function stageGeometry(){
+  const k=st.piles.length, pitch=468/k;
+  const max=Math.min(10,Math.max(...st.piles.map((_,i)=>cap(i))));
+  const d=Math.min(54,pitch*.68,209/max);
+  const tubes=st.piles.map((v,i)=>{
+   const x=246+pitch*(i+.5),n=cap(i),cols=n>10?Math.ceil(n/10):1;
+   const cell=cols===1?d:Math.min(20.8,(pitch-19)/cols);
+   const rows=Math.ceil(n/cols),w=Math.max(42,Math.min(pitch-20,cell*cols+17));
+   const y=281-rows*cell-7;
+   const site=j=>[x+(j%cols-(Math.min(n-j+j%cols,cols)-1)*.5)*cell,278-(Math.floor(j/cols)+.5)*cell];
+   return {x,y,n,w,site,r:cell*.456}
+  });
+  const units=st.n<=12?4:st.n<=20?5:st.n<=30?6:st.n<=56?8:10,sz=Math.min(43,172/units,198/Math.ceil(st.n/units));
+  const tray=j=>{
+   const row=Math.floor(j/units), size=Math.min(units,st.n-row*units);
+   return [121+(j%units-(size-1)/2)*sz,273-(row+.5)*sz]
+  };
+  return {tubes,tray,r:sz*.456};
+ }
+ function glass(x,y,w,bottom,rad=16){
+  const l=x-w/2,h=bottom-y;
+  return '<ellipse cx="'+x+'" cy="'+(bottom+6)+'" rx="'+(w*.78)+'" ry="10" fill="url(#fm-floor)"/>'+
+   '<rect x="'+l+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" fill="url(#fm-glass)" stroke="#92adc0" stroke-width="1.7"/>'+
+   '<rect x="'+(l+4)+'" y="'+(y-2)+'" width="'+(w-8)+'" height="'+(h-4)+'" rx="'+(rad-2)+'" fill="white" opacity=".34"/>'+
+   '<rect x="'+(l-3)+'" y="'+(y-4)+'" width="'+(w+6)+'" height="10" rx="5" fill="url(#fm-metal)" stroke="#8ba7bc" stroke-width="1.3"/>'+
+   '<rect x="'+(l+4)+'" y="'+(y-1)+'" width="'+(w-8)+'" height="4" rx="2" fill="#6d8fa8" opacity=".42"/>'
+ }
+ function arc(from,to,y){
+  const m=(from+to)/2;
+  return '<path d="M'+from+' '+y+' Q'+m+' '+(y-32)+' '+to+' '+y+'" stroke="#8aa89b" stroke-width="2.2" stroke-dasharray="4 5" stroke-linecap="round" fill="none"/>'+
+   '<path d="M'+(to-10)+' '+(y+1)+' L'+(to+2)+' '+(y+3)+' L'+(to-1)+' '+(y-9)+'" fill="#719889"/>';
+ }
+ function sculpture(){
+  layout=stageGeometry();
+  const {tubes}=layout;
+  let frames=def+glass(121,69,195,286,23);
+  frames+=txt(121,42,L('Pojemnik','Marble tray'),22);
+  frames+='<path d="M235 74V285" stroke="#cfdedb" stroke-width="1.7" stroke-dasharray="4 6"/>';
+  tubes.forEach((g,i)=>{
+   const {x,y,w,site,r,n}=g;
+   frames+=glass(x,y,w,286,Math.min(16,w*.29));
+   for(let j=0;j<n;j++){
+    const [a,b]=site(j);
+    frames+='<circle cx="'+a+'" cy="'+b+'" r="'+(r*.88)+'" fill="#e1eaf2" fill-opacity=".72" stroke="#b6c8d5" stroke-dasharray="3 4" stroke-width="1.2"/>';
+   }
+   frames+=txt(x,y-16,String(n)+(st.mixed&&i>=st.radices.length?'*':''),tubes.length>=6?19:22,ink(i),720);
+   if(i){
+    const prev=tubes[i-1];
+    frames+=arc(prev.x+17,x-17,40);
+   }
+  });
+  $('fmPicture').innerHTML=frames+'<g id="fmIdle"></g><g id="fmFlight"></g>';
+ }
+ function still(){
+  const {tubes,tray,r}=layout,move=motion,rem=st.n-st.used;
+  let h='';
+  for(let j=0;j<rem-Number(move?.i===-1);j++)h+=pic(0,...tray(j),r);
+  if(rem&&!move&&full()<0){
+   const [x,y]=tray(rem-1);
+   h+='<circle cx="'+x+'" cy="'+y+'" r="'+(r+2)+'" fill="none" stroke="#1255b7" stroke-width="1.8" stroke-dasharray="4 4"/>';
+  }
+  h+=txt(121,332,L('Zostało ','Left ')+(rem-Number(move?.i===-1)),25,'#173d36');
+  tubes.forEach(({x,site,r,w,y},i)=>{
+   const a=st.piles[i];
+   if(i!==move?.i){
+    if(a===cap(i))h+='<rect x="'+(x-w/2-5)+'" width="'+(w+10)+'" y="'+(y-7)+'" height="'+(299-y)+'" rx="15" fill="#f3b93f" fill-opacity=".15" stroke="#c27c22" stroke-width="3"/>';
+    for(let j=0;j<a;j++)h+=pic(i,...site(j),r);
+   }
+   const label=times(a,weight(i));
+   h+=txt(x,332,label,Math.min(25,(468/tubes.length-6)/(.55*label.length)),ink(i),720);
+  });
+  $('fmIdle').innerHTML=h;
+  $('fmFlight').innerHTML='';
+  $('fmPicture').setAttribute('aria-label',L('W pojemniku ','In the tray ')+rem+L('. Rurki od lewej. ','. Tubes from the left. ')+countLine());
+ }
+ function flight(t){
+  const {i}=motion, {tubes,tray,r}=layout, g=tubes[i+1],target=g.site(st.piles[i+1]),src=tubes[i];
+  const a=i===-1?tray(st.n-st.used-1):[src.x,src.y-13], c=i<0?0:.32;
+  let h='';
+  if(t<c){
+   const f=ease(t/c);
+   for(let j=0;j<cap(i);j++){
+    const q=src.site(j);
+    h+=pic(i, mix(q[0],a[0],f),mix(q[1],a[1],f),mix(src.r,g.r,f),1-.76*f);
+   }
+   h+=pic(i+1,...a,g.r,f);
+  }else{
+   const u=(t-c)/(1-c),r0=i<0?r:g.r,top=Math.max(24,Math.min(i===-1?50:a[1]-30,g.y-g.r-20));
+   const u1=clamp(u/.32),u2=clamp((u-.32)/.34),u3=clamp((u-.66)/.34);
+   const x=mix(a[0],g.x,ease(u2))+(target[0]-g.x)*ease(u3);
+   const y=mix(a[1],top,1-(1-u1)**2)-Math.sin(u2*Math.PI)*Math.min(17,top-23)+(target[1]-top)*u3**2;
+   h=pic(i+1,x,y,mix(r0,g.r,u1));
+  }
+  $('fmFlight').innerHTML=h
+ }
+ function report(){
+  const i=full(),n=st.n;
+  if(finished())return L('Pojemnik jest pusty. Zacznij od ostatniej zajętej rurki i czytaj w lewo. Pusta rurka oznacza zero.','The tray is empty. Read from the rightmost occupied tube. An empty place between digits gives a zero.');
+  if(motion?.i>=0||i>=0){
+   const j=motion?motion.i:i;
+   return L('Pełna rurka! ','Full tube! ')+times(cap(j),weight(j))+' = '+weight(j+1)+'. '+L('Całą grupę zastępuje jedna kulka w następnej rurce.','One marble in the next tube replaces the entire group.');
+  }
+  if(!st.used&&!motion)return cap(0)<=n?L('Wpuść kulki po kolei do pierwszej rurki. Co się stanie, gdy wpadnie kulka nr ','Feed the first tube one marble at a time. What will happen when marble number ')+cap(0)+L('?',' arrives?'):L('Wpuść wszystkie kulki. Czy wystarczy ich do zapełnienia pierwszej rurki?','Add all the marbles. Are there enough to fill the first tube?');
+  if(st.used&&st.piles[0]===0&&!motion)return L('Po wymianie zmienił się układ. Wartość w rurkach nadal wynosi ','The arrangement changed. The tubes still represent ')+st.used+'.';
+  return L('W pierwszej rurce jest teraz ','The first tube now holds ')+st.piles[0]+L(' z ',' of ')+cap(0)+L(' kulek. Każda jest warta 1.',' marbles. Each is worth 1.');
+ }
+ function meter(){
+  const from=st.n-st.used, inside=st.piles.reduce((a,v,i)=>a+weight(i)*v,0);
+  $('fmStore').textContent=motion?.i===-1?L('do wpuszczenia','to add'):L('w pojemniku','in the tray');
+  $('fmLeft').textContent=from;
+  $('fmInside').textContent=inside;
+  $('fmCount').textContent=L('Wpuszczono ','Added ')+st.used+' / '+st.n;
+  $('fmTrack').style.width=100*st.used/st.n+'%';
+  const reportText=report();if($('fmMsg').textContent!==reportText)$('fmMsg').textContent=reportText;
+  const i=full();
+  const action=i<0?L('Wpuść kulkę','Add one'):L('Wymień ','Trade ')+cap(i)+L(' na 1',' for 1');
+  const field=$('fmOne');
+  field.innerHTML=icon(i<0?'plus':'step')+action;
+  field.disabled=!!motion||st.auto;
+  $('fmAll').innerHTML=icon(st.auto?'pause':'play')+(st.auto?L('Pauza','Pause'):frozen?L('Wznów','Resume'):L('Wsyp wszystkie','Add all'));
+  $('fmGo').hidden=finished();
+  $('fmEnd').hidden=!finished();
+  $('fmPicture').style.cursor=motion||st.auto||finished()?'default':'pointer';
+ }
+ function record(){
+  return {n:st.n,cfg:caps().join(','),mixed:st.mixed,b:st.b,d:clean(st.piles),label:st.radices.slice()}
+ }
+ function result(){
+  if(!finished())return;
+  const d=clean(st.piles),digits=notation(d);
+  if(st.seen)st.last=record();
+  const math=st.piles.slice(0,d.length).map((v,i)=>'<span style="color:'+ink(i)+'">'+times(v,weight(i))+'</span>').reverse().join(' + ');
+  const p=st.prior;
+  const compare=p&&p.n===st.n&&p.cfg!==caps().join(',')?
+   '<p class="fmPrior">'+L('Wcześniej','Earlier')+' · '+(p.mixed?L('progi ','capacities ')+p.label.join(' · '):baseText(p.b))+' → <b>'+notation(p.d,p.mixed,p.b)+'</b>. '+L('Liczba jednostek się nie zmieniła.','The number of units is unchanged.')+'</p>':'';
+  $('fmEnd').innerHTML=st.seen?
+   '<div class="fmResult"><b>'+ (st.answerOK?L('Brawo! ','Correct! '):'')+st.n+'<sub>10</sub> = '+digits+'</b>'+(st.mixed?'<small>'+unitTag()+'</small>':'')+'<div>'+math+' = '+st.n+'</div>'+compare+'</div>'+
+   '<div class="fmBtns"><button type="button" class="key primary" id="fmNext">'+L('Następna liczba','Next number')+icon('right')+'</button><button type="button" class="key" id="fmAgain">'+L('Porównaj z podstawą ','Compare with base ')+(st.mixed?st.b:st.b===3?4:3)+'</button><button type="button" class="key" id="fmRepeat">'+icon('reset')+L('Powtórz','Replay')+'</button></div>':
+   '<form id="fmQuiz"><label for="fmAns">'+(st.mixed?L('Podaj cyfry od najwyższej pozycji. Oddziel je spacjami.','Enter the digits from the highest place, separated by spaces.'):L('Jak zapiszesz ','How do you write ')+st.n+L(' w podstawie ',' in base ')+st.b+'?')+'</label>'+
+   '<div class="fmBtns"><input id="fmAns" maxlength="40" type="text" '+(st.mixed?'':'inputmode="numeric"')+' autocomplete="off" value="'+safe(st.attempt)+'"><button class="key primary">'+L('Sprawdź','Check')+'</button><button type="button" class="fmLink" id="fmSkip">'+L('Pokaż zapis','Show answer')+'</button></div><div class="fmWarn" role="alert" id="fmWarn"></div></form>';
+  if(st.seen){
+   $('fmNext').onclick=()=>pick(numbers[(numbers.indexOf(st.n)+1)%numbers.length]);
+   $('fmAgain').onclick=()=>{if(st.mixed){st.mixed=false}else st.b=st.b===3?4:3;resetLesson()};
+   $('fmRepeat').onclick=()=>resetLesson();
+   $('fmNext').focus({preventScroll:true});
+  }else{
+   $('fmAns').oninput=e=>{st.attempt=e.target.value;st.feedback='';$('fmWarn').textContent=''};
+   $('fmQuiz').onsubmit=e=>{
+    e.preventDefault();st.attempt=$('fmAns').value;st.feedback=readAnswer(st.attempt,st.piles,st.mixed);
+    if(st.feedback==='ok'){st.answerOK=st.seen=true;result()}
+    else {feedback();$('fmAns').focus();$('fmAns').select()}
+   };
+   $('fmSkip').onclick=()=>{st.seen=true;result()};
+   feedback();
+  }
+ }
+ function feedback(){
+  $('fmWarn').textContent=({reverse:L('Zacznij z drugiej strony. Jedności wpisujemy na końcu.','Start at the other end. Write the units last.'),zero:L('Zostaw zero na miejscu pustej rurki między cyframi.','Keep the zero for the empty tube between digits.'),empty:L('Wpisz swój wynik lub wybierz „Pokaż zapis”.','Try an answer or choose “Show answer”.'),format:L('Podaj cyfry bez symbolu podstawy.','Enter digits without the base.'),retry:L('Policz kulki w każdej rurce. Wpisz ich liczby od prawej, zaczynając od najwyższej zajętej pozycji.','Count the marbles in each tube. Start on the right at the highest occupied place.')})[st.feedback]||''
+ }
+ function settings(){
+  const chip=(type,v,name,on)=>'<button type="button" data-fm="'+type+'" data-choice="'+v+'" aria-pressed="'+on+'">'+name+'</button>';
+  $('fmSettings').innerHTML=
+  '<div class="fmSet"><div class="fmLabel"><h3>'+L('Liczba kulek','Number of marbles')+'</h3><button class="fmLink" type="button" data-fm="ownN">'+L('Własna liczba','Custom number')+'</button></div>'+
+  '<div class="fmChips" role="group" aria-label="'+L('Liczba kulek','Number of marbles')+'">'+numbers.map(n=>chip('pick',n,n,n===st.n)).join('')+'</div><div id="fmN"></div></div>'+
+  '<div class="fmSet"><h3>'+L('Podstawa systemu','Number base')+'</h3><div class="fmTypes">'+chip('fixed',0,L('Stała','Fixed'),!st.mixed)+chip('mixed',1,L('Różne progi','Mixed'),st.mixed)+'</div>'+
+  '<div class="fmChips" role="group" aria-label="'+L('Progi rurek','Tube capacities')+'">'+(st.mixed?mixes.map((m,i)=>chip('mix',i,m.join(' · '),String(m)===String(st.radices))).join(''):fixed.map(i=>chip('base',i,i,i===st.b)).join(''))+'</div>'+
+  '<div id="fmB"><button type="button" data-fm="ownB" class="fmLink">'+(st.mixed?L('Wpisz własne progi','Custom capacities'):L('Inna podstawa','Other base'))+'</button></div></div>'+
+  '<div class="fmSet"><h3>'+L('Ile jest warta jedna kulka?','What is one marble worth?')+'</h3><div class="fmRule">'+st.piles.map((v,i)=>'<div>'+badge(i)+'<b>'+weight(i)+'</b></div>').join('<span>→</span>')+'</div>'+
+  '<p>'+(st.mixed?L('Czytaj progi od lewej. Każdy próg mówi, ile kulek zamieniamy na jedną w kolejnej rurce.','Read the capacities from the left. Each tells you how many marbles make one in the next tube.')+(st.radices.length<st.piles.length?L(' * Dodatkowa rurka powtarza ostatni próg.',' * An extra tube repeats the last capacity.'):''):L('Próg każdej rurki wynosi ','Each tube holds ')+st.b+L('. Pełna rurka daje jedną kulkę w następnej. Jedności są po lewej.',' marbles. A full tube makes one marble in the next tube. Units are on the left.'))+'</p></div>';
+  $('fmSettings').insertAdjacentHTML('beforeend','<div class="fmSet"><h3>'+L('Ile jednostek mamy w sumie?','How many units in total?')+'</h3><div class="fmSum"><div><b id="fmLeft"></b><span id="fmStore"></span></div><strong>+</strong><div><b id="fmInside"></b>'+L('w rurkach','in the tubes')+'</div><strong>=</strong><div><b>'+st.n+'</b>'+L('razem','total')+'</div></div></div>');
+  if(!numbers.includes(st.n))edit('n');
+  if(st.mixed?!mixes.some(m=>String(m)===String(st.radices)):!fixed.includes(st.b))edit('b');
+ }
+ function edit(type,focus=false){
+  const n=type==='n',m=!n&&st.mixed,id=n?'fmN':'fmB';
+  const label=n?L('Własna liczba (1–100)','Custom number (1–100)'):m?L('Od 2 do 5 progów (2–60), ze spacjami','2 to 5 capacities (2–60), separated by spaces'):L('Podstawa od 2 do 10','Base from 2 to 10');
+  $(id).innerHTML='<form class="fmEdit"><label for="'+id+'In">'+label+'</label><div><input id="'+id+'In" '+(m?'':'inputmode="numeric"')+' maxlength="30" value="'+(n?st.n:m?st.radices.join(' '):st.b)+'"><button class="action">'+L('Ustaw','Set')+'</button></div><p class="fmWarn" role="alert"></p></form>';
+  const input=$(id+'In');
+  if(focus){input.focus();input.select()}
+  input.form.onsubmit=e=>{
+   e.preventDefault();
+   const s=input.value.trim(),a=s.split(/[ ,;·]+/).map(Number);
+   if(!/^\d+([ ,;·]+\d+)*$/.test(s)||a.length<(m?2:1)||a.length>(m?5:1)||a.some(v=>v<(n?1:2)||v>(n?100:m?60:10))){
+    input.form.querySelector('p').textContent=label;return
+   }
+   if(n)pick(a[0]);
+   else{if(m)st.radices=a;else st.b=a[0];resetLesson()}
+  };
+ }
+ function pick(n){st.n=n;st.prior=null;resetLesson()}
+ function panel(){
+  box.setAttribute('aria-label',L('Od kulek do liczby','From marbles to numbers'));
+  box.innerHTML='<section class="card fmStage"><div class="fmTop"><h2 tabindex="-1">'+L('Od kulek do liczby','From marbles to numbers')+'</h2><span id="fmCount"></span></div>'+
+    '<div class="fmMeter"><div id="fmTrack"></div></div>'+
+    '<div class="fmPlace"><span id="fmConfig">'+unitTag()+'</span><svg id="fmPicture" viewBox="0 0 740 356" role="img"></svg></div>'+
+    '<div class="fmExplain">'+icon('bulb')+'<span id="fmMsg" aria-live="polite"></span></div>'+
+    '<div id="fmGo"><div class="fmBtns"><button type="button" class="key primary" id="fmOne"></button><button type="button" class="key" id="fmAll"></button>'+
+    '<button type="button" class="key" id="fmRestart">'+icon('reset')+L('Od początku','Restart')+'</button></div>'+
+    '<div class="fmSpeed"><span>'+L('Tempo','Speed')+'</span>'+[.5,1,2,4].map(v=>'<button type="button" data-rate="'+v+'" aria-pressed="'+(v===st.rate)+'">'+(pl()?String(v).replace('.',','):v)+'×</button>').join('')+'</div></div>'+
+    '<div id="fmEnd" hidden></div></section><aside class="card" id="fmSettings"></aside>';
+  $('fmSettings').onclick=e=>{
+   const el=e.target.closest('button[data-fm]');if(!el)return;
+   const a=el.dataset.fm,n=+el.dataset.choice;
+   if(a==='ownN'||a==='ownB'){edit(a==='ownN'?'n':'b',true);return}
+   if(el.getAttribute('aria-pressed')==='true')return;
+   if(a==='pick'){pick(n);return}
+   if(a==='base')st.b=n;
+   if(a==='mix')st.radices=mixes[n].slice();
+   st.mixed=a==='mixed'||a==='mix';
+   resetLesson();
+  };
+  $('fmRestart').onclick=()=>resetLesson();
+  $('fmOne').onclick=once;
+  $('fmAll').onclick=toggle;
+  $('fmPicture').onclick=()=>{if(!st.auto&&!motion&&!finished())once()};
+  box.querySelector('.fmSpeed').onclick=e=>{
+   const el=e.target.closest('[data-rate]');if(!el)return;
+   st.rate=Number(el.dataset.rate);
+   box.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',el===x));
+  };
+  settings();sculpture();still();
+  if(motion)flight(reduceMotion.matches?0:motion.t/motion.ms);
+  meter();result()
+ }
+ function commit(i){
+  if(i<0)st.used++;
+  else st.piles[i]=0;
+  st.piles[i+1]++;
+ }
+ function queue(){if(!frame&&!frozen&&(motion||st.auto))frame=requestAnimationFrame(animate)}
+ function halt(){if(frame)cancelAnimationFrame(frame);frame=0;mark=0}
+ function pause(){
+  halt();frozen=st.auto||!!motion||frozen;st.auto=false;idle=0;
+  if($('fmAll'))meter()
+ }
+ function take(){
+  if(motion||finished())return;
+  const i=full();
+  motion={i,t:0,ms:reduceMotion.matches?120:i<0?640:960};
+  still();meter();flight(0);queue()
+ }
+ function once(){if(!st.auto&&!motion&&!finished()){frozen=false;take()}}
+ function toggle(){
+  if(st.auto){pause();return}
+  st.auto=true;frozen=false;
+  if(!motion)take();
+  meter();queue()
+ }
+ function animate(now){
+  frame=0;if(frozen||view!=='intro')return;
+  const dt=mark?Math.min(100,now-mark)*st.rate:0;
+  mark=now;
+  if(!motion){
+   idle-=dt;
+   if(st.auto&&idle<=0)take();
+  }else{
+   motion.t+=dt;
+   if(motion.t>=motion.ms){
+    commit(motion.i);motion=null;
+    if(finished()){st.auto=false;st.seen=false;st.attempt='';st.feedback=''}
+    still();meter();
+    if(finished())result();
+    idle=full()>=0?720:145;
+    if(!st.auto)mark=0
+   }else if(!reduceMotion.matches)flight(motion.t/motion.ms)
+  }
+  queue();
+ }
+ function resetLesson(){
+  if(st.seen&&st.piles.length){
+   // The old answer has been saved on the completed exercise.
+   if(st.last?.n===st.n)st.prior=st.last
+  }
+  halt();motion=null;frozen=false;idle=0;
+  Object.assign(st,{used:0,seen:false,attempt:'',feedback:'',answerOK:false,auto:false});
+  initPiles();panel()
+ }
+ function open(){
+  if(!st.piles.length)initPiles();
+  panel();
+ }
+ function leave(){pause()}
+ document.addEventListener('keydown',e=>{
+  if(view!=='intro'||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.target.closest('input,button,summary,a,select,dialog')||document.querySelector('dialog[open]'))return;
+  if(e.code==='Space'&&!finished()){e.preventDefault();if(!e.repeat){if(st.auto||frozen)toggle();else once()}}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&view==='intro'&&st.auto)pause()});
+ return {open,leave}
+})();
+
 function item(index,again){
  // All guided examples use base four before transfer. A repeat can use a new base.
  const b=again?3:4, x=again?2:1, read=2*b+x, r=again?[3,2,4]:[2,3,5], m=r[0]*r[1], top=m*r[2];
@@ -2336,6 +2671,7 @@ function profilePanel(confirmReset=false){
 
 function relabel(){
  headings();
+ if(view==='intro')firstLesson.open();
  if(view==='advanced')paintGroups();
  if(practice){updateDraft();paintLesson()}
  if(view==='test'){
@@ -2346,13 +2682,14 @@ function relabel(){
   Object.entries(old).forEach(([id,v])=>{if($(id))$(id).value=v})
  }
 }
-return {relabel,active:()=>view!=='free',caption,open:navigate,updateProbe,exploring};
+return {pauseIntro:()=>{if(view==='intro')firstLesson.leave()},relabel,active:()=>view!=='free',caption,open:navigate,updateProbe,exploring};
 })();
 
 
 translate();
 tutor.relabel();
 const initialMode = new URLSearchParams(location.search).get("mode");
+if(initialMode==="intro"||(!initialMode&&!location.hash))tutor.open("intro");
 if(initialMode==="quiz")tutor.open("test");
 if(initialMode==="practice")tutor.open("practice");
 if(initialMode==="advanced")tutor.open("advanced");

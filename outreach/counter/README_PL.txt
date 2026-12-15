@@ -1,6 +1,23 @@
 COUNTER • LICZNIK KULKOWY
 Pakiet dla prowadzącego • PL / EN
 
+Pierwszy pokaz „Od kulek do liczby”
+
+Zacznij od 11 kulek przy podstawie 3. Wpuść trzy kulki. Przed wymianą
+zapytaj ucznia, co będzie oznaczała jedna kulka w kolejnej rurce.
+Po dziewiątej kulce porównaj dwie następujące po sobie wymiany.
+Po jedenastej odczytaj stosy od prawej. Jedna dziewiątka, zero trójek
+i dwie jedności dają 102 w podstawie 3. Zmień podstawę na 4 i powtórz.
+Użyj przycisku „Pokaż zapis”, żeby pominąć pytanie i obejrzeć rozwiązanie.
+
+Wybierz 5, 8, 11, 14, 23 lub 27 albo wpisz liczbę od 1 do 100.
+Przy różnych progach 2, 3, 4 sprawdź 23 i 27. Wagi wynoszą 1, 2, 6, 24.
+Dla 27 wpisz 1 0 1 1. Są to kolejno liczby kulek od najwyższej pozycji.
+W widoku początkowym podstawa stała może wynosić 2–10. Przy różnych
+progach podaj 2–5 wartości od 2 do 60. Dalsze rurki powtarzają ostatni próg.
+Wyniki pokazu są niezależne od profili i 96 kart. Swobodny licznik
+jest dostępny w zakładce „Licznik” lub przez ?mode=free.
+
 Jak zacząć
 
 Na stronie otwórz https://dioscuri-tda.org/Counter.html?lang=pl
