@@ -33,6 +33,17 @@
   <template id="counter-entries">
     <ul>
       <li id="counter"><strong><span data-lang="en" lang="en"><a href="Counter.html?lang=en">Counter</a></span><span data-lang="pl" lang="pl"><a href="Counter.html?lang=pl">Counter</a></span></strong> <span class="outreach-language-label">(PL / EN)</span><span class="outreach-description"><span data-lang="en" lang="en">When does a marble move to the next tube? Change the capacities and see how the same number can be written in different ways.</span><span data-lang="pl" lang="pl">Kiedy kulka przechodzi do następnej rurki? Zmień progi licznika kulkowego i sprawdź, jak zmienia się zapis tej samej liczby.</span></span></li>
+      <li id="knotlab">
+        <strong>
+          <span data-lang="pl" lang="pl"><a href="KnotLab.html?lang=pl">Laboratorium węzłów</a></span>
+          <span data-lang="en" lang="en"><a href="KnotLab.html?lang=en">Knot Lab</a></span>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Czy to ten sam węzeł? Przeciągaj nić w przestrzeni, obracaj węzły i rozwiązuj zadania.</span>
+          <span data-lang="en" lang="en">Is it the same knot? Drag a strand in 3D, rotate knots and solve puzzles.</span>
+        </span>
+      </li>
     </ul>
     <table><tbody>
       <tr id="counter-print"><th scope="row"><span data-lang="en" lang="en">Counter</span><span data-lang="pl" lang="pl">Counter</span></th><td><a href="outreach/counter/Counter_96_cards_PL.pdf" download>PL</a> · <a href="outreach/counter/Counter_96_cards_EN.pdf" download>EN</a></td><td>—</td><td><span data-lang="en" lang="en"><a href="Counter.html?lang=en#resources">Print and use 96 cards</a></span><span data-lang="pl" lang="pl"><a href="Counter.html?lang=pl#resources">Jak wydrukować i wykorzystać 96 kart</a></span></td></tr>
@@ -61,6 +72,7 @@
           else parent.append(item);
         }
         addIfMissing(games, 'counter', 'Counter.html');
+        addIfMissing(games, 'knotlab', 'KnotLab.html');
         addIfMissing(document.querySelector('#print .outreach-resources tbody'),
                      'counter-print', 'Counter_96_cards_');
         addIfMissing(document.querySelector('#extend .outreach-resources tbody'),
