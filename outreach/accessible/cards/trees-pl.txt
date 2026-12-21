@@ -1,0 +1,314 @@
+Gra w drzewa
+Paweł Dłotko
+
+Zasady
+
+Wykorzystaj wszystkie patyczki. Połącz je końcami w jedną całość bez zamkniętych pętli. Końce patyczków i miejsca połączeń to punkty, czyli wierzchołki.
+Dla każdej pary różnych punktów znajdź jedyną ścieżkę między nimi. Żaden punkt na ścieżce nie może się powtórzyć. Jej długość to liczba patyczków, po których przechodzisz.
+Każdą parę policz tylko raz. Powrót tą samą drogą nie daje nowej ścieżki. Posortuj ścieżki według długości i sprawdź liczby na karcie.
+Każdy patyczek daje jedną ścieżkę długości 1. Na kartach brajlowskich tę liczbę znajdziesz nad tabelą. Wiersz „Dłuższe” obejmuje wszystkie długości większe od ostatniej w tabeli.
+
+Najpierw są wszystkie zadania. Odpowiedzi znajdują się na końcu.
+
+Zadanie 1.
+Ułóż drzewo.
+Punkty: 4
+Patyczki: 3
+Ścieżki
+Długość 1. Liczba: 3.
+Długość 2. Liczba: 3.
+Dłuższe: 0.
+
+Zadanie 2.
+Ułóż drzewo.
+Punkty: 4
+Patyczki: 3
+Ścieżki
+Długość 1. Liczba: 3.
+Długość 2. Liczba: 2.
+Długość 3. Liczba: 1.
+Dłuższe: 0.
+
+Zadanie 3.
+Ułóż drzewo.
+Punkty: 5
+Patyczki: 4
+Ścieżki
+Długość 1. Liczba: 4.
+Długość 2. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 4.
+Ułóż drzewo.
+Punkty: 5
+Patyczki: 4
+Ścieżki
+Długość 1. Liczba: 4.
+Długość 2. Liczba: 4.
+Długość 3. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 5.
+Ułóż drzewo.
+Punkty: 5
+Patyczki: 4
+Ścieżki
+Długość 1. Liczba: 4.
+Długość 2. Liczba: 3.
+Długość 3. Liczba: 2.
+Długość 4. Liczba: 1.
+Dłuższe: 0.
+
+Zadanie 6.
+Ułóż drzewo.
+Punkty: 6
+Patyczki: 5
+Ścieżki
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 3.
+Dłuższe: 0.
+
+Zadanie 7.
+Ułóż drzewo.
+Punkty: 6
+Patyczki: 5
+Ścieżki
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 6.
+Długość 3. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 8.
+Ułóż drzewo.
+Punkty: 6
+Patyczki: 5
+Ścieżki
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 5.
+Długość 3. Liczba: 4.
+Długość 4. Liczba: 1.
+Dłuższe: 0.
+
+Zadanie 9.
+Ułóż drzewo.
+Punkty: 6
+Patyczki: 5
+Ścieżki
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 5.
+Długość 3. Liczba: 3.
+Długość 4. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 10.
+Ułóż drzewo.
+Punkty: 7
+Patyczki: 6
+Ścieżki
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 1.
+Dłuższe: 0.
+
+Zadanie 11.
+Ułóż drzewo.
+Punkty: 7
+Patyczki: 6
+Ścieżki
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 6.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 3.
+Dłuższe: 0.
+
+Zadanie 12.
+Ułóż drzewo.
+Punkty: 7
+Patyczki: 6
+Ścieżki
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 6.
+Długość 3. Liczba: 5.
+Długość 4. Liczba: 3.
+Długość 5. Liczba: 1.
+Dłuższe: 0.
+
+Zadanie 13.
+Ułóż drzewo.
+Punkty: 7
+Patyczki: 6
+Ścieżki
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 14.
+Ułóż drzewo.
+Punkty: 7
+Patyczki: 6
+Ścieżki
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 4.
+Długość 4. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 15.
+Ułóż drzewo.
+Punkty: 8
+Patyczki: 7
+Ścieżki
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 9.
+Dłuższe: 0.
+
+Zadanie 16.
+Ułóż drzewo.
+Punkty: 8
+Patyczki: 7
+Ścieżki
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 9.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 17.
+Ułóż drzewo.
+Punkty: 8
+Patyczki: 7
+Ścieżki
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 5.
+Dłuższe: 0.
+
+Zadanie 18.
+Ułóż drzewo.
+Punkty: 8
+Patyczki: 7
+Ścieżki
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 4.
+Długość 5. Liczba: 1.
+Dłuższe: 0.
+
+Zadanie 19.
+Ułóż drzewo.
+Punkty: 8
+Patyczki: 7
+Ścieżki
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 5.
+Długość 5. Liczba: 2.
+Długość 6. Liczba: 1.
+Dłuższe: 0.
+
+Zadanie 20.
+Ułóż drzewo.
+Punkty: 8
+Patyczki: 7
+Ścieżki
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 4.
+Długość 5. Liczba: 3.
+Długość 6. Liczba: 1.
+Dłuższe: 0.
+
+
+Odpowiedzi
+
+Nadaj punktom kolejne numery od 1. Każda para oznacza dwa końce jednego patyczka. Numeracja jest przykładowa. Inne rozmieszczenie punktów też jest poprawne, jeśli połączenia są takie same.
+
+Odpowiedź 1.
+Połącz punkty w parach.
+1 i 2. 1 i 3. 1 i 4.
+
+Odpowiedź 2.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 3 i 4.
+
+Odpowiedź 3.
+Połącz punkty w parach.
+1 i 3. 2 i 3. 3 i 4. 3 i 5.
+
+Odpowiedź 4.
+Połącz punkty w parach.
+1 i 2. 2 i 4. 3 i 4. 4 i 5.
+
+Odpowiedź 5.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 3 i 4. 4 i 5.
+
+Odpowiedź 6.
+Połącz punkty w parach.
+1 i 2. 2 i 4. 3 i 4. 4 i 5. 4 i 6.
+
+Odpowiedź 7.
+Połącz punkty w parach.
+1 i 3. 2 i 4. 3 i 4. 3 i 5. 4 i 6.
+
+Odpowiedź 8.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 3 i 4. 3 i 5. 5 i 6.
+
+Odpowiedź 9.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 2 i 4. 4 i 5. 5 i 6.
+
+Odpowiedź 10.
+Połącz punkty w parach.
+1 i 3. 2 i 4. 3 i 4. 4 i 5. 4 i 6. 6 i 7.
+
+Odpowiedź 11.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 3 i 4. 3 i 6. 4 i 5. 6 i 7.
+
+Odpowiedź 12.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 3 i 4. 3 i 5. 5 i 6. 6 i 7.
+
+Odpowiedź 13.
+Połącz punkty w parach.
+1 i 2. 2 i 4. 3 i 4. 4 i 5. 5 i 6. 5 i 7.
+
+Odpowiedź 14.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 2 i 4. 4 i 6. 5 i 6. 6 i 7.
+
+Odpowiedź 15.
+Połącz punkty w parach.
+1 i 4. 2 i 4. 3 i 4. 4 i 5. 5 i 6. 5 i 7. 5 i 8.
+
+Odpowiedź 16.
+Połącz punkty w parach.
+1 i 3. 2 i 3. 3 i 4. 4 i 5. 4 i 6. 6 i 7. 6 i 8.
+
+Odpowiedź 17.
+Połącz punkty w parach.
+1 i 3. 2 i 3. 3 i 6. 4 i 5. 5 i 6. 6 i 7. 7 i 8.
+
+Odpowiedź 18.
+Połącz punkty w parach.
+1 i 3. 2 i 4. 3 i 4. 4 i 7. 5 i 6. 6 i 7. 7 i 8.
+
+Odpowiedź 19.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 3 i 5. 4 i 5. 5 i 6. 6 i 7. 7 i 8.
+
+Odpowiedź 20.
+Połącz punkty w parach.
+1 i 2. 2 i 3. 3 i 4. 4 i 6. 5 i 6. 6 i 7. 7 i 8.
+

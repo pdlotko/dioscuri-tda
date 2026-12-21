@@ -1,0 +1,1084 @@
+Game of Graphs
+Paweł Dłotko
+
+Rules
+
+Build one connected graph. Each stick is an edge joining two distinct points. Connect each pair directly at most once.
+An open trail starts and ends at different points. You may visit a point again, but you cannot reuse an edge. Count the edges you follow to get the length.
+A trail and its reverse count as one. Each edge gives a trail of length 1. On the braille cards this number is above the table. “Longer” covers all lengths greater than the last length listed.
+A simple cycle returns to its starting point after at least three edges. Only the starting point occurs twice. Changing the starting point or direction does not make a new cycle. Count cycles separately.
+
+All tasks come first. The answers are at the end.
+
+Task 1.
+Build a graph.
+Vertices: 3
+Edges: 3
+Simple cycles: 1
+Open trails
+Length 1. Count: 3.
+Length 2. Count: 3.
+Longer: 0.
+
+Task 2.
+Build a graph.
+Vertices: 4
+Edges: 4
+Simple cycles: 1
+Open trails
+Length 1. Count: 4.
+Length 2. Count: 4.
+Length 3. Count: 4.
+Longer: 0.
+
+Task 3.
+Build a graph.
+Vertices: 4
+Edges: 4
+Simple cycles: 1
+Open trails
+Length 1. Count: 4.
+Length 2. Count: 5.
+Length 3. Count: 2.
+Length 4. Count: 2.
+Longer: 0.
+
+Task 4.
+Build a graph.
+Vertices: 4
+Edges: 5
+Simple cycles: 3
+Open trails
+Length 1. Count: 5.
+Length 2. Count: 8.
+Length 3. Count: 6.
+Length 4. Count: 8.
+Length 5. Count: 6.
+Longer: 0.
+
+Task 5.
+Build a graph.
+Vertices: 5
+Edges: 5
+Simple cycles: 1
+Open trails
+Length 1. Count: 5.
+Length 2. Count: 5.
+Length 3. Count: 5.
+Length 4. Count: 5.
+Longer: 0.
+
+Task 6.
+Build a graph.
+Vertices: 5
+Edges: 5
+Simple cycles: 1
+Open trails
+Length 1. Count: 5.
+Length 2. Count: 6.
+Length 3. Count: 4.
+Length 4. Count: 4.
+Length 5. Count: 2.
+Longer: 0.
+
+Task 7.
+Build a graph.
+Vertices: 5
+Edges: 5
+Simple cycles: 1
+Open trails
+Length 1. Count: 5.
+Length 2. Count: 6.
+Length 3. Count: 6.
+Length 4. Count: 2.
+Length 5. Count: 2.
+Longer: 0.
+
+Task 8.
+Build a graph.
+Vertices: 5
+Edges: 5
+Simple cycles: 1
+Open trails
+Length 1. Count: 5.
+Length 2. Count: 7.
+Length 3. Count: 5.
+Length 4. Count: 5.
+Longer: 0.
+
+Task 9.
+Build a graph.
+Vertices: 5
+Edges: 5
+Simple cycles: 1
+Open trails
+Length 1. Count: 5.
+Length 2. Count: 8.
+Length 3. Count: 4.
+Length 4. Count: 4.
+Length 5. Count: 2.
+Longer: 0.
+
+Task 10.
+Build a graph.
+Vertices: 5
+Edges: 6
+Simple cycles: 3
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 9.
+Length 3. Count: 10.
+Length 4. Count: 11.
+Length 5. Count: 8.
+Length 6. Count: 6.
+Longer: 0.
+
+Task 11.
+Build a graph.
+Vertices: 5
+Edges: 6
+Simple cycles: 3
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 9.
+Length 3. Count: 12.
+Length 4. Count: 6.
+Length 5. Count: 12.
+Length 6. Count: 6.
+Longer: 0.
+
+Task 12.
+Build a graph.
+Vertices: 5
+Edges: 6
+Simple cycles: 2
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 10.
+Length 3. Count: 8.
+Length 4. Count: 12.
+Length 5. Count: 12.
+Longer: 0.
+
+Task 13.
+Build a graph.
+Vertices: 5
+Edges: 6
+Simple cycles: 3
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 10.
+Length 3. Count: 10.
+Length 4. Count: 14.
+Length 5. Count: 12.
+Longer: 0.
+
+Task 14.
+Build a graph.
+Vertices: 5
+Edges: 6
+Simple cycles: 3
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 11.
+Length 3. Count: 10.
+Length 4. Count: 14.
+Length 5. Count: 12.
+Length 6. Count: 6.
+Longer: 0.
+
+Task 15.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 6.
+Length 3. Count: 6.
+Length 4. Count: 6.
+Length 5. Count: 6.
+Longer: 0.
+
+Task 16.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 7.
+Length 3. Count: 5.
+Length 4. Count: 6.
+Length 5. Count: 4.
+Length 6. Count: 2.
+Longer: 0.
+
+Task 17.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 7.
+Length 3. Count: 7.
+Length 4. Count: 7.
+Length 5. Count: 2.
+Length 6. Count: 2.
+Longer: 0.
+
+Task 18.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 7.
+Length 3. Count: 8.
+Length 4. Count: 4.
+Length 5. Count: 4.
+Length 6. Count: 2.
+Longer: 0.
+
+Task 19.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 8.
+Length 3. Count: 6.
+Length 4. Count: 6.
+Length 5. Count: 4.
+Longer: 0.
+
+Task 20.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 8.
+Length 3. Count: 7.
+Length 4. Count: 8.
+Length 5. Count: 3.
+Longer: 0.
+
+Task 21.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 8.
+Length 3. Count: 8.
+Length 4. Count: 6.
+Length 5. Count: 4.
+Longer: 0.
+
+Task 22.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 8.
+Length 3. Count: 9.
+Length 4. Count: 4.
+Length 5. Count: 5.
+Longer: 0.
+
+Task 23.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 9.
+Length 3. Count: 7.
+Length 4. Count: 6.
+Length 5. Count: 4.
+Length 6. Count: 2.
+Longer: 0.
+
+Task 24.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 9.
+Length 3. Count: 8.
+Length 4. Count: 4.
+Length 5. Count: 4.
+Length 6. Count: 2.
+Longer: 0.
+
+Task 25.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 9.
+Length 3. Count: 9.
+Length 4. Count: 9.
+Longer: 0.
+
+Task 26.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 10.
+Length 3. Count: 8.
+Length 4. Count: 8.
+Length 5. Count: 2.
+Longer: 0.
+
+Task 27.
+Build a graph.
+Vertices: 6
+Edges: 6
+Simple cycles: 1
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 12.
+Length 3. Count: 6.
+Length 4. Count: 6.
+Length 5. Count: 6.
+Longer: 0.
+
+Task 28.
+Build a graph.
+Vertices: 7
+Edges: 7
+Simple cycles: 1
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 7.
+Length 3. Count: 7.
+Length 4. Count: 7.
+Length 5. Count: 7.
+Length 6. Count: 7.
+Longer: 0.
+
+Task 29.
+Build a graph.
+Vertices: 7
+Edges: 7
+Simple cycles: 1
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 8.
+Length 3. Count: 6.
+Length 4. Count: 7.
+Length 5. Count: 6.
+Length 6. Count: 4.
+Length 7. Count: 2.
+Longer: 0.
+
+Task 30.
+Build a graph.
+Vertices: 9
+Edges: 9
+Simple cycles: 1
+Open trails
+Length 1. Count: 9.
+Length 2. Count: 21.
+Length 3. Count: 21.
+Length 4. Count: 21.
+Length 5. Count: 12.
+Longer: 0.
+
+Task 31.
+Build a graph.
+Vertices: 4
+Edges: 6
+Simple cycles: 7
+Open trails
+Length 1. Count: 6.
+Length 2. Count: 12.
+Length 3. Count: 12.
+Length 4. Count: 24.
+Length 5. Count: 36.
+Longer: 0.
+
+Task 32.
+Build a graph.
+Vertices: 5
+Edges: 7
+Simple cycles: 7
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 13.
+Length 3. Count: 18.
+Length 4. Count: 26.
+Length 5. Count: 34.
+Length 6. Count: 30.
+Longer: 0.
+
+Task 33.
+Build a graph.
+Vertices: 5
+Edges: 7
+Simple cycles: 6
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 14.
+Length 3. Count: 17.
+Length 4. Count: 30.
+Length 5. Count: 38.
+Length 6. Count: 24.
+Length 7. Count: 16.
+Longer: 0.
+
+Task 34.
+Build a graph.
+Vertices: 5
+Edges: 7
+Simple cycles: 6
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 15.
+Length 3. Count: 18.
+Length 4. Count: 30.
+Length 5. Count: 42.
+Length 6. Count: 42.
+Longer: 0.
+
+Task 35.
+Build a graph.
+Vertices: 5
+Edges: 7
+Simple cycles: 7
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 15.
+Length 3. Count: 18.
+Length 4. Count: 36.
+Length 5. Count: 54.
+Length 6. Count: 18.
+Longer: 0.
+
+Task 36.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 2
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 10.
+Length 3. Count: 8.
+Length 4. Count: 12.
+Length 5. Count: 12.
+Length 6. Count: 8.
+Length 7. Count: 4.
+Longer: 0.
+
+Task 37.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 10.
+Length 3. Count: 11.
+Length 4. Count: 16.
+Length 5. Count: 12.
+Length 6. Count: 8.
+Length 7. Count: 6.
+Longer: 0.
+
+Task 38.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 10.
+Length 3. Count: 13.
+Length 4. Count: 14.
+Length 5. Count: 10.
+Length 6. Count: 12.
+Length 7. Count: 6.
+Longer: 0.
+
+Task 39.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 10.
+Length 3. Count: 14.
+Length 4. Count: 10.
+Length 5. Count: 16.
+Length 6. Count: 8.
+Length 7. Count: 6.
+Longer: 0.
+
+Task 40.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 2
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 11.
+Length 3. Count: 12.
+Length 4. Count: 12.
+Length 5. Count: 14.
+Length 6. Count: 14.
+Longer: 0.
+
+Task 41.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 11.
+Length 3. Count: 12.
+Length 4. Count: 18.
+Length 5. Count: 18.
+Length 6. Count: 6.
+Longer: 0.
+
+Task 42.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 11.
+Length 3. Count: 13.
+Length 4. Count: 16.
+Length 5. Count: 15.
+Length 6. Count: 10.
+Longer: 0.
+
+Task 43.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 11.
+Length 3. Count: 14.
+Length 4. Count: 17.
+Length 5. Count: 12.
+Length 6. Count: 12.
+Longer: 0.
+
+Task 44.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 11.
+Length 3. Count: 16.
+Length 4. Count: 10.
+Length 5. Count: 20.
+Length 6. Count: 10.
+Longer: 0.
+
+Task 45.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 2
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 12.
+Length 3. Count: 12.
+Length 4. Count: 18.
+Length 5. Count: 16.
+Length 6. Count: 4.
+Length 7. Count: 4.
+Longer: 0.
+
+Task 46.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 12.
+Length 3. Count: 13.
+Length 4. Count: 18.
+Length 5. Count: 18.
+Length 6. Count: 12.
+Length 7. Count: 6.
+Longer: 0.
+
+Task 47.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 12.
+Length 3. Count: 14.
+Length 4. Count: 16.
+Length 5. Count: 14.
+Length 6. Count: 12.
+Length 7. Count: 6.
+Longer: 0.
+
+Task 48.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 12.
+Length 3. Count: 14.
+Length 4. Count: 22.
+Length 5. Count: 20.
+Longer: 0.
+
+Task 49.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 12.
+Length 3. Count: 15.
+Length 4. Count: 12.
+Length 5. Count: 18.
+Length 6. Count: 12.
+Length 7. Count: 6.
+Longer: 0.
+
+Task 50.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 13.
+Length 3. Count: 14.
+Length 4. Count: 20.
+Length 5. Count: 20.
+Length 6. Count: 2.
+Longer: 0.
+
+Task 51.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 13.
+Length 3. Count: 15.
+Length 4. Count: 21.
+Length 5. Count: 19.
+Length 6. Count: 8.
+Longer: 0.
+
+Task 52.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 2
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 14.
+Length 3. Count: 12.
+Length 4. Count: 16.
+Length 5. Count: 20.
+Length 6. Count: 8.
+Length 7. Count: 8.
+Longer: 0.
+
+Task 53.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 14.
+Length 3. Count: 15.
+Length 4. Count: 22.
+Length 5. Count: 18.
+Length 6. Count: 12.
+Length 7. Count: 6.
+Longer: 0.
+
+Task 54.
+Build a graph.
+Vertices: 6
+Edges: 7
+Simple cycles: 3
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 15.
+Length 3. Count: 14.
+Length 4. Count: 20.
+Length 5. Count: 22.
+Length 6. Count: 14.
+Longer: 0.
+
+Task 55.
+Build a graph.
+Vertices: 7
+Edges: 7
+Simple cycles: 1
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 8.
+Length 3. Count: 8.
+Length 4. Count: 8.
+Length 5. Count: 8.
+Length 6. Count: 2.
+Length 7. Count: 2.
+Longer: 0.
+
+Task 56.
+Build a graph.
+Vertices: 7
+Edges: 7
+Simple cycles: 1
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 8.
+Length 3. Count: 9.
+Length 4. Count: 9.
+Length 5. Count: 4.
+Length 6. Count: 4.
+Length 7. Count: 2.
+Longer: 0.
+
+Task 57.
+Build a graph.
+Vertices: 7
+Edges: 7
+Simple cycles: 1
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 9.
+Length 3. Count: 9.
+Length 4. Count: 10.
+Length 5. Count: 5.
+Length 6. Count: 4.
+Longer: 0.
+
+Task 58.
+Build a graph.
+Vertices: 7
+Edges: 7
+Simple cycles: 1
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 8.
+Length 3. Count: 9.
+Length 4. Count: 6.
+Length 5. Count: 6.
+Length 6. Count: 4.
+Length 7. Count: 2.
+Longer: 0.
+
+Task 59.
+Build a graph.
+Vertices: 7
+Edges: 7
+Simple cycles: 1
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 10.
+Length 3. Count: 12.
+Length 4. Count: 8.
+Length 5. Count: 8.
+Longer: 0.
+
+Task 60.
+Build a graph.
+Vertices: 7
+Edges: 7
+Simple cycles: 1
+Open trails
+Length 1. Count: 7.
+Length 2. Count: 12.
+Length 3. Count: 13.
+Length 4. Count: 13.
+Length 5. Count: 2.
+Longer: 0.
+
+
+Answers
+
+Number the points from 1. Each pair marks the ends of one stick. The numbering is one example. You can move the points if you keep the same connections.
+
+Answer 1.
+Join the points in pairs.
+1 and 2. 1 and 3. 2 and 3.
+
+Answer 2.
+Join the points in pairs.
+1 and 3. 1 and 4. 2 and 3. 2 and 4.
+
+Answer 3.
+Join the points in pairs.
+1 and 4. 2 and 3. 2 and 4. 3 and 4.
+
+Answer 4.
+Join the points in pairs.
+1 and 3. 1 and 4. 2 and 3. 2 and 4. 3 and 4.
+
+Answer 5.
+Join the points in pairs.
+1 and 4. 1 and 5. 2 and 3. 2 and 5. 3 and 4.
+
+Answer 6.
+Join the points in pairs.
+1 and 4. 2 and 3. 2 and 5. 3 and 5. 4 and 5.
+
+Answer 7.
+Join the points in pairs.
+1 and 5. 2 and 4. 2 and 5. 3 and 4. 3 and 5.
+
+Answer 8.
+Join the points in pairs.
+1 and 5. 2 and 4. 3 and 4. 3 and 5. 4 and 5.
+
+Answer 9.
+Join the points in pairs.
+1 and 5. 2 and 5. 3 and 4. 3 and 5. 4 and 5.
+
+Answer 10.
+Join the points in pairs.
+1 and 4. 1 and 5. 2 and 3. 2 and 5. 3 and 4. 4 and 5.
+
+Answer 11.
+Join the points in pairs.
+1 and 4. 1 and 5. 2 and 4. 2 and 5. 3 and 4. 3 and 5.
+
+Answer 12.
+Join the points in pairs.
+1 and 4. 1 and 5. 2 and 3. 2 and 5. 3 and 5. 4 and 5.
+
+Answer 13.
+Join the points in pairs.
+1 and 5. 2 and 3. 2 and 4. 3 and 4. 3 and 5. 4 and 5.
+
+Answer 14.
+Join the points in pairs.
+1 and 5. 2 and 4. 2 and 5. 3 and 4. 3 and 5. 4 and 5.
+
+Answer 15.
+Join the points in pairs.
+1 and 5. 1 and 6. 2 and 4. 2 and 6. 3 and 4. 3 and 5.
+
+Answer 16.
+Join the points in pairs.
+1 and 5. 2 and 5. 2 and 6. 3 and 4. 3 and 6. 4 and 6.
+
+Answer 17.
+Join the points in pairs.
+1 and 6. 2 and 5. 2 and 6. 3 and 4. 3 and 6. 4 and 5.
+
+Answer 18.
+Join the points in pairs.
+1 and 5. 2 and 4. 2 and 6. 3 and 4. 3 and 6. 5 and 6.
+
+Answer 19.
+Join the points in pairs.
+1 and 6. 2 and 6. 3 and 4. 3 and 5. 4 and 5. 5 and 6.
+
+Answer 20.
+Join the points in pairs.
+1 and 6. 2 and 4. 3 and 5. 3 and 6. 4 and 5. 5 and 6.
+
+Answer 21.
+Join the points in pairs.
+1 and 6. 2 and 5. 3 and 5. 3 and 6. 4 and 5. 4 and 6.
+
+Answer 22.
+Join the points in pairs.
+1 and 6. 2 and 5. 3 and 4. 3 and 6. 4 and 5. 5 and 6.
+
+Answer 23.
+Join the points in pairs.
+1 and 6. 2 and 5. 3 and 4. 3 and 6. 4 and 6. 5 and 6.
+
+Answer 24.
+Join the points in pairs.
+1 and 6. 2 and 6. 3 and 5. 3 and 6. 4 and 5. 4 and 6.
+
+Answer 25.
+Join the points in pairs.
+1 and 6. 2 and 5. 3 and 4. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 26.
+Join the points in pairs.
+1 and 6. 2 and 6. 3 and 5. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 27.
+Join the points in pairs.
+1 and 6. 2 and 6. 3 and 6. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 28.
+Join the points in pairs.
+1 and 6. 1 and 7. 2 and 5. 2 and 7. 3 and 4. 3 and 6. 4 and 5.
+
+Answer 29.
+Join the points in pairs.
+1 and 6. 2 and 5. 2 and 7. 3 and 4. 3 and 7. 4 and 7. 5 and 6.
+
+Answer 30.
+Solution 1 of 2.
+Join the points in pairs.
+1 and 9. 2 and 9. 3 and 9. 4 and 8. 5 and 8. 6 and 8. 7 and 8. 7 and 9. 8 and 9.
+
+Solution 2 of 2.
+Join the points in pairs.
+1 and 9. 2 and 9. 3 and 9. 4 and 9. 5 and 8. 6 and 7. 7 and 8. 7 and 9. 8 and 9.
+
+Answer 31.
+Join the points in pairs.
+1 and 2. 1 and 3. 1 and 4. 2 and 3. 2 and 4. 3 and 4.
+
+Answer 32.
+Join the points in pairs.
+1 and 4. 1 and 5. 2 and 3. 2 and 4. 2 and 5. 3 and 4. 3 and 5.
+
+Answer 33.
+Join the points in pairs.
+1 and 4. 1 and 5. 2 and 3. 2 and 5. 3 and 4. 3 and 5. 4 and 5.
+
+Answer 34.
+Join the points in pairs.
+1 and 4. 1 and 5. 2 and 4. 2 and 5. 3 and 4. 3 and 5. 4 and 5.
+
+Answer 35.
+Join the points in pairs.
+1 and 5. 2 and 3. 2 and 4. 2 and 5. 3 and 4. 3 and 5. 4 and 5.
+
+Answer 36.
+Join the points in pairs.
+1 and 4. 1 and 6. 2 and 3. 2 and 5. 3 and 5. 4 and 6. 5 and 6.
+
+Answer 37.
+Join the points in pairs.
+1 and 5. 1 and 6. 2 and 4. 2 and 6. 3 and 4. 3 and 5. 5 and 6.
+
+Answer 38.
+Join the points in pairs.
+1 and 5. 1 and 6. 2 and 5. 2 and 6. 3 and 4. 3 and 6. 4 and 5.
+
+Answer 39.
+Join the points in pairs.
+1 and 4. 1 and 6. 2 and 3. 2 and 6. 3 and 5. 4 and 5. 5 and 6.
+
+Answer 40.
+Join the points in pairs.
+1 and 5. 1 and 6. 2 and 5. 2 and 6. 3 and 4. 3 and 6. 4 and 6.
+
+Answer 41.
+Join the points in pairs.
+1 and 3. 2 and 5. 2 and 6. 3 and 4. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 42.
+Join the points in pairs.
+1 and 6. 2 and 5. 2 and 6. 3 and 4. 3 and 5. 4 and 5. 4 and 6.
+
+Answer 43.
+Join the points in pairs.
+1 and 6. 2 and 3. 2 and 5. 3 and 4. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 44.
+Join the points in pairs.
+1 and 6. 2 and 4. 2 and 5. 3 and 4. 3 and 5. 4 and 6. 5 and 6.
+
+Answer 45.
+Join the points in pairs.
+1 and 5. 2 and 5. 2 and 6. 3 and 4. 3 and 6. 4 and 6. 5 and 6.
+
+Answer 46.
+Join the points in pairs.
+1 and 4. 2 and 5. 2 and 6. 3 and 5. 3 and 6. 4 and 6. 5 and 6.
+
+Answer 47.
+Join the points in pairs.
+1 and 6. 2 and 5. 2 and 6. 3 and 4. 3 and 6. 4 and 5. 5 and 6.
+
+Answer 48.
+Join the points in pairs.
+1 and 6. 2 and 5. 3 and 4. 3 and 5. 3 and 6. 4 and 5. 4 and 6.
+
+Answer 49.
+Join the points in pairs.
+1 and 6. 2 and 5. 2 and 6. 3 and 5. 3 and 6. 4 and 5. 4 and 6.
+
+Answer 50.
+Join the points in pairs.
+1 and 6. 2 and 6. 3 and 4. 3 and 5. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 51.
+Join the points in pairs.
+1 and 6. 2 and 5. 3 and 4. 3 and 6. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 52.
+Join the points in pairs.
+1 and 6. 2 and 5. 2 and 6. 3 and 4. 3 and 6. 4 and 6. 5 and 6.
+
+Answer 53.
+Join the points in pairs.
+1 and 6. 2 and 5. 3 and 5. 3 and 6. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 54.
+Join the points in pairs.
+1 and 6. 2 and 6. 3 and 5. 3 and 6. 4 and 5. 4 and 6. 5 and 6.
+
+Answer 55.
+Join the points in pairs.
+1 and 7. 2 and 6. 2 and 7. 3 and 5. 3 and 7. 4 and 5. 4 and 6.
+
+Answer 56.
+Join the points in pairs.
+1 and 6. 2 and 5. 2 and 7. 3 and 4. 3 and 7. 4 and 5. 6 and 7.
+
+Answer 57.
+Join the points in pairs.
+1 and 7. 2 and 6. 3 and 6. 3 and 7. 4 and 5. 4 and 7. 5 and 6.
+
+Answer 58.
+Join the points in pairs.
+1 and 6. 2 and 6. 2 and 7. 3 and 5. 3 and 7. 4 and 5. 4 and 7.
+
+Answer 59.
+Join the points in pairs.
+1 and 7. 2 and 6. 3 and 5. 4 and 6. 4 and 7. 5 and 6. 5 and 7.
+
+Answer 60.
+Join the points in pairs.
+1 and 7. 2 and 7. 3 and 6. 4 and 5. 5 and 6. 5 and 7. 6 and 7.
+

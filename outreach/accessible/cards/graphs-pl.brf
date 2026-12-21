@@ -1,0 +1,3000 @@
+.ZADANIE #A'
+
+.U<+& GRAF'
+
+.PUNKTY3 #C
+.KRAW:DZIE3 #C
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #C
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.GRAF #A'
+
+
+
+.KRAW:DZIE3 #C
+.PUNKTY3 #C
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #B'
+
+.U<+& GRAF'
+
+.PUNKTY3 #D
+.KRAW:DZIE3 #D
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #D
+
+ #C        #D
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+.GRAF #B'
+
+
+
+.KRAW:DZIE3 #D
+.PUNKTY3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #C'
+
+.U<+& GRAF'
+
+.PUNKTY3 #D
+.KRAW:DZIE3 #D
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #E
+
+ #C        #B
+
+ #D        #B
+
+.D<U&SZE   #J
+
+
+
+
+
+
+.GRAF #C'
+
+
+
+.KRAW:DZIE3 #D
+.PUNKTY3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #D'
+
+.U<+& GRAF'
+
+.PUNKTY3 #D
+.KRAW:DZIE3 #E
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #F
+
+ #D        #H
+
+ #E        #F
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #D'
+
+
+
+.KRAW:DZIE3 #E
+.PUNKTY3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #E'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #E
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #E
+
+ #C        #E
+
+ #D        #E
+
+.D<U&SZE   #J
+
+
+
+
+
+
+.GRAF #E'
+
+
+
+.KRAW:DZIE3 #E
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #F'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #E
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #F
+
+ #C        #D
+
+ #D        #D
+
+ #E        #B
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #F'
+
+
+
+.KRAW:DZIE3 #E
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #G'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #E
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #F
+
+ #C        #F
+
+ #D        #B
+
+ #E        #B
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #G'
+
+
+
+.KRAW:DZIE3 #E
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #H'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #E
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #E
+
+ #D        #E
+
+.D<U&SZE   #J
+
+
+
+
+
+
+.GRAF #H'
+
+
+
+.KRAW:DZIE3 #E
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #I'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #E
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #D
+
+ #D        #D
+
+ #E        #B
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #I'
+
+
+
+.KRAW:DZIE3 #E
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AJ'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #F
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #I
+
+ #C        #AJ
+
+ #D        #AA
+
+ #E        #H
+
+ #F        #F
+
+.D<U&SZE   #J
+
+
+.GRAF #AJ'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AA'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #F
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #I
+
+ #C        #AB
+
+ #D        #F
+
+ #E        #AB
+
+ #F        #F
+
+.D<U&SZE   #J
+
+
+.GRAF #AA'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AB'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #F
+.CYKLE3 #B
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AJ
+
+ #C        #H
+
+ #D        #AB
+
+ #E        #AB
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #AB'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AC'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #F
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AJ
+
+ #C        #AJ
+
+ #D        #AD
+
+ #E        #AB
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #AC'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AD'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #F
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AA
+
+ #C        #AJ
+
+ #D        #AD
+
+ #E        #AB
+
+ #F        #F
+
+.D<U&SZE   #J
+
+
+.GRAF #AD'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AE'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #F
+
+ #C        #F
+
+ #D        #F
+
+ #E        #F
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #AE'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AF'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #E
+
+ #D        #F
+
+ #E        #D
+
+ #F        #B
+
+.D<U&SZE   #J
+
+
+.GRAF #AF'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AG'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #G
+
+ #D        #G
+
+ #E        #B
+
+ #F        #B
+
+.D<U&SZE   #J
+
+
+.GRAF #AG'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AH'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #H
+
+ #D        #D
+
+ #E        #D
+
+ #F        #B
+
+.D<U&SZE   #J
+
+
+.GRAF #AH'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AI'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #F
+
+ #D        #F
+
+ #E        #D
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #AI'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BJ'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #G
+
+ #D        #H
+
+ #E        #C
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #BJ'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BA'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #H
+
+ #D        #F
+
+ #E        #D
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #BA'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BB'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #I
+
+ #D        #D
+
+ #E        #E
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #BB'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BC'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #I
+
+ #C        #G
+
+ #D        #F
+
+ #E        #D
+
+ #F        #B
+
+.D<U&SZE   #J
+
+
+.GRAF #BC'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BD'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #I
+
+ #C        #H
+
+ #D        #D
+
+ #E        #D
+
+ #F        #B
+
+.D<U&SZE   #J
+
+
+.GRAF #BD'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BE'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #I
+
+ #C        #I
+
+ #D        #I
+
+.D<U&SZE   #J
+
+
+
+
+
+
+.GRAF #BE'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BF'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AJ
+
+ #C        #H
+
+ #D        #H
+
+ #E        #B
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #BF'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BG'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #F
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #F
+
+ #D        #F
+
+ #E        #F
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #BG'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BH'
+
+.U<+& GRAF'
+
+.PUNKTY3 #G
+.KRAW:DZIE3 #G
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #G
+
+ #D        #G
+
+ #E        #G
+
+ #F        #G
+
+.D<U&SZE   #J
+
+
+.GRAF #BH'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BI'
+
+.U<+& GRAF'
+
+.PUNKTY3 #G
+.KRAW:DZIE3 #G
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #F
+
+ #D        #G
+
+ #E        #F
+
+ #F        #D
+
+ #G        #B
+
+.D<U&SZE   #J
+.GRAF #BI'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CJ'
+
+.U<+& GRAF'
+
+.PUNKTY3 #I
+.KRAW:DZIE3 #I
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #BA
+
+ #C        #BA
+
+ #D        #BA
+
+ #E        #AB
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #CJ'
+
+
+
+.KRAW:DZIE3 #I
+.PUNKTY3 #I
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CA'
+
+.U<+& GRAF'
+
+.PUNKTY3 #D
+.KRAW:DZIE3 #F
+.CYKLE3 #G
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #AB
+
+ #D        #BD
+
+ #E        #CF
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #CA'
+
+
+
+.KRAW:DZIE3 #F
+.PUNKTY3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CB'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #G
+.CYKLE3 #G
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AC
+
+ #C        #AH
+
+ #D        #BF
+
+ #E        #CD
+
+ #F        #CJ
+
+.D<U&SZE   #J
+
+
+.GRAF #CB'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CC'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #G
+.CYKLE3 #F
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AD
+
+ #C        #AG
+
+ #D        #CJ
+
+ #E        #CH
+
+ #F        #BD
+
+ #G        #AF
+
+.D<U&SZE   #J
+.GRAF #CC'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CD'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #G
+.CYKLE3 #F
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AE
+
+ #C        #AH
+
+ #D        #CJ
+
+ #E        #DB
+
+ #F        #DB
+
+.D<U&SZE   #J
+
+
+.GRAF #CD'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CE'
+
+.U<+& GRAF'
+
+.PUNKTY3 #E
+.KRAW:DZIE3 #G
+.CYKLE3 #G
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AE
+
+ #C        #AH
+
+ #D        #CF
+
+ #E        #ED
+
+ #F        #AH
+
+.D<U&SZE   #J
+
+
+.GRAF #CE'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CF'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #B
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AJ
+
+ #C        #H
+
+ #D        #AB
+
+ #E        #AB
+
+ #F        #H
+
+ #G        #D
+
+.D<U&SZE   #J
+.GRAF #CF'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CG'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AJ
+
+ #C        #AA
+
+ #D        #AF
+
+ #E        #AB
+
+ #F        #H
+
+ #G        #F
+
+.D<U&SZE   #J
+.GRAF #CG'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CH'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AJ
+
+ #C        #AC
+
+ #D        #AD
+
+ #E        #AJ
+
+ #F        #AB
+
+ #G        #F
+
+.D<U&SZE   #J
+.GRAF #CH'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #CI'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AJ
+
+ #C        #AD
+
+ #D        #AJ
+
+ #E        #AF
+
+ #F        #H
+
+ #G        #F
+
+.D<U&SZE   #J
+.GRAF #CI'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DJ'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #B
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AA
+
+ #C        #AB
+
+ #D        #AB
+
+ #E        #AD
+
+ #F        #AD
+
+.D<U&SZE   #J
+
+
+.GRAF #DJ'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DA'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AA
+
+ #C        #AB
+
+ #D        #AH
+
+ #E        #AH
+
+ #F        #F
+
+.D<U&SZE   #J
+
+
+.GRAF #DA'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DB'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AA
+
+ #C        #AC
+
+ #D        #AF
+
+ #E        #AE
+
+ #F        #AJ
+
+.D<U&SZE   #J
+
+
+.GRAF #DB'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DC'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AA
+
+ #C        #AD
+
+ #D        #AG
+
+ #E        #AB
+
+ #F        #AB
+
+.D<U&SZE   #J
+
+
+.GRAF #DC'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DD'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AA
+
+ #C        #AF
+
+ #D        #AJ
+
+ #E        #BJ
+
+ #F        #AJ
+
+.D<U&SZE   #J
+
+
+.GRAF #DD'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DE'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #B
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #AB
+
+ #D        #AH
+
+ #E        #AF
+
+ #F        #D
+
+ #G        #D
+
+.D<U&SZE   #J
+.GRAF #DE'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DF'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #AC
+
+ #D        #AH
+
+ #E        #AH
+
+ #F        #AB
+
+ #G        #F
+
+.D<U&SZE   #J
+.GRAF #DF'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DG'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #AD
+
+ #D        #AF
+
+ #E        #AD
+
+ #F        #AB
+
+ #G        #F
+
+.D<U&SZE   #J
+.GRAF #DG'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DH'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #AD
+
+ #D        #BB
+
+ #E        #BJ
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #DH'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #DI'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #AE
+
+ #D        #AB
+
+ #E        #AH
+
+ #F        #AB
+
+ #G        #F
+
+.D<U&SZE   #J
+.GRAF #DI'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EJ'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AC
+
+ #C        #AD
+
+ #D        #BJ
+
+ #E        #BJ
+
+ #F        #B
+
+.D<U&SZE   #J
+
+
+.GRAF #EJ'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EA'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AC
+
+ #C        #AE
+
+ #D        #BA
+
+ #E        #AI
+
+ #F        #H
+
+.D<U&SZE   #J
+
+
+.GRAF #EA'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EB'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #B
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AD
+
+ #C        #AB
+
+ #D        #AF
+
+ #E        #BJ
+
+ #F        #H
+
+ #G        #H
+
+.D<U&SZE   #J
+.GRAF #EB'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EC'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AD
+
+ #C        #AE
+
+ #D        #BB
+
+ #E        #AH
+
+ #F        #AB
+
+ #G        #F
+
+.D<U&SZE   #J
+.GRAF #EC'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #ED'
+
+.U<+& GRAF'
+
+.PUNKTY3 #F
+.KRAW:DZIE3 #G
+.CYKLE3 #C
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AE
+
+ #C        #AD
+
+ #D        #BJ
+
+ #E        #BB
+
+ #F        #AD
+
+.D<U&SZE   #J
+
+
+.GRAF #ED'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EE'
+
+.U<+& GRAF'
+
+.PUNKTY3 #G
+.KRAW:DZIE3 #G
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #H
+
+ #D        #H
+
+ #E        #H
+
+ #F        #B
+
+ #G        #B
+
+.D<U&SZE   #J
+.GRAF #EE'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EF'
+
+.U<+& GRAF'
+
+.PUNKTY3 #G
+.KRAW:DZIE3 #G
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #I
+
+ #D        #I
+
+ #E        #D
+
+ #F        #D
+
+ #G        #B
+
+.D<U&SZE   #J
+.GRAF #EF'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EG'
+
+.U<+& GRAF'
+
+.PUNKTY3 #G
+.KRAW:DZIE3 #G
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #I
+
+ #C        #I
+
+ #D        #AJ
+
+ #E        #E
+
+ #F        #D
+
+.D<U&SZE   #J
+
+
+.GRAF #EG'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EH'
+
+.U<+& GRAF'
+
+.PUNKTY3 #G
+.KRAW:DZIE3 #G
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #I
+
+ #D        #F
+
+ #E        #F
+
+ #F        #D
+
+ #G        #B
+
+.D<U&SZE   #J
+.GRAF #EH'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #EI'
+
+.U<+& GRAF'
+
+.PUNKTY3 #G
+.KRAW:DZIE3 #G
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AJ
+
+ #C        #AB
+
+ #D        #H
+
+ #E        #H
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #EI'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #FJ'
+
+.U<+& GRAF'
+
+.PUNKTY3 #G
+.KRAW:DZIE3 #G
+.CYKLE3 #A
+
+.SZLAKI OTWARTE
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #AC
+
+ #D        #AC
+
+ #E        #B
+
+.D<U&SZE   #J
+
+
+
+
+.GRAF #FJ'
+
+
+
+.KRAW:DZIE3 #G
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

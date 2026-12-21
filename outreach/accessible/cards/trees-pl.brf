@@ -1,0 +1,1000 @@
+.ZADANIE #A'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #C
+
+.D<UGO[%  .LICZBA
+
+ #B        #C
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #A'
+
+
+
+.PATYCZKI3 #C
+.PUNKTY3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #B'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #C
+
+.D<UGO[%  .LICZBA
+
+ #B        #B
+
+ #C        #A
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #B'
+
+
+
+.PATYCZKI3 #C
+.PUNKTY3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #C'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #D
+
+.D<UGO[%  .LICZBA
+
+ #B        #F
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #C'
+
+
+
+.PATYCZKI3 #D
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #D'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #D
+
+.D<UGO[%  .LICZBA
+
+ #B        #D
+
+ #C        #B
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #D'
+
+
+
+.PATYCZKI3 #D
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #E'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #D
+
+.D<UGO[%  .LICZBA
+
+ #B        #C
+
+ #C        #B
+
+ #D        #A
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #E'
+
+
+
+.PATYCZKI3 #D
+.PUNKTY3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #F'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #E
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #C
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #F'
+
+
+
+.PATYCZKI3 #E
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #G'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #E
+
+.D<UGO[%  .LICZBA
+
+ #B        #F
+
+ #C        #D
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #G'
+
+
+
+.PATYCZKI3 #E
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #H'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #E
+
+.D<UGO[%  .LICZBA
+
+ #B        #E
+
+ #C        #D
+
+ #D        #A
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #H'
+
+
+
+.PATYCZKI3 #E
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #I'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #E
+
+.D<UGO[%  .LICZBA
+
+ #B        #E
+
+ #C        #C
+
+ #D        #B
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #I'
+
+
+
+.PATYCZKI3 #E
+.PUNKTY3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AJ'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #F
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #F
+
+ #D        #A
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #AJ'
+
+
+
+.PATYCZKI3 #F
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AA'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #F
+
+.D<UGO[%  .LICZBA
+
+ #B        #F
+
+ #C        #F
+
+ #D        #C
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #AA'
+
+
+
+.PATYCZKI3 #F
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AB'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #F
+
+.D<UGO[%  .LICZBA
+
+ #B        #F
+
+ #C        #E
+
+ #D        #C
+
+ #E        #A
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+.DRZEWO #AB'
+
+
+
+.PATYCZKI3 #F
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AC'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #F
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #F
+
+ #D        #B
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #AC'
+
+
+
+.PATYCZKI3 #F
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AD'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #F
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #D
+
+ #D        #D
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #AD'
+
+
+
+.PATYCZKI3 #F
+.PUNKTY3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AE'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #G
+
+.D<UGO[%  .LICZBA
+
+ #B        #AB
+
+ #C        #I
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #AE'
+
+
+
+.PATYCZKI3 #G
+.PUNKTY3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AF'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #G
+
+.D<UGO[%  .LICZBA
+
+ #B        #I
+
+ #C        #H
+
+ #D        #D
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #AF'
+
+
+
+.PATYCZKI3 #G
+.PUNKTY3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AG'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #G
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #H
+
+ #D        #E
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+
+
+.DRZEWO #AG'
+
+
+
+.PATYCZKI3 #G
+.PUNKTY3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AH'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #G
+
+.D<UGO[%  .LICZBA
+
+ #B        #H
+
+ #C        #H
+
+ #D        #D
+
+ #E        #A
+
+.D<U&SZE   #J
+
+
+
+
+
+
+
+
+.DRZEWO #AH'
+
+
+
+.PATYCZKI3 #G
+.PUNKTY3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #AI'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #G
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #F
+
+ #D        #E
+
+ #E        #B
+
+ #F        #A
+
+.D<U&SZE   #J
+
+
+
+
+
+
+.DRZEWO #AI'
+
+
+
+.PATYCZKI3 #G
+.PUNKTY3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ZADANIE #BJ'
+
+.U<+& DRZEWO'
+
+.PATYCZKI3 #G
+
+.D<UGO[%  .LICZBA
+
+ #B        #G
+
+ #C        #F
+
+ #D        #D
+
+ #E        #C
+
+ #F        #A
+
+.D<U&SZE   #J
+
+
+
+
+
+
+.DRZEWO #BJ'
+
+
+
+.PATYCZKI3 #G
+.PUNKTY3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,3000 @@
+,TASK #A4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #C
+,EDGES3 #C
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #C
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,GRAPH #A4
+
+
+
+,EDGES3 #C
+,VERTICES3 #C
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #B4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #D
+,EDGES3 #D
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #D
+
+ #C        #D
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+,GRAPH #B4
+
+
+
+,EDGES3 #D
+,VERTICES3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #C4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #D
+,EDGES3 #D
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #E
+
+ #C        #B
+
+ #D        #B
+
+,LONGER    #J
+
+
+
+
+
+
+,GRAPH #C4
+
+
+
+,EDGES3 #D
+,VERTICES3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #D4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #D
+,EDGES3 #E
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #F
+
+ #D        #H
+
+ #E        #F
+
+,LONGER    #J
+
+
+
+
+,GRAPH #D4
+
+
+
+,EDGES3 #E
+,VERTICES3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #E4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #E
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #E
+
+ #C        #E
+
+ #D        #E
+
+,LONGER    #J
+
+
+
+
+
+
+,GRAPH #E4
+
+
+
+,EDGES3 #E
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #F4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #E
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #D
+
+ #D        #D
+
+ #E        #B
+
+,LONGER    #J
+
+
+
+
+,GRAPH #F4
+
+
+
+,EDGES3 #E
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #G4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #E
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #F
+
+ #D        #B
+
+ #E        #B
+
+,LONGER    #J
+
+
+
+
+,GRAPH #G4
+
+
+
+,EDGES3 #E
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #H4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #E
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #E
+
+ #D        #E
+
+,LONGER    #J
+
+
+
+
+
+
+,GRAPH #H4
+
+
+
+,EDGES3 #E
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #I4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #E
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #D
+
+ #D        #D
+
+ #E        #B
+
+,LONGER    #J
+
+
+
+
+,GRAPH #I4
+
+
+
+,EDGES3 #E
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AJ4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #F
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #I
+
+ #C        #AJ
+
+ #D        #AA
+
+ #E        #H
+
+ #F        #F
+
+,LONGER    #J
+
+
+,GRAPH #AJ4
+
+
+
+,EDGES3 #F
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AA4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #F
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #I
+
+ #C        #AB
+
+ #D        #F
+
+ #E        #AB
+
+ #F        #F
+
+,LONGER    #J
+
+
+,GRAPH #AA4
+
+
+
+,EDGES3 #F
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AB4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #F
+,CYCLES3 #B
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AJ
+
+ #C        #H
+
+ #D        #AB
+
+ #E        #AB
+
+,LONGER    #J
+
+
+
+
+,GRAPH #AB4
+
+
+
+,EDGES3 #F
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AC4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #F
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AJ
+
+ #C        #AJ
+
+ #D        #AD
+
+ #E        #AB
+
+,LONGER    #J
+
+
+
+
+,GRAPH #AC4
+
+
+
+,EDGES3 #F
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AD4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #F
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AA
+
+ #C        #AJ
+
+ #D        #AD
+
+ #E        #AB
+
+ #F        #F
+
+,LONGER    #J
+
+
+,GRAPH #AD4
+
+
+
+,EDGES3 #F
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AE4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #F
+
+ #D        #F
+
+ #E        #F
+
+,LONGER    #J
+
+
+
+
+,GRAPH #AE4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AF4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #E
+
+ #D        #F
+
+ #E        #D
+
+ #F        #B
+
+,LONGER    #J
+
+
+,GRAPH #AF4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AG4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #G
+
+ #D        #G
+
+ #E        #B
+
+ #F        #B
+
+,LONGER    #J
+
+
+,GRAPH #AG4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AH4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #H
+
+ #D        #D
+
+ #E        #D
+
+ #F        #B
+
+,LONGER    #J
+
+
+,GRAPH #AH4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AI4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #F
+
+ #D        #F
+
+ #E        #D
+
+,LONGER    #J
+
+
+
+
+,GRAPH #AI4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BJ4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #G
+
+ #D        #H
+
+ #E        #C
+
+,LONGER    #J
+
+
+
+
+,GRAPH #BJ4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BA4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #H
+
+ #D        #F
+
+ #E        #D
+
+,LONGER    #J
+
+
+
+
+,GRAPH #BA4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BB4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #I
+
+ #D        #D
+
+ #E        #E
+
+,LONGER    #J
+
+
+
+
+,GRAPH #BB4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BC4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #I
+
+ #C        #G
+
+ #D        #F
+
+ #E        #D
+
+ #F        #B
+
+,LONGER    #J
+
+
+,GRAPH #BC4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BD4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #I
+
+ #C        #H
+
+ #D        #D
+
+ #E        #D
+
+ #F        #B
+
+,LONGER    #J
+
+
+,GRAPH #BD4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BE4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #I
+
+ #C        #I
+
+ #D        #I
+
+,LONGER    #J
+
+
+
+
+
+
+,GRAPH #BE4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BF4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AJ
+
+ #C        #H
+
+ #D        #H
+
+ #E        #B
+
+,LONGER    #J
+
+
+
+
+,GRAPH #BF4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BG4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #F
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #F
+
+ #D        #F
+
+ #E        #F
+
+,LONGER    #J
+
+
+
+
+,GRAPH #BG4
+
+
+
+,EDGES3 #F
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BH4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #G
+,EDGES3 #G
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #G
+
+ #D        #G
+
+ #E        #G
+
+ #F        #G
+
+,LONGER    #J
+
+
+,GRAPH #BH4
+
+
+
+,EDGES3 #G
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BI4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #G
+,EDGES3 #G
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #F
+
+ #D        #G
+
+ #E        #F
+
+ #F        #D
+
+ #G        #B
+
+,LONGER    #J
+,GRAPH #BI4
+
+
+
+,EDGES3 #G
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CJ4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #I
+,EDGES3 #I
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #BA
+
+ #C        #BA
+
+ #D        #BA
+
+ #E        #AB
+
+,LONGER    #J
+
+
+
+
+,GRAPH #CJ4
+
+
+
+,EDGES3 #I
+,VERTICES3 #I
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CA4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #D
+,EDGES3 #F
+,CYCLES3 #G
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #AB
+
+ #D        #BD
+
+ #E        #CF
+
+,LONGER    #J
+
+
+
+
+,GRAPH #CA4
+
+
+
+,EDGES3 #F
+,VERTICES3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CB4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #G
+,CYCLES3 #G
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AC
+
+ #C        #AH
+
+ #D        #BF
+
+ #E        #CD
+
+ #F        #CJ
+
+,LONGER    #J
+
+
+,GRAPH #CB4
+
+
+
+,EDGES3 #G
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CC4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #G
+,CYCLES3 #F
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AD
+
+ #C        #AG
+
+ #D        #CJ
+
+ #E        #CH
+
+ #F        #BD
+
+ #G        #AF
+
+,LONGER    #J
+,GRAPH #CC4
+
+
+
+,EDGES3 #G
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CD4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #G
+,CYCLES3 #F
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AE
+
+ #C        #AH
+
+ #D        #CJ
+
+ #E        #DB
+
+ #F        #DB
+
+,LONGER    #J
+
+
+,GRAPH #CD4
+
+
+
+,EDGES3 #G
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CE4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #E
+,EDGES3 #G
+,CYCLES3 #G
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AE
+
+ #C        #AH
+
+ #D        #CF
+
+ #E        #ED
+
+ #F        #AH
+
+,LONGER    #J
+
+
+,GRAPH #CE4
+
+
+
+,EDGES3 #G
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CF4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #B
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AJ
+
+ #C        #H
+
+ #D        #AB
+
+ #E        #AB
+
+ #F        #H
+
+ #G        #D
+
+,LONGER    #J
+,GRAPH #CF4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CG4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AJ
+
+ #C        #AA
+
+ #D        #AF
+
+ #E        #AB
+
+ #F        #H
+
+ #G        #F
+
+,LONGER    #J
+,GRAPH #CG4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CH4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AJ
+
+ #C        #AC
+
+ #D        #AD
+
+ #E        #AJ
+
+ #F        #AB
+
+ #G        #F
+
+,LONGER    #J
+,GRAPH #CH4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #CI4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AJ
+
+ #C        #AD
+
+ #D        #AJ
+
+ #E        #AF
+
+ #F        #H
+
+ #G        #F
+
+,LONGER    #J
+,GRAPH #CI4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DJ4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #B
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AA
+
+ #C        #AB
+
+ #D        #AB
+
+ #E        #AD
+
+ #F        #AD
+
+,LONGER    #J
+
+
+,GRAPH #DJ4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DA4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AA
+
+ #C        #AB
+
+ #D        #AH
+
+ #E        #AH
+
+ #F        #F
+
+,LONGER    #J
+
+
+,GRAPH #DA4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DB4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AA
+
+ #C        #AC
+
+ #D        #AF
+
+ #E        #AE
+
+ #F        #AJ
+
+,LONGER    #J
+
+
+,GRAPH #DB4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DC4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AA
+
+ #C        #AD
+
+ #D        #AG
+
+ #E        #AB
+
+ #F        #AB
+
+,LONGER    #J
+
+
+,GRAPH #DC4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DD4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AA
+
+ #C        #AF
+
+ #D        #AJ
+
+ #E        #BJ
+
+ #F        #AJ
+
+,LONGER    #J
+
+
+,GRAPH #DD4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DE4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #B
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #AB
+
+ #D        #AH
+
+ #E        #AF
+
+ #F        #D
+
+ #G        #D
+
+,LONGER    #J
+,GRAPH #DE4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DF4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #AC
+
+ #D        #AH
+
+ #E        #AH
+
+ #F        #AB
+
+ #G        #F
+
+,LONGER    #J
+,GRAPH #DF4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DG4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #AD
+
+ #D        #AF
+
+ #E        #AD
+
+ #F        #AB
+
+ #G        #F
+
+,LONGER    #J
+,GRAPH #DG4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DH4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #AD
+
+ #D        #BB
+
+ #E        #BJ
+
+,LONGER    #J
+
+
+
+
+,GRAPH #DH4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #DI4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #AE
+
+ #D        #AB
+
+ #E        #AH
+
+ #F        #AB
+
+ #G        #F
+
+,LONGER    #J
+,GRAPH #DI4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EJ4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AC
+
+ #C        #AD
+
+ #D        #BJ
+
+ #E        #BJ
+
+ #F        #B
+
+,LONGER    #J
+
+
+,GRAPH #EJ4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EA4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AC
+
+ #C        #AE
+
+ #D        #BA
+
+ #E        #AI
+
+ #F        #H
+
+,LONGER    #J
+
+
+,GRAPH #EA4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EB4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #B
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AD
+
+ #C        #AB
+
+ #D        #AF
+
+ #E        #BJ
+
+ #F        #H
+
+ #G        #H
+
+,LONGER    #J
+,GRAPH #EB4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EC4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AD
+
+ #C        #AE
+
+ #D        #BB
+
+ #E        #AH
+
+ #F        #AB
+
+ #G        #F
+
+,LONGER    #J
+,GRAPH #EC4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #ED4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #F
+,EDGES3 #G
+,CYCLES3 #C
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AE
+
+ #C        #AD
+
+ #D        #BJ
+
+ #E        #BB
+
+ #F        #AD
+
+,LONGER    #J
+
+
+,GRAPH #ED4
+
+
+
+,EDGES3 #G
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EE4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #G
+,EDGES3 #G
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #H
+
+ #D        #H
+
+ #E        #H
+
+ #F        #B
+
+ #G        #B
+
+,LONGER    #J
+,GRAPH #EE4
+
+
+
+,EDGES3 #G
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EF4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #G
+,EDGES3 #G
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #I
+
+ #D        #I
+
+ #E        #D
+
+ #F        #D
+
+ #G        #B
+
+,LONGER    #J
+,GRAPH #EF4
+
+
+
+,EDGES3 #G
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EG4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #G
+,EDGES3 #G
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #I
+
+ #C        #I
+
+ #D        #AJ
+
+ #E        #E
+
+ #F        #D
+
+,LONGER    #J
+
+
+,GRAPH #EG4
+
+
+
+,EDGES3 #G
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EH4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #G
+,EDGES3 #G
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #I
+
+ #D        #F
+
+ #E        #F
+
+ #F        #D
+
+ #G        #B
+
+,LONGER    #J
+,GRAPH #EH4
+
+
+
+,EDGES3 #G
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #EI4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #G
+,EDGES3 #G
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AJ
+
+ #C        #AB
+
+ #D        #H
+
+ #E        #H
+
+,LONGER    #J
+
+
+
+
+,GRAPH #EI4
+
+
+
+,EDGES3 #G
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #FJ4
+
+,BUILD A GRAPH4
+
+,VERTICES3 #G
+,EDGES3 #G
+,CYCLES3 #A
+
+,OPEN TRAILS
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #AC
+
+ #D        #AC
+
+ #E        #B
+
+,LONGER    #J
+
+
+
+
+,GRAPH #FJ4
+
+
+
+,EDGES3 #G
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

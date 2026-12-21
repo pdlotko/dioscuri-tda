@@ -1,0 +1,1000 @@
+,TASK #A4
+
+,BUILD A TREE4
+
+,STICKS3 #C
+
+,LENGTH   ,COUNT
+
+ #B        #C
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TREE #A4
+
+
+
+,STICKS3 #C
+,VERTICES3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #B4
+
+,BUILD A TREE4
+
+,STICKS3 #C
+
+,LENGTH   ,COUNT
+
+ #B        #B
+
+ #C        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,TREE #B4
+
+
+
+,STICKS3 #C
+,VERTICES3 #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #C4
+
+,BUILD A TREE4
+
+,STICKS3 #D
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TREE #C4
+
+
+
+,STICKS3 #D
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #D4
+
+,BUILD A TREE4
+
+,STICKS3 #D
+
+,LENGTH   ,COUNT
+
+ #B        #D
+
+ #C        #B
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,TREE #D4
+
+
+
+,STICKS3 #D
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #E4
+
+,BUILD A TREE4
+
+,STICKS3 #D
+
+,LENGTH   ,COUNT
+
+ #B        #C
+
+ #C        #B
+
+ #D        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #E4
+
+
+
+,STICKS3 #D
+,VERTICES3 #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #F4
+
+,BUILD A TREE4
+
+,STICKS3 #E
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #C
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,TREE #F4
+
+
+
+,STICKS3 #E
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #G4
+
+,BUILD A TREE4
+
+,STICKS3 #E
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #D
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,TREE #G4
+
+
+
+,STICKS3 #E
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #H4
+
+,BUILD A TREE4
+
+,STICKS3 #E
+
+,LENGTH   ,COUNT
+
+ #B        #E
+
+ #C        #D
+
+ #D        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #H4
+
+
+
+,STICKS3 #E
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #I4
+
+,BUILD A TREE4
+
+,STICKS3 #E
+
+,LENGTH   ,COUNT
+
+ #B        #E
+
+ #C        #C
+
+ #D        #B
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #I4
+
+
+
+,STICKS3 #E
+,VERTICES3 #F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AJ4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #F
+
+ #D        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #AJ4
+
+
+
+,STICKS3 #F
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AA4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #F
+
+ #D        #C
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #AA4
+
+
+
+,STICKS3 #F
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AB4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #E
+
+ #D        #C
+
+ #E        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+,TREE #AB4
+
+
+
+,STICKS3 #F
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AC4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #F
+
+ #D        #B
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #AC4
+
+
+
+,STICKS3 #F
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AD4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #D
+
+ #D        #D
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #AD4
+
+
+
+,STICKS3 #F
+,VERTICES3 #G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AE4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #I
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,TREE #AE4
+
+
+
+,STICKS3 #G
+,VERTICES3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AF4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #I
+
+ #C        #H
+
+ #D        #D
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #AF4
+
+
+
+,STICKS3 #G
+,VERTICES3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AG4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #H
+
+ #D        #E
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,TREE #AG4
+
+
+
+,STICKS3 #G
+,VERTICES3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AH4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #H
+
+ #D        #D
+
+ #E        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+,TREE #AH4
+
+
+
+,STICKS3 #G
+,VERTICES3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AI4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #F
+
+ #D        #E
+
+ #E        #B
+
+ #F        #A
+
+,LONGER    #J
+
+
+
+
+
+
+,TREE #AI4
+
+
+
+,STICKS3 #G
+,VERTICES3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #BJ4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #F
+
+ #D        #D
+
+ #E        #C
+
+ #F        #A
+
+,LONGER    #J
+
+
+
+
+
+
+,TREE #BJ4
+
+
+
+,STICKS3 #G
+,VERTICES3 #H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,1000 @@
+,TASK #A4
+
+,BUILD A TREE4
+
+,STICKS3 #C
+
+,LENGTH   ,COUNT
+
+ #B        #C
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,ANSWER #A4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#A AND #C
+
+#A AND #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #B4
+
+,BUILD A TREE4
+
+,STICKS3 #C
+
+,LENGTH   ,COUNT
+
+ #B        #B
+
+ #C        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,ANSWER #B4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#C AND #D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #C4
+
+,BUILD A TREE4
+
+,STICKS3 #D
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,ANSWER #C4
+
+,PAIRS OF POINTS
+
+#A AND #C
+
+#B AND #C
+
+#C AND #D
+
+#C AND #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #D4
+
+,BUILD A TREE4
+
+,STICKS3 #D
+
+,LENGTH   ,COUNT
+
+ #B        #D
+
+ #C        #B
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,ANSWER #D4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #D
+
+#C AND #D
+
+#D AND #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #E4
+
+,BUILD A TREE4
+
+,STICKS3 #D
+
+,LENGTH   ,COUNT
+
+ #B        #C
+
+ #C        #B
+
+ #D        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #E4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#C AND #D
+
+#D AND #E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #F4
+
+,BUILD A TREE4
+
+,STICKS3 #E
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #C
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,ANSWER #F4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #D
+
+#C AND #D
+
+#D AND #E
+
+#D AND #F
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #G4
+
+,BUILD A TREE4
+
+,STICKS3 #E
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #D
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,ANSWER #G4
+
+,PAIRS OF POINTS
+
+#A AND #C
+
+#B AND #D
+
+#C AND #D
+
+#C AND #E
+
+#D AND #F
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #H4
+
+,BUILD A TREE4
+
+,STICKS3 #E
+
+,LENGTH   ,COUNT
+
+ #B        #E
+
+ #C        #D
+
+ #D        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #H4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#C AND #D
+
+#C AND #E
+
+#E AND #F
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #I4
+
+,BUILD A TREE4
+
+,STICKS3 #E
+
+,LENGTH   ,COUNT
+
+ #B        #E
+
+ #C        #C
+
+ #D        #B
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #I4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#B AND #D
+
+#D AND #E
+
+#E AND #F
+
+
+
+
+
+
+
+
+
+
+
+
+,TASK #AJ4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #F
+
+ #D        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #AJ4
+
+,PAIRS OF POINTS
+
+#A AND #C
+
+#B AND #D
+
+#C AND #D
+
+#D AND #E
+
+#D AND #F
+
+#F AND #G
+
+
+
+
+
+
+
+
+
+
+,TASK #AA4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #F
+
+ #D        #C
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #AA4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#C AND #D
+
+#C AND #F
+
+#D AND #E
+
+#F AND #G
+
+
+
+
+
+
+
+
+
+
+,TASK #AB4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #F
+
+ #C        #E
+
+ #D        #C
+
+ #E        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+,ANSWER #AB4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#C AND #D
+
+#C AND #E
+
+#E AND #F
+
+#F AND #G
+
+
+
+
+
+
+
+
+
+
+,TASK #AC4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #F
+
+ #D        #B
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #AC4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #D
+
+#C AND #D
+
+#D AND #E
+
+#E AND #F
+
+#E AND #G
+
+
+
+
+
+
+
+
+
+
+,TASK #AD4
+
+,BUILD A TREE4
+
+,STICKS3 #F
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #D
+
+ #D        #D
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #AD4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#B AND #D
+
+#D AND #F
+
+#E AND #F
+
+#F AND #G
+
+
+
+
+
+
+
+
+
+
+,TASK #AE4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #AB
+
+ #C        #I
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+
+
+,ANSWER #AE4
+
+,PAIRS OF POINTS
+
+#A AND #D
+
+#B AND #D
+
+#C AND #D
+
+#D AND #E
+
+#E AND #F
+
+#E AND #G
+
+#E AND #H
+
+
+
+
+
+
+
+
+,TASK #AF4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #I
+
+ #C        #H
+
+ #D        #D
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #AF4
+
+,PAIRS OF POINTS
+
+#A AND #C
+
+#B AND #C
+
+#C AND #D
+
+#D AND #E
+
+#D AND #F
+
+#F AND #G
+
+#F AND #H
+
+
+
+
+
+
+
+
+,TASK #AG4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #H
+
+ #D        #E
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+
+
+,ANSWER #AG4
+
+,PAIRS OF POINTS
+
+#A AND #C
+
+#B AND #C
+
+#C AND #F
+
+#D AND #E
+
+#E AND #F
+
+#F AND #G
+
+#G AND #H
+
+
+
+
+
+
+
+
+,TASK #AH4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #H
+
+ #C        #H
+
+ #D        #D
+
+ #E        #A
+
+,LONGER    #J
+
+
+
+
+
+
+
+
+,ANSWER #AH4
+
+,PAIRS OF POINTS
+
+#A AND #C
+
+#B AND #D
+
+#C AND #D
+
+#D AND #G
+
+#E AND #F
+
+#F AND #G
+
+#G AND #H
+
+
+
+
+
+
+
+
+,TASK #AI4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #F
+
+ #D        #E
+
+ #E        #B
+
+ #F        #A
+
+,LONGER    #J
+
+
+
+
+
+
+,ANSWER #AI4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#C AND #E
+
+#D AND #E
+
+#E AND #F
+
+#F AND #G
+
+#G AND #H
+
+
+
+
+
+
+
+
+,TASK #BJ4
+
+,BUILD A TREE4
+
+,STICKS3 #G
+
+,LENGTH   ,COUNT
+
+ #B        #G
+
+ #C        #F
+
+ #D        #D
+
+ #E        #C
+
+ #F        #A
+
+,LONGER    #J
+
+
+
+
+
+
+,ANSWER #BJ4
+
+,PAIRS OF POINTS
+
+#A AND #B
+
+#B AND #C
+
+#C AND #D
+
+#D AND #F
+
+#E AND #F
+
+#F AND #G
+
+#G AND #H
+
+
+
+
+
+
+
+

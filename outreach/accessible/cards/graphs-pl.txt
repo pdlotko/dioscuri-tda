@@ -1,0 +1,1084 @@
+Gra w grafy
+Paweł Dłotko
+
+Zasady
+
+Zbuduj jeden spójny graf. Każdy patyczek to jedna krawędź między dwoma różnymi punktami. Tę samą parę punktów połącz bezpośrednio najwyżej raz.
+Szlak otwarty zaczyna się i kończy w różnych punktach. Możesz wrócić do punktu, ale nie możesz drugi raz użyć tej samej krawędzi. Długość szlaku to liczba przebytych krawędzi.
+Przejście szlaku w drugą stronę nie daje nowego szlaku. Każda krawędź daje jeden szlak długości 1. Na kartach brajlowskich tę liczbę znajdziesz nad tabelą. „Dłuższe” oznacza wszystkie długości powyżej ostatniej w tabeli.
+Cykl prosty wraca do początku po co najmniej trzech krawędziach. Poza punktem początkowym żaden punkt się nie powtarza. Zmiana kierunku lub miejsca startu nie daje nowego cyklu. Liczbę cykli podaj osobno.
+
+Najpierw są wszystkie zadania. Odpowiedzi znajdują się na końcu.
+
+Zadanie 1.
+Ułóż graf.
+Punkty: 3
+Krawędzie: 3
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 3.
+Długość 2. Liczba: 3.
+Dłuższe: 0.
+
+Zadanie 2.
+Ułóż graf.
+Punkty: 4
+Krawędzie: 4
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 4.
+Długość 2. Liczba: 4.
+Długość 3. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 3.
+Ułóż graf.
+Punkty: 4
+Krawędzie: 4
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 4.
+Długość 2. Liczba: 5.
+Długość 3. Liczba: 2.
+Długość 4. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 4.
+Ułóż graf.
+Punkty: 4
+Krawędzie: 5
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 8.
+Długość 5. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 5.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 5
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 5.
+Długość 3. Liczba: 5.
+Długość 4. Liczba: 5.
+Dłuższe: 0.
+
+Zadanie 6.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 5
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 6.
+Długość 3. Liczba: 4.
+Długość 4. Liczba: 4.
+Długość 5. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 7.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 5
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 6.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 2.
+Długość 5. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 8.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 5
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 5.
+Długość 4. Liczba: 5.
+Dłuższe: 0.
+
+Zadanie 9.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 5
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 5.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 4.
+Długość 4. Liczba: 4.
+Długość 5. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 10.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 6
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 9.
+Długość 3. Liczba: 10.
+Długość 4. Liczba: 11.
+Długość 5. Liczba: 8.
+Długość 6. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 11.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 6
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 9.
+Długość 3. Liczba: 12.
+Długość 4. Liczba: 6.
+Długość 5. Liczba: 12.
+Długość 6. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 12.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 6
+Cykle proste: 2
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 10.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 12.
+Długość 5. Liczba: 12.
+Dłuższe: 0.
+
+Zadanie 13.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 6
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 10.
+Długość 3. Liczba: 10.
+Długość 4. Liczba: 14.
+Długość 5. Liczba: 12.
+Dłuższe: 0.
+
+Zadanie 14.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 6
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 11.
+Długość 3. Liczba: 10.
+Długość 4. Liczba: 14.
+Długość 5. Liczba: 12.
+Długość 6. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 15.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 6.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 6.
+Długość 5. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 16.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 5.
+Długość 4. Liczba: 6.
+Długość 5. Liczba: 4.
+Długość 6. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 17.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 7.
+Długość 4. Liczba: 7.
+Długość 5. Liczba: 2.
+Długość 6. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 18.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 4.
+Długość 5. Liczba: 4.
+Długość 6. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 19.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 6.
+Długość 5. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 20.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 7.
+Długość 4. Liczba: 8.
+Długość 5. Liczba: 3.
+Dłuższe: 0.
+
+Zadanie 21.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 6.
+Długość 5. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 22.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 9.
+Długość 4. Liczba: 4.
+Długość 5. Liczba: 5.
+Dłuższe: 0.
+
+Zadanie 23.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 9.
+Długość 3. Liczba: 7.
+Długość 4. Liczba: 6.
+Długość 5. Liczba: 4.
+Długość 6. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 24.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 9.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 4.
+Długość 5. Liczba: 4.
+Długość 6. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 25.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 9.
+Długość 3. Liczba: 9.
+Długość 4. Liczba: 9.
+Dłuższe: 0.
+
+Zadanie 26.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 10.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 8.
+Długość 5. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 27.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 6
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 6.
+Długość 5. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 28.
+Ułóż graf.
+Punkty: 7
+Krawędzie: 7
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 7.
+Długość 3. Liczba: 7.
+Długość 4. Liczba: 7.
+Długość 5. Liczba: 7.
+Długość 6. Liczba: 7.
+Dłuższe: 0.
+
+Zadanie 29.
+Ułóż graf.
+Punkty: 7
+Krawędzie: 7
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 6.
+Długość 4. Liczba: 7.
+Długość 5. Liczba: 6.
+Długość 6. Liczba: 4.
+Długość 7. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 30.
+Ułóż graf.
+Punkty: 9
+Krawędzie: 9
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 9.
+Długość 2. Liczba: 21.
+Długość 3. Liczba: 21.
+Długość 4. Liczba: 21.
+Długość 5. Liczba: 12.
+Dłuższe: 0.
+
+Zadanie 31.
+Ułóż graf.
+Punkty: 4
+Krawędzie: 6
+Cykle proste: 7
+Szlaki otwarte
+Długość 1. Liczba: 6.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 12.
+Długość 4. Liczba: 24.
+Długość 5. Liczba: 36.
+Dłuższe: 0.
+
+Zadanie 32.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 7
+Cykle proste: 7
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 13.
+Długość 3. Liczba: 18.
+Długość 4. Liczba: 26.
+Długość 5. Liczba: 34.
+Długość 6. Liczba: 30.
+Dłuższe: 0.
+
+Zadanie 33.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 7
+Cykle proste: 6
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 14.
+Długość 3. Liczba: 17.
+Długość 4. Liczba: 30.
+Długość 5. Liczba: 38.
+Długość 6. Liczba: 24.
+Długość 7. Liczba: 16.
+Dłuższe: 0.
+
+Zadanie 34.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 7
+Cykle proste: 6
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 15.
+Długość 3. Liczba: 18.
+Długość 4. Liczba: 30.
+Długość 5. Liczba: 42.
+Długość 6. Liczba: 42.
+Dłuższe: 0.
+
+Zadanie 35.
+Ułóż graf.
+Punkty: 5
+Krawędzie: 7
+Cykle proste: 7
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 15.
+Długość 3. Liczba: 18.
+Długość 4. Liczba: 36.
+Długość 5. Liczba: 54.
+Długość 6. Liczba: 18.
+Dłuższe: 0.
+
+Zadanie 36.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 2
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 10.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 12.
+Długość 5. Liczba: 12.
+Długość 6. Liczba: 8.
+Długość 7. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 37.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 10.
+Długość 3. Liczba: 11.
+Długość 4. Liczba: 16.
+Długość 5. Liczba: 12.
+Długość 6. Liczba: 8.
+Długość 7. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 38.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 10.
+Długość 3. Liczba: 13.
+Długość 4. Liczba: 14.
+Długość 5. Liczba: 10.
+Długość 6. Liczba: 12.
+Długość 7. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 39.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 10.
+Długość 3. Liczba: 14.
+Długość 4. Liczba: 10.
+Długość 5. Liczba: 16.
+Długość 6. Liczba: 8.
+Długość 7. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 40.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 2
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 11.
+Długość 3. Liczba: 12.
+Długość 4. Liczba: 12.
+Długość 5. Liczba: 14.
+Długość 6. Liczba: 14.
+Dłuższe: 0.
+
+Zadanie 41.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 11.
+Długość 3. Liczba: 12.
+Długość 4. Liczba: 18.
+Długość 5. Liczba: 18.
+Długość 6. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 42.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 11.
+Długość 3. Liczba: 13.
+Długość 4. Liczba: 16.
+Długość 5. Liczba: 15.
+Długość 6. Liczba: 10.
+Dłuższe: 0.
+
+Zadanie 43.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 11.
+Długość 3. Liczba: 14.
+Długość 4. Liczba: 17.
+Długość 5. Liczba: 12.
+Długość 6. Liczba: 12.
+Dłuższe: 0.
+
+Zadanie 44.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 11.
+Długość 3. Liczba: 16.
+Długość 4. Liczba: 10.
+Długość 5. Liczba: 20.
+Długość 6. Liczba: 10.
+Dłuższe: 0.
+
+Zadanie 45.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 2
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 12.
+Długość 4. Liczba: 18.
+Długość 5. Liczba: 16.
+Długość 6. Liczba: 4.
+Długość 7. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 46.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 13.
+Długość 4. Liczba: 18.
+Długość 5. Liczba: 18.
+Długość 6. Liczba: 12.
+Długość 7. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 47.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 14.
+Długość 4. Liczba: 16.
+Długość 5. Liczba: 14.
+Długość 6. Liczba: 12.
+Długość 7. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 48.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 14.
+Długość 4. Liczba: 22.
+Długość 5. Liczba: 20.
+Dłuższe: 0.
+
+Zadanie 49.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 15.
+Długość 4. Liczba: 12.
+Długość 5. Liczba: 18.
+Długość 6. Liczba: 12.
+Długość 7. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 50.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 13.
+Długość 3. Liczba: 14.
+Długość 4. Liczba: 20.
+Długość 5. Liczba: 20.
+Długość 6. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 51.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 13.
+Długość 3. Liczba: 15.
+Długość 4. Liczba: 21.
+Długość 5. Liczba: 19.
+Długość 6. Liczba: 8.
+Dłuższe: 0.
+
+Zadanie 52.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 2
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 14.
+Długość 3. Liczba: 12.
+Długość 4. Liczba: 16.
+Długość 5. Liczba: 20.
+Długość 6. Liczba: 8.
+Długość 7. Liczba: 8.
+Dłuższe: 0.
+
+Zadanie 53.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 14.
+Długość 3. Liczba: 15.
+Długość 4. Liczba: 22.
+Długość 5. Liczba: 18.
+Długość 6. Liczba: 12.
+Długość 7. Liczba: 6.
+Dłuższe: 0.
+
+Zadanie 54.
+Ułóż graf.
+Punkty: 6
+Krawędzie: 7
+Cykle proste: 3
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 15.
+Długość 3. Liczba: 14.
+Długość 4. Liczba: 20.
+Długość 5. Liczba: 22.
+Długość 6. Liczba: 14.
+Dłuższe: 0.
+
+Zadanie 55.
+Ułóż graf.
+Punkty: 7
+Krawędzie: 7
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 8.
+Długość 4. Liczba: 8.
+Długość 5. Liczba: 8.
+Długość 6. Liczba: 2.
+Długość 7. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 56.
+Ułóż graf.
+Punkty: 7
+Krawędzie: 7
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 9.
+Długość 4. Liczba: 9.
+Długość 5. Liczba: 4.
+Długość 6. Liczba: 4.
+Długość 7. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 57.
+Ułóż graf.
+Punkty: 7
+Krawędzie: 7
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 9.
+Długość 3. Liczba: 9.
+Długość 4. Liczba: 10.
+Długość 5. Liczba: 5.
+Długość 6. Liczba: 4.
+Dłuższe: 0.
+
+Zadanie 58.
+Ułóż graf.
+Punkty: 7
+Krawędzie: 7
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 8.
+Długość 3. Liczba: 9.
+Długość 4. Liczba: 6.
+Długość 5. Liczba: 6.
+Długość 6. Liczba: 4.
+Długość 7. Liczba: 2.
+Dłuższe: 0.
+
+Zadanie 59.
+Ułóż graf.
+Punkty: 7
+Krawędzie: 7
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 10.
+Długość 3. Liczba: 12.
+Długość 4. Liczba: 8.
+Długość 5. Liczba: 8.
+Dłuższe: 0.
+
+Zadanie 60.
+Ułóż graf.
+Punkty: 7
+Krawędzie: 7
+Cykle proste: 1
+Szlaki otwarte
+Długość 1. Liczba: 7.
+Długość 2. Liczba: 12.
+Długość 3. Liczba: 13.
+Długość 4. Liczba: 13.
+Długość 5. Liczba: 2.
+Dłuższe: 0.
+
+
+Odpowiedzi
+
+Nadaj punktom kolejne numery od 1. Każda para oznacza dwa końce jednego patyczka. Numeracja jest przykładowa. Inne rozmieszczenie punktów też jest poprawne, jeśli połączenia są takie same.
+
+Odpowiedź 1.
+Połącz punkty w parach.
+1 i 2. 1 i 3. 2 i 3.
+
+Odpowiedź 2.
+Połącz punkty w parach.
+1 i 3. 1 i 4. 2 i 3. 2 i 4.
+
+Odpowiedź 3.
+Połącz punkty w parach.
+1 i 4. 2 i 3. 2 i 4. 3 i 4.
+
+Odpowiedź 4.
+Połącz punkty w parach.
+1 i 3. 1 i 4. 2 i 3. 2 i 4. 3 i 4.
+
+Odpowiedź 5.
+Połącz punkty w parach.
+1 i 4. 1 i 5. 2 i 3. 2 i 5. 3 i 4.
+
+Odpowiedź 6.
+Połącz punkty w parach.
+1 i 4. 2 i 3. 2 i 5. 3 i 5. 4 i 5.
+
+Odpowiedź 7.
+Połącz punkty w parach.
+1 i 5. 2 i 4. 2 i 5. 3 i 4. 3 i 5.
+
+Odpowiedź 8.
+Połącz punkty w parach.
+1 i 5. 2 i 4. 3 i 4. 3 i 5. 4 i 5.
+
+Odpowiedź 9.
+Połącz punkty w parach.
+1 i 5. 2 i 5. 3 i 4. 3 i 5. 4 i 5.
+
+Odpowiedź 10.
+Połącz punkty w parach.
+1 i 4. 1 i 5. 2 i 3. 2 i 5. 3 i 4. 4 i 5.
+
+Odpowiedź 11.
+Połącz punkty w parach.
+1 i 4. 1 i 5. 2 i 4. 2 i 5. 3 i 4. 3 i 5.
+
+Odpowiedź 12.
+Połącz punkty w parach.
+1 i 4. 1 i 5. 2 i 3. 2 i 5. 3 i 5. 4 i 5.
+
+Odpowiedź 13.
+Połącz punkty w parach.
+1 i 5. 2 i 3. 2 i 4. 3 i 4. 3 i 5. 4 i 5.
+
+Odpowiedź 14.
+Połącz punkty w parach.
+1 i 5. 2 i 4. 2 i 5. 3 i 4. 3 i 5. 4 i 5.
+
+Odpowiedź 15.
+Połącz punkty w parach.
+1 i 5. 1 i 6. 2 i 4. 2 i 6. 3 i 4. 3 i 5.
+
+Odpowiedź 16.
+Połącz punkty w parach.
+1 i 5. 2 i 5. 2 i 6. 3 i 4. 3 i 6. 4 i 6.
+
+Odpowiedź 17.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 2 i 6. 3 i 4. 3 i 6. 4 i 5.
+
+Odpowiedź 18.
+Połącz punkty w parach.
+1 i 5. 2 i 4. 2 i 6. 3 i 4. 3 i 6. 5 i 6.
+
+Odpowiedź 19.
+Połącz punkty w parach.
+1 i 6. 2 i 6. 3 i 4. 3 i 5. 4 i 5. 5 i 6.
+
+Odpowiedź 20.
+Połącz punkty w parach.
+1 i 6. 2 i 4. 3 i 5. 3 i 6. 4 i 5. 5 i 6.
+
+Odpowiedź 21.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 3 i 5. 3 i 6. 4 i 5. 4 i 6.
+
+Odpowiedź 22.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 3 i 4. 3 i 6. 4 i 5. 5 i 6.
+
+Odpowiedź 23.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 3 i 4. 3 i 6. 4 i 6. 5 i 6.
+
+Odpowiedź 24.
+Połącz punkty w parach.
+1 i 6. 2 i 6. 3 i 5. 3 i 6. 4 i 5. 4 i 6.
+
+Odpowiedź 25.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 3 i 4. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 26.
+Połącz punkty w parach.
+1 i 6. 2 i 6. 3 i 5. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 27.
+Połącz punkty w parach.
+1 i 6. 2 i 6. 3 i 6. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 28.
+Połącz punkty w parach.
+1 i 6. 1 i 7. 2 i 5. 2 i 7. 3 i 4. 3 i 6. 4 i 5.
+
+Odpowiedź 29.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 2 i 7. 3 i 4. 3 i 7. 4 i 7. 5 i 6.
+
+Odpowiedź 30.
+Rozwiązanie 1 z 2.
+Połącz punkty w parach.
+1 i 9. 2 i 9. 3 i 9. 4 i 8. 5 i 8. 6 i 8. 7 i 8. 7 i 9. 8 i 9.
+
+Rozwiązanie 2 z 2.
+Połącz punkty w parach.
+1 i 9. 2 i 9. 3 i 9. 4 i 9. 5 i 8. 6 i 7. 7 i 8. 7 i 9. 8 i 9.
+
+Odpowiedź 31.
+Połącz punkty w parach.
+1 i 2. 1 i 3. 1 i 4. 2 i 3. 2 i 4. 3 i 4.
+
+Odpowiedź 32.
+Połącz punkty w parach.
+1 i 4. 1 i 5. 2 i 3. 2 i 4. 2 i 5. 3 i 4. 3 i 5.
+
+Odpowiedź 33.
+Połącz punkty w parach.
+1 i 4. 1 i 5. 2 i 3. 2 i 5. 3 i 4. 3 i 5. 4 i 5.
+
+Odpowiedź 34.
+Połącz punkty w parach.
+1 i 4. 1 i 5. 2 i 4. 2 i 5. 3 i 4. 3 i 5. 4 i 5.
+
+Odpowiedź 35.
+Połącz punkty w parach.
+1 i 5. 2 i 3. 2 i 4. 2 i 5. 3 i 4. 3 i 5. 4 i 5.
+
+Odpowiedź 36.
+Połącz punkty w parach.
+1 i 4. 1 i 6. 2 i 3. 2 i 5. 3 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 37.
+Połącz punkty w parach.
+1 i 5. 1 i 6. 2 i 4. 2 i 6. 3 i 4. 3 i 5. 5 i 6.
+
+Odpowiedź 38.
+Połącz punkty w parach.
+1 i 5. 1 i 6. 2 i 5. 2 i 6. 3 i 4. 3 i 6. 4 i 5.
+
+Odpowiedź 39.
+Połącz punkty w parach.
+1 i 4. 1 i 6. 2 i 3. 2 i 6. 3 i 5. 4 i 5. 5 i 6.
+
+Odpowiedź 40.
+Połącz punkty w parach.
+1 i 5. 1 i 6. 2 i 5. 2 i 6. 3 i 4. 3 i 6. 4 i 6.
+
+Odpowiedź 41.
+Połącz punkty w parach.
+1 i 3. 2 i 5. 2 i 6. 3 i 4. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 42.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 2 i 6. 3 i 4. 3 i 5. 4 i 5. 4 i 6.
+
+Odpowiedź 43.
+Połącz punkty w parach.
+1 i 6. 2 i 3. 2 i 5. 3 i 4. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 44.
+Połącz punkty w parach.
+1 i 6. 2 i 4. 2 i 5. 3 i 4. 3 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 45.
+Połącz punkty w parach.
+1 i 5. 2 i 5. 2 i 6. 3 i 4. 3 i 6. 4 i 6. 5 i 6.
+
+Odpowiedź 46.
+Połącz punkty w parach.
+1 i 4. 2 i 5. 2 i 6. 3 i 5. 3 i 6. 4 i 6. 5 i 6.
+
+Odpowiedź 47.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 2 i 6. 3 i 4. 3 i 6. 4 i 5. 5 i 6.
+
+Odpowiedź 48.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 3 i 4. 3 i 5. 3 i 6. 4 i 5. 4 i 6.
+
+Odpowiedź 49.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 2 i 6. 3 i 5. 3 i 6. 4 i 5. 4 i 6.
+
+Odpowiedź 50.
+Połącz punkty w parach.
+1 i 6. 2 i 6. 3 i 4. 3 i 5. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 51.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 3 i 4. 3 i 6. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 52.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 2 i 6. 3 i 4. 3 i 6. 4 i 6. 5 i 6.
+
+Odpowiedź 53.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 3 i 5. 3 i 6. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 54.
+Połącz punkty w parach.
+1 i 6. 2 i 6. 3 i 5. 3 i 6. 4 i 5. 4 i 6. 5 i 6.
+
+Odpowiedź 55.
+Połącz punkty w parach.
+1 i 7. 2 i 6. 2 i 7. 3 i 5. 3 i 7. 4 i 5. 4 i 6.
+
+Odpowiedź 56.
+Połącz punkty w parach.
+1 i 6. 2 i 5. 2 i 7. 3 i 4. 3 i 7. 4 i 5. 6 i 7.
+
+Odpowiedź 57.
+Połącz punkty w parach.
+1 i 7. 2 i 6. 3 i 6. 3 i 7. 4 i 5. 4 i 7. 5 i 6.
+
+Odpowiedź 58.
+Połącz punkty w parach.
+1 i 6. 2 i 6. 2 i 7. 3 i 5. 3 i 7. 4 i 5. 4 i 7.
+
+Odpowiedź 59.
+Połącz punkty w parach.
+1 i 7. 2 i 6. 3 i 5. 4 i 6. 4 i 7. 5 i 6. 5 i 7.
+
+Odpowiedź 60.
+Połącz punkty w parach.
+1 i 7. 2 i 7. 3 i 6. 4 i 5. 5 i 6. 5 i 7. 6 i 7.
+

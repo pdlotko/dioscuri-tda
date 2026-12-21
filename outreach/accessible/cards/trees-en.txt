@@ -1,0 +1,314 @@
+Game of Trees
+Paweł Dłotko
+
+Rules
+
+Use all the sticks. Connect their ends to make one piece with no loops. The ends and junctions are points, also called vertices.
+For each pair of distinct points, find the unique path between them. A path never visits the same point twice. Its length is the number of sticks you follow.
+Count each pair once. Going back the same way does not give a new path. Group the paths by length and check the counts on the card.
+Each stick gives one path of length 1. On the braille cards this number is above the table. “Longer” covers all lengths greater than the last length listed.
+
+All tasks come first. The answers are at the end.
+
+Task 1.
+Build a tree.
+Vertices: 4
+Sticks: 3
+Paths
+Length 1. Count: 3.
+Length 2. Count: 3.
+Longer: 0.
+
+Task 2.
+Build a tree.
+Vertices: 4
+Sticks: 3
+Paths
+Length 1. Count: 3.
+Length 2. Count: 2.
+Length 3. Count: 1.
+Longer: 0.
+
+Task 3.
+Build a tree.
+Vertices: 5
+Sticks: 4
+Paths
+Length 1. Count: 4.
+Length 2. Count: 6.
+Longer: 0.
+
+Task 4.
+Build a tree.
+Vertices: 5
+Sticks: 4
+Paths
+Length 1. Count: 4.
+Length 2. Count: 4.
+Length 3. Count: 2.
+Longer: 0.
+
+Task 5.
+Build a tree.
+Vertices: 5
+Sticks: 4
+Paths
+Length 1. Count: 4.
+Length 2. Count: 3.
+Length 3. Count: 2.
+Length 4. Count: 1.
+Longer: 0.
+
+Task 6.
+Build a tree.
+Vertices: 6
+Sticks: 5
+Paths
+Length 1. Count: 5.
+Length 2. Count: 7.
+Length 3. Count: 3.
+Longer: 0.
+
+Task 7.
+Build a tree.
+Vertices: 6
+Sticks: 5
+Paths
+Length 1. Count: 5.
+Length 2. Count: 6.
+Length 3. Count: 4.
+Longer: 0.
+
+Task 8.
+Build a tree.
+Vertices: 6
+Sticks: 5
+Paths
+Length 1. Count: 5.
+Length 2. Count: 5.
+Length 3. Count: 4.
+Length 4. Count: 1.
+Longer: 0.
+
+Task 9.
+Build a tree.
+Vertices: 6
+Sticks: 5
+Paths
+Length 1. Count: 5.
+Length 2. Count: 5.
+Length 3. Count: 3.
+Length 4. Count: 2.
+Longer: 0.
+
+Task 10.
+Build a tree.
+Vertices: 7
+Sticks: 6
+Paths
+Length 1. Count: 6.
+Length 2. Count: 8.
+Length 3. Count: 6.
+Length 4. Count: 1.
+Longer: 0.
+
+Task 11.
+Build a tree.
+Vertices: 7
+Sticks: 6
+Paths
+Length 1. Count: 6.
+Length 2. Count: 6.
+Length 3. Count: 6.
+Length 4. Count: 3.
+Longer: 0.
+
+Task 12.
+Build a tree.
+Vertices: 7
+Sticks: 6
+Paths
+Length 1. Count: 6.
+Length 2. Count: 6.
+Length 3. Count: 5.
+Length 4. Count: 3.
+Length 5. Count: 1.
+Longer: 0.
+
+Task 13.
+Build a tree.
+Vertices: 7
+Sticks: 6
+Paths
+Length 1. Count: 6.
+Length 2. Count: 7.
+Length 3. Count: 6.
+Length 4. Count: 2.
+Longer: 0.
+
+Task 14.
+Build a tree.
+Vertices: 7
+Sticks: 6
+Paths
+Length 1. Count: 6.
+Length 2. Count: 7.
+Length 3. Count: 4.
+Length 4. Count: 4.
+Longer: 0.
+
+Task 15.
+Build a tree.
+Vertices: 8
+Sticks: 7
+Paths
+Length 1. Count: 7.
+Length 2. Count: 12.
+Length 3. Count: 9.
+Longer: 0.
+
+Task 16.
+Build a tree.
+Vertices: 8
+Sticks: 7
+Paths
+Length 1. Count: 7.
+Length 2. Count: 9.
+Length 3. Count: 8.
+Length 4. Count: 4.
+Longer: 0.
+
+Task 17.
+Build a tree.
+Vertices: 8
+Sticks: 7
+Paths
+Length 1. Count: 7.
+Length 2. Count: 8.
+Length 3. Count: 8.
+Length 4. Count: 5.
+Longer: 0.
+
+Task 18.
+Build a tree.
+Vertices: 8
+Sticks: 7
+Paths
+Length 1. Count: 7.
+Length 2. Count: 8.
+Length 3. Count: 8.
+Length 4. Count: 4.
+Length 5. Count: 1.
+Longer: 0.
+
+Task 19.
+Build a tree.
+Vertices: 8
+Sticks: 7
+Paths
+Length 1. Count: 7.
+Length 2. Count: 7.
+Length 3. Count: 6.
+Length 4. Count: 5.
+Length 5. Count: 2.
+Length 6. Count: 1.
+Longer: 0.
+
+Task 20.
+Build a tree.
+Vertices: 8
+Sticks: 7
+Paths
+Length 1. Count: 7.
+Length 2. Count: 7.
+Length 3. Count: 6.
+Length 4. Count: 4.
+Length 5. Count: 3.
+Length 6. Count: 1.
+Longer: 0.
+
+
+Answers
+
+Number the points from 1. Each pair marks the ends of one stick. The numbering is one example. You can move the points if you keep the same connections.
+
+Answer 1.
+Join the points in pairs.
+1 and 2. 1 and 3. 1 and 4.
+
+Answer 2.
+Join the points in pairs.
+1 and 2. 2 and 3. 3 and 4.
+
+Answer 3.
+Join the points in pairs.
+1 and 3. 2 and 3. 3 and 4. 3 and 5.
+
+Answer 4.
+Join the points in pairs.
+1 and 2. 2 and 4. 3 and 4. 4 and 5.
+
+Answer 5.
+Join the points in pairs.
+1 and 2. 2 and 3. 3 and 4. 4 and 5.
+
+Answer 6.
+Join the points in pairs.
+1 and 2. 2 and 4. 3 and 4. 4 and 5. 4 and 6.
+
+Answer 7.
+Join the points in pairs.
+1 and 3. 2 and 4. 3 and 4. 3 and 5. 4 and 6.
+
+Answer 8.
+Join the points in pairs.
+1 and 2. 2 and 3. 3 and 4. 3 and 5. 5 and 6.
+
+Answer 9.
+Join the points in pairs.
+1 and 2. 2 and 3. 2 and 4. 4 and 5. 5 and 6.
+
+Answer 10.
+Join the points in pairs.
+1 and 3. 2 and 4. 3 and 4. 4 and 5. 4 and 6. 6 and 7.
+
+Answer 11.
+Join the points in pairs.
+1 and 2. 2 and 3. 3 and 4. 3 and 6. 4 and 5. 6 and 7.
+
+Answer 12.
+Join the points in pairs.
+1 and 2. 2 and 3. 3 and 4. 3 and 5. 5 and 6. 6 and 7.
+
+Answer 13.
+Join the points in pairs.
+1 and 2. 2 and 4. 3 and 4. 4 and 5. 5 and 6. 5 and 7.
+
+Answer 14.
+Join the points in pairs.
+1 and 2. 2 and 3. 2 and 4. 4 and 6. 5 and 6. 6 and 7.
+
+Answer 15.
+Join the points in pairs.
+1 and 4. 2 and 4. 3 and 4. 4 and 5. 5 and 6. 5 and 7. 5 and 8.
+
+Answer 16.
+Join the points in pairs.
+1 and 3. 2 and 3. 3 and 4. 4 and 5. 4 and 6. 6 and 7. 6 and 8.
+
+Answer 17.
+Join the points in pairs.
+1 and 3. 2 and 3. 3 and 6. 4 and 5. 5 and 6. 6 and 7. 7 and 8.
+
+Answer 18.
+Join the points in pairs.
+1 and 3. 2 and 4. 3 and 4. 4 and 7. 5 and 6. 6 and 7. 7 and 8.
+
+Answer 19.
+Join the points in pairs.
+1 and 2. 2 and 3. 3 and 5. 4 and 5. 5 and 6. 6 and 7. 7 and 8.
+
+Answer 20.
+Join the points in pairs.
+1 and 2. 2 and 3. 3 and 4. 4 and 6. 5 and 6. 6 and 7. 7 and 8.
+

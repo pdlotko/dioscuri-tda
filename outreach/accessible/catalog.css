@@ -1,0 +1,62 @@
+/* Enhancements for the public Outreach catalogue only. */
+.access-skip a:not(:focus){position:absolute;overflow:hidden;white-space:nowrap;clip-path:inset(50%);width:1px;height:1px}
+.access-skip a:focus{display:block;position:relative;z-index:21;padding:1rem;font:700 1rem/1.5 system-ui,sans-serif;background:#fff;color:#064c57}
+#content #accessible{background:#e8f4ef;border-left:.3rem solid #006455;margin:.2rem 0 1rem;padding:.95rem 1rem;clear:both;border-radius:0 .45rem .45rem 0}
+#content #accessible h2{margin:0;padding:0 0 .45rem;font:700 1.16rem/1.4 system-ui,sans-serif}
+#content #accessible h2 a{color:#005647;text-underline-offset:.18em}
+#content #accessible p{padding:0;font:1rem/1.55 system-ui,sans-serif;color:#153a3e}
+#content .outreach-language{margin-top:12px}
+#content .outreach-language button{border-radius:5px;font:bold 1rem/1.5 system-ui,sans-serif;color:#005582;padding:6px;min-width:40px;min-height:40px}
+#content .outreach-language button[aria-pressed=true]{color:white;background:#074862}
+#content,.sidebar{color:#383d41;font-size:.965rem;line-height:1.55}
+#content h2{color:#455501;font-size:1.4rem}
+#content a,.sidebar a{color:#005682;text-underline-offset:.13em}
+#content .outreach-jumps a,#content table a{display:inline-block;min-height:1.6rem;line-height:1.65rem;min-width:1.55rem}
+#content .outreach-table-wrap{padding:0 .2rem .3rem}
+#main :is(a,button,[tabindex]):focus-visible,.access-skip a:focus-visible,body .outreach-skip:focus-visible{outline:3px solid #073364;outline-offset:3px;box-shadow:0 0 0 3px #ffd451}
+#main .outreach-skip:focus,body .outreach-skip:focus{color:#073364}
+#main #content:focus{box-shadow:none;outline-offset:-3px}
+#menu .dropdown-content{z-index:5}
+#menu li a,#menu button.dropbtn{min-height:44px}
+#menu li a{box-sizing:border-box;height:72px}
+#header,#menubar,ul#menu{height:auto;min-height:0}
+#menubar ul#menu{display:flex;flex-wrap:wrap;float:none;background-color:#29415d}
+#menubar ul#menu>li{float:none;list-style-type:none}
+#footer{height:auto;min-height:33px;padding-bottom:1.3rem}
+#site_content,#footer,#header{overflow-wrap:anywhere}
+#content .outreach-description{line-height:1.52}
+#content .outreach-resources{font-size:.94rem}
+@media(max-width:940px),(max-width:60rem){
+ #logo,#menubar,#site_content,#footer,#content,#main{max-width:100%;width:100%;box-sizing:border-box}
+ #site_content{display:flex;flex-direction:column;padding:1rem;background:#fff;overflow:visible}
+ #content,.sidebar{min-width:0}
+ #logo{height:auto;min-height:0;padding:1rem}
+ #logo #logo_text{position:static}
+ #logo_text h1,#logo_text h1 a{padding:0;font-size:clamp(1.35rem,5vw,2rem);line-height:1.22}
+ #logo_text h2{color:#fff;font-size:1rem}
+ #menubar #menu li a,#menubar #menu button.dropbtn{display:flex;align-items:center;justify-content:center;height:auto;font:.94rem/1.4 system-ui,sans-serif;letter-spacing:normal;padding:.6rem .65rem;text-transform:none;text-align:left;float:none}
+ #menubar #menu{height:auto;padding:.1rem .3rem}
+ #menu .dropdown{position:static}
+ #menubar{position:relative}
+ #seminarsbutton{left:0;width:100%;max-width:100%;box-sizing:border-box;min-width:0}
+ #seminarsbutton a{box-sizing:border-box;width:100%}
+ .sidebar{order:2;width:100%;float:none;padding:0}
+ .sidebar ul{width:auto;margin-bottom:.6rem}
+ .sidebar li a{min-height:1.9rem}
+ #content .outreach-language{margin-top:.5rem}
+ #footer{padding:1rem;line-height:1.8}
+}
+@media(max-width:28rem){
+ #content .outreach-language{float:none;margin-top:0}
+}
+@media(forced-colors:active){#content .outreach-language button[aria-pressed=true]{border:3px solid Highlight}#main :focus-visible{outline:3px solid Highlight!important}}
+#content{display:flow-root}
+#menubar ul#menu>li>a,#menubar #menu button.dropbtn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:72px;height:auto;padding-block:.5rem}
+#menu .dropdown-content{top:100%}
+@media(max-width:940px),(max-width:60rem){
+ #menubar ul#menu>li>a,#menubar #menu button.dropbtn{min-height:44px}
+}
+#content .accessible-alt a{color:#005647;display:inline-block;font-weight:bold;min-height:1.55rem}
+#content table a{position:relative}
+#content table a .outreach-visually-hidden{top:0;left:0}
+#content .outreach-table-wrap{position:relative}

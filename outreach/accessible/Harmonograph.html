@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="pl" data-default-language="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#164873">
+<meta name="description" content="Harmonograf dźwiękowy. Rysuj krzywe Lissajous i słuchaj dwóch gasnących tonów. Sound harmonograph with two damped sine tones. PL / EN.">
+<title>Harmonograf dźwiękowy · Lissajous</title>
+<style>
+:root{color-scheme:light;--ink:#203c36;--muted:#61756f;--green:#173d36;--line:#dce5e1;--page:#f3f6f5;--accent:#244e86;--ring:#517db3;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink)}button,input,select{font:inherit}button,input,select,summary{touch-action:manipulation}button,select{min-height:42px}button{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:#fff;color:var(--ink);font-weight:650;cursor:pointer;transition:background .12s,border-color .12s}button:hover{background:#eaf1ee;border-color:#b1c5bc}button:disabled{opacity:.42;cursor:default}button.primary{color:white;background:var(--green);border-color:var(--green)}button.primary:hover{background:#24584b}button.quiet{background:transparent;border-color:transparent;font-weight:550}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:3px}input[type=range]{accent-color:var(--green);min-width:0;width:100%;height:30px;cursor:pointer;margin:0}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;flex:none}input[type=number]{width:100%;min-width:0;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 7px;min-height:40px;font-variant-numeric:tabular-nums}input[aria-invalid=true]{border-color:#b53e36}select{color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 27px 7px 10px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23203c36' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 9px center;background-repeat:no-repeat}h1,h2,h3,p{margin:0}h1{font-size:1.4rem;letter-spacing:-.035em;line-height:1.2}h2{font-size:1.05rem;letter-spacing:-.015em}h3{font-size:1rem;margin-bottom:9px}a{color:#245e8d}button,[type=range],summary{-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}.site-header{max-width:1240px;margin:auto;padding:22px 28px 19px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;gap:13px;align-items:center}.brand-mark{width:46px;height:46px;flex:none}.brand p{margin-top:3px;font-size:.875rem;color:var(--muted)}.languages{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:12px;background:#fff}.languages button{padding:7px 12px;border:0;min-height:35px;font-size:.875rem}.languages button[aria-pressed=true]{background:var(--green);color:white}main{max-width:1240px;padding:0 28px;margin:auto}.app-grid{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:22px;align-items:start}.visual{position:sticky;top:14px;align-self:start;min-width:0;padding:18px;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 22px #183a2a04}.drawing-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:0 2px}.drawing-head h2{font-size:.875rem;font-weight:600;color:var(--muted)}.badge{background:#edf2f8;color:#345b81;border-radius:7px;padding:4px 10px;font-size:.875rem;font-weight:650;font-variant-numeric:tabular-nums}.canvas-wrap{position:relative;aspect-ratio:1;width:min(100%,67vh,690px);margin:auto;background:white}.canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#motion-canvas{pointer-events:none}.transport{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #edf1ee}.transport button{font-size:.875rem}.transport .primary{flex:1}.timeline{display:grid;grid-template-columns:minmax(0,1fr) 42px 76px;align-items:center;gap:10px;margin-top:11px}.timeline output{text-align:right;font-size:.875rem;font-variant-numeric:tabular-nums}.timeline select{min-height:34px;padding-top:4px;padding-bottom:4px;font-size:.875rem}.drawing-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:.8125rem;color:var(--muted)}.checkbox{display:flex;gap:7px;align-items:center;cursor:pointer;font-size:.875rem}.drawing-bottom .checkbox{font-size:.8125rem}.state{white-space:nowrap;text-align:right}.controls{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px 20px}.controls>h2{margin-bottom:18px}.control{margin-bottom:17px}.control>label,.control-label{display:block;font-weight:600;font-size:.875rem;margin-bottom:6px}.frequency-inputs{display:flex;align-items:center;gap:10px}.frequency-inputs label{display:flex;gap:8px;align-items:center;flex:1;min-width:0}.frequency-inputs label>span{font-size:.875rem;font-weight:650;color:var(--muted)}.frequency-inputs input{font-size:1.25rem;text-align:center;min-height:45px;font-weight:600}.colon{font-size:1.3rem;color:var(--muted);margin-top:-3px}.ratio-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:9px}.ratio-buttons button{min-height:32px;padding:4px;font-size:.8125rem;font-variant-numeric:tabular-nums;font-weight:550}.ratio-buttons button[aria-pressed=true]{background:#e5eee9;border-color:#9bb6a8;color:#183e32}.hint{font-size:.8125rem;line-height:1.45;color:var(--muted);margin-top:6px}.slider-row{display:flex;align-items:center;gap:12px;min-width:0}.slider-row>input[type=range]{flex:1}.number-wrap{display:flex;align-items:center;position:relative;flex:none;width:77px;min-width:0}.number-wrap input{font-size:.875rem;text-align:right;padding-right:7px;appearance:textfield;-moz-appearance:textfield}.number-wrap:has(span) input{padding-right:19px}.number-wrap input::-webkit-inner-spin-button{appearance:none}.number-wrap span{position:absolute;right:7px;pointer-events:none;color:var(--muted)}.slider-row>output{width:35px;text-align:right;font-variant-numeric:tabular-nums;font-size:.875rem}.pen-section{padding-top:14px;margin-top:2px;border-top:1px solid var(--line)}.color-row{display:flex;gap:12px;align-items:center}.color-row input[type=color]{width:48px;height:34px;background:white;border:1px solid var(--line);border-radius:7px;padding:3px;cursor:pointer}.swatches{display:flex;gap:7px}.swatches button{position:relative;width:25px;height:25px;min-height:25px;padding:0;border:3px solid white;border-radius:50%;background:var(--swatch);outline:1px solid #d7e1dc}.swatches button[aria-pressed=true]{outline:2px solid var(--swatch);outline-offset:2px}.swatches button:focus-visible{outline:3px solid var(--ring)}details{border-top:1px solid var(--line)}summary{font-weight:650;cursor:pointer;padding:15px 0;font-size:.875rem;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:1.1rem;font-weight:400;color:var(--muted)}details[open]>summary:after{content:"−"}.advanced-content{padding:2px 0 13px}.advanced-content .checkbox{margin:10px 0 16px}.settings-files{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.settings-files button{font-size:.8125rem;padding:7px 10px;min-height:35px}.export-row{border-top:1px solid var(--line);padding-top:13px;display:flex;gap:7px}.export-row button{font-size:.875rem;flex:1;padding:8px 9px}.export-row .quiet{flex:0}.message{padding:10px 12px;font-size:.875rem;line-height:1.4;background:#edf3fa;border-radius:9px;color:#284c74;margin-top:12px}.message.error{background:#fff1ed;color:#8e3827}.examples{margin-top:26px}.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.section-heading span{font-size:.875rem;color:var(--muted)}.presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.preset{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#fff;padding:11px 8px 12px;border-radius:13px;min-width:0}.preset svg{width:100%;height:71px;display:block}.preset span{font-size:.875rem}.preset[aria-pressed=true]{border-color:#779c8a;background:#e9f1ed}.explanation{margin-top:25px}.explanation summary{font-size:1rem;padding:18px 0}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:3px 0 23px}.help-grid p,.model-content p{font-size:.9375rem;line-height:1.6;margin-bottom:12px}.help-grid .hint{font-size:.875rem}.model-content{padding:0 0 16px;max-width:890px}.equations{display:flex;flex-wrap:wrap;gap:12px 40px;padding:12px 18px;background:#eaf0ec;border-radius:10px;margin-bottom:13px;font-family:Georgia,serif}.equations p{font-size:1.15rem;margin:0}.model-content .sources{font-size:.875rem}footer{max-width:1240px;padding:27px 28px 30px;margin:auto;color:var(--muted);font-size:.8125rem;display:flex;justify-content:space-between;gap:15px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}noscript{display:block;padding:25px;background:#fff3dc}
+@media(min-width:920px) and (max-height:850px){.visual{padding:14px}.canvas-wrap{width:min(100%,59vh)}.transport{padding-top:9px}.drawing-bottom{margin-top:2px}.timeline{margin-top:8px}.site-header{padding-top:14px;padding-bottom:14px}}
+@media(max-width:919px){.app-grid{grid-template-columns:minmax(0,1fr) 300px;gap:14px}main{padding:0 18px}.site-header{padding:18px}.controls{padding:17px 15px}.visual{padding:12px}.transport{gap:5px}.transport button{padding:8px;font-size:.875rem}.transport .primary{flex-basis:100%}.canvas-wrap{width:100%}.drawing-bottom{align-items:flex-start}.state{font-size:.75rem}.presets{gap:7px}.preset span{font-size:.8125rem}}
+@media(max-width:690px){.site-header{padding:14px 14px 13px}.brand-mark{width:39px;height:39px}.brand{gap:10px}h1{font-size:1.2rem}.brand p{font-size:.75rem}.languages button{padding:6px 10px}main{padding:0 12px}.app-grid{grid-template-columns:minmax(0,1fr);gap:14px}.visual{position:relative;top:auto;padding:11px;border-radius:13px}.canvas-wrap{width:min(100%,52svh);max-height:none}.drawing-head{margin-bottom:2px}.transport .primary{flex-basis:auto}.transport button{font-size:.875rem;padding:8px 9px;flex:1;line-height:1.2}.transport{flex-wrap:nowrap;gap:5px;padding-top:8px}.timeline{margin-top:7px}.drawing-bottom{align-items:center}.state{font-size:.75rem}.controls{padding:18px;border-radius:13px}.frequency-inputs input{font-size:1.35rem}.controls .ratio-buttons button{min-height:37px}.section-heading{display:block}.section-heading span{display:block;margin-top:4px;font-size:.8125rem}.presets{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.preset svg{height:62px}.preset span{font-size:.875rem}.help-grid{grid-template-columns:1fr;gap:15px}.explanation summary{font-size:.9375rem}.equations{display:block}.equations p{font-size:1rem;margin:8px 0}footer{padding:23px 15px;flex-wrap:wrap}.examples{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.site-header,footer,.controls,.transport,.timeline,.drawing-bottom,.examples,.explanation,.drawing-head{display:none!important}.app-grid{display:block}main{padding:0}.visual{border:0;box-shadow:none;position:static;padding:0}.canvas-wrap{width:100%;max-height:none}body{background:white}#motion-canvas{display:none}}
+
+.frequency>label{margin-top:10px}
+#phase-difference-value{width:56px;flex:none}
+:root{--ink:#172e42;--page:#f2f5f8;--line:#d5dfe8;--muted:#4b6175;--green:#164873;--ring:#1a68b7;--x:#184f9c;--y:#a44423}
+.site-header{padding-top:16px;padding-bottom:16px}
+.brand-mark{width:48px;height:48px}
+h1{font-size:clamp(1.35rem,2.1vw,1.7rem)}
+.app-grid{grid-template-columns:minmax(0,1fr) 366px;gap:18px}
+.visual,.controls{box-shadow:0 3px 14px rgba(27,56,86,.034);border-radius:18px}
+.visual{top:8px;padding:15px 18px 12px}
+.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.voice{--v:var(--x);--wash:#edf4ff;--edge:#ccddfa;display:flex;align-items:center;gap:11px;padding:8px 13px;color:var(--v);background:var(--wash);border-color:var(--edge);font-size:1.04rem;min-height:56px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em;border-radius:12px}
+#voiceY{--v:var(--y);--wash:#fff2eb;--edge:#f4d6c6}
+.voice:hover{border-color:var(--v);background:var(--wash)}
+.voice .letter{display:grid;place-items:center;flex:none;color:white;background:var(--v);width:29px;height:29px;border-radius:50%;font-size:.875rem}
+.voice .wave{height:36px;width:100%;min-width:0;flex:1;stroke:currentColor;fill:none;stroke-width:1.7;overflow:visible}
+.wave path{vector-effect:non-scaling-stroke}
+.voice .speaker{width:21px;height:21px;flex:none}
+.voice[aria-pressed=false]{background:#f4f6f7;border-color:#ccd5de;color:#526174}
+.voice[aria-pressed=false] .letter{background:#667688}
+.voice[aria-pressed=false] .wave{opacity:.34}
+.headnote{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 3px 0;color:var(--muted);font-size:.8125rem;line-height:1.35}
+.headnote .badge{font-size:.85rem;white-space:nowrap;padding:2px 9px}
+.canvas-wrap{width:min(100%,max(300px,calc(100vh - 350px)),690px);width:min(100%,max(300px,calc(100svh - 350px)),690px);max-width:100%}
+@supports not (aspect-ratio:1){.canvas-wrap:before{content:"";display:block;padding-top:100%}}
+.toolbar{border-top:1px solid var(--line);padding-top:12px}
+.transport{border:0;padding:0;gap:8px;display:grid;grid-template-columns:1.6fr 1fr 1.12fr}
+.transport button,.samples button{display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.25}
+.transport button{padding:9px 5px;min-height:46px;font-size:.94rem}
+.transport svg,.samples svg{width:17px;height:17px;flex:none}
+button.primary:hover{background:#0d395f}
+button:not(.primary):not(.voice):not([aria-pressed=true]):not(:disabled):hover{background-color:#f0f5fb;border-color:#9bb4cc}
+.timeline{grid-template-columns:minmax(0,1fr) auto 75px;gap:13px;margin:6px 0}
+#progress-value,.volume{font-size:.84rem;font-variant-numeric:tabular-nums}
+.soundmix,.volume,.tuning{display:flex;align-items:center;gap:12px}
+.soundmix{justify-content:space-between;flex-wrap:wrap;row-gap:0;color:#354d64}
+.soundmix .checkbox{font-size:.84rem;min-height:32px;gap:5px}
+.soundmix input[type=checkbox]{margin:0 3px 0 0}
+.volume{flex:1;max-width:42%;min-width:160px;gap:8px}.volume input{flex:1}.volume span{min-width:37px;text-align:right}
+#audio-error{padding:10px;background:#fff2ed;color:#893620;font-size:.9rem;line-height:1.45;border-radius:8px;margin-top:8px}
+.controls{min-width:0}.controls>h2,.listening h2{margin-bottom:13px;font-size:1.12rem}
+.listening{margin-bottom:17px;border-bottom:1px solid var(--line);padding-bottom:15px}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.samples button{font-size:.86rem;justify-content:flex-start;gap:7px;padding:7px 9px;text-align:left;background:#f8fafc;min-height:40px}
+.samples svg{width:13px;height:13px;color:#245688}
+.samples button[data-chosen=true],.ratio-buttons button[aria-pressed=true],.preset[aria-pressed=true]{color:#144169;background:#e8f1ff;border-color:#8fafd4}
+#sample-info{margin-top:10px;font-size:.875rem;line-height:1.45;color:#354d64}
+.frequency-inputs label>span{color:var(--x);font-size:1rem}
+.frequency-inputs label:last-child>span{color:var(--y)}
+.ratio-buttons button{min-height:36px}
+.tuning{justify-content:space-between;font-size:.88rem;font-weight:600;margin:0 0 14px}
+.tuning select{min-height:36px}
+#transpose-info{margin:-6px 0 16px}
+#save-wav{font-size:.9rem;margin-top:9px;width:100%;background:#edf4fc;color:#153f67}
+#separate-box{margin:-5px 0 14px}
+#decayY{accent-color:var(--y)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+#sound-help p{line-height:1.56;margin-bottom:12px;max-width:84ch}
+@media(min-width:961px) and (max-height:680px){.visual{position:relative;top:0}}
+@media(max-width:960px){.app-grid{grid-template-columns:minmax(0,1fr) 304px;gap:12px}.visual{padding:12px}.toolbar{padding-top:9px}.voice{gap:7px;padding:6px 9px;font-size:.94rem}.transport{gap:5px}.transport button{font-size:.85rem;gap:4px}.samples button{font-size:.84rem;padding:6px;gap:4px}.soundmix{gap:0 14px}.volume{max-width:none;flex-basis:100%}.controls{padding:16px}.canvas-wrap{width:min(100%,max(270px,calc(100vh - 380px)))}}
+@media(max-width:770px){.app-grid{grid-template-columns:minmax(0,1fr);gap:14px}.visual{position:relative;top:0}.canvas-wrap{width:min(100%,52vh);width:min(100%,52svh)}.brand{gap:9px}.brand-mark{width:40px;height:40px}.site-header{padding:15px 13px;gap:7px}.brand h1{font-size:1.2rem}.brand p{font-size:.78rem}.languages button{padding:6px 9px}.transport button{min-height:46px}.visual{padding:10px 12px 8px}.voice{min-height:49px}.headnote{font-size:.77rem}.toolbar{padding-top:9px}.soundmix{justify-content:space-between}.samples button{padding:8px 10px;gap:8px}.timeline{gap:8px;margin:5px 0 0}}
+@media(max-width:540px){.brand-mark{display:none}.brand h1{font-size:1.16rem}.brand p{font-size:.74rem;line-height:1.34}.voice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 6px;font-size:.89rem;min-height:0;padding:6px 8px}.voice .letter{width:22px;height:22px;font-size:.8rem}.voice .wave{grid-column:1/-1;grid-row:2;height:24px}.voice .speaker{width:18px;height:18px}.voices{gap:6px}.headnote{padding:6px 0 0}.transport button{font-size:.84rem;padding:6px 2px}.transport svg{width:14px;height:14px}.transport{grid-template-columns:1.45fr 1fr 1.15fr}.timeline select{padding-left:7px}.timeline{grid-template-columns:minmax(0,1fr) auto 67px}.soundmix .checkbox{font-size:.8rem}.number-wrap input{font-size:1rem}.samples button{font-size:.85rem;padding:7px 6px}.canvas-wrap{width:min(100%,48vh);width:min(100%,48svh)}}
+@media(max-width:390px){.voice{font-size:.8rem;padding:6px 4px;gap:2px 3px}.headnote{font-size:.72rem}.brand h1{font-size:1.02rem}.brand p{font-size:.7rem}.transport button{font-size:.8rem}.transport button:not(.primary) svg{display:none}.soundmix{column-gap:5px}.voice .speaker{width:16px}.controls{padding:13px}.samples button{font-size:.8rem;gap:4px}.languages button{padding:5px 7px}.visual{padding:9px}.headnote .badge{padding:2px 5px}.controls .export-row button{padding:7px 3px}}
+@media print{.voices,.headnote,.toolbar,#audio-error,.listening{display:none}.canvas-wrap{width:100%}}
+.canvas-wrap canvas{top:0;left:0}
+@supports not (aspect-ratio:1){.voice .letter,.brand-mark{margin-right:8px}.voice .wave{margin:0 10px}.samples svg,.transport svg{margin-right:5px}.soundmix input[type=range]{margin:0 8px}.voice{letter-spacing:0}}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Liberation Sans","DejaVu Sans",sans-serif}
+.preset span{overflow-wrap:anywhere;max-width:100%}
+#hzX,#hzY{min-width:0}
+@media(max-width:540px){.voice .wave{margin:0}.voice .letter{margin:0}.voice{white-space:normal;line-height:1.2}.transport button span{min-width:0}.voice .speaker{justify-self:end}}
+@supports not (aspect-ratio:1){.frequency-inputs label>span{margin-right:6px}.frequency-inputs .colon{padding:0 6px}.slider-row input[type=range]{margin-right:9px}.checkbox input{margin-right:7px}.swatches button{margin:0 3px}}
+@media(max-width:350px){.brand h1{font-size:.98rem}.voice{font-size:.77rem}.samples button{min-height:43px}.transport button{line-height:1.25}.transport button.primary svg{display:none}.export-row button{font-size:.77rem}.color-row{gap:4px}.swatches{gap:4px}}
+@media screen and (forced-colors:active){button[aria-pressed=true],button[data-chosen=true]{border:2px solid Highlight}.voice .letter{border:1px solid ButtonText}.voice[aria-pressed=false] .letter{text-decoration:line-through}button{border:1px solid ButtonText}.voice .wave{stroke:ButtonText}}
+/* The interface can be magnified independently of the drawing. */
+:root{font-size:100%;--muted:#415b70;--ring:#083b63}
+body{line-height:1.45;overflow-wrap:anywhere}
+a{color:#124f80;text-decoration:underline;text-underline-offset:.2em}
+.jump{position:absolute;top:-200px;left:.75rem;z-index:10;padding:.8rem;background:#fff;border-radius:.5rem;font-weight:bold}
+.jump:focus{top:.75rem}
+:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,.swatches button:focus-visible,.swatches button[aria-pressed=true]:focus-visible{outline:3px solid var(--ring);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+[id]{scroll-margin-block:1.1rem}
+:where(button,select,input[type=number]),.ratio-buttons button,.samples button,.voice,.voice[aria-pressed=false],.timeline select,.tuning select,.color-row input[type=color],button.quiet,#save-wav,.export-row button{border-color:#657e91}
+button[aria-disabled=true],button:disabled{background:#edf1f4;color:#415265;opacity:1;cursor:default;border-style:dashed}
+button[aria-disabled=true]:hover{border-color:#657e91}
+button:not(.primary):not(.voice):not([aria-pressed=true]):not(:disabled):hover{border-color:#28537b}
+.voice{border-color:var(--v)}
+.samples button[data-chosen=true],.ratio-buttons button[aria-pressed=true],.preset[aria-pressed=true]{border-color:#144169;box-shadow:inset 0 0 0 1px #144169}
+.samples button[data-chosen=true]:focus-visible,.ratio-buttons button[aria-pressed=true]:focus-visible,.preset[aria-pressed=true]:focus-visible{box-shadow:inset 0 0 0 1px #144169,0 0 0 3px white}
+.site-header{flex-wrap:wrap;gap:.45rem 1rem;padding-block:1rem .7rem}
+#lab-home{display:inline-flex;gap:.4rem;font-size:.95rem;align-items:center;font-weight:600;min-height:1.75rem;margin-bottom:.3rem}
+.brand h1{font-size:clamp(1.28rem,2.1vw,1.8rem)}
+.brand p,.languages button{font-size:.94rem}
+.languages{align-self:flex-start;border-color:#657e91}
+.languages button{min-width:2.7rem;min-height:2.5rem}
+.languages button[aria-pressed=true]{font-weight:750;text-decoration:underline;text-underline-offset:.25em}
+.quick{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem;font-size:.95rem;font-weight:650}
+.quick a,.sample-links a{display:inline-flex;align-items:center;min-height:2.1rem}
+#intro{border:none;margin:.2rem 0 .85rem;padding:0 1rem;border-left:4px solid #164873;border-radius:4px 11px 11px 4px;background:#e4edf7}
+#intro summary{padding:.62rem 0;font-size:1rem}
+#intro ol{max-width:84ch;line-height:1.6;margin:0;padding:0 0 .2rem 1.25rem}
+#intro li{padding-bottom:.5rem}
+#intro p{max-width:84ch;padding-bottom:1rem}
+#drawing-title{margin-bottom:.55rem;font-size:1.12rem}
+.visual.trace-expanded{position:relative;top:auto}
+.play-state,.sample-links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;font-size:.94rem;color:var(--muted)}
+.play-state{margin-block:.45rem}
+#drawing-status{font-weight:bold}
+.sample-links{margin-top:.65rem}
+.sample-links button{min-height:2.4rem;padding:.3rem .85rem}
+#trace summary{font-size:1rem;line-height:1.4;padding:.8rem 0 .5rem}
+#trace p{font-size:1rem;line-height:1.55;max-width:74ch;margin:.4rem 0 .8rem}
+#trace h3{margin:.8rem 0 .3rem}
+.step-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:.5rem}
+#point-now{margin:.6rem 0;width:100%;color:#0e406e;background:#e7f2fa}
+#point-text{background:#e7f2fa;border-radius:.5rem;padding:.85rem}
+.controls h2{margin-bottom:13px;font-size:1.12rem}
+#controls-title{margin-top:0}
+#explain-title,#examples-title{font-size:1.18rem}
+#explain-title{margin-bottom:.7rem}
+.hint,.checkbox,.headnote,.headnote .badge,.transport button,.sample-links,.samples button,.control>label,.control-label,.ratio-buttons button,.tuning,.volume,.soundmix .checkbox,.section-heading span,.timeline select,.settings-files button,.preset span,.export-row button,#save-wav,#sample-info,summary,#progress-value,footer{font-size:.94rem}
+button,input,select{max-width:100%;min-width:0}
+.controls input[type=number]:not(#freqX):not(#freqY){font-size:1rem;min-height:42px}
+.volume{min-width:min(100%,12.5rem)}
+.number-wrap{width:5.5rem;max-width:52%}
+.soundmix .checkbox,.checkbox{min-height:2.4rem}
+input[type=range]{min-height:2.4rem}
+.swatches,.color-row,.export-row,.tuning,.headnote{flex-wrap:wrap}
+.swatches{gap:.65rem}
+.swatches button{width:30px;height:30px}
+#progress-value{white-space:normal}
+.timeline{grid-template-columns:minmax(4rem,1fr) auto 5.2rem}
+.timeline select{min-height:2.6rem}
+.transport,.samples,.ratio-buttons{gap:.55rem}
+.transport button{padding:.65rem .3rem}
+input[type=number]:invalid{border-color:#93271f}
+.export-row button,.export-row .quiet{flex:1 1 4.5rem}
+.equations{padding:.8rem}
+.model-content p,.help-grid p,.help-grid p.hint,.model-content .sources{font-size:1rem}
+.explanation a,.explanation p{overflow-wrap:anywhere}
+#drawing-canvas{forced-color-adjust:none}
+@media(min-width:961px){.canvas-wrap{width:min(100%,max(280px,calc(100svh - 562px)),600px)}}
+@media(min-width:1100px) and (min-height:900px){.canvas-wrap{width:min(100%,calc(100svh - 524px),650px)}}
+@media(max-height:900px),(max-width:1000px){.visual{position:relative;top:auto}}
+@media(max-width:960px){.app-grid{grid-template-columns:minmax(0,1fr) min(335px,43%)}}
+@media(max-width:770px){.app-grid{grid-template-columns:minmax(0,1fr)}.quick{gap:.2rem .95rem}.headnote{gap:.25rem .4rem}.canvas-wrap{width:min(100%,43vh);width:min(100%,43svh)}.brand p{font-size:.92rem}.volume{max-width:100%}}
+@media(max-width:540px){.voice{font-size:.95rem}.transport{grid-template-columns:1fr 1fr}.transport .primary{grid-column:1/-1}.transport svg{display:none}.languages{gap:0}.quick{font-size:.92rem}.headnote{gap:.4rem}.headnote .badge{padding-inline:.4rem}.timeline{grid-template-columns:minmax(0,1fr) 5rem}.timeline #progress{grid-column:1/-1}.timeline #progress-value{grid-row:2}.timeline select{grid-row:2}.timeline{gap:.25rem .7rem}.volume{min-width:100%}.samples button{min-height:46px}.swatches{gap:.65rem}.controls .export-row button{padding-inline:.4rem;line-height:1.4}.controls{padding:.85rem}.color-row{gap:.85rem}.ratio-buttons{gap:.45rem}.brand-section{flex:1 1 13rem}.site-header{align-items:flex-start}.soundmix{gap:.1rem .65rem}.transport button span,.samples button span{min-width:0}.controls{overflow-wrap:break-word}}
+@media(max-width:370px){.voice{padding:.4rem}.voice .speaker{width:14px}.voices{gap:.6rem}.languages button{min-height:2.15rem;min-width:2.4rem}.brand h1{font-size:1.25rem}.controls .ratio-buttons button{padding:.15rem}.swatches{max-width:100%}.swatches button{width:28px;height:28px}.quick{gap:.15rem .8rem}.step-nav{grid-template-columns:1fr 1fr}.voice{font-size:.9rem}.brand p{font-size:.9rem}}
+@media(max-width:30em){.app-grid{grid-template-columns:minmax(0,1fr)}.preset span{font-size:.92rem}.voices{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.8rem),1fr))}}
+@media(max-width:22em){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.ratio-buttons{grid-template-columns:repeat(auto-fit,minmax(min(100%,2.6rem),1fr))}.samples{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))}.voice{white-space:normal}}
+@media(max-width:19em){.frequency-inputs{display:grid;grid-template-columns:1fr}.frequency-inputs .colon{display:none}.transport,.step-nav,.presets{grid-template-columns:minmax(0,1fr)}.volume,.slider-row{flex-wrap:wrap}.volume input,.slider-row input[type=range]{flex-basis:100%}.number-wrap{max-width:100%}.timeline{grid-template-columns:minmax(0,1fr)}.timeline select{grid-row:3}.samples button,.quick a{overflow-wrap:anywhere}.settings-files button{padding:.45rem;overflow-wrap:anywhere}}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important;box-shadow:none!important}a{color:LinkText}button[aria-pressed=true],button[data-chosen=true]{text-decoration:underline;border:3px solid Highlight}.voice[aria-pressed=false] .letter{text-decoration:line-through}button,.voice,.samples button,.ratio-buttons button,.timeline select,button.quiet{border-color:ButtonText}.swatches button{forced-color-adjust:none;outline:1px solid CanvasText}.swatches button[aria-pressed=true]{outline:3px solid Highlight}.swatches button:focus-visible{outline-offset:5px}}
+@media print{.quick,#intro,.play-state,#trace,.jump,#drawing-title,#no-motion{display:none}.visual{position:static}}
+button:not(.primary),select,input[type=number]{border-color:#637b8e}
+.toolbar{margin-top:.7rem}
+.canvas-wrap{margin-block:0 .4rem}
+#trace{margin-top:.1rem}
+#animate{scroll-margin-block-start:12rem}
+#trace-open{scroll-margin-block-start:1rem}
+#quick{scroll-margin-block-start:8rem}
+#progress,#volume,input[type=range]{accent-color:#164873}
+@media not (forced-colors:active){
+ input[type=range]::-webkit-slider-runnable-track{background:#dce7ee;border:1px solid #536e84;border-radius:.65rem;height:.62rem}
+ input[type=range]::-webkit-slider-thumb{margin-top:-.23rem}
+ input[type=range]::-moz-range-track{background:#dce7ee;border:1px solid #536e84;border-radius:.65rem;height:.55rem}
+ input[type=range]::-moz-range-thumb{height:1.04rem;width:1.04rem;border-radius:99px;background:#164873;border:1px solid white}
+}
+@media(min-width:961px){.canvas-wrap{width:min(100%,max(315px,calc(100svh - 487px)),675px)}}
+@media(max-width:540px){#animate{scroll-margin-block-start:9.5rem}.toolbar{margin-top:.45rem}}
+@media(forced-colors:active){button:not(.primary),select,input[type=number]{border-color:ButtonText}.swatches button{border-color:Canvas}.swatches button[aria-pressed=true]{border-color:Highlight}.languages button[aria-pressed=true]{border:2px solid Highlight}select{appearance:auto}}
+
+</style>
+</head>
+<body>
+<a class="jump" href="#animate" data-i18n="skip">Przejdź do odtwarzania</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="playSymbol" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z" fill="currentColor"/></symbol>
+  <symbol id="pauseSymbol" viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z" fill="currentColor"/></symbol>
+  <symbol id="stopSymbol" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="currentColor"/></symbol>
+  <symbol id="speakerSymbol" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor"/><path d="M15.5 8Q19 12 15.5 16M18.5 5Q25 12 18.5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="silentSymbol" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor"/><path d="M16 9L22 15M16 15L22 9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="site-header">
+  <div class="brand-section">
+  <a id="lab-home" href="index.html?lang=pl"><span aria-hidden="true">←</span> <span data-i18n="home">Wszystkie materiały</span></a>
+  <div class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="13" fill="#164873"/><path d="M24 9C44 9 4 39 24 39C44 39 4 9 24 9Z" fill="none" stroke="#ffd4ae" stroke-width="1.8"/><path d="M9 24C9 4 39 44 39 24C39 4 9 44 9 24Z" fill="none" stroke="#b4c8ff" stroke-width="1.4"/></svg><div><h1 data-i18n="title">Harmonograf dźwiękowy</h1><p data-i18n="subtitle">Dwa wahadła, dwa tony, jeden rysunek</p></div></div>
+  </div>
+  <nav class="languages" aria-label="Język / Language"><button id="lang-pl" type="button" lang="pl" aria-label="Polski" aria-pressed="true">PL</button><button id="lang-en" type="button" lang="en" aria-label="English" aria-pressed="false">EN</button></nav>
+</header>
+<main>
+<nav class="quick" id="quick" aria-label="Na tej stronie">
+  <a href="#animate" data-i18n="quickPlay"></a>
+  <a href="#listen-title" data-i18n="listenTitle"></a>
+  <a href="#trace-open" data-i18n="textTrace"></a>
+  <a href="#controls-title" data-i18n="quickControls"></a>
+  <a href="#examples-title" data-i18n="quickExamples"></a>
+  <a href="#explain-title" data-i18n="quickModel"></a>
+</nav>
+<details id="intro"><summary data-i18n="quickHelp"></summary>
+  <ol>
+    <li data-i18n="startOne"></li>
+    <li data-i18n="startTwo"></li>
+    <li data-i18n="startThree"></li>
+    <li data-i18n="startFour"></li>
+  </ol>
+  <p data-i18n="srTips"></p>
+</details>
+<div class="app-grid">
+  <section class="visual" aria-labelledby="drawing-title">
+    <h2 id="drawing-title" data-i18n="drawing">Rysunek i dźwięk</h2>
+    <div class="voices" role="group" aria-labelledby="voice-tip">
+      <button class="voice" id="voiceX" type="button" aria-pressed="true">
+        <span class="letter">X</span><span id="hzX"></span>
+        <svg viewBox="0 0 170 38" preserveAspectRatio="none" class="wave" aria-hidden="true"><path d="M0 19H170" opacity=".25"/><path id="waveX"/></svg>
+        <svg class="speaker" aria-hidden="true"><use href="#speakerSymbol"/></svg>
+      </button>
+      <button class="voice" id="voiceY" type="button" aria-pressed="true">
+        <span class="letter">Y</span><span id="hzY"></span>
+        <svg viewBox="0 0 170 38" preserveAspectRatio="none" class="wave" aria-hidden="true"><path d="M0 19H170" opacity=".25"/><path id="waveY"/></svg>
+        <svg class="speaker" aria-hidden="true"><use href="#speakerSymbol"/></svg>
+      </button>
+    </div>
+    <div class="headnote">
+      <span id="voice-tip" data-i18n="voiceTip"></span>
+      <span id="ratio-badge" class="badge">2 : 3</span>
+    </div>
+    <div class="toolbar">
+      <div class="transport" role="group" id="transport" aria-label="Odtwarzanie">
+        <button id="animate" class="primary" type="button"><svg aria-hidden="true"><use href="#playSymbol"/></svg><span id="play-text"></span></button>
+        <button id="pause" type="button" aria-disabled="true"><svg aria-hidden="true"><use href="#pauseSymbol"/></svg><span id="pause-text"></span></button>
+        <button id="show-all" type="button" aria-keyshortcuts="Escape"><svg aria-hidden="true"><use href="#stopSymbol"/></svg><span data-i18n="showAll"></span></button>
+      </div>
+      <div class="timeline">
+        <label for="progress" class="sr-only" data-i18n="progress"></label>
+        <input id="progress" type="range" min="0" max="1000" step="1" value="1000">
+        <span id="progress-value" aria-hidden="true">9 / 9 s</span>
+        <label for="speed" class="sr-only" data-i18n="speed"></label>
+        <select id="speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option><option value="16">16×</option></select>
+      </div>
+      <div class="soundmix">
+        <div class="volume"><label for="volume" data-i18n="volume"></label><input id="volume" type="range" min="0" max="100" step="1" value="32"><span id="volume-value"></span></div>
+        <label class="checkbox"><input id="stereo" type="checkbox" checked><span data-i18n="stereo"></span></label>
+        <label class="checkbox"><input id="guides" type="checkbox"><span data-i18n="guides"></span></label>
+        <label class="checkbox"><input id="no-motion" type="checkbox"><span data-i18n="freeze"></span></label>
+      </div>
+    </div>
+    <div id="audio-error" role="alert" hidden></div>
+    <div class="play-state">
+      <span id="drawing-status"></span>
+      <span data-i18n="shortcut"></span>
+    </div>
+    <span class="sr-only" id="actions" role="status" aria-atomic="true"></span>
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="drawing-canvas" aria-describedby="trace-summary" width="1000" height="1000" role="img" aria-label="Rysunek harmonografu"></canvas>
+      <canvas id="motion-canvas" width="1000" height="1000" aria-hidden="true"></canvas>
+    </div>
+    <details id="trace">
+      <summary id="trace-open" data-i18n="textTrace"></summary>
+      <p id="trace-summary"></p>
+      <p id="sound-summary"></p>
+      <p id="decay-summary"></p>
+      <h3 data-i18n="pointHeading"></h3>
+      <p data-i18n="stepHint"></p>
+      <div class="step-nav">
+        <button id="point-start" type="button" data-i18n="startPoint"></button>
+        <button id="point-prev" type="button" data-i18n="prevStep"></button>
+        <button id="point-next" type="button" data-i18n="nextStep"></button>
+        <button id="point-end" type="button" data-i18n="endPoint"></button>
+      </div>
+      <button id="point-now" type="button" data-i18n="pointNow"></button>
+      <p id="point-text"></p>
+    </details>
+  </section>
+  <div class="controls">
+    <section class="listening" aria-labelledby="listen-title">
+      <h2 id="listen-title" tabindex="-1" data-i18n="listenTitle"></h2>
+      <div class="samples" aria-describedby="sample-info" role="group" aria-labelledby="listen-title">
+        <button type="button" data-sound="fifth"><svg aria-hidden="true"><use href="#playSymbol"/></svg><span data-i18n="fifth"></span></button>
+        <button type="button" data-sound="octave"><svg aria-hidden="true"><use href="#playSymbol"/></svg><span data-i18n="octave"></span></button>
+        <button type="button" data-sound="beats"><svg aria-hidden="true"><use href="#playSymbol"/></svg><span data-i18n="beats"></span></button>
+        <button type="button" data-sound="fade"><svg aria-hidden="true"><use href="#playSymbol"/></svg><span data-i18n="fade"></span></button>
+      </div>
+      <p class="hint" id="sample-info"></p>
+      <div class="sample-links">
+        <a href="#animate" data-i18n="quickPlay"></a>
+        <button type="button" id="stop-sample" data-i18n="stopSample"></button>
+      </div>
+    </section>
+    <section aria-labelledby="controls-title">
+    <h2 id="controls-title" tabindex="-1" data-i18n="settings">Ustawienia</h2>
+    <div class="control frequency">
+      <span id="frequency-label" class="control-label" data-i18n="frequency">Częstotliwości X : Y</span>
+      <div class="frequency-inputs"><label><span>X</span><input id="freqX" type="number" aria-describedby="ratio-note" min="0.25" max="12" step="0.001" value="2" inputmode="decimal" data-param="freqX" aria-label="Częstotliwość X"></label><span class="colon" aria-hidden="true">:</span><label><span>Y</span><input id="freqY" type="number" aria-describedby="ratio-note" min="0.25" max="12" step="0.001" value="3" inputmode="decimal" data-param="freqY" aria-label="Częstotliwość Y"></label></div>
+      <label for="frequency-ratio" data-i18n="ratioSlider">Proporcja X : Y (stałe X)</label>
+      <input id="frequency-ratio" type="range" min="0.25" max="12" step="0.001" value="3" data-param="freqY">
+      <div class="ratio-buttons" role="group" aria-labelledby="frequency-label"><button type="button" data-ratio="1,1">1:1</button><button type="button" data-ratio="1,2">1:2</button><button type="button" data-ratio="2,3">2:3</button><button type="button" data-ratio="3,4">3:4</button><button type="button" data-ratio="4,5">4:5</button></div>
+      <p id="ratio-note" class="hint"></p>
+    </div>
+    <div class="tuning">
+      <label for="pitch" data-i18n="pitch"></label>
+      <select id="pitch"><option>110 Hz</option><option selected>220 Hz</option><option>440 Hz</option></select>
+    </div>
+    <p id="transpose-info" class="hint" hidden data-i18n="transpose"></p>
+    <div class="control"><label for="phase-difference" data-i18n="phaseDifference">Początkowa różnica faz (Y − X)</label><div class="slider-row"><input id="phase-difference" type="range" min="0" max="359.9" step="0.1" value="35" aria-valuetext="35°"><output id="phase-difference-value" aria-live="off" for="phase-difference">35°</output></div></div>
+    <div class="control"><label for="decayX" id="decay-label" data-i18n="damping">Tłumienie X i Y</label><div class="slider-row"><input id="decayX" type="range" min="0" max="1000" step="1" value="141" data-param="decayX" data-transform="square"><div class="number-wrap"><input id="decayX-number" type="number" min="0" max="1" step="0.0001" value="0.02" data-param="decayX" aria-label="Współczynnik tłumienia"></div></div><p id="decay-note" class="hint"></p></div>
+        <label class="checkbox" id="separate-box"><input id="separate-decay" type="checkbox"><span data-i18n="separateDecay">Osobne tłumienie w osi Y</span></label>
+        <div class="control" id="decayY-control" hidden><label for="decayY" data-i18n="dampingY">Tłumienie Y</label><div class="slider-row"><input id="decayY" type="range" min="0" max="1000" step="1" value="141" data-param="decayY" data-transform="square"><div class="number-wrap"><input id="decayY-number" type="number" min="0" max="1" step="0.0001" value="0.02" data-param="decayY" aria-label="Tłumienie Y"></div></div></div>
+    <div class="control"><label for="cycles" data-i18n="duration">Długość rysunku</label><div class="slider-row"><input id="cycles" type="range" aria-describedby="duration-hint" min="0.01" max="80" step="0.01" value="36" data-param="cycles"><div class="number-wrap"><input id="cycles-number" type="number" min="0.01" max="80" step="0.01" value="36" data-param="cycles" aria-label="Liczba drgań X"></div></div><p id="duration-hint" class="hint" data-i18n="durationHint">Liczba pełnych drgań wahadła X.</p></div>
+    <div class="pen-section">
+      <div class="control"><label for="pen-color" data-i18n="color">Kolor pisaka</label><div class="color-row"><input id="pen-color" type="color" value="#244e86" aria-label="Kolor pisaka"><div id="swatches" class="swatches" role="group" aria-label="Kolory pisaka"><button type="button" data-color="#164873" style="--swatch:#164873" aria-label="Granat"></button><button type="button" data-color="#147260" style="--swatch:#147260" aria-label="Zieleń"></button><button type="button" data-color="#794c9f" style="--swatch:#794c9f" aria-label="Fiolet"></button><button type="button" data-color="#b33e57" style="--swatch:#b33e57" aria-label="Malina"></button><button type="button" data-color="#202c34" style="--swatch:#202c34" aria-label="Grafit"></button></div></div></div>
+      <div class="control"><label for="penWidth" data-i18n="width">Grubość pisaka</label><div class="slider-row"><input id="penWidth" type="range" min="0.3" max="8" step="0.1" value="1.4" data-param="penWidth"><output id="width-value" aria-live="off" for="penWidth">1.4</output></div></div>
+    </div>
+    <details id="advanced">
+      <summary data-i18n="advanced">Dopasuj do harmonografu</summary>
+      <div class="advanced-content">
+        <div class="control"><label for="phaseX" data-i18n="phaseX">Faza wahadła X</label><div class="slider-row"><input id="phaseX" type="range" min="0" max="360" step="0.1" value="0" data-param="phaseXDeg"><div class="number-wrap"><input id="phaseX-number" type="number" min="0" max="360" step="0.1" value="0" data-param="phaseXDeg" aria-label="Faza X w stopniach"><span>°</span></div></div></div>
+        <div class="control"><label for="phaseY" data-i18n="phaseY">Faza wahadła Y</label><div class="slider-row"><input id="phaseY" type="range" min="0" max="360" step="0.1" value="35" data-param="phaseYDeg"><div class="number-wrap"><input id="phaseY-number" type="number" min="0" max="360" step="0.1" value="35" data-param="phaseYDeg" aria-label="Faza Y w stopniach"><span>°</span></div></div></div>
+        <div class="control"><label for="amplitudeX" data-i18n="amplitudeX">Amplituda X</label><div class="slider-row"><input id="amplitudeX" type="range" min="0" max="1" step="0.01" value="1" data-param="amplitudeX"><div class="number-wrap"><input id="amplitudeX-number" type="number" min="0" max="1" step="0.01" value="1" data-param="amplitudeX" aria-label="Amplituda X"></div></div></div>
+        <div class="control"><label for="amplitudeY" data-i18n="amplitudeY">Amplituda Y</label><div class="slider-row"><input id="amplitudeY" type="range" min="0" max="1" step="0.01" value="0.9" data-param="amplitudeY"><div class="number-wrap"><input id="amplitudeY-number" type="number" min="0" max="1" step="0.01" value="0.9" data-param="amplitudeY" aria-label="Amplituda Y"></div></div></div>
+        <p class="hint" data-i18n="decayUnit">Oba współczynniki tłumienia odnoszą się do czasu mierzonego w okresach X.</p>
+        <div class="settings-files"><button id="save-settings" type="button" data-i18n="saveSettings">Zapisz ustawienia</button><button id="load-settings" type="button" data-i18n="loadSettings">Wczytaj ustawienia</button><input id="settings-file" hidden type="file" accept=".json,application/json" tabindex="-1" aria-label="Plik ustawień JSON"></div>
+      </div>
+    </details>
+    <div class="export-row"><button id="save-png" type="button" data-i18n="savePNG">Zapisz PNG</button><button id="save-svg" type="button" data-i18n="saveSVG">Zapisz SVG</button><button id="reset" class="quiet" type="button" data-i18n="reset">Reset</button></div>
+    <button id="save-wav" type="button" data-i18n="saveWav"></button>
+    <p id="message" class="message" hidden></p>
+  </section>
+  </div>
+</div>
+<section class="examples" aria-labelledby="examples-title"><div class="section-heading"><h2 id="examples-title" tabindex="-1" data-i18n="examples">Spróbuj innego kształtu</h2><span data-i18n="examplesHint">Wybierz przykład i zmień ustawienia.</span></div><div id="presets" class="presets"></div></section>
+<section class="explanation" aria-labelledby="explain-title">
+  <h2 tabindex="-1" id="explain-title" data-i18n="explain"></h2>
+  <details id="sound-help"><summary data-i18n="soundHelp"></summary>
+    <p data-i18n="soundMap"></p><p data-i18n="silentMap"></p><p data-i18n="soundTry"></p>
+    <p data-i18n="soundControl"></p><p data-i18n="audioFile"></p>
+  </details>
+  <details id="how-to"><summary data-i18n="howTo">Jak to działa i jak dopasować prawdziwe wahadła?</summary><div class="help-grid"><div><h3 data-i18n="tryTitle">Co warto sprawdzić?</h3><p data-i18n="tryText">Zacznij od 1:1 i tłumienia 0. Zmiana fazy zamienia odcinek w elipsę lub okrąg. Potem wybierz 2:3. Dodaj tłumienie, aby kolejne obiegi zbliżały się do środka.</p><p data-i18n="detuneText">Spróbuj też 2:3.01. Małe rozstrojenie zmienia wzór podczas kolejnych drgań.</p><p data-i18n="speedText">Tempo zmienia tylko szybkość animacji. Kształt i eksportowany pełny rysunek pozostają takie same.</p></div><div><h3 data-i18n="matchTitle">Dopasuj rzeczywisty rysunek</h3><p data-i18n="matchText">Zmierz okresy obu wahadeł. Stosunek częstotliwości jest odwrotnością stosunku okresów: fY / fX = TX / TY. Następnie dopasuj fazy, amplitudy i tłumienie. Przykład: TX = 2 s, TY = 1⅓ s daje X:Y = 2:3.</p><p data-i18n="halfText">Jeśli amplituda spada o połowę w ciągu 10 okresów X, wpisz tłumienie około 0.0693. Osobne tłumienie Y znajdziesz w ustawieniach rozwijanych.</p><p class="hint" data-i18n="modelLimit">To model dwóch prostopadłych, tłumionych drgań. Duże wychylenia, sprzężenia wahadeł i tarcie pisaka mogą zmieniać ślad rzeczywistego urządzenia.</p></div></div></details>
+  <details id="model"><summary data-i18n="modelTitle">Model matematyczny</summary><div class="model-content"><p data-i18n="axesWords"></p><div class="equations" aria-hidden="true"><p>x(u) = A<sub>X</sub> e<sup>−d<sub>X</sub>u</sup> sin(2πu + φ<sub>X</sub>)</p><p>y(u) = A<sub>Y</sub> e<sup>−d<sub>Y</sub>u</sup> sin(2πru + φ<sub>Y</sub>)</p></div><h3 data-i18n="spokenModel"></h3><p data-i18n="xWords"></p><p data-i18n="yWords"></p><p data-i18n="modelText">u to czas w okresach wahadła X, r = fY / fX. Częstotliwości oznaczają obserwowane drgania. Fazy w równaniu są w radianach, a w panelu — w stopniach. Amplitudy i grubość pisaka mają skalę umowną.</p><h3 data-i18n="audioModel"></h3><p data-i18n="soundEq" aria-hidden="true"></p><p data-i18n="soundWords"></p><p data-i18n="soundTech"></p><p data-i18n="exportText">PNG i SVG zawierają cały rysunek, bez pomocniczych osi. PNG ma 2400 × 2400 pikseli. SVG zachowuje wektorową linię oraz parametry modelu w metadanych.</p><p class="sources"><span data-i18n="sources">Źródła modelu:</span> <a href="https://ucscphysicsdemo.sites.ucsc.edu/harmonograph/" target="_blank" rel="noopener">UCSC Physics</a> · <a href="https://cmp.phys.ufl.edu/files/damped-driven-oscillator.html" target="_blank" rel="noopener">University of Florida</a></p></div></details>
+</section>
+</main>
+<footer><a href="#quick" data-i18n="top"></a><span>© Paweł Dłotko</span><span data-i18n="offline">Działa także bez internetu.</span></footer>
+<noscript>Włącz JavaScript, aby używać harmonografu. / Enable JavaScript to use the harmonograph.</noscript>
+<script>
+/* Harmonograph mathematical engine. © Paweł Dłotko.
+ * Pure, deterministic functions; no browser or third-party dependencies.
+ * u = elapsed X periods. Both decay constants are measured per X period.
+ * freqX/freqY are observed oscillation frequencies, not undamped natural ones.
+ */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.HarmonographMath = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const LIMITS = Object.freeze({
+    freqMin: 0.25, freqMax: 12,
+    amplitudeMin: 0, amplitudeMax: 1,
+    decayMin: 0, decayMax: 1,
+    cyclesMin: 0.01, cyclesMax: 80,
+    penWidthMin: 0.3, penWidthMax: 8,
+    maxPoints: 120000, samplesPerCycle: 128, maxRatio: 48,
+    canvasSize: 1000, canvasRadius: 420
+  });
+
+  const DEFAULTS = Object.freeze({
+    freqX: 2, freqY: 3,
+    phaseXDeg: 0, phaseYDeg: 35,
+    amplitudeX: 1, amplitudeY: 0.9,
+    decayX: 0.02, decayY: 0.02,
+    cycles: 36, color: '#194e44', penWidth: 1.8
+  });
+
+  const GEOMETRY_KEYS = Object.freeze([
+    'phaseXDeg', 'phaseYDeg', 'amplitudeX', 'amplitudeY',
+    'decayX', 'decayY', 'cycles'
+  ]);
+
+  function number(value, name, fallback) {
+    if (value === undefined) return fallback;
+    if (typeof value !== 'number' &&
+        !(typeof value === 'string' && value.trim().length > 0)) {
+      throw new TypeError(name + ' must be a finite number.');
+    }
+    const n = Number(value);
+    if (!Number.isFinite(n)) throw new TypeError(name + ' must be a finite number.');
+    return n;
+  }
+
+  function bounded(raw, name, min, max) {
+    const n = number(raw[name], name, DEFAULTS[name]);
+    if (n < min || n > max) {
+      throw new RangeError(name + ' must be between ' + min + ' and ' + max + '.');
+    }
+    return n;
+  }
+
+  function phase(value, name) {
+    const n = number(value, name, DEFAULTS[name]);
+    return ((n % 360) + 360) % 360;
+  }
+
+  function color(value) {
+    const text = value === undefined ? DEFAULTS.color : value;
+    if (typeof text !== 'string' || !/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/.test(text)) {
+      throw new TypeError('color must be a hexadecimal RGB color.');
+    }
+    const hex = text.toLowerCase();
+    return hex.length === 4 ? '#' + hex.slice(1).split('').map(c => c + c).join('') : hex;
+  }
+
+  function normalizeParams(raw) {
+    if (raw === undefined) raw = {};
+    if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+      throw new TypeError('Parameters must be an object.');
+    }
+    return {
+      freqX: bounded(raw, 'freqX', LIMITS.freqMin, LIMITS.freqMax),
+      freqY: bounded(raw, 'freqY', LIMITS.freqMin, LIMITS.freqMax),
+      phaseXDeg: phase(raw.phaseXDeg, 'phaseXDeg'),
+      phaseYDeg: phase(raw.phaseYDeg, 'phaseYDeg'),
+      amplitudeX: bounded(raw, 'amplitudeX', LIMITS.amplitudeMin, LIMITS.amplitudeMax),
+      amplitudeY: bounded(raw, 'amplitudeY', LIMITS.amplitudeMin, LIMITS.amplitudeMax),
+      decayX: bounded(raw, 'decayX', LIMITS.decayMin, LIMITS.decayMax),
+      decayY: bounded(raw, 'decayY', LIMITS.decayMin, LIMITS.decayMax),
+      cycles: bounded(raw, 'cycles', LIMITS.cyclesMin, LIMITS.cyclesMax),
+      color: color(raw.color),
+      penWidth: bounded(raw, 'penWidth', LIMITS.penWidthMin, LIMITS.penWidthMax)
+    };
+  }
+
+  function timingFor(p) {
+    const ratio = p.freqY / p.freqX;
+    const fastest = Math.max(1, ratio);
+    const totalCyclesFastest = p.cycles * fastest;
+    const segments = Math.max(1, Math.ceil(totalCyclesFastest * LIMITS.samplesPerCycle));
+    const pointCount = segments + 1;
+    const maxCycles = Math.min(LIMITS.cyclesMax,
+      (LIMITS.maxPoints - 1) / (LIMITS.samplesPerCycle * fastest));
+    return {
+      ratio,
+      cyclesX: p.cycles,
+      cyclesY: p.cycles * ratio,
+      totalCyclesFastest,
+      segments,
+      pointCount,
+      maxCycles,
+      samplesPerFastCycle: segments / totalCyclesFastest,
+      overBudget: pointCount > LIMITS.maxPoints
+    };
+  }
+
+  function getTiming(raw) {
+    return timingFor(normalizeParams(raw));
+  }
+
+  function pointFor(p, u) {
+    // Reduce each phase before multiplication by 2π. Both axes use the same u.
+    const xPhase = 2 * Math.PI * ((u % 1) + p.phaseXDeg / 360);
+    const yPhase = 2 * Math.PI * (((u * (p.freqY / p.freqX)) % 1) + p.phaseYDeg / 360);
+    return {
+      x: p.amplitudeX * Math.exp(-p.decayX * u) * Math.sin(xPhase),
+      y: p.amplitudeY * Math.exp(-p.decayY * u) * Math.sin(yPhase)
+    };
+  }
+
+  function pointAt(raw, u) {
+    const p = normalizeParams(raw);
+    u = number(u, 'u');
+    if (u === undefined || u < 0 || u > 1000000) {
+      throw new RangeError('u must be between 0 and 1000000 elapsed X periods.');
+    }
+    return pointFor(p, u);
+  }
+
+  function toCanvas(point, size) {
+    size = number(size, 'size', LIMITS.canvasSize);
+    if (size <= 0 || size > 100000) throw new RangeError('Canvas size must be positive and at most 100000.');
+    if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) {
+      throw new TypeError('A point must contain finite x and y coordinates.');
+    }
+    const radius = size * LIMITS.canvasRadius / LIMITS.canvasSize;
+    return {x: size / 2 + radius * point.x, y: size / 2 - radius * point.y};
+  }
+
+  function generateCurve(raw) {
+    const params = normalizeParams(raw);
+    const timing = timingFor(params);
+    if (timing.overBudget) {
+      throw new RangeError('This ratio and duration require ' + timing.pointCount +
+        ' points. Reduce cycles to at most ' + timing.maxCycles.toFixed(3) +
+        ' (limit ' + LIMITS.maxPoints + ' points).');
+    }
+    const points = new Array(timing.pointCount);
+    for (let i = 0; i <= timing.segments; i++) {
+      // Explicit last point guarantees the exact requested terminal time.
+      const u = i === timing.segments ? params.cycles : params.cycles * i / timing.segments;
+      const point = pointFor(params, u);
+      points[i] = {u, x: point.x, y: point.y};
+    }
+    return {params, points, timing};
+  }
+
+  function xml(text) {
+    // Remove characters forbidden by XML 1.0 while retaining valid Unicode.
+    return Array.from(String(text)).filter(ch => {
+      const cp = ch.codePointAt(0);
+      return cp === 9 || cp === 10 || cp === 13 ||
+        (cp >= 32 && cp <= 0x10ffff && !(cp >= 0xd800 && cp <= 0xdfff) && cp !== 0xfffe && cp !== 0xffff);
+    }).join('').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+
+  function format(n) {
+    return n.toFixed(6).replace(/\.?0+$/, '');
+  }
+
+  function sameGeometry(a, b) {
+    return a.freqY / a.freqX === b.freqY / b.freqX &&
+      GEOMETRY_KEYS.every(key => a[key] === b[key]);
+  }
+
+  function exportSVG(raw, suppliedCurve, options) {
+    const p = normalizeParams(raw);
+    const curve = suppliedCurve === undefined ? generateCurve(p) : suppliedCurve;
+    const expected = timingFor(p);
+    if (expected.overBudget) throw new RangeError('Curve exceeds the sampling point budget.');
+    if (!curve || !curve.params || !Array.isArray(curve.points) ||
+        !sameGeometry(p, normalizeParams(curve.params)) ||
+        curve.points.length !== expected.pointCount ||
+        curve.points[0].u !== 0 || curve.points[curve.points.length - 1].u !== p.cycles) {
+      throw new TypeError('The supplied curve does not describe the complete current geometry.');
+    }
+    options = options || {};
+    const title = options.title === undefined ? 'Harmonograph — Lissajous curve' : options.title;
+    const description = options.description === undefined ?
+      'Two orthogonal exponentially damped oscillations. Time is measured in X periods. © Paweł Dłotko.' : options.description;
+    const path = new Array(curve.points.length);
+    for (let i = 0; i < curve.points.length; i++) {
+      const point = curve.points[i];
+      if (!Number.isFinite(point.u) || Math.abs(point.x) > 1.000000000001 || Math.abs(point.y) > 1.000000000001) {
+        throw new TypeError('The supplied curve contains an invalid point.');
+      }
+      const mapped = toCanvas(point);
+      path[i] = (i === 0 ? 'M' : 'L') + format(mapped.x) + ' ' + format(mapped.y);
+    }
+    const metadata = {
+      schemaVersion: 1,
+      model: 'orthogonal-damped-sines',
+      timeUnit: 'X oscillation periods',
+      formula: 'x=Ax*exp(-decayX*u)*sin(2*pi*u+phaseX); y=Ay*exp(-decayY*u)*sin(2*pi*(freqY/freqX)*u+phaseY)',
+      phaseUnit: 'degrees in params; radians in formula',
+      params: p,
+      sampledPoints: curve.points.length,
+      samplesPerFastCycle: expected.samplesPerFastCycle
+    };
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">\n' +
+      '  <title id="title">' + xml(title) + '</title>\n' +
+      '  <desc id="desc">' + xml(description) + '</desc>\n' +
+      '  <metadata>' + xml(JSON.stringify(metadata)) + '</metadata>\n' +
+      '  <rect width="1000" height="1000" fill="#ffffff"/>\n' +
+      '  <path d="' + path.join(' ') + '" fill="none" stroke="' + p.color +
+      '" stroke-width="' + format(p.penWidth) + '" stroke-linecap="round" stroke-linejoin="round"/>\n' +
+      '</svg>\n';
+  }
+
+  return Object.freeze({
+    version: '1.0.0', LIMITS, DEFAULTS,
+    normalizeParams, pointAt, toCanvas, getTiming, generateCurve, exportSVG
+  });
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const M = window.HarmonographMath;
+  const $ = id => document.getElementById(id);
+  const STORAGE = 'pawel-dlotko-accessible-harmonograph-v1';
+  const BASE = Object.assign({}, M.DEFAULTS, {color:'#164873',penWidth:2.6,decayX:.055,decayY:.055});
+  const TEXT = {
+    pl: {
+      title:'Harmonograf',subtitle:'Dwa wahadła · krzywe Lissajous',drawing:'Twój rysunek',settings:'Ustawienia',
+      animate:'Rysuj od początku',pause:'Pauza',resume:'Wznów',showAll:'Pokaż cały rysunek',progress:'Przebieg rysowania',speed:'Tempo animacji',guides:'Pokaż ruch X / Y',
+      frequency:'Częstotliwości X : Y',ratioSlider:'Proporcja X : Y (stałe X)',phaseDifference:'Początkowa różnica faz (Y − X)',phaseY:'Faza wahadła Y',phaseX:'Faza wahadła X',damping:'Tłumienie X i Y',dampingX:'Tłumienie X',dampingY:'Tłumienie Y',duration:'Długość rysunku',durationHint:'Liczba pełnych drgań wahadła X.',
+      color:'Kolor pisaka',width:'Grubość pisaka',advanced:'Dopasuj do harmonografu',amplitudeX:'Amplituda X',amplitudeY:'Amplituda Y',separateDecay:'Osobne tłumienie w osi Y',decayUnit:'Oba współczynniki tłumienia odnoszą się do czasu mierzonego w okresach X.',
+      saveSettings:'Zapisz ustawienia',loadSettings:'Wczytaj ustawienia',savePNG:'Zapisz PNG',saveSVG:'Zapisz SVG',reset:'Reset',
+      examples:'Spróbuj innego kształtu',examplesHint:'Wybierz przykład i zmień ustawienia.',howTo:'Jak to działa i jak dopasować prawdziwe wahadła?',
+      tryTitle:'Co warto sprawdzić?',tryText:'Zacznij od 1:1 i tłumienia 0. Zmiana fazy zamienia odcinek w elipsę lub okrąg. Potem wybierz 2:3. Dodaj tłumienie, aby kolejne obiegi zbliżały się do środka.',detuneText:'Spróbuj też 2:3.01. Małe rozstrojenie zmienia wzór podczas kolejnych drgań.',speedText:'Tempo zmienia tylko szybkość animacji. Kształt i eksportowany pełny rysunek pozostają takie same.',
+      matchTitle:'Dopasuj rzeczywisty rysunek',matchText:'Zmierz okresy obu wahadeł. Stosunek częstotliwości jest odwrotnością stosunku okresów: fY / fX = TX / TY. Następnie dopasuj fazy, amplitudy i tłumienie. Przykład: TX = 2 s, TY = 1⅓ s daje X:Y = 2:3.',halfText:'Jeśli amplituda spada o połowę w ciągu 10 okresów X, wpisz tłumienie około 0.0693. Osobne tłumienie Y znajdziesz w ustawieniach rozwijanych.',
+      modelLimit:'To model dwóch prostopadłych, tłumionych drgań. Duże wychylenia, sprzężenia wahadeł i tarcie pisaka mogą zmieniać ślad rzeczywistego urządzenia.',
+      modelTitle:'Model matematyczny',modelText:'u to czas w okresach wahadła X, r = fY / fX. Częstotliwości oznaczają obserwowane drgania. Fazy w równaniu są w radianach, a w panelu — w stopniach. Amplitudy i grubość pisaka mają skalę umowną.',
+      exportText:'PNG i SVG zawierają cały rysunek, bez pomocniczych osi. PNG ma 2400 × 2400 pikseli. SVG zachowuje wektorową linię oraz parametry modelu w metadanych.',
+      sources:'Źródła modelu:',offline:'Działa także bez internetu.',full:'Cały rysunek',running:'Rysowanie',paused:'Pauza',
+      ratioNote:r=>'Y: '+r+' drgania na 1 drganie X.',decayNote:(x,y)=>'Po 20 drganiach X amplituda: '+(y===null?x+'%.':'X '+x+'%, Y '+y+'%.'),
+      maxDuration:n=>'Dla tego stosunku częstotliwości długość ograniczono do '+n+' drgań X, aby zachować płynną linię.',
+      invalid:'Sprawdź wartość: częstotliwości 0.25–12, amplitudy 0–1, tłumienie 0–1, grubość 0.3–8.',
+      loaded:'Ustawienia wczytane. Pokazano cały rysunek.',invalidFile:'Ten plik nie zawiera poprawnych ustawień harmonografu.',fileLarge:'Plik ustawień jest zbyt duży (maks. 100 kB).',
+      savedPNG:'Zapisano cały rysunek jako PNG.',savedSVG:'Zapisano cały rysunek jako SVG.',savedSettings:'Zapisano parametry harmonografu.',exportFailed:'Nie udało się zapisać pliku. Spróbuj ponownie.',
+      canvasLabel:'Pełny lub częściowy rysunek dwóch tłumionych drgań',phaseXLabel:'Faza X w stopniach',phaseYLabel:'Faza Y w stopniach',cyclesLabel:'Liczba drgań X',dampingLabel:'Współczynnik tłumienia',settingsFile:'Plik ustawień JSON',
+      circle:'Okrąg',eight:'Ósemka',lissajous:'Lissajous 2:3',spiral:'Spirala',rose:'Rozeta',harmonograph:'Harmonograf',colors:['Granat','Zieleń','Fiolet','Malina','Grafit']
+    },
+    en: {
+      title:'Harmonograph',subtitle:'Two pendulums · Lissajous curves',drawing:'Your drawing',settings:'Settings',
+      animate:'Draw from start',pause:'Pause',resume:'Resume',showAll:'Show full drawing',progress:'Drawing progress',speed:'Animation speed',guides:'Show X / Y motion',
+      frequency:'Frequencies X : Y',ratioSlider:'X : Y ratio (fixed X)',phaseDifference:'Initial phase difference (Y − X)',phaseY:'Y pendulum phase',phaseX:'X pendulum phase',damping:'X and Y damping',dampingX:'X damping',dampingY:'Y damping',duration:'Drawing duration',durationHint:'Number of complete X pendulum oscillations.',
+      color:'Pen colour',width:'Pen width',advanced:'Match your harmonograph',amplitudeX:'X amplitude',amplitudeY:'Y amplitude',separateDecay:'Separate damping for Y',decayUnit:'Both damping coefficients use time measured in X periods.',
+      saveSettings:'Save settings',loadSettings:'Load settings',savePNG:'Save PNG',saveSVG:'Save SVG',reset:'Reset',
+      examples:'Try another shape',examplesHint:'Choose an example, then change the settings.',howTo:'How does it work, and how can I match real pendulums?',
+      tryTitle:'What can you explore?',tryText:'Start with 1:1 and zero damping. Change the phase to turn a line into an ellipse or circle. Then try 2:3. Add damping to make successive loops approach the centre.',detuneText:'Also try 2:3.01. A small frequency mismatch changes the pattern over successive oscillations.',speedText:'Speed only changes the animation. The shape and exported full drawing stay the same.',
+      matchTitle:'Match a real drawing',matchText:'Measure both pendulum periods. The frequency ratio is the inverse period ratio: fY / fX = TX / TY. Then match the phases, amplitudes and damping. For example, TX = 2 s and TY = 1⅓ s give X:Y = 2:3.',halfText:'If the amplitude halves over 10 X periods, enter a damping coefficient of about 0.0693. Separate Y damping is available in the expandable settings.',
+      modelLimit:'This is a model of two perpendicular damped oscillations. Large swings, pendulum coupling and pen friction may change the trace of a physical machine.',
+      modelTitle:'Mathematical model',modelText:'u is time in X pendulum periods and r = fY / fX. Frequencies describe the observed oscillations. Phases are in radians in the equations and degrees in the controls. Amplitudes and pen width use relative units.',
+      exportText:'PNG and SVG contain the full drawing without guide axes. PNG is 2400 × 2400 pixels. SVG keeps the vector line and model parameters in its metadata.',
+      sources:'Model sources:',offline:'Works offline, too.',full:'Full drawing',running:'Drawing',paused:'Paused',
+      ratioNote:r=>'Y: '+r+' oscillations per 1 X oscillation.',decayNote:(x,y)=>'After 20 X periods, amplitude: '+(y===null?x+'%.':'X '+x+'%, Y '+y+'%.'),
+      maxDuration:n=>'At this frequency ratio, duration is limited to '+n+' X oscillations to keep the line smooth.',
+      invalid:'Check the value: frequencies 0.25–12, amplitudes 0–1, damping 0–1, width 0.3–8.',
+      loaded:'Settings loaded. The full drawing is shown.',invalidFile:'This file does not contain valid harmonograph settings.',fileLarge:'The settings file is too large (max. 100 kB).',
+      savedPNG:'Saved the full drawing as PNG.',savedSVG:'Saved the full drawing as SVG.',savedSettings:'Saved harmonograph parameters.',exportFailed:'Could not save the file. Please try again.',
+      canvasLabel:'Full or partial drawing of two damped oscillations',phaseXLabel:'X phase in degrees',phaseYLabel:'Y phase in degrees',cyclesLabel:'Number of X oscillations',dampingLabel:'Damping coefficient',settingsFile:'JSON settings file',
+      circle:'Circle',eight:'Figure eight',lissajous:'Lissajous 2:3',spiral:'Spiral',rose:'Rosette',harmonograph:'Harmonograph',colors:['Navy','Green','Purple','Raspberry','Graphite']
+    }
+  };
+  Object.assign(TEXT.pl,{
+    title:'Harmonograf dźwiękowy',subtitle:'Dwa wahadła, dwa tony, jeden rysunek',
+    drawing:'Rysunek i dźwięk',settings:'Ustawienia wahadeł',voiceTip:'Kliknij X lub Y, aby wyciszyć lub włączyć ton.',
+    animate:'Rysuj i słuchaj',silent:'Rysuj bez dźwięku',again:'Od początku',showAll:'Pokaż całość',
+    stopTitle:'Zatrzymaj i pokaż cały rysunek',volume:'Głośność',stereo:'Stereo',guides:'Pokaż ruch X i Y',
+    speed:'Tempo w drganiach X na sekundę',pitch:'Ton odniesienia X',transpose:'Przy tej proporcji oba tony zostały przesunięte, aby pozostały między 65 a 3520 Hz.',
+    speedText:'Tempo określa liczbę drgań X na sekundę. Wyższe tempo skraca rysowanie i przyspiesza zanikanie dźwięku. Wysokości tonów pozostają takie same.',
+    advanced:'Amplitudy, fazy i zapis ustawień',listenTitle:'Posłuchaj i porównaj',fifth:'Kwinta',octave:'Oktawa',beats:'Dudnienia',fade:'Y cichnie szybciej',
+    fifthInfo:'W słuchawkach usłyszysz 220 Hz z lewej i 330 Hz z prawej. Ta proporcja daje kwintę czystą. Oba tony stopniowo cichną.',
+    octaveInfo:'W oktawie częstotliwość Y jest dwa razy większa niż X. Wyciszaj tony na przemian i porównaj ich wysokość.',
+    beatsInfo:'220 i 222 Hz w obu kanałach. Usłyszysz dwa pulsowania na sekundę. Wycisz jeden ton, a pulsowanie zniknie.',
+    fadeInfo:'Ton Y cichnie szybciej. Posłuchaj, który ton zostanie, i sprawdź, w którym kierunku spłaszcza się rysunek.',
+    customInfo:'Wybierz przykład, aby go odtworzyć. W trybie stereo X gra z lewej strony, a Y z prawej.',
+    channel:(a,f,side)=>'Ton '+a+', '+f+' Hz, '+side, left:'lewy kanał',right:'prawy kanał',bothSides:'oba kanały',
+    muted:'Wyciszono',audioError:'Przeglądarka nie uruchomiła dźwięku. Otwórz plik bezpośrednio w przeglądarce i spróbuj ponownie.',
+    speedHint:'drgań X na sekundę',saveWav:'Zapisz dźwięk WAV',exporting:'Przygotowuję WAV…',savedWav:'Zapisano dźwięk całego rysunku.',noWav:'Włącz przynajmniej jeden ton i zwiększ głośność.',
+    ratioNote:r=>'Liczba drgań Y na jedno drganie X wynosi '+r+'.',
+    decayNote:(x,y)=>'Po 20 drganiach X pozostaje '+(y===null?x+'% początkowej amplitudy.':x+'% amplitudy X i '+y+'% amplitudy Y.'),
+    soundHelp:'Co właściwie słyszę?',
+    soundMap:'Każdemu wahadłu odpowiada jedna sinusoida. Dźwięki zachowują stosunek częstotliwości wahadeł i ich fazy początkowe. Obie częstotliwości podnosimy w tej samej proporcji, żeby dało się je usłyszeć. Amplituda każdego tonu maleje tak samo jak zakres ruchu pisaka w danej osi.',
+    soundTry:'Włącz stereo, żeby rozdzielić tony między słuchawki. Wyłącz stereo, żeby usłyszeć ich sumę w obu kanałach. Przy jednakowych częstotliwościach, amplitudach i tłumieniu ustaw różnicę faz na 180°. Tony w sumie się wygaszą, mimo że pisak nadal się porusza.',
+    soundControl:'Przyciski X i Y włączają i wyciszają poszczególne tony. Małe wykresy pokazują krótki fragment obu sinusoid w tej samej skali czasu. Podczas gry ich wysokość maleje wraz z amplitudą. Pasek czasu pozwala wybrać miejsce i wznowić odtwarzanie. Klawisz Esc zatrzymuje odtwarzanie i pokazuje całość.',
+    soundEq:'Dla czasu t w sekundach i tempa v mamy u = vt. Częstotliwości dźwięków to F oraz rF. Ton X jest proporcjonalny do Aₓ exp(−dₓu) sin(2πFt + φₓ), a ton Y do Aᵧ exp(−dᵧu) sin(2πrFt + φᵧ). Na początku i na końcu odtwarzania dźwięk jest krótko wygładzany, aby uniknąć trzasków.',
+    audioFile:'Plik WAV zawiera pełny przebieg z wybranymi tonami, głośnością, tempem i ustawieniem stereo.'
+  });
+  Object.assign(TEXT.en,{
+    title:'Sound harmonograph',subtitle:'Two pendulums, two tones, one drawing',
+    drawing:'Drawing and sound',settings:'Pendulum settings',voiceTip:'Select X or Y to mute or unmute a tone.',
+    animate:'Draw & listen',silent:'Draw silently',again:'Restart',showAll:'Show all',
+    stopTitle:'Stop and show the full drawing',volume:'Volume',stereo:'Stereo',guides:'Show X and Y motion',
+    speed:'Speed in X cycles per second',pitch:'X reference pitch',transpose:'Both tones have been shifted together to keep them between 65 and 3520 Hz at this ratio.',
+    speedText:'Speed sets the number of X cycles per second. A higher speed shortens the drawing time and makes the tones fade faster. The pitches stay the same.',
+    advanced:'Amplitudes, phases and settings files',listenTitle:'Listen and compare',fifth:'Perfect fifth',octave:'Octave',beats:'Beats',fade:'Y fades faster',
+    fifthInfo:'A perfect fifth, 2 to 3. With headphones you hear 220 Hz on the left and 330 Hz on the right. Both tones gradually fade.',
+    octaveInfo:'An octave, 1 to 2. The frequency of Y is twice that of X. Take turns muting each to compare their pitches.',
+    beatsInfo:'220 and 222 Hz in both channels. You hear two pulses per second. Mute either tone and the pulses disappear.',
+    fadeInfo:'Y fades faster. Listen for the remaining tone and notice which way the drawing flattens.',
+    customInfo:'Choose an example to play it. In stereo, X plays on the left and Y on the right.',
+    channel:(a,f,side)=>'Tone '+a+', '+f+' Hz, '+side, left:'left channel',right:'right channel',bothSides:'both channels',
+    muted:'Muted',audioError:'Audio could not start. Open the file directly in your browser and try again.',
+    speedHint:'X cycles per second',saveWav:'Save audio as WAV',exporting:'Preparing WAV…',savedWav:'Saved the sound of the full drawing.',noWav:'Enable at least one tone and turn up the volume.',
+    ratioNote:r=>'Y completes '+r+' cycles per X cycle.',
+    decayNote:(x,y)=>'After 20 X cycles, '+(y===null?x+'% of the initial amplitude remains.':x+'% of X and '+y+'% of Y remain.'),
+    soundHelp:'What am I hearing?',
+    soundMap:'Each pendulum produces one sine tone. The tones follow the frequency ratio and initial phases of the pendulums. We multiply both frequencies by the same factor to bring them into the audible range. Each tone fades at the same rate as the pen’s range of motion along its axis.',
+    soundTry:'Turn stereo on to separate the tones in headphones. Turn it off to hear their sum in both channels. With equal frequencies, amplitudes and damping, set the phase difference to 180°. The tones cancel each other out while the pen keeps moving.',
+    soundControl:'Use X and Y to mute or unmute individual tones. The small plots show a short section of each sine wave on a shared time scale. Their height follows the amplitude during playback. Use the timeline to choose a position and resume. Press Esc to stop and show the full drawing.',
+    soundEq:'For time t in seconds and speed v, u = vt. The two pitches are F and rF. The X signal is proportional to Aₓ exp(−dₓu) sin(2πFt + φₓ), and Y to Aᵧ exp(−dᵧu) sin(2πrFt + φᵧ). Short fades at the start and end prevent clicks.',
+    audioFile:'The WAV file contains the entire piece with the selected tones, volume, speed and stereo setting.'
+  });
+  Object.assign(TEXT.pl,{
+    language:'Język',home:'Wszystkie materiały',skip:'Przejdź do odtwarzania',
+    onPage:'Na tej stronie',quickPlay:'Odtwarzanie',quickControls:'Ustawienia',quickExamples:'Kształty',quickModel:'Jak to działa?',top:'Do nawigacji',
+    quickHelp:'Jak zacząć bez patrzenia na ekran?',
+    startOne:'Wybierz niską głośność. Uruchom „Rysuj i słuchaj”. W słuchawkach usłyszysz ton X po lewej i ton Y po prawej, jeśli włączysz stereo.',
+    startTwo:'Wybierz „Posłuchaj i porównaj”, a następnie „Dudnienia”. Przykład od razu zagra. Wycisz przyciskiem X jeden z tonów i sprawdź, czy pulsowanie zniknie.',
+    startThree:'Otwórz „Opis śladu i położenie pisaka”. Wybierz „Początek” i przechodź krok po kroku wzdłuż krzywej. Otrzymasz współrzędne i opis położenia. Możesz to zrobić bez dźwięku.',
+    startFour:'W „Kształtach” wybierz okrąg. Zacznij od góry. Po dwóch krokach pisak dotrze do prawego brzegu. Porównaj tę drogę z ósemką.',
+    srTips:'Klawisz Tab przenosi między elementami. Spacja lub Enter uruchamia przycisk. Strzałki zmieniają wartość suwaka. Esc zatrzymuje odtwarzanie. Możesz też wybrać „Pokaż całość”. Jeśli używasz czytnika ekranu, przechodź między nagłówkami i ustaw kursor w trybie formularza, aby zmienić wartość suwaka.',
+    freeze:'Bez animacji',shortcut:'Esc zatrzymuje',stopSample:'Zatrzymaj',endAudio:'Odtwarzanie zakończone. Cały rysunek.',
+    playSample:', odtwórz przykład',numeric:', pole liczbowe',to:' do ',seconds:' s',outOf:' z ',
+    restoredDefaults:'Przywrócono ustawienia początkowe.',rangeFrom:'Wpisz wartość od ',rangeTo:' do ',restored:'Przywrócono wartość ',
+    textTrace:'Opis śladu i położenie pisaka',pointHeading:'Przejdź wzdłuż śladu',
+    stepHint:'Przyciski zatrzymują nagranie. Jeden krok to jedna ósma okresu szybszego wahadła. Punkt zero jest w środku. Wartości dodatnie oznaczają ruch w prawo w osi X i w górę w osi Y.',
+    startPoint:'Początek',prevStep:'Krok wstecz',nextStep:'Krok naprzód',endPoint:'Koniec',pointNow:'Zatrzymaj i odczytaj punkt',
+    playingHint:'Trwa odtwarzanie. Zatrzymaj je, aby odczytać bieżące położenie pisaka.',
+    explain:'Od ruchu wahadeł do dźwięku',
+    silentMap:'X przesuwa pisak w poziomie, Y w pionie. Na przyciskach X i Y odczytasz częstotliwości obu tonów. Wciśnięty przycisk oznacza włączony ton. Głośność ustawiona na zero wycisza oba. Wybranie przykładu dźwiękowego włącza oba tony i ustawia kanały dla danego doświadczenia. Opcja „Bez animacji” pozostawia podczas odtwarzania gotowy rysunek. Po pauzie zobaczysz tylko przebytą część drogi.',
+    axesWords:'Czas mierzymy liczbą okresów wahadła X od początku ruchu. Przyjmijmy, że r to częstotliwość Y podzielona przez częstotliwość X. W jednym okresie X wahadło Y wykonuje r drgań.',
+    spokenModel:'Równania słowami',
+    xWords:'Aby obliczyć X, pomnóż początkową amplitudę X przez dwa czynniki. Pierwszy to liczba e podniesiona do potęgi równej minus współczynnik tłumienia X razy czas. Drugi to sinus sumy dwóch pi razy czas i fazy początkowej X.',
+    yWords:'Dla Y użyj amplitudy, tłumienia i fazy Y. W argumencie sinusa pomnóż dwa pi przez r i przez czas, a potem dodaj fazę początkową Y. Czas w czynniku tłumienia nadal liczymy w okresach X.',
+    audioModel:'Jak program tworzy dwa tony?',
+    soundWords:'Czas w okresach X obliczamy, mnożąc tempo przez liczbę sekund. Dla dźwięku zostawiamy te same amplitudy i tłumienie. W sinusie mnożymy dwa pi przez liczbę sekund i częstotliwość tonu w hercach, a potem dodajemy fazę początkową danej osi. Częstotliwość tonu Y wynosi r razy częstotliwość tonu X.',
+    soundTech:'Przeglądarka korzysta z Web Audio API. Dwa generatory wytwarzają sinusoidy, a osobne regulatory stopniowo zmniejszają ich amplitudy. Na początku i na końcu odtwarzania program wygładza dźwięk, żeby uniknąć trzasków. Plik WAV zawiera dwa kanały z 24 tysiącami próbek na sekundę i 16 bitami na próbkę w każdym kanale.'
+  });
+  Object.assign(TEXT.en,{
+    language:'Language',home:'All resources',skip:'Skip to playback',
+    onPage:'On this page',quickPlay:'Playback',quickControls:'Settings',quickExamples:'Shapes',quickModel:'How it works',top:'Back to navigation',
+    quickHelp:'How can I explore without looking at the screen?',
+    startOne:'Choose a low volume. Select “Draw & listen”. In stereo, headphones play tone X on the left and tone Y on the right.',
+    startTwo:'Open “Listen and compare” and choose “Beats”. It plays immediately. Mute tone X with its button. Does the pulsing disappear?',
+    startThree:'Open “Trace and pen position”. Choose “Start point” and follow the curve one step at a time. Read the coordinates and position in words. This also works without sound.',
+    startFour:'Under “Shapes”, choose the circle. Start at the top. After two steps you reach the right edge. Compare this with the figure eight.',
+    srTips:'Tab moves between controls. Space or Enter activates a button. Use arrow keys on a slider. Press Escape or choose “Show all” to stop playback. With a screen reader, navigate by heading and switch to forms mode when needed to adjust a slider.',
+    freeze:'No animation',shortcut:'Esc to stop',stopSample:'Stop',endAudio:'Playback stopped. Full drawing.',
+    playSample:', play example',numeric:', number field',to:' to ',seconds:' s',outOf:' of ',
+    restoredDefaults:'Default settings restored.',rangeFrom:'Enter a value between ',rangeTo:' and ',restored:'Restored value ',
+    textTrace:'Trace and pen position',pointHeading:'Follow the trace',
+    stepHint:'These buttons pause playback. A step is one eighth of a cycle of the faster pendulum. Zero is at the centre. Positive X is right and positive Y is up.',
+    startPoint:'Start point',prevStep:'Step back',nextStep:'Step forward',endPoint:'End point',pointNow:'Pause and read position',
+    playingHint:'Playing. Pause to read the current pen position.',
+    explain:'From pendulum motion to sound',
+    silentMap:'X moves the pen horizontally and Y moves it vertically. Their buttons show the two pitches. A pressed button means the tone is on. Zero volume mutes both. Playing an audio example enables both tones and sets the channels for that experiment. “No animation” keeps the entire drawing in place during playback. Pausing reveals the path traced so far.',
+    axesWords:'We measure time in X cycles since the start of the motion. Let r be the frequency of Y divided by the frequency of X. For each cycle of X, Y completes r cycles.',
+    spokenModel:'Equations in words',
+    xWords:'To get X, multiply the initial X amplitude by two factors. The first is e raised to the negative X damping coefficient times elapsed time. The second is the sine of the sum of two pi times elapsed time and the starting phase of X.',
+    yWords:'For Y, use the Y amplitude, damping and phase. In the sine, multiply two pi by r and elapsed time, then add the starting phase of Y. The damping factor still uses time in X cycles.',
+    audioModel:'How are the two tones generated?',
+    soundWords:'Multiply the speed by the number of seconds to get the elapsed time in X cycles. The sound model keeps the same amplitude and damping for each axis. Inside the sine function, multiply two pi by time in seconds and the sound frequency in hertz, then add the starting phase of the axis. The frequency of tone Y is r times the frequency of tone X.',
+    soundTech:'The browser uses the Web Audio API. Two oscillators produce sine waves. Separate gain controls model the decay of each tone. Short fades at the start and end prevent clicks. WAV exports have two channels, with 24,000 samples per second and 16 bits per sample in each channel.'
+  });
+
+  const PRESETS = [
+    {id:'circle',freqX:1,freqY:1,phaseXDeg:0,phaseYDeg:90,amplitudeX:1,amplitudeY:1,decayX:0,decayY:0,cycles:1},
+    {id:'eight',freqX:1,freqY:2,phaseXDeg:0,phaseYDeg:0,amplitudeX:1,amplitudeY:0.85,decayX:0,decayY:0,cycles:1},
+    {id:'lissajous',freqX:2,freqY:3,phaseXDeg:0,phaseYDeg:35,amplitudeX:1,amplitudeY:0.9,decayX:0,decayY:0,cycles:2},
+    {id:'spiral',freqX:1,freqY:1,phaseXDeg:0,phaseYDeg:90,amplitudeX:1,amplitudeY:1,decayX:0.05,decayY:0.05,cycles:32},
+    {id:'rose',freqX:3,freqY:2.01,phaseXDeg:0,phaseYDeg:25,amplitudeX:1,amplitudeY:0.95,decayX:0.007,decayY:0.007,cycles:65},
+    {id:'harmonograph',freqX:2,freqY:3.012,phaseXDeg:0,phaseYDeg:35,amplitudeX:1,amplitudeY:0.9,decayX:0.017,decayY:0.017,cycles:45}
+  ];
+  let params = M.normalizeParams(BASE), lang = 'pl', separateDecay = false, activePreset = '';
+  let curve, fraction = 1, running = false, rafId = 0, lastPainted = 0, refreshId = 0;
+  let speed = 4, showGuides = false, pixelSize = 0;
+  const canvas = $('drawing-canvas'), motion = $('motion-canvas');
+  const ctx = canvas.getContext('2d'), motionCtx = motion.getContext('2d');
+  const format = (value, digits=3) => Number(value).toLocaleString(lang==='pl'?'pl-PL':'en-GB',{maximumFractionDigits:digits});
+  const t = key => TEXT[lang][key];
+  // On-demand access to the same analytic pen path used by the canvases.
+  const pl=()=>lang==='pl';
+  const pick=(polish,english)=>pl()?polish:english;
+  const frozen=()=>$('no-motion').checked;
+  let announceTimer;
+  function announce(s){
+    // Consecutive keystrokes produce one reading when the visitor pauses.
+    clearTimeout(announceTimer);
+    $('actions').textContent='';
+    announceTimer=setTimeout(()=>{$('actions').textContent=s;},140);
+  }
+  function positionAt(pos,includeTime=true){
+    const u=params.cycles*pos;
+    const p=M.pointAt(params,u);
+    const x=Math.abs(p.x)<.00005?0:p.x, y=Math.abs(p.y)<.00005?0:p.y;
+    const side=x>0?pick('w prawo','right'):x<0?pick('w lewo','left'):'';
+    const vertical=y>0?pick('w górę','up'):y<0?pick('w dół','down'):'';
+    const place=[side,vertical].filter(Boolean).join(pick(' i ',' and '));
+    const direction=place?(pick('Od środka ','From the centre, ')+place):pick('Środek','Centre');
+    const timeLabel=includeTime?(
+      (pos===0?t('startPoint')+'. ':pos===1?t('endPoint')+'. ':'')+
+      pick('Czas w okresach X, ','Time in X cycles, ')+format(u,5)+'. '
+    ):'';
+    return timeLabel+direction+'. X '+format(x,4)+', Y '+format(y,4)+'.';
+  }
+  function showPoint(){
+    const text=positionAt(fraction);
+    if($('point-text').textContent!==text)$('point-text').textContent=text;
+  }
+  function stepTo(action){
+    const where=readPos();
+    stop();ensureCurve();
+    const step=1/(8*Math.max(1,params.freqY/params.freqX)*params.cycles);
+    let next=action==='start'?0:action==='end'?1:action==='prev'?where-step:action==='next'?where+step:where;
+    fraction=next<1e-12?0:next>1-1e-12?1:next;
+    renderTrace();
+    announce($('point-text').textContent);
+  }
+  function shapeWords(){
+    const p=params,dy=p.decayY,dx=p.decayX;
+    if(!p.amplitudeX&&!p.amplitudeY)return pick('Pisak pozostaje w środku.','The pen stays at the centre.');
+    if(!p.amplitudeX)return pick('Ślad biegnie w pionie.','The path runs vertically.');
+    if(!p.amplitudeY)return pick('Ślad biegnie w poziomie.','The path runs horizontally.');
+    const diff=Math.abs(p.phaseXDeg-p.phaseYDeg);
+    if(p.freqX===p.freqY && dx===dy){
+      if(diff===0||diff===180)return diff===0?
+        pick('Odcinek wznosi się w prawo.','The line slopes up to the right.'):
+        pick('Odcinek opada w prawo.','The line slopes down to the right.');
+      const round=(diff===90||diff===270)&&p.amplitudeX===p.amplitudeY;
+      if(dx)return pick('Pisak zatacza coraz mniejsze zwoje spirali.','The pen spirals inwards.');
+      return round?pick('Pisak porusza się po okręgu.','The pen follows a circle.'):
+        pick('Pisak porusza się po elipsie.','The pen follows an ellipse.');
+    }
+    if(!dx&&!dy&&p.freqY===p.freqX*2&&!p.phaseXDeg&&!p.phaseYDeg)
+      return pick('Pozioma ósemka. Pisak przecina środek między lewą i prawą pętlą.','A sideways figure eight. The pen crosses the centre between the left and right loops.');
+    if(!dx&&!dy&&p.freqY===p.freqX*1.5&&p.phaseXDeg===0&&p.phaseYDeg===35&&p.cycles>=2)
+      return pick('Krzywa Lissajous. Dwa ruchy w poziomie i trzy w pionie zamykają wzór.','A Lissajous curve. Two horizontal and three vertical oscillations close the pattern.');
+    if(dx===dy&&p.freqY===p.freqX*1.5&&p.phaseXDeg===0&&p.phaseYDeg===35&&p.cycles>=2)
+      return pick('Dwa szerokie łuki po prawej i dwa wąskie zakręty po lewej. Kolejne pętle zachodzą na siebie i maleją w kierunku środka.','Two broad arcs on the right and two narrow bends on the left. The loops overlap and shrink towards the centre.');
+    if(p.freqX===3&&p.freqY===2.01&&p.phaseXDeg===0&&p.phaseYDeg===25&&dx===dy)
+      return pick('Tor przypomina rozetę. Po każdych trzech okresach X wahadło Y wykonuje o jedną setną drgania więcej niż dwa pełne drgania. Kolejne płatki są lekko przesunięte.','The path resembles a rosette. In every three X cycles, Y completes two cycles plus one hundredth of a cycle. Each petal shifts slightly.');
+    if(p.freqX===2&&p.freqY===3.012&&p.phaseXDeg===0&&p.phaseYDeg===35&&dx===dy)
+      return pick('Pętle zmniejszają się i przesuwają. W czasie dwóch pełnych drgań X wahadło Y wykonuje nieco ponad trzy drgania.','The loops shrink and shift. In two full X cycles, Y completes slightly more than three cycles.');
+    if(dx>dy)return pick('Zakres ruchu w poziomie maleje szybciej niż w pionie.','The horizontal swing decays faster than the vertical swing.');
+    if(dy>dx)return pick('Zakres ruchu w pionie maleje szybciej niż w poziomie.','The vertical swing decays faster than the horizontal swing.');
+    return dx?pick('Amplitudy obu wahadeł stopniowo maleją. Ślad zbliża się do środka.','Both oscillations lose amplitude. The path approaches the centre.'):
+      pick('Amplitudy obu wahadeł pozostają stałe.','The two amplitudes stay constant.');
+  }
+  function describe(){
+    const p=params, u=p.cycles, f=tuning();
+    const endX=format(p.amplitudeX*Math.exp(-p.decayX*u),4);
+    const endY=format(p.amplitudeY*Math.exp(-p.decayY*u),4);
+    const amp=a=>format(p['amplitude'+a],4);
+    const notes=axes.map(a=>{
+      let channel=t(!sound.stereo?'bothSides':a==='X'?'left':'right');
+      if(!sound[a]||!sound.volume||!p['amplitude'+a])channel=t('muted');
+      return a+' '+format(f[a],2)+' Hz, '+channel+'.';
+    }).join(' ');
+    const cancel=!sound.stereo&&sound.X&&sound.Y&&sound.volume&&p.amplitudeX===p.amplitudeY&&p.decayX===p.decayY&&f.X===f.Y&&Math.abs(p.phaseXDeg-p.phaseYDeg)===180;
+    $('trace-summary').textContent=shapeWords()+' '+pick('Liczba drgań w całym rysunku','Oscillations in the full drawing')+
+      ' X '+format(u,4)+', Y '+format(u*p.freqY/p.freqX,4)+'. '+pick('Fazy początkowe','Starting phases')+' X '+format(p.phaseXDeg)+'°, Y '+format(p.phaseYDeg)+'°.';
+    $('sound-summary').textContent=notes+' '+pick('Czas odtwarzania ','Playback time ')+format(u/speed,4)+' s.'+(cancel?pick(' Tony znoszą się w sumie.',' The tones cancel in the mix.'):'');
+    $('decay-summary').textContent=pick('Amplituda od początku do końca rysunku. ','Amplitude from start to finish. ')+
+      'X '+amp('X')+t('to')+endX+', Y '+amp('Y')+t('to')+endY+'.';
+  }
+
+  function message(value, error=false) {
+    if(value)announce(value);
+    $('message').textContent = value;
+    $('message').hidden = !value;
+    $('message').classList.toggle('error', error);
+  }
+  function persist() {
+    try {localStorage.setItem(STORAGE,JSON.stringify({params,lang,separateDecay,demo,...audioSettings()}));} catch (_) {}
+  }
+  function readStored() {
+    try {
+      const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');
+      if(saved) {
+        const proposed=M.normalizeParams(saved.params);
+        if(!M.getTiming(proposed).overBudget)params=proposed;
+        lang=saved.lang==='en'?'en':'pl';
+        separateDecay=saved.separateDecay===true;
+        restoreAudio(saved);
+        demo=Object.prototype.hasOwnProperty.call(lesson,saved.demo)?saved.demo:'';
+        speed=[0.5,1,2,4,8,16].includes(saved.speed)?saved.speed:4;
+      }
+    } catch (_) {}
+    const pageLanguage=document.documentElement.dataset.defaultLanguage;
+    if(pageLanguage==='pl'||pageLanguage==='en')lang=pageLanguage;
+    const requested=new URLSearchParams(location.search).get('lang');
+    if(requested==='pl'||requested==='en')lang=requested;
+    if(!separateDecay)params=M.normalizeParams(Object.assign({},params,{decayY:params.decayX}));
+  }
+  // The drawing evolves in X periods u. The audio carriers share a different,
+  // audible time scale, but the envelopes use the very same u as the pen.
+  const lesson = {
+    fifth:{},octave:{freqX:1,freqY:2,phaseYDeg:0},
+    beats:{freqX:11,freqY:11.1,phaseYDeg:0,amplitudeY:1,decayX:.025,decayY:.025},
+    fade:{decayX:.024,decayY:.19,amplitudeY:1}
+  };
+  const axes=['X','Y'];
+  let sound={X:true,Y:true,stereo:true,pitch:220,volume:32};
+  let demo='fifth', audio=null, synth=null, requestID=0, preparing=false, failed=false;
+  let timeBase=0, from=0, playLength=0, clock=null, lastWave=-1, exporting=false;
+  function tuning(p=params, mix=sound){
+    const ratio=p.freqY/p.freqX;
+    const X=Math.max(65/Math.min(1,ratio),Math.min(mix.pitch,3520/Math.max(1,ratio)));
+    return {X,Y:X*ratio};
+  }
+  function routing(mix,a,c) {
+    return !mix[a]?0:mix.stereo?(c===a?1:0):1;
+  }
+  function volume(mix){return .42*mix.volume/100;}
+  function isMuted(){return (!sound.X&&!sound.Y)||sound.volume===0;}
+  function audioSettings(){return {mix:{...sound},speed,showGuides};}
+  function restoreAudio(settings){
+    if(!settings||typeof settings!=='object')return;
+    if([.5,1,2,4,8,16].includes(settings.speed))speed=settings.speed;
+    if(typeof settings.showGuides==='boolean')showGuides=settings.showGuides;
+    const mix=settings.mix;
+    if(!mix||typeof mix!=='object')return;
+    if([110,220,440].includes(mix.pitch))sound.pitch=mix.pitch;
+    if(Number.isInteger(mix.volume)&&mix.volume>=0&&mix.volume<=100)sound.volume=mix.volume;
+    for(const a of ['X','Y','stereo'])if(typeof mix[a]==='boolean')sound[a]=mix[a];
+  }
+  // One oscillator per axis. The first Fourier harmonic is
+  // sin(phi) cos(wt) + cos(phi) sin(wt), allowing arbitrary phase on resume.
+  function schedule(ac,destination,p,mix,v,at,pos){
+    const f=tuning(p,mix), u0=p.cycles*pos, duration=(p.cycles-u0)/v;
+    const end=at+duration, edge=Math.min(.009,duration/4);
+    const merger=ac.createChannelMerger(2), level=ac.createGain(), gate=ac.createGain();
+    const cut=ac.createGain(), nodes=[], matrix={};
+    merger.connect(level);level.connect(gate);gate.connect(cut);cut.connect(destination);
+    level.gain.value=volume(mix);
+    gate.gain.setValueAtTime(0,at);
+    gate.gain.linearRampToValueAtTime(1,at+edge);
+    gate.gain.setValueAtTime(1,end-Math.min(.033,duration/4));
+    gate.gain.linearRampToValueAtTime(0,end);
+    for(const a of axes){
+      const osc=ac.createOscillator(), envelope=ac.createGain();
+      const phase=2*Math.PI*((u0/v*f[a])%1+p['phase'+a+'Deg']/360);
+      const real=new Float32Array([0,Math.sin(phase)]), imag=new Float32Array([0,Math.cos(phase)]);
+      osc.setPeriodicWave(ac.createPeriodicWave(real,imag,{disableNormalization:true}));
+      osc.frequency.value=f[a];
+      const A=p['amplitude'+a], d=p['decay'+a];
+      envelope.gain.setValueAtTime(A*Math.exp(-d*u0),at);
+      if(A>0 && d>0)envelope.gain.exponentialRampToValueAtTime(A*Math.exp(-d*p.cycles),end);
+      osc.connect(envelope);
+      for(const c of axes){
+        const route=ac.createGain();route.gain.value=routing(mix,a,c);
+        envelope.connect(route);route.connect(merger,0,c==='X'?0:1);matrix[a+c]=route.gain;
+      }
+      osc.start(at);osc.stop(end);nodes.push(osc);
+    }
+    return {
+      update(mix){
+        const now=ac.currentTime;
+        level.gain.setTargetAtTime(volume(mix),now,.006);
+        for(const a of axes)for(const c of axes)matrix[a+c].setTargetAtTime(routing(mix,a,c),now,.005);
+      },
+      fade(){
+        const now=ac.currentTime;
+        if(now<end){
+          cut.gain.setValueAtTime(1,now);
+          cut.gain.linearRampToValueAtTime(0,now+.009);
+          for(const node of nodes)try{node.stop(Math.min(end,now+.012));}catch(_){}
+        }
+        setTimeout(()=>{cut.disconnect();},100);
+      }
+    };
+  }
+  function renderWaveforms(force=false) {
+    const pre=fraction>=1&&!running, u=(pre?0:params.cycles*fraction);
+    if(!force&&Math.abs(u-lastWave)<.08&&!(u===0&&lastWave!==0))return;
+    lastWave=u;
+    const hz=tuning(), span=5/Math.max(hz.X,hz.Y);
+    for(const a of axes){
+      const A=params['amplitude'+a]*Math.exp(-params['decay'+a]*u);
+      const phi=params['phase'+a+'Deg']/360;
+      let path='';
+      for(let j=0;j<=170;j++){
+        const angle=2*Math.PI*(phi+hz[a]*span*j/170);
+        path+=(j?'L':'M')+j+' '+(19-16*A*Math.sin(angle)).toFixed(2);
+      }
+      $('wave'+a).setAttribute('d',path);
+    }
+  }
+  function showAudio(){
+    const f=tuning();
+    for(const a of axes){
+      const b=$('voice'+a),label=format(f[a],2);
+      $('hz'+a).textContent=label+' Hz';
+      b.setAttribute('aria-pressed',String(sound[a]));
+      b.setAttribute('aria-label',t('channel')(a,label,t(!sound.stereo?'bothSides':a==='X'?'left':'right')));
+      b.querySelector('use').setAttribute('href',sound[a]?'#speakerSymbol':'#silentSymbol');
+      b.title=b.getAttribute('aria-label');
+    }
+    $('stereo').checked=sound.stereo;
+    $('volume').value=sound.volume;
+    $('volume-value').textContent=sound.volume+'%';
+    $('volume').setAttribute('aria-valuetext',sound.volume+'%');
+    $('pitch').value=sound.pitch+' Hz';
+    $('transpose-info').hidden=Math.abs(f.X-sound.pitch)<.00001;
+    $('show-all').title=t('stopTitle')+' (Esc)';
+    $('speed').options[0].textContent=format(.5,1)+'×';
+    $('save-wav').textContent=t(exporting?'exporting':'saveWav');
+    $('audio-error').hidden=!failed;
+    if(failed)$('audio-error').textContent=t('audioError');
+    const info=t((demo&&sound.volume>0&&sound.stereo===(demo!=='beats')&&sound.pitch===220&&sound.X&&sound.Y)?demo+'Info':'customInfo');
+    if($('sample-info').textContent!==info)$('sample-info').textContent=info;
+    document.querySelectorAll('[data-sound]').forEach(b=>{
+      b.dataset.chosen=String(b.dataset.sound===demo);
+      if(b.dataset.sound===demo)b.setAttribute('aria-current','true');
+      else b.removeAttribute('aria-current');
+    });
+    describe();
+    renderWaveforms(true);
+  }
+  function stop(){
+    ++requestID;
+    running=false;preparing=false;
+    if(synth){synth.fade();synth=null;}
+    if(rafId)cancelAnimationFrame(rafId);
+    rafId=0;clock=null;
+  }
+  function readPos(){
+    if(!running||!clock)return fraction;
+    return Math.min(1,from+Math.max(0,clock()-timeBase)/playLength);
+  }
+  function syncTransport(){
+    const active=running||preparing;
+    $('pause').setAttribute('aria-disabled',String(!active && fraction>=1));
+    const play=t(active?'again':isMuted()?'silent':'animate');
+    if($('play-text').textContent!==play)$('play-text').textContent=play;
+    const canResume=!active&&fraction<1;
+    const label=t(canResume?'resume':'pause');
+    if($('pause-text').textContent!==label){
+      $('pause-text').textContent=label;
+      $('pause').querySelector('use').setAttribute('href',canResume?'#playSymbol':'#pauseSymbol');
+    }
+    const state=t(active?'running':fraction>=1?'full':'paused')+(isMuted()?' · '+t('muted'):'');
+    if($('drawing-status').textContent!==state)$('drawing-status').textContent=state;
+    const length=params.cycles/speed, step=Math.round(fraction*1000);
+    const digits=length<.1?3:length<1?2:1;
+    const seconds=v=>v.toFixed(digits).replace('.',lang==='pl'?',':'.');
+    const timeLabel=seconds(length*fraction)+' / '+seconds(length)+' s';
+    // Keep a focused slider quiet during playback. Its exact position is read after a seek or pause.
+    if(!active||document.activeElement!==$('progress')){
+      const slider=$('progress');
+      if(slider.value!==String(step))slider.value=String(step);
+      const narrated=seconds(length*fraction)+t('outOf')+seconds(length)+t('seconds')+(!active?'. '+positionAt(fraction,false):'');
+      if(slider.getAttribute('aria-valuetext')!==narrated)slider.setAttribute('aria-valuetext',narrated);
+    }
+    if(!active)showPoint();
+    else if($('point-text').textContent!==t('playingHint'))$('point-text').textContent=t('playingHint');
+    if($('progress-value').textContent!==timeLabel)$('progress-value').textContent=timeLabel;
+    if(!frozen()||!active)renderWaveforms();
+  }
+  function frame(){
+    if(!running)return;
+    fraction=readPos();
+    const end=Math.floor(fraction*(curve.points.length-1));
+    if(!frozen()&&end>lastPainted){strokeRange(ctx,lastPainted,end);lastPainted=end;}
+    if(fraction>=1){stop();renderTrace();announce(t("endAudio"));return;}
+    renderMotion();syncTransport();rafId=requestAnimationFrame(frame);
+  }
+  async function start(fromBeginning){
+    stop();ensureCurve();
+    clearTimeout(announceTimer);
+    if(fromBeginning||fraction>=1)fraction=0;
+    const job=++requestID;
+    preparing=true;failed=false;
+    $('audio-error').hidden=true;
+    renderTrace();
+    from=fraction;playLength=params.cycles/speed;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)throw Error('audio');
+      if(!audio||audio.state==='closed')audio=new AC();
+      if(audio.state!=='running')await audio.resume();
+      if(requestID!==job)return;
+      if(audio.state!=='running')throw Error('suspended');
+      clock=()=>audio.currentTime;
+      timeBase=clock()+.018;
+      synth=schedule(audio,audio.destination,params,sound,speed,timeBase,from);
+    }catch(_){
+      if(requestID!==job)return;
+      failed=!isMuted();showAudio();
+      clock=()=>performance.now()/1000;
+      timeBase=clock();
+    }
+    preparing=false;running=true;
+    syncTransport();rafId=requestAnimationFrame(frame);
+  }
+  function pause(){
+    if(running||preparing){fraction=readPos();stop();renderTrace();announce(t('paused')+'. '+positionAt(fraction,false));}
+    else if(fraction<1)start(false);
+  }
+  function changeMix() {
+    if(synth)synth.update(sound);
+    showAudio();syncTransport();persist();
+  }
+  function changeClock(edit){
+    const active=running||preparing;
+    fraction=readPos();stop();edit();syncControls();renderTrace();persist();
+    if(active&&fraction<1)start(false);
+  }
+  function playLesson(name){
+    separateDecay=name==='fade';
+    sound={...sound,stereo:name!=='beats',X:true,Y:true,pitch:220};
+    speed=4;
+    replaceParams({...BASE,...lesson[name],color:params.color,penWidth:params.penWidth},{demo:name});
+    start(true);
+
+  }
+  function writePCM(buffer) {
+    const n=buffer.length,size=n*4, bytes=new ArrayBuffer(44+size), data=new DataView(bytes);
+    const ascii=(offset,s)=>{for(let i=0;i<s.length;++i)data.setUint8(offset+i,s.charCodeAt(i));};
+    const word=(i,v)=>data.setUint16(i,v,true), dword=(i,v)=>data.setUint32(i,v,true);
+    ascii(0,'RIFF');dword(4,36+size);ascii(8,'WAVEfmt ');dword(16,16);
+    word(20,1);word(22,2);dword(24,buffer.sampleRate);dword(28,buffer.sampleRate*4);
+    word(32,4);word(34,16);ascii(36,'data');dword(40,size);
+    const l=buffer.getChannelData(0),r=buffer.getChannelData(1);
+    for(let i=0,k=44;i<n;i++,k+=4){
+      data.setInt16(k,Math.round(32767*Math.min(1,Math.max(-1,l[i]))),true);
+      data.setInt16(k+2,Math.round(32767*Math.min(1,Math.max(-1,r[i]))),true);
+    }
+    return new Blob([bytes],{type:'audio/wav'});
+  }
+  async function exportAudio(){
+    if(exporting)return;
+    if(isMuted()){message(t('noWav'),true);return;}
+    exporting=true;$('save-wav').setAttribute('aria-disabled','true');showAudio();
+    try{
+      const name=filename('wav'), fs=24000;
+      const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+      const offline=new Offline(2,Math.ceil(params.cycles/speed*fs),fs);
+      schedule(offline,offline.destination,params,sound,speed,0,0);
+      const b=await offline.startRendering();
+      download(writePCM(b),name);message(t('savedWav'));
+    }catch(_){message(t('exportFailed'),true);}
+    finally{exporting=false;$('save-wav').removeAttribute('aria-disabled');showAudio();}
+  }
+  function setLanguage(value) {
+    lang=value;
+    document.documentElement.lang=lang;
+    document.title=t('title')+' · Lissajous';
+    $('lab-home').setAttribute('href','index.html?lang='+lang);
+    document.querySelector('.languages').setAttribute('aria-label',t('language'));
+    $('quick').setAttribute('aria-label',t('onPage'));
+    $('transport').setAttribute('aria-label',t('quickPlay'));
+    $('swatches').setAttribute('aria-label',t('color'));
+    for(const axis of axes)$('freq'+axis).setAttribute('aria-label',pick('Częstotliwość ','Frequency ')+axis);
+    document.querySelectorAll('[data-ratio]').forEach(el=>{
+      const [x,y]=el.dataset.ratio.split(',');
+      el.setAttribute('aria-label',x+t('to')+y);
+    });
+    document.querySelectorAll('[data-sound]').forEach(el=>{
+      el.setAttribute('aria-label',t(el.dataset.sound)+t('playSample'));
+    });
+    document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+    $('lang-pl').setAttribute('aria-pressed',String(lang==='pl'));
+    $('lang-en').setAttribute('aria-pressed',String(lang==='en'));
+    $('drawing-canvas').setAttribute('aria-label',t('drawing'));
+    $('speed').setAttribute('aria-label',t('speed'));
+    $('speed').title=t('speed');
+    for(const option of $('speed').options)option.setAttribute('aria-label',format(Number(option.value),1)+' '+t('speedHint'));
+    $('pen-color').setAttribute('aria-label',t('color'));
+    $('phaseX-number').setAttribute('aria-label',t('phaseXLabel'));
+    $('phaseY-number').setAttribute('aria-label',t('phaseYLabel'));
+    $('cycles-number').setAttribute('aria-label',t('cyclesLabel'));
+    $('decayX-number').setAttribute('aria-label',t('dampingLabel'));
+    $('decayY-number').setAttribute('aria-label',t('dampingY'));
+    $('amplitudeX-number').setAttribute('aria-label',t('amplitudeX'));
+    $('amplitudeY-number').setAttribute('aria-label',t('amplitudeY'));
+    $('settings-file').setAttribute('aria-label',t('settingsFile'));
+    document.querySelectorAll('[data-color]').forEach((el,i)=>el.setAttribute('aria-label',t('colors')[i]));
+    document.querySelectorAll('[data-preset]').forEach(el=>{el.querySelector('span').textContent=t(el.dataset.preset);});
+    message('');
+    syncControls();syncTransport();persist();
+  }
+  function durationLimit(p) {
+    return Math.min(80,Math.floor(M.getTiming(p).maxCycles*10)/10);
+  }
+  function syncControls() {
+    showAudio();
+    const limit=durationLimit(params);
+    $('cycles').max=String(limit);$('cycles-number').max=String(limit);
+    document.querySelectorAll('[data-param]').forEach(el=>{
+      const value=params[el.dataset.param];
+      if(el!==document.activeElement)el.value=String(el.dataset.transform==='square'?Math.sqrt(value)*1000:value);
+      if(el.dataset.transform==='square')el.setAttribute('aria-valuetext',format(value,4));
+      el.removeAttribute('aria-invalid');
+    });
+    const phaseDifference=(Math.round((params.phaseYDeg-params.phaseXDeg+360)*10)%3600)/10;
+    const phaseText=format(phaseDifference,1)+'°';
+    $('phase-difference').value=String(phaseDifference);
+    $('phase-difference').setAttribute('aria-valuetext',phaseText);
+    $('phase-difference-value').value=phaseText;
+    $('pen-color').value=params.color;
+    $('separate-decay').checked=separateDecay;
+    $('decayY-control').hidden=!separateDecay;
+    $('decay-label').textContent=t(separateDecay?'dampingX':'damping');
+    $('decayX-number').setAttribute('aria-label',t(separateDecay?'dampingX':'damping')+t('numeric'));
+    for(const [id,key] of [['cycles','duration'],['decayY','dampingY'],['phaseX','phaseXLabel'],['phaseY','phaseYLabel'],['amplitudeX','amplitudeX'],['amplitudeY','amplitudeY']]){
+      $(id+'-number').setAttribute('aria-label',t(key)+t('numeric'));
+    }
+    $('width-value').value=format(params.penWidth,1);
+    $('ratio-badge').textContent=format(params.freqX,3)+' : '+format(params.freqY,3);
+    const ratioText=t('ratioNote')(format(params.freqY/params.freqX,4));
+    $('ratio-note').textContent=ratioText;
+    $('frequency-ratio').setAttribute('aria-valuetext',ratioText);
+    const percentX=format(Math.exp(-params.decayX*20)*100,1);
+    const percentY=separateDecay?format(Math.exp(-params.decayY*20)*100,1):null;
+    $('decay-note').textContent=t('decayNote')(percentX,percentY);
+    $('guides').checked=showGuides;$('speed').value=String(speed);
+    document.querySelectorAll('[data-ratio]').forEach(el=>{
+      const pair=el.dataset.ratio.split(',').map(Number);
+      el.setAttribute('aria-pressed',String(Math.abs(pair[1]/pair[0]-params.freqY/params.freqX)<1e-10));
+    });
+    document.querySelectorAll('[data-color]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.color.toLowerCase()===params.color.toLowerCase())));
+    document.querySelectorAll('[data-preset]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.preset===activePreset)));
+  }
+  function prepare(context,size,white) {
+    context.setTransform(size/1000,0,0,size/1000,0,0);
+    context.clearRect(0,0,1000,1000);
+    if(white){context.fillStyle='#ffffff';context.fillRect(0,0,1000,1000);}
+  }
+  function strokeRange(context,start,end,partial=false) {
+    if(!curve)return;
+    context.strokeStyle=params.color;context.fillStyle=params.color;
+    context.lineWidth=params.penWidth;context.lineCap='round';context.lineJoin='round';
+    const first=M.toCanvas(curve.points[start]);
+    context.beginPath();context.moveTo(first.x,first.y);
+    for(let i=start+1;i<=end;i++){const pt=M.toCanvas(curve.points[i]);context.lineTo(pt.x,pt.y);}
+    if(partial){const pt=M.toCanvas(M.pointAt(params,params.cycles*fraction));context.lineTo(pt.x,pt.y);}
+    context.stroke();
+    if(start===end&&!partial){context.beginPath();context.arc(first.x,first.y,params.penWidth/2,0,2*Math.PI);context.fill();}
+  }
+  function renderTrace() {
+    prepare(ctx,pixelSize,true);
+    if(!curve)return;
+    const still=frozen()&&(running||preparing);
+    const end=still?curve.points.length-1:Math.floor(fraction*(curve.points.length-1));
+    strokeRange(ctx,0,end,!still&&fraction>0&&fraction<1);
+    lastPainted=end;
+    renderMotion();syncTransport();
+  }
+  function renderMotion() {
+    prepare(motionCtx,pixelSize,false);
+    if(!curve||((running||preparing)&&frozen()))return;
+    const pt=M.toCanvas(M.pointAt(params,params.cycles*fraction));
+    if(showGuides) {
+      motionCtx.lineWidth=1.8;motionCtx.strokeStyle='#b9ccdb';
+      motionCtx.beginPath();motionCtx.moveTo(80,48);motionCtx.lineTo(920,48);motionCtx.moveTo(48,80);motionCtx.lineTo(48,920);motionCtx.stroke();
+      motionCtx.setLineDash([5,7]);motionCtx.strokeStyle='#a9bdb4';motionCtx.beginPath();motionCtx.moveTo(pt.x,48);motionCtx.lineTo(pt.x,pt.y);motionCtx.lineTo(48,pt.y);motionCtx.stroke();motionCtx.setLineDash([]);
+      motionCtx.font='500 18px system-ui';motionCtx.textAlign='center';motionCtx.fillStyle='#184f9c';motionCtx.fillText('X',950,54);
+      motionCtx.beginPath();motionCtx.arc(pt.x,48,7,0,Math.PI*2);motionCtx.fill();
+      motionCtx.fillStyle='#a44423';motionCtx.fillText('Y',48,960);
+      motionCtx.beginPath();motionCtx.arc(48,pt.y,7,0,Math.PI*2);motionCtx.fill();
+    }
+    if(running||fraction<1||showGuides) {
+      motionCtx.fillStyle='#e65c26';motionCtx.strokeStyle='#fff';motionCtx.lineWidth=4;
+      motionCtx.beginPath();motionCtx.arc(pt.x,pt.y,11,0,Math.PI*2);motionCtx.fill();motionCtx.stroke();
+    }
+  }
+  function resize() {
+    const width=$('canvas-wrap').getBoundingClientRect().width;
+    const next=Math.max(1,Math.min(2400,Math.round(width*(window.devicePixelRatio||1))));
+    if(next===pixelSize)return;
+    pixelSize=next;
+    canvas.width=canvas.height=next;motion.width=motion.height=next;
+    renderTrace();
+  }
+  function rebuild() {
+    refreshId=0;
+    curve=M.generateCurve(params);
+    fraction=1;
+    renderTrace();
+  }
+  function replaceParams(proposal,options={}) {
+    let next=M.normalizeParams(proposal);
+    if(!separateDecay)next=M.normalizeParams(Object.assign({},next,{decayY:next.decayX}));
+    const limit=durationLimit(next);
+    let limited=false;
+    if(next.cycles>limit){next=M.normalizeParams(Object.assign({},next,{cycles:limit}));limited=true;}
+    const keep=(running||preparing)&&options.live;
+    const pos=keep?readPos():1;
+    params=next;activePreset=options.preset||'';
+    demo=options.demo||'';
+    stop();fraction=1;message(limited?t('maxDuration')(format(limit,1)):'');
+    syncControls();syncTransport();persist();
+    if(refreshId)cancelAnimationFrame(refreshId);
+    if(keep&&pos<1){
+      refreshId=0;curve=M.generateCurve(params);fraction=pos;
+      start(false);
+    }else refreshId=requestAnimationFrame(rebuild);
+  }
+  function ensureCurve() {
+    if(refreshId){cancelAnimationFrame(refreshId);refreshId=0;curve=M.generateCurve(params);renderTrace();}
+    return curve;
+  }
+  function all() {
+    stop();ensureCurve();fraction=1;renderTrace();announce(t('endAudio'));
+  }
+  function download(blob,name) {
+    const link=document.createElement('a');
+    const url=URL.createObjectURL(blob);
+    link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  function filename(extension) {
+    const ratio=String(params.freqX).replace('.','p')+'-'+String(params.freqY).replace('.','p');
+    return 'Harmonograph_'+ratio+'.'+extension;
+  }
+  function exportSVG() {
+    try {
+      ensureCurve();
+      const svg=M.exportSVG(params,curve,{title:t('title')+' · '+params.freqX+':'+params.freqY,description:$('trace-summary').textContent+' '+$('decay-summary').textContent+' © Paweł Dłotko'});
+      download(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),filename('svg'));
+      message(t('savedSVG'));
+    } catch(_){message(t('exportFailed'),true);}
+  }
+  function exportPNG() {
+    ensureCurve();
+    const output=document.createElement('canvas');output.width=output.height=2400;
+    const context=output.getContext('2d');prepare(context,2400,true);
+    strokeRange(context,0,curve.points.length-1);
+    const name=filename('png');
+    if($('save-png').getAttribute('aria-disabled')==='true')return;
+    $('save-png').setAttribute('aria-disabled','true');
+    output.toBlob(blob=>{
+      $('save-png').removeAttribute('aria-disabled');
+      if(blob){download(blob,name);message(t('savedPNG'));}
+      else message(t('exportFailed'),true);
+    },'image/png');
+  }
+  function saveSettings() {
+    const data={schemaVersion:1,model:'two-damped-orthogonal-oscillators-v1',timeUnit:'X-periods',params,separateDecay,audio:audioSettings()};
+    download(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),filename('json'));
+    message(t('savedSettings'));
+  }
+  async function loadSettings(event) {
+    const file=event.target.files&&event.target.files[0];
+    if(!file)return;
+    try {
+      if(file.size>100000)throw new Error('large');
+      const data=JSON.parse(await file.text());
+      if(!data||!data.params||typeof data.params!=='object'||Array.isArray(data.params))throw new Error('invalid');
+      if(data.schemaVersion!==1||data.model!=='two-damped-orthogonal-oscillators-v1'||data.timeUnit!=='X-periods'||typeof data.separateDecay!=='boolean')throw new Error('invalid');
+      const next=M.normalizeParams(data.params);
+      if(M.getTiming(next).overBudget)throw new Error('invalid');
+      separateDecay=data.separateDecay;restoreAudio(data.audio);
+      replaceParams(next);message(t('loaded'));
+    } catch(error) {message(t(error.message==='large'?'fileLarge':'invalidFile'),true);}
+    event.target.value='';
+  }
+  function createPresets() {
+    const ns='http://www.w3.org/2000/svg';
+    PRESETS.forEach(preset=>{
+      const p=M.normalizeParams(Object.assign({},BASE,preset));
+      const generated=M.generateCurve(p);
+      const button=document.createElement('button');button.type='button';button.className='preset';button.dataset.preset=preset.id;
+      const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 1000 1000');svg.setAttribute('aria-hidden','true');
+      const path=document.createElementNS(ns,'path');
+      path.setAttribute('d',generated.points.map((point,i)=>{const q=M.toCanvas(point);return (i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);}).join(''));
+      path.setAttribute('fill','none');path.setAttribute('stroke','#365d6e');path.setAttribute('stroke-width',preset.decayX?4:8);path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');
+      svg.appendChild(path);
+      const label=document.createElement('span');label.textContent=t(preset.id);button.append(svg,label);
+      button.addEventListener('click',()=>{
+        separateDecay=false;
+        if(preset.cycles<=2)speed=.5;else if(speed===.5)speed=4;
+        replaceParams(Object.assign({},params,preset),{preset:preset.id});
+        announce(t(preset.id)+'. '+shapeWords());
+      });
+      $('presets').appendChild(button);
+    });
+  }
+  document.querySelectorAll('[data-param]').forEach(input=>{
+    const update=()=>{
+      const value=input.valueAsNumber;
+      if(!Number.isFinite(value)||value<Number(input.min)||value>Number(input.max)){
+        input.setAttribute('aria-invalid','true');
+        message(t('rangeFrom')+format(input.min,4)+t('rangeTo')+format(input.max,4)+'.',true);
+        return;
+      }
+      if(input.hasAttribute('aria-invalid')){input.removeAttribute('aria-invalid');message('');}
+      const actual=input.dataset.transform==='square'?Math.round((value/1000)**2*1e6)/1e6:value;
+      const proposal=Object.assign({},params,{[input.dataset.param]:actual});
+      try {if(Math.abs(actual-params[input.dataset.param])>1e-10)replaceParams(proposal,{live:true});}
+      catch(_){input.setAttribute('aria-invalid','true');message(t('invalid'),true);}
+    };
+    input.addEventListener('input',update);
+    input.addEventListener('change',update);
+    input.addEventListener('blur',()=>{
+      if(input.hasAttribute('aria-invalid'))message(t('restored')+format(params[input.dataset.param],5)+'.',true);
+      const value=params[input.dataset.param];input.value=String(input.dataset.transform==='square'?Math.sqrt(value)*1000:value);input.removeAttribute('aria-invalid');});
+  });
+  $('phase-difference').addEventListener('input',event=>{
+    replaceParams(Object.assign({},params,{phaseYDeg:params.phaseXDeg+event.target.valueAsNumber}),{live:true});
+  });
+  document.querySelectorAll('[data-ratio]').forEach(button=>button.addEventListener('click',()=>{
+    const values=button.dataset.ratio.split(',').map(Number);replaceParams(Object.assign({},params,{freqX:values[0],freqY:values[1]}),{live:true});
+  }));
+  document.querySelectorAll('[data-color]').forEach(button=>button.addEventListener('click',()=>replaceParams(Object.assign({},params,{color:button.dataset.color}),{preset:activePreset,live:true,demo})));
+  $('pen-color').addEventListener('input',event=>replaceParams(Object.assign({},params,{color:event.target.value}),{preset:activePreset,live:true,demo}));
+  $('separate-decay').addEventListener('change',event=>{separateDecay=event.target.checked;replaceParams(params,{live:true});});
+  for(const a of axes)$('voice'+a).addEventListener('click',()=>{sound[a]=!sound[a];changeMix();});
+  $('volume').addEventListener('input',e=>{sound.volume=e.target.valueAsNumber;changeMix();});
+  $('stereo').addEventListener('change',e=>{sound.stereo=e.target.checked;changeMix();});
+  $('pitch').addEventListener('change',e=>changeClock(()=>{sound.pitch=parseInt(e.target.value,10);demo='';}));
+  $('save-wav').addEventListener('click',exportAudio);
+  document.querySelectorAll('[data-sound]').forEach(b=>b.addEventListener('click',()=>playLesson(b.dataset.sound)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(running||preparing||fraction<1)){e.preventDefault();all();}});
+  window.addEventListener('pagehide',stop);
+  $('animate').addEventListener('click',()=>start(true));
+  $('pause').addEventListener('click',pause);
+  $('show-all').addEventListener('click',all);
+  $('progress').addEventListener('input',event=>{stop();ensureCurve();fraction=Number(event.target.value)/1000;renderTrace();});
+  $('speed').addEventListener('change',event=>changeClock(()=>{speed=Number(event.target.value);}));
+  $('guides').addEventListener('change',event=>{showGuides=event.target.checked;renderMotion();persist();});
+  for(const lng of ['pl','en'])$('lang-'+lng).addEventListener('click',()=>{
+    setLanguage(lng);
+    try{const u=new URL(location.href);u.searchParams.set('lang',lng);history.replaceState(null,'',u.href);}catch(_){}
+  });
+  $('save-svg').addEventListener('click',exportSVG);
+  $('save-png').addEventListener('click',exportPNG);
+  $('save-settings').addEventListener('click',saveSettings);
+  $('load-settings').addEventListener('click',()=>$('settings-file').click());
+  $('settings-file').addEventListener('change',loadSettings);
+  $('reset').addEventListener('click',()=>{announce(t('restoredDefaults'));separateDecay=false;showGuides=false;speed=4;sound={X:true,Y:true,stereo:true,volume:32,pitch:220};failed=false;replaceParams(BASE,{demo:'fifth'});});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||preparing))pause();});
+  for(const name of ['start','prev','next','end','now']){
+    $('point-'+name).addEventListener('click',()=>stepTo(name));
+  }
+  $('stop-sample').addEventListener('click',all);
+  $('no-motion').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('no-motion').addEventListener('change',()=>{renderTrace();renderWaveforms(true);});
+  $('trace').addEventListener('toggle',()=>{
+    document.querySelector('.visual').classList.toggle('trace-expanded',$('trace').open);
+  });
+  document.querySelector('a[href="#trace-open"]').addEventListener('click',()=>{$('trace').open=true;});
+
+  readStored();createPresets();setLanguage(lang);
+  curve=M.generateCurve(params);
+  resize();
+  if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe($('canvas-wrap'));
+  else window.addEventListener('resize',resize);
+  window.addEventListener('resize',resize);
+  // Begin with the complete figure, without starting playback.
+  fraction=1;renderTrace();
+})();
+
+</script>
+</body>
+</html>
