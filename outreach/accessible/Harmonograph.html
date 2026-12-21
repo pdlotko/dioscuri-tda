@@ -185,6 +185,122 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
 @media(forced-colors:active){button:not(.primary),select,input[type=number]{border-color:ButtonText}.swatches button{border-color:Canvas}.swatches button[aria-pressed=true]{border-color:Highlight}.languages button[aria-pressed=true]{border:2px solid Highlight}select{appearance:auto}}
 
 </style>
+<style>
+.quick .hl-nav{border-radius:8px;color:#0f395e;text-decoration-thickness:2px;text-underline-offset:.2em}
+.quick .hl-nav:first-child{color:#fff;background:#144873;padding:.48rem .83rem;text-decoration:none}
+#quick{align-items:center}
+#quick .hl-nav:first-child:hover{text-decoration:underline}
+.quick .hl-nav:first-child:focus-visible{outline-offset:3px}
+.hl{padding:clamp(.85rem,2.1vw,1.55rem);background:white;border:1px solid #bfcedd;border-radius:20px;margin-top:1.45rem;color:#162f48;line-height:1.56;overflow-wrap:anywhere;min-width:0}
+.hl h2{margin:0;font-size:clamp(1.34rem,2.2vw,1.72rem);line-height:1.25;letter-spacing:-.02em;color:#10395f}
+.hl h3{margin:0 0 .45rem;font-size:1.25rem;line-height:1.3}
+.hl p{margin:.5rem 0 .8rem;max-width:83ch;font-size:1rem}
+.hl a,#hl-hints summary,.hl summary{font-size:1rem;font-weight:690;text-decoration-thickness:.09em;text-underline-offset:.18em;color:#154770}
+.hl details{margin:.35rem 0 0;border-top:1px solid #bfcedd;padding:0}
+.hl summary{padding:.75rem 1.8rem .75rem 0;line-height:1.4;cursor:pointer}
+.hl select,.hl button,.hl input[type=text]{min-height:2.8rem;max-width:100%;font-size:1rem;line-height:1.35;height:auto;white-space:normal;border-radius:.65rem;overflow-wrap:anywhere}
+.hl button{font-weight:680;min-width:0;padding:.55rem .88rem}
+.hl select{appearance:auto;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1.5px solid #5b768f;padding:.5rem .65rem;background:white;color:#142c44}
+.hl label{font-size:1rem;color:#142d46;font-weight:650;line-height:1.4}
+.hl ul{padding-left:1.5rem}
+.hl li+li{margin-top:.7rem}
+.hl-head,.hl-pick,.hl-row,.hl-acts,.hl-audio{display:flex;align-items:center;gap:.55rem .85rem;flex-wrap:wrap}
+.hl-head,.hl-row{justify-content:space-between}
+#hl-progress{font-size:.96rem;font-weight:690;color:#075b50;background:#e4f6ed;border-radius:2rem;padding:.28rem .85rem}
+.hl-pick{margin:.95rem 0 1.14rem}
+.hl-pick select{flex:1 1 16rem;max-width:33rem}
+.hl-question,.hl-music{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1rem,2.3vw,2rem);align-items:start}
+.hl-work,#hl-form,.hl-music>*{min-width:0}
+#hl-form{background:#eff5fa;padding:1.08rem;border-radius:.9rem}
+#hl-clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem}
+.hl figure{background:#f6f9fc;padding:.6rem .65rem .84rem;border-radius:.85rem;min-width:0;margin:0;border:1px solid #c1d3e2;text-align:center}
+.hl figure button{width:100%;margin-top:.3rem}
+.hl figure svg{display:block;width:100%;max-height:10.4rem;aspect-ratio:1.35;fill:none;stroke:#134673;stroke-width:1.78;stroke-linecap:round;stroke-linejoin:round}
+.hl figure svg .hl-guide{stroke:#b3c5d3;stroke-width:.7;stroke-dasharray:3 4}
+.hl figure:nth-child(2) svg{stroke:#a53a14}
+.hl .hl-no-graphic{background:#f5f8fc;display:flex;justify-content:center;align-items:center;gap:.52rem}
+#hl-form label.hl-choice{display:flex;align-items:center;gap:.75rem;font-weight:540;min-height:2.9rem;margin-bottom:.6rem;padding:.58rem .75rem;line-height:1.4;background:white;border:1.5px solid #6b8195;cursor:pointer;border-radius:.64rem}
+#hl-form .hl-choice:has(:checked){background:#e2eefc;box-shadow:inset 0 0 0 2px #164873}
+#hl-form .hl-choice:focus-within{outline-offset:2px;outline:3px solid #943400}
+#hl-form input[type=radio]{flex:none;width:1.23rem;height:1.23rem;margin:0;accent-color:#103d66}
+#hl-form input[type=text]{margin:.55rem 0 1rem;width:100%;padding:.68rem;color:#132c46;background:white;border:1.5px solid #5b768f}
+#hl-form fieldset{padding:0;border:0;margin:0 0 .5rem;min-width:0}
+#hl-form legend{font-weight:700;margin-bottom:.7rem;line-height:1.35}
+#hl-form button[type=submit]{width:100%;margin-bottom:.55rem}
+#hl-form .hl-plain{background:transparent;border:0;text-decoration:underline;text-underline-offset:.21em;padding:.35rem .1rem;text-align:left;color:#164873}
+.hl-audio{margin:.75rem 0;gap:.45rem .7rem}
+.hl-audio input[type=range]{width:7rem;flex:1;min-width:4rem;max-width:13rem;margin:0}
+.hl-audio span{min-width:2.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.hl .hl-mini{font-size:.94rem;color:#3c566c;margin:.48rem 0 .2rem}
+#hl-report:empty,.hl-error:empty{margin:0;padding:0}
+#hl-report:not(:empty),.hl-error:not(:empty){background:#fff1d9;color:#6b300c;border-left:4px solid #a55118;padding:.75rem .85rem;border-radius:.25rem .63rem .63rem .25rem}
+#hl-report[data-state=right]{color:#074c42;border-color:#067462;background:#dcf4ea}
+#hl-report[data-state=explain]{color:#113c62;border-color:#164873;background:white}
+#hl-applied button{margin:.35rem .55rem 0 0}
+.hl-row{border-top:1px solid #c4d2df;padding-top:1rem;margin-top:1rem}
+.hl-row a,.hl-acts a{display:inline-flex;align-items:center;min-height:2.55rem}
+.hl-music{margin:1rem 0 1.32rem}
+.hl-music select{margin-top:.32rem}
+.hl-music figure{padding:1rem}
+.hl-music figure svg{max-height:16rem}
+.hl figcaption{font-size:1rem;margin-top:.7rem}
+.hl .hl-ratio{color:#134673;font-variant-numeric:tabular-nums;font-weight:700;font-size:1.09rem;margin-top:.8rem}
+#hl-restore{margin-top:.55rem;width:100%}
+#hl-restore[hidden],.hl [hidden]{display:none!important}
+#hl-period{border-left:4px solid #164873;padding-left:.8rem}
+@media(max-width:780px){
+ .hl-question,.hl-music{grid-template-columns:minmax(0,1fr)}
+ .hl-row a{order:3;flex:1 1 100%;justify-content:center}
+ .hl-row button{flex:1}
+ .hl-music figure svg{max-height:13rem}
+ .hl .hl-acts{gap:.55rem}
+}
+@media(max-width:510px){
+ #hl-form{padding:.85rem}
+ #hl-clips{gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.6rem),1fr))}
+ .hl figure{padding:.35rem}
+ .hl button{padding:.56rem .58rem}
+ .hl-audio button{flex:1 1 100%}
+ .hl-acts button{flex:1 1 9rem}
+ .hl-music figure{padding:.68rem}
+}
+@media (forced-colors:active){
+ .hl figure svg{stroke:CanvasText}
+ .hl .hl-choice:has(:checked){border:3px solid Highlight}
+ #hl-report:not(:empty){border:2px solid CanvasText}
+}
+@media print{.hl,.quick,#hl-restore{display:none!important}}
+#hl-sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:.75rem 0}
+#hl-sheets figure{display:flex;flex-direction:column}
+#hl-sheets figcaption{flex:1}
+#hl-sheets figure svg{max-height:8.5rem}
+#hl-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.6rem}
+#hl-deck button{background:white;border:1.5px solid #3a6182;color:#10395f}
+#hl-deck button:hover{background:#dcecff}
+.hl-box{padding:1rem;background:#edf4fc;border-radius:.9rem}
+#hl-judgement{font-weight:650;color:#783700}
+#hl-judgement[data-state=right]{color:#074c42}
+#hl-download:empty{margin:0}
+.hl nav{margin-top:1rem;gap:.45rem 1.65rem}
+.hl h2,.hl h3,#drawing-title,#print{scroll-margin-top:1.1rem}
+#hl-applied:not([hidden]){margin-top:.25rem}
+.hl [role=status].sr-only{margin:0}
+</style>
+<style>
+.pdf-panel{margin:1rem 0;border-top:1px solid #9aafbf;padding-top:1rem;overflow-wrap:anywhere;line-height:1.55}
+.controls .pdf-panel h3{margin:0 0 .45rem;font-size:1.12rem;line-height:1.35;color:#123955}
+.controls .pdf-panel p{margin:.48rem 0;font-size:1rem;color:#203e56}
+.pdf-panel button{display:block;width:100%;min-height:2.7rem;padding:.52rem .45rem;white-space:normal;margin-top:.6rem;line-height:1.4;font-weight:650;font-size:1rem;text-align:center;border-color:#28537b}
+.pdf-panel #save-pdf,.pdf-panel #save-tactile-pdf:hover{color:white;background:#15476e}
+.pdf-panel #save-pdf:hover{background:#0b3254}
+.pdf-panel #save-tactile-pdf:not(:hover){color:#073a65;background:#edf5fc}
+.controls .pdf-panel #pdf-warning{color:#633616;background:#fff2d6;padding:.55rem .7rem;border-left:4px solid #954817;border-radius:.2rem;font-size:.96rem}
+.controls .pdf-panel #pdf-status:empty{margin:0}
+.controls .pdf-panel #pdf-status{font-weight:620;line-height:1.5}
+.pdf-panel details{margin:.6rem 0;border:none;background:none;padding:0}
+.pdf-panel details summary{cursor:pointer;min-height:2.5rem;line-height:1.45;padding:.52rem .15rem;color:#124773;font-size:1rem}
+@media (forced-colors:active){.pdf-panel button{border:2px solid ButtonText}}
+</style>
 </head>
 <body>
 <a class="jump" href="#animate" data-i18n="skip">Przejdź do odtwarzania</a>
@@ -205,11 +321,15 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
 </header>
 <main>
 <nav class="quick" id="quick" aria-label="Na tej stronie">
+  <a href="#tasks" class="hl-nav" data-study="lessonNav">Zadania</a>
+  <a href="#music" class="hl-nav" data-study="musicNav"></a>
+  <a href="#match" class="hl-nav" data-study="matchNav"></a>
   <a href="#animate" data-i18n="quickPlay"></a>
   <a href="#listen-title" data-i18n="listenTitle"></a>
   <a href="#trace-open" data-i18n="textTrace"></a>
   <a href="#controls-title" data-i18n="quickControls"></a>
   <a href="#examples-title" data-i18n="quickExamples"></a>
+  <a href="#print" data-i18n="pdfLink">Druk PDF</a>
   <a href="#explain-title" data-i18n="quickModel"></a>
 </nav>
 <details id="intro"><summary data-i18n="quickHelp"></summary>
@@ -223,7 +343,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
 </details>
 <div class="app-grid">
   <section class="visual" aria-labelledby="drawing-title">
-    <h2 id="drawing-title" data-i18n="drawing">Rysunek i dźwięk</h2>
+    <h2 id="drawing-title" tabindex="-1" data-i18n="drawing">Rysunek i dźwięk</h2>
     <div class="voices" role="group" aria-labelledby="voice-tip">
       <button class="voice" id="voiceX" type="button" aria-pressed="true">
         <span class="letter">X</span><span id="hzX"></span>
@@ -273,6 +393,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
     <details id="trace">
       <summary id="trace-open" data-i18n="textTrace"></summary>
       <p id="trace-summary"></p>
+      <p id="hl-period"></p>
       <p id="sound-summary"></p>
       <p id="decay-summary"></p>
       <h3 data-i18n="pointHeading"></h3>
@@ -314,7 +435,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
     </div>
     <div class="tuning">
       <label for="pitch" data-i18n="pitch"></label>
-      <select id="pitch"><option>110 Hz</option><option selected>220 Hz</option><option>440 Hz</option></select>
+      <select id="pitch"><option>110 Hz</option><option selected>220 Hz</option><option>330 Hz</option><option>440 Hz</option></select>
     </div>
     <p id="transpose-info" class="hint" hidden data-i18n="transpose"></p>
     <div class="control"><label for="phase-difference" data-i18n="phaseDifference">Początkowa różnica faz (Y − X)</label><div class="slider-row"><input id="phase-difference" type="range" min="0" max="359.9" step="0.1" value="35" aria-valuetext="35°"><output id="phase-difference-value" aria-live="off" for="phase-difference">35°</output></div></div>
@@ -337,12 +458,157 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
         <div class="settings-files"><button id="save-settings" type="button" data-i18n="saveSettings">Zapisz ustawienia</button><button id="load-settings" type="button" data-i18n="loadSettings">Wczytaj ustawienia</button><input id="settings-file" hidden type="file" accept=".json,application/json" tabindex="-1" aria-label="Plik ustawień JSON"></div>
       </div>
     </details>
+    <section class="pdf-panel" aria-labelledby="print">
+      <h3 id="print" tabindex="-1" data-i18n="pdfHead"></h3>
+      <p id="pdf-scope" data-i18n="pdfScope"></p>
+      <button id="save-pdf" type="button" aria-describedby="pdf-scope" data-i18n="pdfStandard"></button>
+      <button id="save-tactile-pdf" type="button" aria-describedby="pdf-scope pdf-warning" data-i18n="pdfRaised"></button>
+      <p id="pdf-warning" hidden></p>
+      <details class="pdf-help">
+        <summary data-i18n="pdfHelp"></summary>
+        <p data-i18n="pdfPlain"></p>
+        <p data-i18n="pdfSwell"></p>
+        <p data-i18n="pdfTest"></p>
+      </details>
+      <p role="status" aria-atomic="true" id="pdf-status"></p>
+    </section>
     <div class="export-row"><button id="save-png" type="button" data-i18n="savePNG">Zapisz PNG</button><button id="save-svg" type="button" data-i18n="saveSVG">Zapisz SVG</button><button id="reset" class="quiet" type="button" data-i18n="reset">Reset</button></div>
     <button id="save-wav" type="button" data-i18n="saveWav"></button>
+    <button type="button" id="hl-restore" data-study="restore" hidden></button>
     <p id="message" class="message" hidden></p>
   </section>
   </div>
 </div>
+<section class="hl" aria-labelledby="tasks">
+ <div class="hl-head">
+   <h2 tabindex="-1" id="tasks" data-study="tasks"></h2>
+   <span id="hl-progress"></span>
+ </div>
+ <div class="hl-pick"><label for="hl-select" data-study="choose"></label><select id="hl-select"></select></div>
+ <div class="hl-question">
+   <div class="hl-work">
+     <h3 id="hl-title" tabindex="-1"></h3>
+     <p id="hl-prompt"></p>
+     <div id="hl-clips"></div>
+     <div class="hl-audio">
+       <button id="hl-stop" type="button" aria-keyshortcuts="Escape" data-study="stop"></button>
+       <label for="hl-volume" data-study="vol"></label>
+       <input id="hl-volume" type="range" min="0" max="100" step="1" value="32">
+       <span id="hl-level" aria-hidden="true"></span>
+     </div>
+     <p id="hl-msg" role="status" aria-atomic="true" class="hl-error"></p>
+     <details id="hl-text"><summary data-study="text"></summary><div id="hl-alt"></div></details>
+     <p class="hl-mini" data-study="samples"></p>
+   </div>
+   <form id="hl-form" novalidate>
+     <div id="hl-response"></div>
+     <button type="submit" class="primary" data-study="check"></button>
+     <details id="hl-hints"><summary data-study="hint"></summary><p id="hl-hint"></p></details>
+     <p id="hl-report" role="status" aria-atomic="true"></p>
+     <button type="button" id="hl-show" class="hl-plain" data-study="why"></button>
+     <div id="hl-applied" hidden></div>
+   </form>
+ </div>
+ <div class="hl-row">
+  <button type="button" id="hl-prev" data-study="prev"></button>
+  <a href="#music" data-study="toMusic"></a>
+  <button type="button" id="hl-next" data-study="next"></button>
+ </div>
+</section>
+<section class="hl" aria-labelledby="music">
+ <h2 id="music" tabindex="-1" data-study="music"></h2>
+ <p data-study="history"></p>
+ <p data-study="ratio"></p>
+ <div class="hl-music">
+  <div>
+   <label for="hl-interval" data-study="interval"></label>
+   <select id="hl-interval"></select>
+   <p class="hl-ratio" id="hl-ratio"></p>
+   <div class="hl-acts">
+    <button id="hl-seq" class="primary" type="button" data-study="sequence"></button>
+    <button id="hl-duo" type="button" data-study="together"></button>
+    <button id="hl-end" type="button" aria-keyshortcuts="Escape" data-study="stop"></button>
+   </div>
+   <div class="hl-audio">
+    <label for="hl-mix" data-study="vol"></label><input id="hl-mix" type="range" min="0" max="100" step="1" value="32">
+    <span id="hl-level2" aria-hidden="true"></span>
+   </div>
+   <p id="hl-music-msg" class="hl-error" role="status" aria-atomic="true"></p>
+   <p id="hl-music-desc"></p>
+   <div class="hl-acts">
+    <button id="hl-use" type="button" data-study="use"></button>
+    <button id="hl-paper" type="button" data-study="paper"></button>
+   </div>
+   <p class="hl-mini" data-study="replace"></p>
+  </div>
+  <figure>
+   <div id="hl-preview" aria-hidden="true"></div>
+   <figcaption id="hl-picture-text"></figcaption>
+  </figure>
+ </div>
+ <p id="hl-now" role="status" class="sr-only" aria-atomic="true"></p>
+ <details>
+  <summary data-study="ear"></summary>
+  <p data-study="ear1"></p>
+  <p data-study="ear2"></p>
+  <p data-study="ear3"></p>
+ </details>
+ <details>
+  <summary data-study="period"></summary>
+  <p data-study="period1"></p><p data-study="period2"></p><p data-study="period3"></p>
+ </details>
+ <details>
+  <summary data-study="readmore"></summary>
+  <ul>
+   <li><a href="https://plato.stanford.edu/entries/philolaus/" hreflang="en" data-study="phil"></a></li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/38369535/" hreflang="en" data-study="timbre"></a></li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/27409816/" hreflang="en" data-study="culture"></a></li>
+  </ul>
+ </details>
+ <nav class="hl-acts" aria-labelledby="music"><a href="#match" data-study="matchNav"></a><a href="#tasks" data-study="toTasks"></a><a href="#quick" data-study="toTop"></a></nav>
+</section>
+<section class="hl" aria-labelledby="match">
+  <h2 tabindex="-1" id="match" data-study="match"></h2>
+  <p data-study="matchIntro"></p>
+  <div class="hl-acts">
+   <button id="hl-cards" type="button" data-study="cards"></button>
+   <a href="#print" data-study="howPrint" id="hl-how"></a>
+  </div>
+  <p role="status" id="hl-download" aria-atomic="true" class="hl-mini"></p>
+  <details id="hl-reference">
+    <summary data-study="library"></summary>
+    <p data-study="hands"></p>
+    <div id="hl-sheets"></div>
+    <p id="hl-ref-msg" role="status" aria-atomic="true" class="hl-error"></p><button id="hl-ref-stop" type="button" data-study="stop" aria-keyshortcuts="Escape"></button>
+  </details>
+  <div class="hl-pick"><label for="hl-count" data-study="count"></label><select id="hl-count">
+   <option value="2" data-study="basic"></option><option value="3" data-study="three"></option><option value="4" data-study="four"></option>
+  </select></div>
+  <div class="hl-question">
+    <div class="hl-work">
+      <h3 id="hl-round" tabindex="-1"></h3>
+      <p data-study="how"></p>
+      <div class="hl-acts">
+       <button id="hl-secret" type="button" class="primary" data-study="secret"></button>
+       <button id="hl-chord" type="button" data-study="chord"></button>
+       <button id="hl-cancel" type="button" aria-keyshortcuts="Escape" data-study="stop"></button>
+      </div>
+      <div class="hl-audio">
+       <label for="hl-vol3" data-study="vol"></label><input id="hl-vol3" type="range" min="0" max="100" step="1" value="32">
+       <span id="hl-level3" aria-hidden="true"></span>
+      </div>
+      <p id="hl-secret-msg" role="status" aria-atomic="true" class="hl-error"></p>
+      <details id="hl-secret-alt"><summary data-study="numbers"></summary><p id="hl-notes"></p></details>
+    </div>
+    <div class="hl-box">
+      <h3 data-study="which"></h3>
+      <div id="hl-deck"></div>
+      <p id="hl-judgement" role="status" aria-atomic="true"></p>
+      <button id="hl-new" type="button" data-study="deal"></button>
+    </div>
+  </div>
+  <nav class="hl-acts" aria-labelledby="match"><a href="#tasks" data-study="toTasks"></a><a href="#music" data-study="toMusic"></a><a href="#quick" data-study="toTop"></a></nav>
+</section>
 <section class="examples" aria-labelledby="examples-title"><div class="section-heading"><h2 id="examples-title" tabindex="-1" data-i18n="examples">Spróbuj innego kształtu</h2><span data-i18n="examplesHint">Wybierz przykład i zmień ustawienia.</span></div><div id="presets" class="presets"></div></section>
 <section class="explanation" aria-labelledby="explain-title">
   <h2 tabindex="-1" id="explain-title" data-i18n="explain"></h2>
@@ -813,6 +1079,14 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
     }
     if(!dx&&!dy&&p.freqY===p.freqX*2&&!p.phaseXDeg&&!p.phaseYDeg)
       return pick('Pozioma ósemka. Pisak przecina środek między lewą i prawą pętlą.','A sideways figure eight. The pen crosses the centre between the left and right loops.');
+    if(!dx&&!dy&&!p.phaseXDeg&&!p.phaseYDeg){
+      if(p.freqY===p.freqX*1.5&&p.cycles>=2)return tr(studyScenes.fifth.desc);
+      if(p.freqY*3===p.freqX*4&&p.cycles>=3)return tr(studyScenes.fourth.desc);
+      for(const id of ['third','second','beats','approx','drift']){
+        const s=studyScenes[id];
+        if(p.freqY===s.y&&p.freqX===s.x&&p.cycles===s.n)return tr(s.desc);
+      }
+    }
     if(!dx&&!dy&&p.freqY===p.freqX*1.5&&p.phaseXDeg===0&&p.phaseYDeg===35&&p.cycles>=2)
       return pick('Krzywa Lissajous. Dwa ruchy w poziomie i trzy w pionie zamykają wzór.','A Lissajous curve. Two horizontal and three vertical oscillations close the pattern.');
     if(dx===dy&&p.freqY===p.freqX*1.5&&p.phaseXDeg===0&&p.phaseYDeg===35&&p.cycles>=2)
@@ -827,6 +1101,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
       pick('Amplitudy obu wahadeł pozostają stałe.','The two amplitudes stay constant.');
   }
   function describe(){
+    put('hl-period',periodInfo(params));
     const p=params, u=p.cycles, f=tuning();
     const endX=format(p.amplitudeX*Math.exp(-p.decayX*u),4);
     const endY=format(p.amplitudeY*Math.exp(-p.decayY*u),4);
@@ -900,7 +1175,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
     if(typeof settings.showGuides==='boolean')showGuides=settings.showGuides;
     const mix=settings.mix;
     if(!mix||typeof mix!=='object')return;
-    if([110,220,440].includes(mix.pitch))sound.pitch=mix.pitch;
+    if([110,220,330,440].includes(mix.pitch))sound.pitch=mix.pitch;
     if(Number.isInteger(mix.volume)&&mix.volume>=0&&mix.volume<=100)sound.volume=mix.volume;
     for(const a of ['X','Y','stereo'])if(typeof mix[a]==='boolean')sound[a]=mix[a];
   }
@@ -977,6 +1252,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
       b.title=b.getAttribute('aria-label');
     }
     $('stereo').checked=sound.stereo;
+    syncStudyVolume();
     $('volume').value=sound.volume;
     $('volume-value').textContent=sound.volume+'%';
     $('volume').setAttribute('aria-valuetext',sound.volume+'%');
@@ -998,6 +1274,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
     renderWaveforms(true);
   }
   function stop(){
+    stopStudy();
     ++requestID;
     running=false;preparing=false;
     if(synth){synth.fade();synth=null;}
@@ -1125,6 +1402,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
   function setLanguage(value) {
     lang=value;
     document.documentElement.lang=lang;
+    studyLang();
     document.title=t('title')+' · Lissajous';
     $('lab-home').setAttribute('href','index.html?lang='+lang);
     document.querySelector('.languages').setAttribute('aria-label',t('language'));
@@ -1165,6 +1443,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
   }
   function syncControls() {
     showAudio();
+    pdfPanel.sync();
     const limit=durationLimit(params);
     $('cycles').max=String(limit);$('cycles-number').max=String(limit);
     document.querySelectorAll('[data-param]').forEach(el=>{
@@ -1294,6 +1573,192 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
     const ratio=String(params.freqX).replace('.','p')+'-'+String(params.freqY).replace('.','p');
     return 'Harmonograph_'+ratio+'.'+extension;
   }
+  // Client-side A4 export. Samples follow exactly the curve used by SVG and canvas.
+  Object.assign(TEXT.pl,{
+    pdfLink:'Druk PDF',pdfHead:'Druk na A4',
+    pdfScope:'Oba pliki zawierają cały ślad z bieżących ustawień, także w trakcie odtwarzania.',
+    pdfStandard:'PDF · duży druk',pdfRaised:'PDF · rysunek dotykowy',
+    pdfHelp:'Jak wydrukować krzywą?',
+    pdfPlain:'Drukuj w pionie, w skali 100%. Wyłącz dopasowanie do strony. Duży druk na zwykłym papierze zawiera krzywą o wysokim kontraście i wartości parametrów obu wahadeł.',
+    pdfSwell:'Wersja dotykowa zawiera tylko czarny ślad. Wydrukuj go czernią węglową na aktywnej stronie papieru pęczniejącego. Użyj zgodnej drukarki i wygrzewarki, na przykład PIAF, zgodnie z instrukcją urządzenia.',
+    pdfTest:'Linia ma 0,8 mm grubości. Na próbę wybierz „Okrąg” albo „Ósemkę”. Po wygrzaniu sprawdź palcem, czy rozpoznajesz przebieg linii. Zwykła kartka pozostanie płaska.',
+    pdfDense:'Bliskie linie mogą się zlać po wygrzaniu. Przed drukiem spróbuj zmniejszyć liczbę okresów X lub ustawić tłumienie na zero.',
+    pdfSmall:'Krzywa może być zbyt mała do odczytu dotykiem. Zwiększ amplitudę lub wydłuż rysowanie.',
+    pdfPoint:'Obie amplitudy są zerowe. Na kartce będzie tylko punkt.',
+    pdfOK:'Przygotowano PDF z dużym drukiem.',pdfTactOK:'Przygotowano PDF do wygrzewania.',
+    pdfFail:'Nie udało się utworzyć PDF. Sprawdź ustawienia i spróbuj ponownie.'
+  });
+  Object.assign(TEXT.en,{
+    pdfLink:'Print PDF',pdfHead:'A4 print options',
+    pdfScope:'Both files show the entire trace for the current settings, even during playback.',
+    pdfStandard:'PDF · large print',pdfRaised:'PDF · tactile drawing',
+    pdfHelp:'How do I print the curve?',
+    pdfPlain:'Print in portrait orientation at 100%. Turn off “Fit to page”. The large-print version on plain paper includes a high-contrast curve and settings for both pendulums.',
+    pdfSwell:'The tactile version contains only the black trace. Print in carbon black on the active side of swell paper. Use a compatible printer and heater, such as a PIAF, and follow the equipment instructions.',
+    pdfTest:'The line is 0.8 mm wide. Try “Circle” or “Figure eight” first. After heating, check whether you can follow the line by touch. Ordinary paper stays flat.',
+    pdfDense:'Closely spaced lines may merge when heated. Try fewer X cycles or set damping to zero before printing.',
+    pdfSmall:'The curve may be too small to feel clearly. Increase the amplitude or draw for longer.',
+    pdfPoint:'Both amplitudes are zero. Only a dot will appear on the page.',
+    pdfOK:'Large-print PDF prepared.',pdfTactOK:'Tactile PDF prepared for swell paper.',
+    pdfFail:'Could not create the PDF. Check the settings and try again.'
+  });
+  const pdfPanel=(()=>{
+    // DejaVu Sans subset, Copyright (c) 2003 Bitstream, Inc.
+    // Font copyright, trademark and licence are retained in the embedded TTF name table.
+    const typeface={"font":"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AGIAZQBsAG8AdwApAAoACgBCAGkAdABzAHQAcgBlAGEAbQAgAFYAZQByAGEAIABGAG8AbgB0AHMAIABDAG8AcAB5AHIAaQBnAGgAdAAKAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAAoACgBDAG8AcAB5AHIAaQBnAGgAdAAgACgAYwApACAAMgAwADAAMwAgAGIAeQAgAEIAaQB0AHMAdAByAGUAYQBtACwAIABJAG4AYwAuACAAQQBsAGwAIABSAGkAZwBoAHQAcwAgAFIAZQBzAGUAcgB2AGUAZAAuACAAQgBpAHQAcwB0AHIAZQBhAG0AIABWAGUAcgBhACAAaQBzAAoAYQAgAHQAcgBhAGQAZQBtAGEAcgBrACAAbwBmACAAQgBpAHQAcwB0AHIAZQBhAG0ALAAgAEkAbgBjAC4ACgAKAFAAZQByAG0AaQBzAHMAaQBvAG4AIABpAHMAIABoAGUAcgBlAGIAeQAgAGcAcgBhAG4AdABlAGQALAAgAGYAcgBlAGUAIABvAGYAIABjAGgAYQByAGcAZQAsACAAdABvACAAYQBuAHkAIABwAGUAcgBzAG8AbgAgAG8AYgB0AGEAaQBuAGkAbgBnACAAYQAgAGMAbwBwAHkACgBvAGYAIAB0AGgAZQAgAGYAbwBuAHQAcwAgAGEAYwBjAG8AbQBwAGEAbgB5AGkAbgBnACAAdABoAGkAcwAgAGwAaQBjAGUAbgBzAGUAIAAoACIARgBvAG4AdABzACIAKQAgAGEAbgBkACAAYQBzAHMAbwBjAGkAYQB0AGUAZAAKAGQAbwBjAHUAbQBlAG4AdABhAHQAaQBvAG4AIABmAGkAbABlAHMAIAAoAHQAaABlACAAIgBGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACIAKQAsACAAdABvACAAcgBlAHAAcgBvAGQAdQBjAGUAIABhAG4AZAAgAGQAaQBzAHQAcgBpAGIAdQB0AGUAIAB0AGgAZQAKAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUALAAgAGkAbgBjAGwAdQBkAGkAbgBnACAAdwBpAHQAaABvAHUAdAAgAGwAaQBtAGkAdABhAHQAaQBvAG4AIAB0AGgAZQAgAHIAaQBnAGgAdABzACAAdABvACAAdQBzAGUALAAgAGMAbwBwAHkALAAgAG0AZQByAGcAZQAsAAoAcAB1AGIAbABpAHMAaAAsACAAZABpAHMAdAByAGkAYgB1AHQAZQAsACAAYQBuAGQALwBvAHIAIABzAGUAbABsACAAYwBvAHAAaQBlAHMAIABvAGYAIAB0AGgAZQAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUALAAgAGEAbgBkACAAdABvACAAcABlAHIAbQBpAHQACgBwAGUAcgBzAG8AbgBzACAAdABvACAAdwBoAG8AbQAgAHQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAGkAcwAgAGYAdQByAG4AaQBzAGgAZQBkACAAdABvACAAZABvACAAcwBvACwAIABzAHUAYgBqAGUAYwB0ACAAdABvACAAdABoAGUACgBmAG8AbABsAG8AdwBpAG4AZwAgAGMAbwBuAGQAaQB0AGkAbwBuAHMAOgAKAAoAVABoAGUAIABhAGIAbwB2AGUAIABjAG8AcAB5AHIAaQBnAGgAdAAgAGEAbgBkACAAdAByAGEAZABlAG0AYQByAGsAIABuAG8AdABpAGMAZQBzACAAYQBuAGQAIAB0AGgAaQBzACAAcABlAHIAbQBpAHMAcwBpAG8AbgAgAG4AbwB0AGkAYwBlACAAcwBoAGEAbABsAAoAYgBlACAAaQBuAGMAbAB1AGQAZQBkACAAaQBuACAAYQBsAGwAIABjAG8AcABpAGUAcwAgAG8AZgAgAG8AbgBlACAAbwByACAAbQBvAHIAZQAgAG8AZgAgAHQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAHQAeQBwAGUAZgBhAGMAZQBzAC4ACgAKAFQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAG0AYQB5ACAAYgBlACAAbQBvAGQAaQBmAGkAZQBkACwAIABhAGwAdABlAHIAZQBkACwAIABvAHIAIABhAGQAZABlAGQAIAB0AG8ALAAgAGEAbgBkACAAaQBuACAAcABhAHIAdABpAGMAdQBsAGEAcgAKAHQAaABlACAAZABlAHMAaQBnAG4AcwAgAG8AZgAgAGcAbAB5AHAAaABzACAAbwByACAAYwBoAGEAcgBhAGMAdABlAHIAcwAgAGkAbgAgAHQAaABlACAARgBvAG4AdABzACAAbQBhAHkAIABiAGUAIABtAG8AZABpAGYAaQBlAGQAIABhAG4AZAAKAGEAZABkAGkAdABpAG8AbgBhAGwAIABnAGwAeQBwAGgAcwAgAG8AcgAgAGMAaABhAHIAYQBjAHQAZQByAHMAIABtAGEAeQAgAGIAZQAgAGEAZABkAGUAZAAgAHQAbwAgAHQAaABlACAARgBvAG4AdABzACwAIABvAG4AbAB5ACAAaQBmACAAdABoAGUAIABmAG8AbgB0AHMACgBhAHIAZQAgAHIAZQBuAGEAbQBlAGQAIAB0AG8AIABuAGEAbQBlAHMAIABuAG8AdAAgAGMAbwBuAHQAYQBpAG4AaQBuAGcAIABlAGkAdABoAGUAcgAgAHQAaABlACAAdwBvAHIAZABzACAAIgBCAGkAdABzAHQAcgBlAGEAbQAiACAAbwByACAAdABoAGUAIAB3AG8AcgBkAAoAIgBWAGUAcgBhACIALgAKAAoAVABoAGkAcwAgAEwAaQBjAGUAbgBzAGUAIABiAGUAYwBvAG0AZQBzACAAbgB1AGwAbAAgAGEAbgBkACAAdgBvAGkAZAAgAHQAbwAgAHQAaABlACAAZQB4AHQAZQBuAHQAIABhAHAAcABsAGkAYwBhAGIAbABlACAAdABvACAARgBvAG4AdABzACAAbwByACAARgBvAG4AdAAKAFMAbwBmAHQAdwBhAHIAZQAgAHQAaABhAHQAIABoAGEAcwAgAGIAZQBlAG4AIABtAG8AZABpAGYAaQBlAGQAIABhAG4AZAAgAGkAcwAgAGQAaQBzAHQAcgBpAGIAdQB0AGUAZAAgAHUAbgBkAGUAcgAgAHQAaABlACAAIgBCAGkAdABzAHQAcgBlAGEAbQAKAFYAZQByAGEAIgAgAG4AYQBtAGUAcwAuAAoACgBUAGgAZQAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIABtAGEAeQAgAGIAZQAgAHMAbwBsAGQAIABhAHMAIABwAGEAcgB0ACAAbwBmACAAYQAgAGwAYQByAGcAZQByACAAcwBvAGYAdAB3AGEAcgBlACAAcABhAGMAawBhAGcAZQAgAGIAdQB0ACAAbgBvAAoAYwBvAHAAeQAgAG8AZgAgAG8AbgBlACAAbwByACAAbQBvAHIAZQAgAG8AZgAgAHQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAHQAeQBwAGUAZgBhAGMAZQBzACAAbQBhAHkAIABiAGUAIABzAG8AbABkACAAYgB5ACAAaQB0AHMAZQBsAGYALgAKAAoAVABIAEUAIABGAE8ATgBUACAAUwBPAEYAVABXAEEAUgBFACAASQBTACAAUABSAE8AVgBJAEQARQBEACAAIgBBAFMAIABJAFMAIgAsACAAVwBJAFQASABPAFUAVAAgAFcAQQBSAFIAQQBOAFQAWQAgAE8ARgAgAEEATgBZACAASwBJAE4ARAAsACAARQBYAFAAUgBFAFMAUwAKAE8AUgAgAEkATQBQAEwASQBFAEQALAAgAEkATgBDAEwAVQBEAEkATgBHACAAQgBVAFQAIABOAE8AVAAgAEwASQBNAEkAVABFAEQAIABUAE8AIABBAE4AWQAgAFcAQQBSAFIAQQBOAFQASQBFAFMAIABPAEYAIABNAEUAUgBDAEgAQQBOAFQAQQBCAEkATABJAFQAWQAsAAoARgBJAFQATgBFAFMAUwAgAEYATwBSACAAQQAgAFAAQQBSAFQASQBDAFUATABBAFIAIABQAFUAUgBQAE8AUwBFACAAQQBOAEQAIABOAE8ATgBJAE4ARgBSAEkATgBHAEUATQBFAE4AVAAgAE8ARgAgAEMATwBQAFkAUgBJAEcASABUACwAIABQAEEAVABFAE4AVAAsAAoAVABSAEEARABFAE0AQQBSAEsALAAgAE8AUgAgAE8AVABIAEUAUgAgAFIASQBHAEgAVAAuACAASQBOACAATgBPACAARQBWAEUATgBUACAAUwBIAEEATABMACAAQgBJAFQAUwBUAFIARQBBAE0AIABPAFIAIABUAEgARQAgAEcATgBPAE0ARQAKAEYATwBVAE4ARABBAFQASQBPAE4AIABCAEUAIABMAEkAQQBCAEwARQAgAEYATwBSACAAQQBOAFkAIABDAEwAQQBJAE0ALAAgAEQAQQBNAEEARwBFAFMAIABPAFIAIABPAFQASABFAFIAIABMAEkAQQBCAEkATABJAFQAWQAsACAASQBOAEMATABVAEQASQBOAEcACgBBAE4AWQAgAEcARQBOAEUAUgBBAEwALAAgAFMAUABFAEMASQBBAEwALAAgAEkATgBEAEkAUgBFAEMAVAAsACAASQBOAEMASQBEAEUATgBUAEEATAAsACAATwBSACAAQwBPAE4AUwBFAFEAVQBFAE4AVABJAEEATAAgAEQAQQBNAEEARwBFAFMALAAKAFcASABFAFQASABFAFIAIABJAE4AIABBAE4AIABBAEMAVABJAE8ATgAgAE8ARgAgAEMATwBOAFQAUgBBAEMAVAAsACAAVABPAFIAVAAgAE8AUgAgAE8AVABIAEUAUgBXAEkAUwBFACwAIABBAFIASQBTAEkATgBHACAARgBSAE8ATQAsACAATwBVAFQAIABPAEYACgBUAEgARQAgAFUAUwBFACAATwBSACAASQBOAEEAQgBJAEwASQBUAFkAIABUAE8AIABVAFMARQAgAFQASABFACAARgBPAE4AVAAgAFMATwBGAFQAVwBBAFIARQAgAE8AUgAgAEYAUgBPAE0AIABPAFQASABFAFIAIABEAEUAQQBMAEkATgBHAFMAIABJAE4AIABUAEgARQAKAEYATwBOAFQAIABTAE8ARgBUAFcAQQBSAEUALgAKAAoARQB4AGMAZQBwAHQAIABhAHMAIABjAG8AbgB0AGEAaQBuAGUAZAAgAGkAbgAgAHQAaABpAHMAIABuAG8AdABpAGMAZQAsACAAdABoAGUAIABuAGEAbQBlAHMAIABvAGYAIABHAG4AbwBtAGUALAAgAHQAaABlACAARwBuAG8AbQBlAAoARgBvAHUAbgBkAGEAdABpAG8AbgAsACAAYQBuAGQAIABCAGkAdABzAHQAcgBlAGEAbQAgAEkAbgBjAC4ALAAgAHMAaABhAGwAbAAgAG4AbwB0ACAAYgBlACAAdQBzAGUAZAAgAGkAbgAgAGEAZAB2AGUAcgB0AGkAcwBpAG4AZwAgAG8AcgAKAG8AdABoAGUAcgB3AGkAcwBlACAAdABvACAAcAByAG8AbQBvAHQAZQAgAHQAaABlACAAcwBhAGwAZQAsACAAdQBzAGUAIABvAHIAIABvAHQAaABlAHIAIABkAGUAYQBsAGkAbgBnAHMAIABpAG4AIAB0AGgAaQBzACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAKAHcAaQB0AGgAbwB1AHQAIABwAHIAaQBvAHIAIAB3AHIAaQB0AHQAZQBuACAAYQB1AHQAaABvAHIAaQB6AGEAdABpAG8AbgAgAGYAcgBvAG0AIAB0AGgAZQAgAEcAbgBvAG0AZQAgAEYAbwB1AG4AZABhAHQAaQBvAG4AIABvAHIAIABCAGkAdABzAHQAcgBlAGEAbQAKAEkAbgBjAC4ALAAgAHIAZQBzAHAAZQBjAHQAaQB2AGUAbAB5AC4AIABGAG8AcgAgAGYAdQByAHQAaABlAHIAIABpAG4AZgBvAHIAbQBhAHQAaQBvAG4ALAAgAGMAbwBuAHQAYQBjAHQAOgAgAGYAbwBuAHQAcwAgAGEAdAAgAGcAbgBvAG0AZQAgAGQAbwB0AAoAbwByAGcALgAgAAoACgBBAHIAZQB2ACAARgBvAG4AdABzACAAQwBvAHAAeQByAGkAZwBoAHQACgAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAKAAoAQwBvAHAAeQByAGkAZwBoAHQAIAAoAGMAKQAgADIAMAAwADYAIABiAHkAIABUAGEAdgBtAGoAbwBuAGcAIABCAGEAaAAuACAAQQBsAGwAIABSAGkAZwBoAHQAcwAgAFIAZQBzAGUAcgB2AGUAZAAuAAoACgBQAGUAcgBtAGkAcwBzAGkAbwBuACAAaQBzACAAaABlAHIAZQBiAHkAIABnAHIAYQBuAHQAZQBkACwAIABmAHIAZQBlACAAbwBmACAAYwBoAGEAcgBnAGUALAAgAHQAbwAgAGEAbgB5ACAAcABlAHIAcwBvAG4AIABvAGIAdABhAGkAbgBpAG4AZwAKAGEAIABjAG8AcAB5ACAAbwBmACAAdABoAGUAIABmAG8AbgB0AHMAIABhAGMAYwBvAG0AcABhAG4AeQBpAG4AZwAgAHQAaABpAHMAIABsAGkAYwBlAG4AcwBlACAAKAAiAEYAbwBuAHQAcwAiACkAIABhAG4AZAAKAGEAcwBzAG8AYwBpAGEAdABlAGQAIABkAG8AYwB1AG0AZQBuAHQAYQB0AGkAbwBuACAAZgBpAGwAZQBzACAAKAB0AGgAZQAgACIARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAiACkALAAgAHQAbwAgAHIAZQBwAHIAbwBkAHUAYwBlAAoAYQBuAGQAIABkAGkAcwB0AHIAaQBiAHUAdABlACAAdABoAGUAIABtAG8AZABpAGYAaQBjAGEAdABpAG8AbgBzACAAdABvACAAdABoAGUAIABCAGkAdABzAHQAcgBlAGEAbQAgAFYAZQByAGEAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACwACgBpAG4AYwBsAHUAZABpAG4AZwAgAHcAaQB0AGgAbwB1AHQAIABsAGkAbQBpAHQAYQB0AGkAbwBuACAAdABoAGUAIAByAGkAZwBoAHQAcwAgAHQAbwAgAHUAcwBlACwAIABjAG8AcAB5ACwAIABtAGUAcgBnAGUALAAgAHAAdQBiAGwAaQBzAGgALAAKAGQAaQBzAHQAcgBpAGIAdQB0AGUALAAgAGEAbgBkAC8AbwByACAAcwBlAGwAbAAgAGMAbwBwAGkAZQBzACAAbwBmACAAdABoAGUAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACwAIABhAG4AZAAgAHQAbwAgAHAAZQByAG0AaQB0AAoAcABlAHIAcwBvAG4AcwAgAHQAbwAgAHcAaABvAG0AIAB0AGgAZQAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIABpAHMAIABmAHUAcgBuAGkAcwBoAGUAZAAgAHQAbwAgAGQAbwAgAHMAbwAsACAAcwB1AGIAagBlAGMAdAAgAHQAbwAKAHQAaABlACAAZgBvAGwAbABvAHcAaQBuAGcAIABjAG8AbgBkAGkAdABpAG8AbgBzADoACgAKAFQAaABlACAAYQBiAG8AdgBlACAAYwBvAHAAeQByAGkAZwBoAHQAIABhAG4AZAAgAHQAcgBhAGQAZQBtAGEAcgBrACAAbgBvAHQAaQBjAGUAcwAgAGEAbgBkACAAdABoAGkAcwAgAHAAZQByAG0AaQBzAHMAaQBvAG4AIABuAG8AdABpAGMAZQAKAHMAaABhAGwAbAAgAGIAZQAgAGkAbgBjAGwAdQBkAGUAZAAgAGkAbgAgAGEAbABsACAAYwBvAHAAaQBlAHMAIABvAGYAIABvAG4AZQAgAG8AcgAgAG0AbwByAGUAIABvAGYAIAB0AGgAZQAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUACgB0AHkAcABlAGYAYQBjAGUAcwAuAAoACgBUAGgAZQAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIABtAGEAeQAgAGIAZQAgAG0AbwBkAGkAZgBpAGUAZAAsACAAYQBsAHQAZQByAGUAZAAsACAAbwByACAAYQBkAGQAZQBkACAAdABvACwAIABhAG4AZAAgAGkAbgAKAHAAYQByAHQAaQBjAHUAbABhAHIAIAB0AGgAZQAgAGQAZQBzAGkAZwBuAHMAIABvAGYAIABnAGwAeQBwAGgAcwAgAG8AcgAgAGMAaABhAHIAYQBjAHQAZQByAHMAIABpAG4AIAB0AGgAZQAgAEYAbwBuAHQAcwAgAG0AYQB5ACAAYgBlAAoAbQBvAGQAaQBmAGkAZQBkACAAYQBuAGQAIABhAGQAZABpAHQAaQBvAG4AYQBsACAAZwBsAHkAcABoAHMAIABvAHIAIABjAGgAYQByAGEAYwB0AGUAcgBzACAAbQBhAHkAIABiAGUAIABhAGQAZABlAGQAIAB0AG8AIAB0AGgAZQAKAEYAbwBuAHQAcwAsACAAbwBuAGwAeQAgAGkAZgAgAHQAaABlACAAZgBvAG4AdABzACAAYQByAGUAIAByAGUAbgBhAG0AZQBkACAAdABvACAAbgBhAG0AZQBzACAAbgBvAHQAIABjAG8AbgB0AGEAaQBuAGkAbgBnACAAZQBpAHQAaABlAHIACgB0AGgAZQAgAHcAbwByAGQAcwAgACIAVABhAHYAbQBqAG8AbgBnACAAQgBhAGgAIgAgAG8AcgAgAHQAaABlACAAdwBvAHIAZAAgACIAQQByAGUAdgAiAC4ACgAKAFQAaABpAHMAIABMAGkAYwBlAG4AcwBlACAAYgBlAGMAbwBtAGUAcwAgAG4AdQBsAGwAIABhAG4AZAAgAHYAbwBpAGQAIAB0AG8AIAB0AGgAZQAgAGUAeAB0AGUAbgB0ACAAYQBwAHAAbABpAGMAYQBiAGwAZQAgAHQAbwAgAEYAbwBuAHQAcwAKAG8AcgAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIAB0AGgAYQB0ACAAaABhAHMAIABiAGUAZQBuACAAbQBvAGQAaQBmAGkAZQBkACAAYQBuAGQAIABpAHMAIABkAGkAcwB0AHIAaQBiAHUAdABlAGQAIAB1AG4AZABlAHIAIAB0AGgAZQAgAAoAIgBUAGEAdgBtAGoAbwBuAGcAIABCAGEAaAAgAEEAcgBlAHYAIgAgAG4AYQBtAGUAcwAuAAoACgBUAGgAZQAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIABtAGEAeQAgAGIAZQAgAHMAbwBsAGQAIABhAHMAIABwAGEAcgB0ACAAbwBmACAAYQAgAGwAYQByAGcAZQByACAAcwBvAGYAdAB3AGEAcgBlACAAcABhAGMAawBhAGcAZQAgAGIAdQB0AAoAbgBvACAAYwBvAHAAeQAgAG8AZgAgAG8AbgBlACAAbwByACAAbQBvAHIAZQAgAG8AZgAgAHQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAHQAeQBwAGUAZgBhAGMAZQBzACAAbQBhAHkAIABiAGUAIABzAG8AbABkACAAYgB5AAoAaQB0AHMAZQBsAGYALgAKAAoAVABIAEUAIABGAE8ATgBUACAAUwBPAEYAVABXAEEAUgBFACAASQBTACAAUABSAE8AVgBJAEQARQBEACAAIgBBAFMAIABJAFMAIgAsACAAVwBJAFQASABPAFUAVAAgAFcAQQBSAFIAQQBOAFQAWQAgAE8ARgAgAEEATgBZACAASwBJAE4ARAAsAAoARQBYAFAAUgBFAFMAUwAgAE8AUgAgAEkATQBQAEwASQBFAEQALAAgAEkATgBDAEwAVQBEAEkATgBHACAAQgBVAFQAIABOAE8AVAAgAEwASQBNAEkAVABFAEQAIABUAE8AIABBAE4AWQAgAFcAQQBSAFIAQQBOAFQASQBFAFMAIABPAEYACgBNAEUAUgBDAEgAQQBOAFQAQQBCAEkATABJAFQAWQAsACAARgBJAFQATgBFAFMAUwAgAEYATwBSACAAQQAgAFAAQQBSAFQASQBDAFUATABBAFIAIABQAFUAUgBQAE8AUwBFACAAQQBOAEQAIABOAE8ATgBJAE4ARgBSAEkATgBHAEUATQBFAE4AVAAKAE8ARgAgAEMATwBQAFkAUgBJAEcASABUACwAIABQAEEAVABFAE4AVAAsACAAVABSAEEARABFAE0AQQBSAEsALAAgAE8AUgAgAE8AVABIAEUAUgAgAFIASQBHAEgAVAAuACAASQBOACAATgBPACAARQBWAEUATgBUACAAUwBIAEEATABMAAoAVABBAFYATQBKAE8ATgBHACAAQgBBAEgAIABCAEUAIABMAEkAQQBCAEwARQAgAEYATwBSACAAQQBOAFkAIABDAEwAQQBJAE0ALAAgAEQAQQBNAEEARwBFAFMAIABPAFIAIABPAFQASABFAFIAIABMAEkAQQBCAEkATABJAFQAWQAsAAoASQBOAEMATABVAEQASQBOAEcAIABBAE4AWQAgAEcARQBOAEUAUgBBAEwALAAgAFMAUABFAEMASQBBAEwALAAgAEkATgBEAEkAUgBFAEMAVAAsACAASQBOAEMASQBEAEUATgBUAEEATAAsACAATwBSACAAQwBPAE4AUwBFAFEAVQBFAE4AVABJAEEATAAKAEQAQQBNAEEARwBFAFMALAAgAFcASABFAFQASABFAFIAIABJAE4AIABBAE4AIABBAEMAVABJAE8ATgAgAE8ARgAgAEMATwBOAFQAUgBBAEMAVAAsACAAVABPAFIAVAAgAE8AUgAgAE8AVABIAEUAUgBXAEkAUwBFACwAIABBAFIASQBTAEkATgBHAAoARgBSAE8ATQAsACAATwBVAFQAIABPAEYAIABUAEgARQAgAFUAUwBFACAATwBSACAASQBOAEEAQgBJAEwASQBUAFkAIABUAE8AIABVAFMARQAgAFQASABFACAARgBPAE4AVAAgAFMATwBGAFQAVwBBAFIARQAgAE8AUgAgAEYAUgBPAE0ACgBPAFQASABFAFIAIABEAEUAQQBMAEkATgBHAFMAIABJAE4AIABUAEgARQAgAEYATwBOAFQAIABTAE8ARgBUAFcAQQBSAEUALgAKAAoARQB4AGMAZQBwAHQAIABhAHMAIABjAG8AbgB0AGEAaQBuAGUAZAAgAGkAbgAgAHQAaABpAHMAIABuAG8AdABpAGMAZQAsACAAdABoAGUAIABuAGEAbQBlACAAbwBmACAAVABhAHYAbQBqAG8AbgBnACAAQgBhAGgAIABzAGgAYQBsAGwAIABuAG8AdAAKAGIAZQAgAHUAcwBlAGQAIABpAG4AIABhAGQAdgBlAHIAdABpAHMAaQBuAGcAIABvAHIAIABvAHQAaABlAHIAdwBpAHMAZQAgAHQAbwAgAHAAcgBvAG0AbwB0AGUAIAB0AGgAZQAgAHMAYQBsAGUALAAgAHUAcwBlACAAbwByACAAbwB0AGgAZQByAAoAZABlAGEAbABpAG4AZwBzACAAaQBuACAAdABoAGkAcwAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIAB3AGkAdABoAG8AdQB0ACAAcAByAGkAbwByACAAdwByAGkAdAB0AGUAbgAgAGEAdQB0AGgAbwByAGkAegBhAHQAaQBvAG4ACgBmAHIAbwBtACAAVABhAHYAbQBqAG8AbgBnACAAQgBhAGgALgAgAEYAbwByACAAZgB1AHIAdABoAGUAcgAgAGkAbgBmAG8AcgBtAGEAdABpAG8AbgAsACAAYwBvAG4AdABhAGMAdAA6ACAAdABhAHYAbQBqAG8AbgBnACAAQAAgAGYAcgBlAGUACgAuACAAZgByAC4AaAB0AHQAcAA6AC8ALwBkAGUAagBhAHYAdQAuAHMAbwB1AHIAYwBlAGYAbwByAGcAZQAuAG4AZQB0AC8AdwBpAGsAaQAvAGkAbgBkAGUAeAAuAHAAaABwAC8ATABpAGMAZQBuAHMAZQAAAAMAAAAAAAD/2ABaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAgAAv//AAMAAQAAAAwAAAAAAAAAAgADAAEASAABAEoAXAABAF8AZAABAAAAAQAAAAoAHAAeAAFERkxUAAgABAAAAAD//wAAAAAAAAABAAAACgCSAJQAFERGTFQAemFyYWIAhGFybW4AhGJyYWkAhGNhbnMAhGNoZXIAhGN5cmwAhGdlb3IAhGdyZWsAhGhhbmkAhGhlYnIAhGthbmEAhGxhbyAAhGxhdG4AhG1hdGgAhG5rbyAAhG9nYW0AhHJ1bnIAhHRmbmcAhHRoYWkAhAAEAAAAAP//AAAAAAAAAAAAAAAAAAEAAAAKAOAA6ABQADwMAAfdAAAAAAKCAAAEYAAABdUAAAAAAAAEYAAAAAAAAAAAAAAAAAAABGAAAAAAAAABaAAABGAAAABVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEOAAACdgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWgAAAQ4AAABaAAAAWgAAAQ4AAAAAAAAAAAAAAQ4AAABaAAAAWgAAAQ4AAABaAAAAWgAAAFoAAAFyAAAAWgAAAFoAAAI4AAD7jwAAADwAAAAAAAAAAAAoAA4AFgACAAAAGgBCAAEAAgADAAQAAQAAAAQAAAAAAAAAAwBhAAAAKAl1AAAAYAAoACgJjQABAF8AKAAACZYAAAAEAAAAAAAAAAMAZAAAACgJdQAAAGMAKAAoCY0AAQBiACgAAAmWAAAAAA==","gid":{"a":46,"b":47,"c":48,"d":49,"e":50,"f":51,"g":52,"h":53,"i":54,"j":55,"k":56,"l":57,"m":58,"n":59,"o":60,"p":61,"q":62,"r":63,"s":64,"t":65,"u":66,"v":67,"w":68,"x":69,"y":70,"z":71,"A":20,"B":21,"C":22,"D":23,"E":24,"F":25,"G":26,"H":27,"I":28,"J":29,"K":30,"L":31,"M":32,"N":33,"O":34,"P":35,"Q":36,"R":37,"S":38,"T":39,"U":40,"V":41,"W":42,"X":43,"Y":44,"Z":45,"0":9,"1":10,"2":11,"3":12,"4":13,"5":14,"6":15,"7":16,"8":17,"9":18," ":1,".":7,",":5,":":19,"\u00b7":74,"%":2,"-":6,"(":3,")":4,"/":8,"\u00b0":72,"\u0105":78,"\u0107":80,"\u0119":82,"\u0142":84,"\u0144":86,"\u00f3":76,"\u015b":88,"\u017a":90,"\u017c":92,"\u0104":77,"\u0106":79,"\u0118":81,"\u0141":83,"\u0143":85,"\u00d3":75,"\u015a":87,"\u0179":89,"\u017b":91},"widths":[600,318,950,390,390,318,361,318,337,636,636,636,636,636,636,636,636,636,636,337,684,686,698,770,632,575,775,752,295,295,656,557,863,748,787,603,787,695,635,611,732,684,989,685,611,685,613,635,550,635,615,352,635,634,278,278,579,278,974,634,612,635,635,411,521,392,634,592,818,592,592,525,500,500,318,787,612,684,613,698,550,632,615,562,284,748,634,635,521,685,525,685,525,500,0,500,500,500,500,500,500,0,0],"box":[-319,-252,956,946],"asc":928,"desc":-236};
+    const mm=72/25.4, pageW=210*mm, pageH=297*mm;
+    const num=x=>String(Number(x.toFixed(3)));
+    const hex4=x=>x.toString(16).padStart(4,'0');
+    const utf=s=>'<feff'+s.split('').map(c=>hex4(c.charCodeAt(0))).join('')+'>';
+    const ascii=s=>new TextEncoder().encode(s);
+    // Warn conservatively, without changing the trace. Counting repeated passes of an
+    // undamped periodic curve as distinct lines would make a simple circle look dense.
+    function warning(p){
+      if(!p.amplitudeX&&!p.amplitudeY)return 'pdfPoint';
+      const ratio=p.freqY/p.freqX;
+      if(Math.max(p.amplitudeX,p.amplitudeY)<.09||p.cycles*Math.max(ratio,1)<.04)return 'pdfSmall';
+      if(!p.amplitudeX||!p.amplitudeY)return '';
+      let turns=p.cycles;
+      if(!p.decayX&&!p.decayY){
+        for(let i=1;i<turns;++i){
+          if(Math.abs(ratio*i-Math.round(ratio*i))<1e-8){turns=i;break;}
+        }
+      }
+      return (turns*(1+ratio)>10||Math.min(p.amplitudeX,p.amplitudeY)<.04)?'pdfDense':'';
+    }
+    function sync(){
+      const key=warning(params),box=$('pdf-warning');
+      box.hidden=!key;box.textContent=key?t(key):'';
+      $('pdf-status').textContent='';
+    }
+    function make(raised,points,p){
+      // The binary font is kept separate from PDF syntax so byte offsets in the xref
+      // are independent of Unicode encodings in HTML and text labels.
+      const objects=[];
+      const reserve=()=>objects.push(null);
+      const put=(n,...parts)=>{objects[n-1]=parts.map(b=>typeof b==='string'?ascii(b):b);};
+      const obj=(...parts)=>{const n=reserve();put(n,...parts);return n;};
+      const stream=(bytes,extra='')=>obj('<< /Length '+bytes.byteLength+' '+extra+' >>\nstream\n',bytes,'\nendstream');
+      const catalog=reserve(),pages=reserve(),page=reserve(),struct=reserve(),doc=reserve();
+      let font=0;
+      if(!raised){
+        const f=typeface;
+        const data=Uint8Array.from(atob(f.font),c=>c.charCodeAt(0));
+        const fontFile=stream(data,'/Length1 '+data.length);
+        const fontName='/DCRHGR+DejaVuSans';
+        const fd=obj('<< /Type /FontDescriptor /FontName '+fontName+' /Flags 32 /FontBBox ['+f.box.join(' ')+'] /ItalicAngle 0 /Ascent '+f.asc+' /Descent '+f.desc+' /CapHeight 729 /StemV 80 /FontFile2 '+fontFile+' 0 R >>');
+        const cid=obj('<< /Type /Font /Subtype /CIDFontType2 /BaseFont '+fontName+' /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /CIDToGIDMap /Identity /FontDescriptor '+fd+' 0 R /W [0 ['+f.widths.join(' ')+']] >>');
+        const map=Object.entries(f.gid).map(([c,id])=>'<'+hex4(id)+'> <'+hex4(c.charCodeAt(0))+'>');
+        const cm=stream(ascii('/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /DCR-ToUnicode def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n'+map.length+' beginbfchar\n'+map.join('\n')+'\nendbfchar\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend'));
+        font=obj('<< /Type /Font /Subtype /Type0 /BaseFont '+fontName+' /Encoding /Identity-H /DescendantFonts ['+cid+' 0 R] /ToUnicode '+cm+' 0 R >>');
+      }
+      // Preserve the reading order. An assistive reader can navigate the axis table
+      // by cell, with separate row and column headers, or read the figure description.
+      const content=[],children=[],parents=[];
+      function tagged(role,draw,parent=doc,list=children,extra=''){
+        const id=parents.length;
+        const child=obj('<< /Type /StructElem /S /'+role+' /Pg '+page+' 0 R /P '+parent+' 0 R /K '+id+extra+' >>');
+        parents.push(child+' 0 R');list.push(child+' 0 R');
+        content.push('/'+role+' << /MCID '+id+' >> BDC\n');
+        draw();
+        content.push('EMC\n');
+      }
+      function group(role,draw,parent=doc,list=children){
+        const n=reserve(),nested=[];
+        list.push(n+' 0 R');draw(n,nested);
+        put(n,'<< /Type /StructElem /S /'+role+' /Pg '+page+' 0 R /P '+parent+' 0 R /K ['+nested.join(' ')+'] >>');
+      }
+      const ink='0.025 0.14 0.22',accent='0.035 0.23 0.36';
+      function textLine(s,x,y,size,align='left',room=170,col=ink){
+        const codes=Array.from(s,c=>typeface.gid[c]);
+        if(codes.some(v=>!v))throw Error('Glyph');
+        const em=codes.reduce((a,id)=>a+typeface.widths[id],0)/1000;
+        size=Math.min(size,room*mm/em);
+        const left=x*mm-em*size*(align==='right'?1:align==='mid'?.5:0);
+        content.push('BT '+col+' rg /F1 '+num(size)+' Tf 1 0 0 1 '+num(left)+' '+num(pageH-y*mm)+' Tm <'+codes.map(hex4).join('')+'> Tj ET\n');
+      }
+      const fmt=(value,digits=4)=>Number(value).toLocaleString(lang==='pl'?'pl-PL':'en-GB',{useGrouping:false,maximumFractionDigits:digits});
+      const title=pick('Harmonograf','Harmonograph');
+      const ratio=fmt(p.freqX)+' : '+fmt(p.freqY);
+      const alt=$('trace-summary').textContent+' '+$('decay-summary').textContent;
+      const titleText=title+' '+ratio+' · '+t(raised?'pdfRaised':'pdfStandard');
+      if(!raised){
+        tagged('H1',()=>textLine(title,18,28,30,'left',94));
+        tagged('P',()=>textLine('X : Y    '+ratio,192,28,22,'right',76,accent),doc,children,
+          ' /ActualText '+utf(pick('Stosunek częstotliwości X do Y. ','Frequency ratio X to Y. ')+ratio));
+        tagged('P',()=>textLine(pick('Liczba okresów X','X cycles')+'    '+fmt(p.cycles),18,43,18,'left',110));
+        tagged('P',()=>textLine('Dioscuri TDA',192,43,18,'right',53,accent));
+        content.push('/Artifact BMC\n'+accent+' RG 1.4 w\n');
+        for(const y of [50,246])content.push(num(18*mm)+' '+num(pageH-y*mm)+' m '+num(192*mm)+' '+num(pageH-y*mm)+' l S\n');
+        content.push('EMC\n');
+      }
+      tagged('Figure',()=>{
+        const midX=pageW/2,midY=pageH/2,radius=86*mm;
+        content.push('q '+(raised?'0 G':'0.02 0.145 0.22 RG')+' '+num(.8*mm)+' w 1 J 1 j\n');
+        const pos=pt=>num(midX+pt.x*radius)+' '+num(midY+pt.y*radius);
+        if(!p.amplitudeX&&!p.amplitudeY){
+          content.push(num(mm*2.7)+' w '+pos(points[0])+' m '+pos(points[0])+' l S\n');
+        }else{
+          // Split paths before the 1,500-element limit of some older print engines.
+          content.push(pos(points[0])+' m\n');
+          for(let i=1;i<points.length;++i){
+            const xy=pos(points[i]);content.push(xy+' l\n');
+            if(i%1024===0&&i+1<points.length)content.push('S\n'+xy+' m\n');
+          }
+          content.push('S\n');
+        }
+        content.push('Q\n');
+      },doc,children,' /Alt '+utf(alt));
+      if(!raised){
+        const hz=tuning(p);
+        const labels=pl()?['Oś','Ton (Hz)','Faza','Amplituda','Tłumienie']:['Axis','Tone (Hz)','Phase','Amplitude','Damping'];
+        const columns=[25,55,91,131,173],width=[14,35,34,41,38];
+        const rows=[labels,...['X','Y'].map(a=>[a,fmt(hz[a],2),fmt(p['phase'+a+'Deg'],3)+'°',fmt(p['amplitude'+a]),fmt(p['decay'+a],6)])];
+        group('Table',(table,body)=>{
+          rows.forEach((row,i)=>group('TR',(tr,cells)=>{
+            row.forEach((s,j)=>{
+              const scope=i===0?'Column':j===0?'Row':'';
+              const header=scope?' /A << /O /Table /Scope /'+scope+' >>':'';
+              tagged(scope?'TH':'TD',()=>textLine(s,columns[j],256+12*i,18,'mid',width[j],i===0?accent:ink),
+                tr,cells,header);
+            });
+          },table,body));
+        });
+      }
+      const body=stream(ascii(content.join('')));
+      const tree=obj('<< /Nums [0 ['+parents.join(' ')+']] >>');
+      put(doc,'<< /Type /StructElem /S /Document /P '+struct+' 0 R /K ['+children.join(' ')+'] >>');
+      put(struct,'<< /Type /StructTreeRoot /K ['+doc+' 0 R] /ParentTree '+tree+' 0 R /ParentTreeNextKey 1 >>');
+      put(page,'<< /Type /Page /Parent '+pages+' 0 R /MediaBox [0 0 '+num(pageW)+' '+num(pageH)+'] /Resources << '+(font?'/Font << /F1 '+font+' 0 R >>':'')+' >> /StructParents 0 /Tabs /S /Contents '+body+' 0 R >>');
+      put(pages,'<< /Type /Pages /Kids ['+page+' 0 R] /Count 1 >>');
+      put(catalog,'<< /Type /Catalog /Pages '+pages+' 0 R /Lang ('+(pl()?'pl-PL':'en-GB')+') /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> /MarkInfo << /Marked true >> /StructTreeRoot '+struct+' 0 R >>');
+      const info=obj('<< /Title '+utf(titleText)+' /Author '+utf('Paweł Dłotko')+' /Subject '+utf(alt)+' /Creator (Dioscuri TDA) >>');
+      const bytes=[],offsets=[];let n=0;
+      const write=b=>{if(typeof b==='string')b=ascii(b);bytes.push(b);n+=b.length;};
+      write('%PDF-1.7\n%');write(new Uint8Array([226,227,207,211,10]));
+      objects.forEach((parts,i)=>{offsets.push(n);write((i+1)+' 0 obj\n');parts.forEach(write);write('\nendobj\n');});
+      const xr=n;
+      write('xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n');
+      offsets.forEach(v=>write(String(v).padStart(10,'0')+' 00000 n \n'));
+      write('trailer\n<< /Size '+(objects.length+1)+' /Root '+catalog+' 0 R /Info '+info+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+      return new Blob(bytes,{type:'application/pdf'});
+    }
+    function save(raised){
+      const label=$('pdf-status');
+      label.textContent='';
+      try{
+        const model=ensureCurve();
+        const file=make(raised,model.points,params);
+        const suffix=raised?'tactile':'large-print';
+        download(file,filename('pdf').replace(/\.pdf$/,'_'+suffix+'_'+lang+'.pdf'));
+        const hint=raised?warning(params):'';
+        label.textContent=t(raised?'pdfTactOK':'pdfOK')+(hint?' '+t(hint):'');
+      }catch(_){label.textContent=t('pdfFail');}
+    }
+    $('save-pdf').addEventListener('click',()=>save(false));
+    $('save-tactile-pdf').addEventListener('click',()=>save(true));
+    return {sync};
+  })();
   function exportSVG() {
     try {
       ensureCurve();
@@ -1392,7 +1857,7 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
   $('pitch').addEventListener('change',e=>changeClock(()=>{sound.pitch=parseInt(e.target.value,10);demo='';}));
   $('save-wav').addEventListener('click',exportAudio);
   document.querySelectorAll('[data-sound]').forEach(b=>b.addEventListener('click',()=>playLesson(b.dataset.sound)));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(running||preparing||fraction<1)){e.preventDefault();all();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&studyPlaying){e.preventDefault();stopStudy();return;}if(e.key==='Escape'&&(running||preparing||fraction<1)){e.preventDefault();all();}});
   window.addEventListener('pagehide',stop);
   $('animate').addEventListener('click',()=>start(true));
   $('pause').addEventListener('click',pause);
@@ -1422,12 +1887,453 @@ button:not(.primary),select,input[type=number]{border-color:#637b8e}
   });
   document.querySelector('a[href="#trace-open"]').addEventListener('click',()=>{$('trace').open=true;});
 
+  // Linked exercises and interval explorer. All pitches are derived from the same
+  // frequency pair used by the pen, including the 330 Hz reference in the fourth.
+  const lessonWords={
+    tasks:['Zadania z dźwiękiem','Listening exercises'],
+    choose:['Wybierz zadanie','Choose an exercise'],
+    toTasks:['Wróć do zadań','Back to exercises'],
+    toMusic:['Porównaj interwały','Compare intervals'],
+    toTop:['Wróć do sterowania','Back to controls'],
+    lessonNav:['Zadania','Exercises'],musicNav:['Muzyka i proporcje','Music and ratios'],
+    stop:['Zatrzymaj dźwięk','Stop sound'],vol:['Głośność','Volume'],
+    check:['Sprawdź odpowiedź','Check answer'],hint:['Podpowiedź','Hint'],
+    why:['Pokaż rozwiązanie','Show solution'],prev:['Poprzednie','Previous'],next:['Następne','Next'],
+    text:['Dane i opis bez dźwięku','Data and description without sound'],
+    samples:['Odsłuch nie zmienia Twojego rysunku. Escape zatrzymuje dźwięk.','Listening keeps your drawing unchanged. Escape stops the sound.'],
+    music:['Co łączy muzykę i geometrię?','What connects music and geometry?'],
+    history:['Szarpnij strunę i posłuchaj jej tonu. Jeśli przy tym samym napięciu skrócisz drgający odcinek o połowę, częstotliwość podstawowa się podwoi. Usłyszysz oktawę. Tradycja wiąże takie doświadczenia z Pitagorasem. O proporcjach oktawy, kwinty i kwarty pisał pitagorejczyk Filolaos.',
+      'Pluck a string and listen. Halve the vibrating length of the same string, keeping the tension unchanged. The fundamental frequency doubles. You hear an octave. Tradition links such experiments to Pythagoras. The Pythagorean scholar Philolaus described the ratios of the octave, fifth and fourth.'],
+    ratio:['Muzycy często dzielą wyższą częstotliwość przez niższą. Dla kwinty dostają 3 do 2. Tutaj zapisujemy najpierw X, potem Y. Gdy X gra niżej, ta sama kwinta ma na ekranie proporcję 2 do 3. W czasie dwóch drgań X oś Y wykona trzy.',
+      'Musicians often divide the higher frequency by the lower one. For a perfect fifth this gives 3 to 2. Here we write X first, then Y. With X playing the lower tone, the same fifth appears as 2 to 3. In two cycles of X, Y completes three.'],
+    interval:['Wybierz dwa tony','Choose a pair of tones'],
+    sequence:['Najpierw X, potem Y','X then Y'],together:['Oba jednocześnie','Play together'],
+    use:['Ustaw na harmonografie','Load on harmonograph'],paper:['Przygotuj do druku','Prepare for printing'],
+    replace:['Oba przyciski przenoszą przykład do głównego rysunku. Poprzedni rysunek możesz przywrócić w tej sesji.','Either button loads this example into the main drawing. You can restore the previous drawing during this session.'],
+    restore:['Przywróć mój rysunek','Restore my drawing'],
+    ear:['Co nazywamy konsonansem i dysonansem?','What are consonance and dissonance?'],
+    ear1:['Zagraj jednocześnie oba tony kwinty, potem sekundy małej. Kiedy łatwiej usłyszeć je jako jedną całość? Co wolisz? W wielu zachodnich tradycjach muzycznych kwintę traktuje się jako konsonans, czyli współbrzmienie dające poczucie spoczynku. Sekunda mała często wnosi napięcie, czyli dysonans.',
+      'Play both notes of a perfect fifth together, then try the minor second. Which pair blends more easily? Which do you prefer? In many Western musical traditions a fifth is treated as a consonance, a sound that feels settled. A minor second often produces tension, or dissonance.'],
+    ear2:['Brzmienie zależy też od barwy, wysokości dźwięków, muzycznego otoczenia i doświadczenia słuchacza. Tu słyszysz czyste sinusoidy. Skrzypce wydobywają też tony składowe o wyższych częstotliwościach. Złożoność rysunku nie jest miarą tego, co Ci się spodoba.',
+      'Timbre, register, musical context and listening experience matter too. Here you hear pure sine waves. A violin also produces higher partials. The complexity of a drawing cannot tell you which sound you will like.'],
+    ear3:['Dla porównania wybierz „Dudnienia”. Tony 220 i 222 Hz docierają do obu uszu razem. Na przemian wzmacniają się i osłabiają. Dwa pulsowania na sekundę to różnica częstotliwości. Przyjemność brzmienia oceniasz samodzielnie.',
+      'Try “Beats” for comparison. Both ears hear 220 and 222 Hz together. The waves reinforce and cancel each other in turn. The two pulses per second come from the frequency difference. You decide how pleasant it sounds.'],
+    period:['Kiedy ruch pisaka się powtarza?','When does the pen motion repeat?'],
+    period1:['Przy stałych, niezerowych amplitudach skróć proporcję częstotliwości X do Y do najmniejszych liczb całkowitych. Pierwsza liczba mówi, ile okresów X trzeba odczekać, druga podaje liczbę okresów Y w tym czasie. Wtedy obie osie wracają do swoich początkowych faz. Sam powrót do punktu startu może nastąpić wcześniej.',
+      'For constant nonzero amplitudes, reduce the ratio X to Y to the smallest whole numbers. The first is the number of X periods to wait, the second is the number of Y periods in that time. Both axes then recover their starting phases. The pen can pass its starting point sooner.'],
+    period2:['Gdy stosunek częstotliwości jest niewymierny, obie fazy nigdy nie powrócą razem do stanu początkowego. Wpisane w programie skończone rozwinięcia dziesiętne są wymierne, ale ich wspólny okres może być dłuższy niż czas rysowania. Tłumienie dodatkowo zmniejsza amplitudę, więc nawet powrót obu faz nie oznacza powtórki ruchu.',
+      'With an irrational frequency ratio the phases never return together to their starting state. Finite decimals typed into the program are rational, but their common period may exceed the duration of the drawing. Damping reduces amplitude, so even returning to both starting phases need not repeat the motion.'],
+    period3:['Rysunek jest spowolnionym modelem. Z tonami dzieli proporcję częstotliwości i fazy początkowe. Zmiana tempa rysowania nie transponuje dźwięków. W zadaniach oba tony trafiają do obu kanałów, żeby można było usłyszeć dudnienia także na jednym głośniku.',
+      'The drawing is a slow model. It shares the frequency ratio and initial phases of the tones. Drawing speed does not transpose the notes. In these exercises the tones are mixed into both channels so that beats can also be heard on one speaker.'],
+    readmore:['Dla ciekawych • źródła po angielsku','Further reading in English'],
+    phil:['Filolaos i proporcje muzyczne — Stanford Encyclopedia of Philosophy','Philolaus and musical ratios — Stanford Encyclopedia of Philosophy'],
+    timbre:['Barwa a konsonans — Marjieh i in., 2024','Timbre and consonance — Marjieh et al., 2024'],
+    culture:['Doświadczenie słuchacza — McDermott i in., 2016','Listening experience — McDermott et al., 2016']
+  };
+  const studyScenes={
+   straight:{x:1,y:1,phase:0,n:1,title:['Pryma • ta sama faza','Unison • same phase'],
+     note:['Oba tony mają tę samą wysokość. Wahadła w tym samym momencie zmieniają kierunek, więc pisak biegnie w obie strony po przekątnej.','Both tones have the same pitch. The oscillations reverse together, so the pen moves back and forth along a diagonal.'],
+     desc:['Pisak rusza ze środka w prawo i w górę. Wraca tą samą drogą.','The pen leaves the centre towards the upper right and retraces the same path.']},
+   circle:{x:1,y:1,phase:90,n:1,title:['Pryma • przesunięcie o ćwierć okresu','Unison • quarter-period shift'],
+     note:['Częstotliwości i amplitudy są równe. Na początku X przechodzi przez środek, a Y jest u góry. Zmieniła się faza i figura, a wysokość tonu pozostała ta sama.','Both frequencies and amplitudes are equal. When X first crosses the centre, Y is at the top. The phase and shape change while the pitch stays the same.'],
+     desc:['Pisak kolejno mija górę, prawą stronę, dół i lewą stronę. Odległość od środka jest stała.','The pen passes the top, right, bottom and left in turn. Its distance from the centre stays constant.']},
+   octave:{x:1,y:2,phase:0,n:1,title:['Oktawa','Octave'],
+     note:['Wyższy ton drga dwa razy szybciej. Jednemu cyklowi w poziomie odpowiadają dwa cykle w pionie. Porównaj z kwintą.','The upper tone vibrates twice as fast. One horizontal cycle takes as long as two vertical cycles. Compare it with the fifth.'],
+     desc:['Pozioma ósemka. Pisak obiega prawą pętlę, mija środek i obiega lewą.','A sideways figure eight. The pen traces the right loop, crosses the centre and traces the left one.']},
+   fifth:{x:2,y:3,phase:0,n:2,title:['Kwinta czysta','Perfect fifth'],
+     note:['Górny ton ma częstotliwość o połowę większą od dolnego. Po jednym okresie X pisak jest znów w środku, lecz składowa pionowa zmieniła kierunek.','The higher frequency is one and a half times the lower. After one X cycle the pen returns to the centre, but its vertical velocity has reversed.'],
+     desc:['Pisak zaczyna w środku i rusza w prawo i w górę. W połowie wzoru mija środek, kierując się w prawo i w dół. Dwa razy dociera do prawej krawędzi wzoru i trzy razy do górnej.','The pen reaches the right edge twice and the top three times in one cycle. It starts at the centre, moving up and right. At the next crossing of the centre it moves down and right.']},
+   fourth:{x:3,y:4,phase:0,n:3,pitch:330,title:['Kwarta czysta','Perfect fourth'],
+     note:['Rozpocznij od górnego tonu kwinty, czyli 330 Hz. Kwarta prowadzi z 330 do 440 Hz. Kwinta i kwarta razem dają oktawę od 220 do 440 Hz.','Start from the upper note of the fifth, 330 Hz. The fourth takes you from 330 to 440 Hz. A fifth followed by a fourth spans an octave from 220 to 440 Hz.'],
+     desc:['Pisak przecina środek w połowie wzoru. Trzy razy wychyla się maksymalnie w prawo, a cztery razy w górę.','The pen crosses the centre halfway through the pattern. It reaches the far right three times and the top four times.']},
+   third:{x:4,y:5,phase:0,n:4,title:['Tercja wielka • strój naturalny','Major third • just intonation'],
+     note:['Częstotliwości są w proporcji 4 do 5. To przykład tercji w stroju naturalnym. Tercja pitagorejska ma inny stosunek wyższej częstotliwości do niższej, 81 do 64.','The frequencies are in the ratio 4 to 5. This is a just major third. A Pythagorean major third has a different high-to-low frequency ratio, 81 to 64.'],
+     desc:['Z każdą kolejną pełną oscylacją X faza Y wyprzedza poprzednią o ćwierć obrotu. Cztery takie kroki zamykają wzór.','With each full X oscillation the phase of Y advances by an extra quarter turn. Four such steps complete the pattern.']},
+   second:{x:7.5,y:8,phase:0,n:15,title:['Sekunda mała • strój naturalny','Minor second • just intonation'],
+     note:['Górny ton jest tylko o jedną piętnastą wyższy. Wzór powtarza się po 15 okresach X. Wybierz kwintę i porównaj wrażenie napięcia.','The higher frequency exceeds the lower by just one fifteenth. The pattern repeats after 15 X periods. Try the fifth and compare the sense of tension.'],
+     desc:['Gęsty splot łuków. Po każdym okresie X faza Y zyskuje jedną piętnastą obrotu. Linie leżą blisko siebie.','A dense weave of arcs. Each X period advances Y by an extra fifteenth of a turn. Lines lie close together.']},
+   beats:{x:11,y:11.1,phase:0,n:22,title:['Dudnienia • dwa bliskie tony','Beats • two nearby tones'],
+     note:['Dwa herce różnicy dają dwa pulsowania na sekundę. Włącz oba tony jednocześnie. Pierwsze 22 okresy X pokazują jedną piątą pełnego wzoru.','Two hertz of difference give two pulses per second. Play both tones together. The first 22 X cycles show one fifth of the complete pattern.'],
+     desc:['Kolejne wąskie pętle stopniowo się rozszerzają. Ślad nie zdążył się jeszcze powtórzyć.','Successive narrow loops grow wider. The trace has not yet repeated.']},
+   drift:{x:2,y:3.02,phase:0,n:12,title:['Lekko podwyższona kwinta','Slightly sharp fifth'],
+     note:['Podnieś 330 Hz do 332,2 Hz. Po dwóch okresach X pionowa faza wyprzedza fazę czystej kwinty o 0,02 obrotu. Widać tylko fragment długiego wzoru.','Raise 330 Hz to 332.2 Hz. After two X periods the vertical phase leads that of a perfect fifth by 0.02 of a turn. Only part of a long pattern is shown.'],
+     desc:['Ślad przypomina kwintę. Sąsiednie łuki lekko się rozchodzą.','The trace resembles the fifth, but neighbouring arcs slowly separate.']},
+   spiral:{x:1,y:1,phase:90,n:8,decay:Math.LN2/4,title:['Wygasanie • malejąca spirala','Decay • shrinking spiral'],
+     note:['Przy tych samych częstotliwościach i ćwierćokresowym przesunięciu fazy tłumienie zmienia okrąg w spiralę. Po czterech okresach promień maleje o połowę.','At equal frequencies and a quarter-cycle phase offset, damping turns the circle into a spiral. In four periods the radius halves.'],
+     desc:['Z każdym okrążeniem pisak zbliża się do środka. Po ośmiu obrotach promień wynosi jedną czwartą początkowego.','The pen moves closer to the centre on every turn. After eight turns the radius is one quarter of its starting value.']},
+   approx:{x:1,y:1.414,phase:0,n:16,title:['Przybliżenie pierwiastka z dwóch','Approximation to the square root of two'],
+     note:['Wpisana liczba 1,414 jest ułamkiem 707 przez 500. Ma długi, lecz skończony okres wspólny z ruchem X. Dokładny pierwiastek z dwóch nie jest ułamkiem.','The entered value 1.414 is the fraction 707 over 500. It has a long but finite common period with X. The exact square root of two is irrational.'],
+     desc:['W ciągu szesnastu okresów X kolejne łuki częściowo wypełniają kwadrat i nie nakładają się dokładnie.','Over sixteen X periods, successive arcs partially fill a square without exactly repeating the trace.']}
+  };
+
+  // Only facts are scored. A listener's preferences are deliberately left open.
+  const exercises=[
+   {title:['Który skok jest większy?','Which leap is larger?'],ex:['fifth','octave'],mode:'steps',
+    question:['Posłuchaj A i B. Za każdym razem X gra pierwszy, potem odzywa się Y. W którym przykładzie częstotliwość podwaja się, czyli słyszysz oktawę?',
+    'Listen to A and B. X sounds first each time, followed by Y. In which example does the frequency double, giving an octave?'],
+    options:[['A','B'],['A','B']],answer:1,
+    hint:['Oba przykłady zaczynają się tym samym tonem. Porównaj drugie tony. Możesz też rozwinąć dane liczbowe.','Both samples start on the same note. Compare their second notes or open the numerical data.'],
+    why:['W B po 220 Hz słyszysz 440 Hz, czyli dwa razy więcej drgań na sekundę. A prowadzi z 220 do 330 Hz, to kwinta.','B goes from 220 Hz to 440 Hz, twice as many vibrations per second. A goes from 220 to 330 Hz, a fifth.']},
+   {title:['Kwinta od 220 Hz','A fifth from 220 Hz'],ex:['fifth'],mode:'steps',
+    question:['Kwinta ma stosunek wyższej częstotliwości do niższej równy 3 do 2. Dolny ton to 220 Hz. Jaką częstotliwość ma górny ton?',
+    'In a perfect fifth the upper and lower frequencies have a ratio of 3 to 2. The lower note is 220 Hz. What is the upper frequency?'],
+    unit:['Częstotliwość w hercach','Frequency in hertz'],answer:330,
+    hint:['Podziel 220 przez 2, a wynik pomnóż przez 3.','Divide 220 by 2, then multiply by 3.'],
+    why:['330 Hz. Na 2 drgania tonu X przypadają 3 drgania tonu Y. Stąd na harmonografie zapis X do Y wynosi 2 do 3.','330 Hz. For every 2 cycles of X there are 3 of Y. That is why the harmonograph shows X to Y as 2 to 3.']},
+   {title:['Kwinta i kwarta','A fifth and a fourth'],ex:['fifth','fourth'],mode:'steps',
+    question:['W A przechodzimy z 220 Hz do 330 Hz. W B idziemy jeszcze o kwartę czystą w górę. Jak wysoki będzie ostatni ton, jeśli mnożymy 330 przez 4 i dzielimy przez 3?',
+    'A takes us from 220 Hz to 330 Hz. B takes us up a perfect fourth from there. What is the final frequency if you multiply 330 by 4 and divide by 3?'],
+    unit:['Częstotliwość w hercach','Frequency in hertz'],answer:440,
+    hint:['Trzecia część 330 to 110. Potrzebujesz czterech takich części.','One third of 330 is 110. You need four of these parts.'],
+    why:['440 Hz, czyli oktawa nad 220 Hz. Stosunki mnożymy. Trzy drugie razy cztery trzecie daje dwa.','440 Hz, one octave above 220 Hz. Multiply the ratios. Three halves times four thirds gives two.']},
+   {title:['Jeden obrót czy dwa?','One cycle or two?'],ex:['octave'],
+    question:['W oktawie X do Y wynosi 1 do 2. Tłumienie jest wyłączone. Po ilu pełnych okresach X po raz pierwszy obie fazy wrócą jednocześnie do wartości początkowych?',
+    'For an octave, X to Y is 1 to 2. Damping is off. After how many full X cycles do both phases first return together to their starting values?'],
+    unit:['Liczba okresów X','Number of X cycles'],answer:1,
+    hint:['Szybsze Y kończy dwa drgania w czasie jednego drgania X.','The faster Y finishes two cycles while X completes one.'],
+    why:['Po 1 okresie X i 2 okresach Y. Pisak kończy obie pętle ósemki. Przy przejściu przez środek po połowie okresu X poruszał się w inną stronę.','After 1 X cycle and 2 Y cycles. Both loops of the figure eight are complete. Halfway through, the pen also crossed the centre but was travelling in a different direction.']},
+   {title:['Ta sama wysokość, inny kształt','Same pitch, different shapes'],ex:['straight','circle'],
+    question:['Częstotliwości oraz amplitudy obu osi są równe, tłumienie jest wyłączone. W A obie osie startują z zera. W B oś Y wyprzedza X o ćwierć okresu. Który ślad jest okręgiem?',
+    'The axes have equal frequencies and amplitudes, with no damping. In A both axes start at zero. In B, Y leads X by a quarter cycle. Which trace is a circle?'],
+    options:[['A','B','Oba'],['A','B','Both']],answer:1,
+    hint:['W którym przykładzie odległość pisaka od środka jest stała? Samej zmiany fazy nie musisz rozpoznać ze słuchu.','When is the distance from the centre constant? You do not have to recognise the phase difference by ear.'],
+    why:['B. Sinus i cosinus z tą samą amplitudą dają okrąg. W A obie współrzędne są równe, więc pisak biegnie po odcinku. W obu próbach wysokość tonu jest taka sama.','B. Sine and cosine of equal amplitude give a circle. In A, the two coordinates are always equal, giving a line segment. The pitch stays the same.']},
+   {title:['Powrót do środka','Back at the centre'],ex:['fifth'],
+    question:['W kwincie bez tłumienia pisak rusza ze środka w prawo i w górę. Po jednym okresie X trafia znów do środka. Y ma za sobą półtora okresu. Dokąd ruszy teraz?',
+    'In an undamped fifth the pen leaves the centre moving up and right. One X cycle later it is at the centre again. Y has completed one and a half cycles. Where does it go next?'],
+    options:[['W prawo i w górę','W lewo i w górę','W prawo i w dół'],['Up and right','Up and left','Down and right']],answer:2,
+    hint:['Po pełnym okresie prędkość ma pierwotny zwrot. Po dodatkowym półokresie zwrot się odwraca.','After one full cycle the velocity is the same. Another half cycle reverses it.'],
+    why:['W prawo i w dół. Zgadza się położenie, ale nie prędkość. Dopiero po dwóch pełnych drganiach X i trzech Y pisak powtarza cały ruch.','Down and right. The position matches but the velocity has changed. Only after two full X cycles and three Y cycles does the whole motion repeat.']},
+   {title:['Skróć proporcję','Reduce the ratio'],ex:['fourth'],
+    question:['Bez tłumienia obie osie drgają z częstotliwościami w proporcji X do Y równej 6 do 8. Po ilu pełnych okresach X ruch zacznie się powtarzać najwcześniej?',
+    'The undamped frequencies have a ratio X to Y of 6 to 8. What is the smallest number of whole X cycles before the motion repeats?'],
+    unit:['Liczba okresów X','Number of X cycles'],answer:3,
+    hint:['Podziel obie liczby przez ich największy wspólny dzielnik.','Divide both numbers by their greatest common divisor.'],
+    why:['Po 3 okresach X. Wtedy Y kończy 4 okresy. Stosunek 6 do 8 upraszcza się do 3 do 4, jak w kwarcie.','After 3 X cycles. Y has then finished 4 cycles. The ratio 6 to 8 simplifies to 3 to 4, a perfect fourth.']},
+   {title:['Pulsowanie dźwięku','Pulses in the sound'],ex:['beats'],
+    question:['Posłuchaj przez trzy sekundy dwóch tonów razem, 220 Hz i 222 Hz. Ile dudnień przypada na jedną sekundę?',
+    'Listen to 220 Hz and 222 Hz together for three seconds. How many beats occur per second?'],
+    unit:['Dudnienia na sekundę','Beats per second'],answer:2,
+    hint:['Policz narastania głośności lub odejmij niższą częstotliwość od wyższej.','Count the swells in volume or subtract the lower frequency from the higher one.'],
+    why:['Dwa na sekundę. Gdy fale są zgodne w fazie, wzmacniają się. Gdy są w przeciwfazie, znoszą się. Słuchasz sumy sygnałów w obu kanałach.','Two per second. The waves reinforce each other in phase and cancel in opposite phase. Both channels carry their sum.']},
+   {title:['Wygasający ślad','A fading trace'],ex:['circle','spiral'],
+    question:['W A promień jest stały. W B promień maleje o połowę co cztery okresy. Ile procent początkowego promienia pozostaje w B po ośmiu okresach?',
+    'In A the radius is constant. In B it halves every four cycles. What percentage of the initial radius remains in B after eight cycles?'],
+    unit:['Procent początkowego promienia','Percentage of the initial radius'],answer:25,percent:true,
+    hint:['Po czterech okresach zostaje 50 procent. Weź połowę tej wartości.','After four periods 50 percent remains. Take half of that.'],
+    why:['25 procent. Powrót faz nie wystarcza do powtórzenia ruchu, gdy amplitudy maleją. Tak samo wygasają amplitudy dźwięku, choć ucho nie odbiera głośności wprost proporcjonalnie do amplitudy.','25 percent. Returning to the same phases does not repeat the motion when amplitudes decay. The sound amplitudes also decay, although perceived loudness is not proportional to amplitude.']},
+   {title:['Konsonans i dysonans','Consonance and dissonance'],ex:['second','fifth'],
+    question:['A to sekunda mała w proporcji X do Y równej 15 do 16. B to kwinta 2 do 3. Który z tych dwóch ruchów bez tłumienia powtarza się po mniejszej liczbie okresów X?',
+    'A is a minor second with X to Y equal to 15 to 16. B is a fifth, 2 to 3. Which undamped motion repeats in fewer X cycles?'],
+    options:[['A','B','Oba równie szybko'],['A','B','Both take the same number']],answer:1,
+    hint:['Porównaj pierwsze liczby w skróconych proporcjach. Następnie posłuchaj obu współbrzmień.','Compare the first numbers of the reduced ratios. Then listen to both pairs.'],
+    why:['B. To 2 okresy zamiast 15. Kwinta jest tradycyjnym przykładem konsonansu, sekunda mała dysonansu. Które brzmienie wolisz i dlaczego? Na to pytanie nie ma klucza odpowiedzi.','B. It takes 2 cycles instead of 15. A fifth traditionally illustrates consonance and a minor second dissonance. Which sound do you prefer, and why? There is no answer key for that.']},
+   {title:['Prawie kwinta','Almost a fifth'],ex:['fifth','drift'],
+    question:['W A górny ton ma 330 Hz. W B podnosimy go do 332,2 Hz. Dolny pozostaje na 220 Hz. Stosunek Y do X w B wynosi 1,51. Po ilu okresach X obie fazy w B pierwszy raz wracają razem?',
+    'The upper tone rises from 330 Hz in A to 332.2 Hz in B. The lower stays at 220 Hz. Y divided by X in B is 1.51. After how many X periods do the two phases in B first return together?'],
+    unit:['Liczba okresów X','Number of X cycles'],answer:100,
+    hint:['Zapisz 1,51 jako ułamek i sprawdź, czy da się go skrócić. W przykładzie B rysujemy tylko 12 okresów X.','Write 1.51 as a fraction and see if it reduces. B shows only 12 X periods.'],
+    why:['100 okresów X i 151 okresów Y. W B rysunek urywa się wcześniej. To, że na ekranie nie widać całego okresu, nie dowodzi nieokresowości.','100 X periods and 151 Y periods. B stops drawing earlier. Failure to see a full period on screen does not prove that the motion is aperiodic.']},
+   {title:['Czy zawsze jest okres?','Is there always a period?'],ex:['approx'],
+    question:['Dla dwóch osi bez tłumienia o niezerowych amplitudach porównaj dwa stosunki Y do X. Który z nich nie daje wspólnego okresu? Na rysunku i w nagraniu jest przybliżenie dziesiętne.',
+    'For two undamped axes of nonzero amplitude, compare two ratios Y to X. Which has no common period? The drawing and clip use the decimal approximation.'],
+    options:[['Dokładnie 1,414','Dokładnie pierwiastek z dwóch','Żaden z nich'],['Exactly 1.414','Exactly the square root of two','Neither']],answer:1,
+    hint:['Gdyby istniał okres, w jego czasie każda oś wykonałaby całkowitą liczbę drgań. Ich iloraz byłby wymierny.','In a common period each axis would complete a whole number of oscillations. Their ratio would be rational.'],
+    why:['Dokładny pierwiastek z dwóch jest niewymierny. Z kolei 1,414 to dokładnie 707 przez 500, więc fazy wracają razem po 500 okresach X.','The exact square root of two is irrational. In contrast, 1.414 is exactly 707 over 500, so the phases return together after 500 X cycles.']}
+  ];
+
+  const tr=pair=>pair[pl()?0:1];
+  const put=(id,value)=>{$(id).textContent=value;};
+  const textElement=(tag,value)=>{const a=document.createElement(tag);a.textContent=value;return a;};
+  function lessonButton(value,action){
+    const b=textElement('button',value);b.type='button';b.addEventListener('click',action);return b;
+  }
+  function model(s){
+    return M.normalizeParams({...BASE,freqX:s.x,freqY:s.y,amplitudeX:1,amplitudeY:1,
+      phaseXDeg:0,phaseYDeg:s.phase,decayX:s.decay||0,decayY:s.decay||0,cycles:s.n});
+  }
+  function simplified(p){
+    let a=Math.round(1000*p.freqX),b=Math.round(1000*p.freqY);
+    if(Math.abs(a-p.freqX*1000)>1e-7||Math.abs(b-p.freqY*1000)>1e-7)return null;
+    let x=a,y=b;
+    while(y)[x,y]=[y,x%y];
+    return [a/x,b/x];
+  }
+  function periodInfo(p){
+    if(!p.amplitudeX||!p.amplitudeY)return pick('Przy zerowej amplitudzie jednej z osi ślad mieści się na prostej.','With zero amplitude on one axis the trace lies on a line.');
+    if(p.decayX||p.decayY)return pick('Tłumienie zmniejsza amplitudę. Nawet przy powrocie obu faz cały ruch nie powtarza się dokładnie.','Damping reduces the amplitude. Even when both phases return, the full motion does not repeat exactly.');
+    const ratio=simplified(p);
+    if(!ratio)return pick('Aby obliczyć okres, wpisz obie częstotliwości z dokładnością do trzech miejsc po przecinku.','Enter both frequencies with up to three decimal places to compute the period.');
+    const [a,b]=ratio;
+    const complete=p.cycles+1e-9>=a;
+    return pick('Liczba drgań do pierwszego powtórzenia ruchu wynosi '+format(a)+' dla osi X i '+format(b)+' dla osi Y.',
+      'For one full repeat of the motion, X completes '+format(a)+' and Y completes '+format(b)+' oscillations.')+
+      (complete?'':pick(' Ten rysunek przedstawia tylko część okresu.',' This drawing covers only part of the period.'));
+  }
+  function sceneSound(s){
+    const f=tuning(model(s),{pitch:s.pitch||220});
+    return 'X '+format(f.X)+' Hz, Y '+format(f.Y)+' Hz';
+  }
+  function preview(container,s){
+    const pts=M.generateCurve(model(s)).points;
+    const path=pts.map((p,i)=>(i?'L':'M')+(108+98*p.x).toFixed(2)+' '+(108-98*p.y).toFixed(2)).join('');
+    container.innerHTML='<svg viewBox="0 0 216 216" aria-hidden="true" focusable="false"><path class="hl-guide" d="M4 108H212M108 4V212"/><path d="'+path+'"/></svg>';
+  }
+
+  // Sound examples are independent of the model settings. Share one context and
+  // fade both pending and active oscillators when the learner switches samples.
+  let clipToken=0,studyPlaying=false,clips=[],clipTimer,backupModel=null;
+  function stopStudy(){
+    clipToken++;clearTimeout(clipTimer);studyPlaying=false;
+    for(const c of clips)c.node.fade();
+    clips=[];
+  }
+  function syncStudyVolume(){
+    for(const id of ['hl-volume','hl-mix','hl-vol3']){
+      $(id).value=sound.volume;$(id).setAttribute('aria-valuetext',sound.volume+'%');
+    }
+    for(const id of ['hl-level','hl-level2','hl-level3'])put(id,sound.volume+'%');
+    for(const c of clips)c.node.update({...c.mix,volume:sound.volume});
+    if(sound.volume>0)for(const id of ['hl-msg','hl-music-msg','hl-secret-msg','hl-ref-msg'])if($(id).dataset.muted)put(id,'');
+  }
+  async function hearScene(s,sequential,status){
+    if(running||preparing){fraction=readPos();stop();renderTrace();}else stopStudy();
+    clearTimeout(announceTimer);put(status,'');delete $(status).dataset.muted;
+    if(!sound.volume){
+      $(status).dataset.muted='1';
+      put(status,pick('Głośność wynosi zero. Zwiększ ją i spróbuj ponownie.','Volume is zero. Raise it and try again.'));return;
+    }
+    const job=clipToken;studyPlaying=true;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!audio||audio.state==='closed')audio=new AC();
+      if(audio.state!=='running')await audio.resume();
+      if(job!==clipToken)return;
+      if(audio.state!=='running')throw Error('audio');
+      const p=model(s),at=audio.currentTime+.03;
+      const add=(X,Y,time,duration)=>{
+        const mix={...sound,stereo:false,pitch:s.pitch||220,X,Y};
+        clips.push({mix,node:schedule(audio,audio.destination,p,mix,p.cycles/duration,time,0)});
+      };
+      if(sequential){add(true,false,at,.86);add(false,true,at+1,.86);}
+      else add(true,true,at,3);
+      clipTimer=setTimeout(()=>{if(job===clipToken)stopStudy();},sequential?2030:3180);
+    }catch(_){
+      if(job!==clipToken)return;
+      stopStudy();put(status,pick('Odtwarzanie jest niedostępne. Skorzystaj z opisu tekstowego.','Playback is unavailable. Use the text description.'));
+    }
+  }
+  function focusBlock(id){
+    $(id).focus({preventScroll:true});$(id).scrollIntoView({block:'start'});
+  }
+  function applyScene(s,paper=false){
+    if(!backupModel)backupModel={params:{...params},demo,preset:activePreset,separateDecay,...audioSettings()};
+    separateDecay=false;speed=s.n<=2?.5:s.n<=4?1:s.n<=10?2:4;
+    sound={...sound,stereo:false,X:true,Y:true,pitch:s.pitch||220};
+    $('hl-restore').hidden=false;
+    replaceParams({...model(s),color:params.color,penWidth:params.penWidth});
+    ensureCurve();focusBlock(paper?'print':'drawing-title');
+    announce(tr(s.title)+'. '+sceneSound(s)+'. '+pick('Wczytano przykład.','Example loaded.'));
+  }
+  $('hl-restore').addEventListener('click',()=>{
+    if(!backupModel)return;
+    const b=backupModel;backupModel=null;
+    restoreAudio(b);separateDecay=b.separateDecay;replaceParams(b.params,{demo:b.demo,preset:b.preset});
+    $('hl-restore').hidden=true;ensureCurve();focusBlock('drawing-title');
+    announce(pick('Przywrócono rysunek i ustawienia.','Drawing and settings restored.'));
+  });
+  const sceneSelect=$('hl-interval');
+  let chosen='fifth';
+  function showScene(speak=false){
+    const s=studyScenes[chosen],p=model(s),[x,y]=simplified(p);
+    const line=sceneSound(s)+' · '+pick('proporcja ','ratio ')+x+pick(' do ',' to ')+y+'.';
+    put('hl-ratio',line);put('hl-music-desc',tr(s.note));
+    preview($('hl-preview'),s);put('hl-picture-text',tr(s.desc)+' '+periodInfo(p));
+    put('hl-music-msg','');put('hl-now',speak?line+' '+tr(s.desc):'');
+  }
+  sceneSelect.addEventListener('change',()=>{stopStudy();chosen=sceneSelect.value;showScene(true);});
+  $('hl-seq').onclick=()=>hearScene(studyScenes[chosen],true,'hl-music-msg');
+  $('hl-duo').onclick=()=>hearScene(studyScenes[chosen],false,'hl-music-msg');
+  $('hl-use').onclick=()=>applyScene(studyScenes[chosen]);
+  $('hl-paper').onclick=()=>applyScene(studyScenes[chosen],true);
+  for(const id of ['hl-stop','hl-end','hl-cancel','hl-ref-stop'])$(id).onclick=()=>{if(running||preparing)pause();else stopStudy();};
+  for(const id of ['hl-volume','hl-mix','hl-vol3'])$(id).oninput=e=>{sound.volume=Number(e.target.value);changeMix();};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStudy();});
+
+  // Keep attempts in this tab only. A revealed solution is separate from a
+  // checked answer, and does not increase the count of solved exercises.
+  let qi=0;
+  const attempts=exercises.map(()=>({value:'',state:'',solved:false,hint:false,alt:false}));
+  function updateReport(){
+    const a=attempts[qi],q=exercises[qi],state=a.state;
+    const total=attempts.filter(x=>x.solved).length;
+    const progress=pick('Rozwiązane zadania: ','Solved exercises: ')+total+pick(' z ',' of ')+exercises.length;
+    put('hl-progress',progress);
+    const reveal=state==='right'||state==='explain';
+    const key=q.options?tr(q.options)[q.answer]:format(q.answer)+(q.percent?'%':'');
+    const responses={
+      invalid:q.options?pick('Wybierz odpowiedź.','Select an answer.'):pick('Wpisz liczbę.','Enter a number.'),
+      wrong:pick('Spróbuj jeszcze raz. ','Try again. ')+tr(q.hint),
+      right:pick('Dobrze! ','Correct! ')+tr(q.why)+' '+progress+'.',
+      explain:pick('Odpowiedź: ','Answer: ')+key+'. '+tr(q.why)
+    };
+    $('hl-report').dataset.state=state;put('hl-report',responses[state]||'');
+    const dest=$('hl-applied');dest.hidden=!reveal;dest.replaceChildren();
+    if(reveal)q.ex.forEach((id,i)=>{
+      const s=studyScenes[id],label=q.ex.length===1?'':' '+('AB'[i]);
+      dest.append(lessonButton(pick('Ustaw przykład','Load example')+label+' · '+tr(s.title),()=>applyScene(s)));
+    });
+  }
+  function drawExercise(){
+    const a=attempts[qi],q=exercises[qi];
+    $('hl-select').value=String(qi);
+    put('hl-title',(qi+1)+'. '+tr(q.title));put('hl-prompt',tr(q.question));put('hl-hint',tr(q.hint));
+    $('hl-hints').open=a.hint;$('hl-text').open=a.alt;
+    for(const id of ['hl-alt','hl-clips','hl-response','hl-msg'])$(id).replaceChildren();
+    q.ex.forEach((id,i)=>{
+      const s=studyScenes[id],letter=q.ex.length===1?'':' '+'AB'[i];
+      const box=document.createElement('figure');
+      if(q.mode==='steps')box.className='hl-no-graphic';else preview(box,s);
+      box.append(lessonButton(pick('Posłuchaj','Listen')+letter,()=>hearScene(s,q.mode==='steps','hl-msg')));
+      $('hl-clips').append(box);
+      let alt=sceneSound(s)+'.';
+      if(qi===1||qi===2&&i===1)alt='X '+(s.pitch||220)+' Hz. '+pick('Stosunek Y do X wynosi ','The ratio of Y to X is ')+s.y+pick(' do ',' to ')+s.x+'.';
+      if(q.mode!=='steps'){
+        alt+=' '+pick('Faza początkowa X wynosi 0°, a Y ','Initial phase of X is 0°, of Y ')+s.phase+'°. ';
+        if(qi===8&&i===1)alt+=pick('Spirala wykonuje osiem coraz mniejszych okrążeń.','The spiral makes eight progressively smaller turns.');
+        else if(qi===5)alt+=pick('Pisak przechodzi przez środek po jednym i po dwóch okresach X.','The pen crosses the centre after one and two X cycles.');
+        else if(qi===6)alt+=pick('X i Y zaczynają w środku i drgają w proporcji 6 do 8.','X and Y start at the centre, oscillating in the ratio 6 to 8.');
+        else if(qi===9)alt+=i===0?pick('Gęsty splot łuków.','A dense weave of arcs.'):pick('Kilka szerokich łuków.','A few broad arcs.');
+        else alt+=tr(s.desc);
+      }
+      $('hl-alt').append(textElement('p',(letter?letter.trim()+'. ':'')+alt));
+    });
+    let group=$('hl-response');
+    if(q.options){
+      const f=document.createElement('fieldset');f.setAttribute('aria-describedby','hl-prompt');
+      f.append(textElement('legend',pick('Wybierz jedną odpowiedź','Choose one answer')));
+      tr(q.options).forEach((value,i)=>{
+        const l=document.createElement('label'),r=document.createElement('input');
+        l.className='hl-choice';r.type='radio';r.name='hl-answer';r.value=String(i);r.checked=a.value===r.value;
+        l.append(r,textElement('span',value));f.append(l);
+      });
+      group.append(f);
+    }else{
+      const l=textElement('label',tr(q.unit)),r=document.createElement('input');
+      r.type='text';r.id='hl-number';r.name='hl-answer';r.inputMode='decimal';r.setAttribute('aria-describedby','hl-prompt');r.autocomplete='off';r.value=a.value;l.htmlFor=r.id;
+      group.append(l,r);
+    }
+    $('hl-prev').setAttribute('aria-disabled',String(qi===0));
+    $('hl-next').setAttribute('aria-disabled',String(qi===exercises.length-1));
+    updateReport();
+  }
+  function goExercise(n,focus){
+    if(n<0||n>=exercises.length)return;
+    stopStudy();qi=n;drawExercise();if(focus)focusBlock('hl-title');
+  }
+  $('hl-select').onchange=e=>goExercise(Number(e.target.value),false);
+  $('hl-prev').onclick=()=>goExercise(qi-1,true);
+  $('hl-next').onclick=()=>goExercise(qi+1,true);
+  $('hl-hints').ontoggle=()=>attempts[qi].hint=$('hl-hints').open;
+  $('hl-text').ontoggle=()=>attempts[qi].alt=$('hl-text').open;
+  $('hl-form').oninput=e=>{
+    if(e.target.name!=='hl-answer')return;
+    const a=attempts[qi];a.value=e.target.value;
+    if(a.state){a.state='';updateReport();}
+  };
+  $('hl-form').onsubmit=e=>{
+    e.preventDefault();stopStudy();
+    const q=exercises[qi],a=attempts[qi];
+    let x=a.value.trim().replace(',','.');
+    if(q.percent)x=x.replace(/\s*%$/,'');
+    if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(x)||!Number.isFinite(Number(x)))a.state='invalid';
+    else if(Number(x)===q.answer){a.solved=true;a.state='right';}else a.state='wrong';
+    updateReport();
+  };
+  $('hl-show').onclick=()=>{stopStudy();attempts[qi].state='explain';updateReport();};
+  function studyLang(){
+    stopStudy();
+    document.querySelectorAll('[data-study]').forEach(n=>n.textContent=tr(lessonWords[n.dataset.study]));
+    $('hl-select').replaceChildren(...exercises.map((q,i)=>new Option((i+1)+'. '+tr(q.title),String(i))));
+    sceneSelect.replaceChildren(...Object.entries(studyScenes).map(([id,s])=>new Option(tr(s.title),id)));
+    sceneSelect.value=chosen;drawExercise();showScene();drawCards();syncStudyVolume();
+  }
+  Object.assign(lessonWords,{
+    match:['Którą kartę słyszysz?','Which card can you hear?'],
+    matchNav:['Gra z wydrukami','Play with prints'],
+    matchIntro:['Połóż przed sobą karty w kolejności stron, od lewej do prawej. Na początek wystarczą dwie pierwsze. Możesz też zagrać bez wydruków, korzystając z opisów i nagrań poniżej.',
+    'Arrange the cards in page order from left to right. Start with the first two. You can also play without a printer using the descriptions and sounds below.'],
+    cards:['Pobierz 4 karty dotykowe · PDF A4','Download 4 tactile cards · A4 PDF'],
+    howPrint:['Jak przygotować wydruk wypukły?','How to make a raised print'],
+    library:['Poznaj karty i ich dźwięki','Explore the cards and their sounds'],
+    hands:['Przesuń palec wzdłuż górnej krawędzi wzoru. Ile łuków do niej dochodzi? Sprawdź też prawą krawędź. Liczba skrajnych wychyleń w prawo i w górę podaje proporcję X do Y. W tej grze amplitudy są stałe. Obie fazy początkowe wynoszą zero, z wyjątkiem okręgu, gdzie Y wyprzedza X o ćwierć okresu. Przy innych fazach te same tony mogą dać inną figurę.',
+    'Trace the top edge of the pattern. How many arcs reach it? Try the right edge, too. The counts at the right and top give the ratio of X to Y. Here the amplitudes stay constant. Both phases start at zero except for the circle, where Y leads X by a quarter cycle. The same pitches can draw a different shape at other phases.'],
+    count:['Wybierz zestaw','Select the set'],
+    basic:['2 karty · okrąg i ósemka','2 cards · circle and figure eight'],
+    three:['3 karty · dodaj kwintę','3 cards · include the fifth'],
+    four:['4 karty · dodaj kwartę','4 cards · include the fourth'],
+    how:['Usłyszysz najpierw X, potem Y. Możesz je powtórzyć albo zagrać razem. Odszukaj pasującą kartę.','X sounds first, then Y. Repeat them or play them together. Find the matching card.'],
+    secret:['Posłuchaj pary','Play the pair'],chord:['Zagraj razem','Play together'],
+    which:['Wybierz kartę','Pick a card'],deal:['Losuj kolejną parę','Draw another pair'],
+    numbers:['Odczytaj częstotliwości','Read the frequencies']
+  });
+  const sheets=['circle','octave','fifth','fourth'].map((id,i)=>({
+    s:studyScenes[id],
+    shape:[['okrąg','circle'],['pozioma ósemka','sideways eight'],['trzy łuki u góry','three arcs at the top'],['cztery łuki u góry','four arcs at the top']][i],
+    edges:[['Po jednym punkcie z prawej i u góry.','One point each at the right and the top.'],
+      ['Jeden punkt z prawej i dwa u góry.','One point at the right and two at the top.'],
+      ['Dwa punkty z prawej i trzy u góry.','Two points at the right and three at the top.'],
+      ['Trzy punkty z prawej i cztery u góry.','Three points at the right and four at the top.']][i]
+  }));
+  const files={pl:['Harmonograf_4_krzywe_A4.pdf','JVBERi0xLjcKJeLjz9MKMSAwIG9iago8PAovUHJvZHVjZXIgKHB5cGRmKQovVGl0bGUgKEhhcm1vbm9ncmFmXDA1NiBDenRlcnkga3J6eXdlIGRvIHJvenBvem5hbmlhKQovU3ViamVjdCAoXDM3NlwzNzdcMDAwQ1wwMDB6XDAwMHRcMDAwZVwwMDByXDAwMHlcMDAwIFwwMDBrXDAwMGFcMDAwclwwMDB0XDAwMHlcMDAwIFwwMDBkXDAwMG9cMDAwIFwwMDBnXDAwMHJcMDAweVwwMDAgXDAwMHdcMDAwIFwwMDBkXDAwMG9cMDAwcFwwMDBhXDAwMHNcMDAwb1wwMDB3XDAwMHlcMDAwd1wwMDBhXDAwMG5cMDAwaVwwMDBlXDAwMCBcMDAwZFwwMDF6XDAwMHdcMDAwaVwwMDFcMDMxXDAwMGtcMDAwXDM2M1wwMDB3XDAwMCBcMDAwZFwwMDBvXDAwMCBcMDAwa1wwMDByXDAwMHpcMDAweVwwMDB3XDAwMHlcMDAwY1wwMDBoXDAwMFwwNTZcMDAwIFwwMDBEXDAwMHJcMDAwdVwwMDBrXDAwMCBcMDAwalwwMDBlXDAwMGRcMDAwblwwMDBvXDAwMHNcMDAwdFwwMDByXDAwMG9cMDAwblwwMDBuXDAwMHlcMDAwIFwwMDBuXDAwMGFcMDAwIFwwMDBwXDAwMGFcMDAwcFwwMDBpXDAwMGVcMDAwclwwMDB6XDAwMGVcMDAwIFwwMDBwXDAwMVwwMzFcMDAwY1wwMDB6XDAwMG5cMDAwaVwwMDBlXDAwMGpcMDAxXDAwNVwwMDBjXDAwMHlcMDAwbVwwMDBcMDU0XDAwMCBcMDAwQVwwMDA0XDAwMFwwNTRcMDAwIFwwMDBzXDAwMGtcMDAwYVwwMDBsXDAwMGFcMDAwIFwwMDAxXDAwMDBcMDAwMFwwMDBcMDQ1XDAwMFwwNTYpCi9BdXRob3IgKFBhd2VcMjMzIERcMjMzb3RrbykKL0NyZWF0b3IgKERpb3NjdXJpIFREQSkKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9Db3VudCA0Ci9LaWRzIFsgNiAwIFIgOSAwIFIgMTIgMCBSIDE1IDAgUiBdCj4+CmVuZG9iagozIDAgb2JqCjw8Ci9UeXBlIC9DYXRhbG9nCi9Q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XDAwMHNcMDAwelwwMDBhXDAwMCBcMDAwelwwMDBlXDAwMCBcMDAxXDEzM1wwMDByXDAwMG9cMDAwZFwwMDBrXDAwMGFcMDAwIFwwMDB3XDAwMCBcMDAwcFwwMDByXDAwMGFcMDAwd1wwMDBvXDAwMCBcMDAwaVwwMDAgXDAwMHdcMDAwIFwwMDBnXDAwMFwzNjNcMDAwclwwMDFcMDMxXDAwMFwwNTZcMDAwIFwwMDBEXDAwMHdcMDAwYVwwMDAgXDAwMHJcMDAwYVwwMDB6XDAwMHlcMDAwIFwwMDBkXDAwMG9cMDAwY1wwMDBpXDAwMGVcMDAwclwwMDBhXDAwMCBcMDAwZFwwMDBvXDAwMCBcMDAwcFwwMDByXDAwMGFcMDAwd1wwMDBlXDAwMGpcMDAwIFwwMDBrXDAwMHJcMDAwYVwwMDB3XDAwMVwwMzFcMDAwZFwwMDB6XDAwMGlcMDAwIFwwMDB3XDAwMHpcMDAwb1wwMDByXDAwMHVcMDAwIFwwMDBpXDAwMCBcMDAwdFwwMDByXDAwMHpcMDAweVwwMDAgXDAwMHJcMDAwYVwwMDB6XDAwMHlcMDAwIFwwMDBkXDAwMG9cMDAwIFwwMDBnXDAwMFwzNjNcMDAwclwwMDBuXDAwMGVcMDAwalwwMDBcMDU2XDAwMCBcMDAwR1wwMDBkXDAwMHlcMDAwIFwwMDBwXDAwMG9cMDAwblwwMDBvXDAwMHdcMDAwblwwMDBpXDAwMGVcMDAwIFwwMDBtXDAwMGlcMDAwalwwMDBhXDAwMCBcMDAxXDEzM1wwMDByXDAwMG9cMDAwZFwwMDBlXDAwMGtcMDAwXDA1NFwwMDAgXDAwMGJcMDAwaVwwMDBlXDAwMGdcMDAwblwwMDBpXDAwMGVcMDAwIFwwMDB3XDAwMCBcMDAwcFwwMDByXDAwMGFcMDAwd1wwMDBvXDAwMCBcMDAwaVwwMDAgXDAwMHdcMDAwIFwwMDBkXDAwMFwzNjNcMDAxQlwwMDBcMDU2KQo+PgplbmRvYmoKMTUgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL01lZGlhQm94IFsgMCAwIDU5NS4yNzYgODQxLjg5IF0KL1Jlc291cmNlcyA8PAo+PgovVGFicyAvUwovQ29udGVudHMgMTYgMCBSCi9QYXJlbnQgMiAwIFIKL1N0cnVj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XDAwMGVcMDAwclwwMDB5XDAwMCBcMDAwclwwMDBhXDAwMHpcMDAweVwwMDAgXDAwMGRcMDAwb1wwMDAgXDAwMGdcMDAwXDM2M1wwMDByXDAwMG5cMDAwZVwwMDBqXDAwMFwwNTZcMDAwIFwwMDBHXDAwMGRcMDAweVwwMDAgXDAwMHBcMDAwb1wwMDBuXDAwMG9cMDAwd1wwMDBuXDAwMGlcMDAwZVwwMDAgXDAwMG1cMDAwaVwwMDBqXDAwMGFcMDAwIFwwMDFcMTMzXDAwMHJcMDAwb1wwMDBkXDAwMGVcMDAwa1wwMDBcMDU0XDAwMCBcMDAwYlwwMDBpXDAwMGVcMDAwZ1wwMDBuXDAwMGlcMDAwZVwwMDAgXDAwMHdcMDAwIFwwMDBsXDAwMGVcMDAwd1wwMDBvXDAwMCBcMDAwaVwwMDAgXDAwMHdcMDAwIFwwMDBnXDAwMFwzNjNcMDAwclwwMDFcMDMxXDAwMFwwNTYpCj4+CmVuZG9iagoxOCAwIG9iago8PAovTnVtcyBbIDAgWyA4IDAgUiBdIDEgWyAxMSAwIFIgXSAyIFsgMTQgMCBSIF0gMyBbIDE3IDAgUiBdIF0KPj4KZW5kb2JqCnhyZWYKMCAxOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDc5MyAwMDAwMCBuIAowMDAwMDAwODcyIDAwMDAwIG4gCjAwMDAwMDEwNzMgMDAwMDAgbiAKMDAwMDAwMTE2OSAwMDAwMCBuIAowMDAwMDAxMjY0IDAwMDAwIG4gCjAwMDAwMDE0MjAgMDAwMDAgbiAKMDAwMDAwMjM5NCAwMDAwMCBuIAowMDAwMDAzMjA5IDAwMDAwIG4gCjAwMDAwMDMzNjYgMDAwMDAgbiAKMDAwMDAwNDk3MCAwMDAwMCBuIAowMDAwMDA1NzE0IDAwMDAwIG4gCjAwMDAwMDU4NzIgMDAwMDAgbiAKMDAwMDAwNzkzMiAwMDAwMCBuIAowMDAwMDA4ODgwIDAwMDAwIG4gCjAwMDAwMDkwMzggMDAwMDAgbiAKMDAwMDAxMjAxNyAwMDAwMCBuIAowMDAwMDEyOTgzIDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTkKL1Jvb3QgMyAwIFIKL0luZm8gMSAwIFIKPj4Kc3RhcnR4cmVmCjEzMDY2CiUlRU9GCg=='],en:['Harmonograph_4_curves_A4.pdf','JVBERi0xLjcKJeLjz9MKMSAwIG9iago8PAovUHJvZHVjZXIgKHB5cGRmKQovVGl0bGUgKEhhcm1vbm9ncmFwaFwwNTYgRm91ciBjdXJ2ZXMgdG8gaWRlbnRpZnkpCi9TdWJqZWN0IChGb3VyIGNhcmRzIGZvciBtYXRjaGluZyBzb3VuZHMgdG8gY3VydmVzXDA1NiBQcmludCBzaW5nbGVcMDU1c2lkZWQgb24gQTQgc3dlbGwgcGFwZXIgYXQgMTAwXDA0NSBzY2FsZVwwNTYpCi9BdXRob3IgKFBhd2VcMjMzIERcMjMzb3RrbykKL0NyZWF0b3IgKERpb3NjdXJpIFREQSkKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9Db3VudCA0Ci9LaWRzIFsgNiAwIFIgOSAwIFIgMTIgMCBSIDE1IDAgUiBdCj4+CmVuZG9iagozIDAgb2JqCjw8Ci9UeXBlIC9DYXRhbG9nCi9QYWdlcyAyIDAgUgovU3RydWN0VHJlZVJvb3QgNCAwIFIKL0xhbmcgKGVuXDA1NUdCKQovTWFya0luZm8gPDwKL01hcmtlZCB0cnVlCj4+Ci9WaWV3ZXJQcmVmZXJlbmNlcyA8PAovUHJpbnRTY2FsaW5nIC9Ob25lCi9EaXNwbGF5RG9jVGl0bGUgdHJ1ZQovRHVwbGV4IC9TaW1wbGV4Cj4+Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9UeXBlIC9TdHJ1Y3RUcmVlUm9vdAovSyBbIDUgMCBSIF0KL1BhcmVudFRyZWUgMTggMCBSCi9QYXJlbnRUcmVlTmV4dEtleSA0Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9UeXBlIC9TdHJ1Y3RFbGVtCi9TIC9Eb2N1bWVudAovUCA0IDAgUgovSyBbIDggMCBSIDExIDAgUiAxNCAwIFIgMTcgMCBSIF0KPj4KZW5kb2JqCjYgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL01lZGlhQm94IFsgMCAwIDU5NS4yNzYgODQxLjg5IF0KL1Jlc291cmNlcyA8PAo+PgovVGFicyAvUwovQ29udGVudHMgNyAwIFIKL1BhcmVudCAyIDAgUgovU3RydWN0UGFyZW50cyAwCi9MYW5nIChlblwwNTVHQikKPj4KZW5kb2Jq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IHRoZSBwYXR0ZXJuIHRocmVlIHRpbWVzIGFuZCB0aGUgdG9wIGZvdXIgdGltZXNcMDU2IFRoZSBuZXh0IHRpbWUgaXQgY3Jvc3NlcyB0aGUgY2VudHJlXDA1NCBpdCBtb3ZlcyB1cCBhbmQgbGVmdFwwNTYpCj4+CmVuZG9iagoxOCAwIG9iago8PAovTnVtcyBbIDAgWyA4IDAgUiBdIDEgWyAxMSAwIFIgXSAyIFsgMTQgMCBSIF0gMyBbIDE3IDAgUiBdIF0KPj4KZW5kb2JqCnhyZWYKMCAxOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDI3NCAwMDAwMCBuIAowMDAwMDAwMzUzIDAwMDAwIG4gCjAwMDAwMDA1NTQgMDAwMDAgbiAKMDAwMDAwMDY1MCAwMDAwMCBuIAowMDAwMDAwNzQ1IDAwMDAwIG4gCjAwMDAwMDA5MDEgMDAwMDAgbiAKMDAwMDAwMTg3NSAwMDAwMCBuIAowMDAwMDAyMDg4IDAwMDAwIG4gCjAwMDAwMDIyNDUgMDAwMDAgbiAKMDAwMDAwMzg0OSAwMDAwMCBuIAowMDAwMDA0MDk3IDAwMDAwIG4gCjAwMDAwMDQyNTUgMDAwMDAgbiAKMDAwMDAwNjMxNSAwMDAwMCBuIAowMDAwMDA2NjAyIDAwMDAwIG4gCjAwMDAwMDY3NjAgMDAwMDAgbiAKMDAwMDAwOTczOSAwMDAwMCBuIAowMDAwMDEwMDI4IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTkKL1Jvb3QgMyAwIFIKL0luZm8gMSAwIFIKPj4Kc3RhcnR4cmVmCjEwMTExCiUlRU9GCg==']};
+  let cardCount=2,secret=Math.floor(Math.random()*2),roundId=1,selectedCard=-1;
+  const nameCard=i=>pick('Karta ','Card ')+(i+1)+' · '+tr(sheets[i].shape);
+  function cardFeedback(){
+    const a=selectedCard,found=a===secret;
+    $('hl-judgement').dataset.state=found?'right':'try';
+    const card=sheets[secret];
+    put('hl-judgement',a<0?'':found?
+      pick('Tak! ','Yes! ')+nameCard(secret)+'. '+tr(card.s.title)+'. '+sceneSound(card.s)+'. '+tr(card.edges):
+      pick('Spróbuj ponownie. Porównaj skok wysokości z dźwiękiem wybranej karty. ','Try again. Compare the leap with the sound of the card you chose. ')+nameCard(a)+'. '+tr(sheets[a].s.title)+'.');
+  }
+  function drawCards(){
+    put('hl-round',pick('Runda ','Round ')+roundId);
+    $('hl-count').value=String(cardCount);
+    put('hl-notes',sceneSound(sheets[secret].s)+'.');
+    for(const id of ['hl-sheets','hl-deck','hl-secret-msg','hl-ref-msg','hl-download'])$(id).replaceChildren();
+    sheets.forEach(({s,edges},i)=>{
+      const box=document.createElement('figure');preview(box,s);
+      box.append(textElement('figcaption',nameCard(i)+'. '+tr(edges)+' '+tr(s.title)+'. '+sceneSound(s)+'.'));
+      const play=lessonButton(pick('Posłuchaj karty ','Play card ')+(i+1),()=>hearScene(s,true,'hl-ref-msg'));
+      box.append(play);$('hl-sheets').append(box);
+      if(i<cardCount)$('hl-deck').append(lessonButton(nameCard(i),()=>{stopStudy();selectedCard=i;cardFeedback();}));
+    });
+    cardFeedback();
+  }
+  function deal(focus){
+    stopStudy();roundId++;secret=Math.floor(Math.random()*cardCount);selectedCard=-1;
+    $('hl-secret-alt').open=false;drawCards();if(focus)focusBlock('hl-round');
+  }
+  $('hl-how').onclick=()=>document.querySelector('.pdf-help').open=true;
+  $('hl-count').onchange=e=>{cardCount=Number(e.target.value);roundId=0;deal(false);};
+  $('hl-new').onclick=()=>deal(true);
+  $('hl-secret').onclick=()=>hearScene(sheets[secret].s,true,'hl-secret-msg');
+  $('hl-chord').onclick=()=>hearScene(sheets[secret].s,false,'hl-secret-msg');
+  $('hl-cards').onclick=()=>{
+    try{
+      const [name,data]=files[lang];
+      const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+      download(new Blob([bytes],{type:'application/pdf'}),name);
+      put('hl-download',pick('Przygotowano cztery strony A4. Drukuj w pionie, w skali 100%.','Four A4 pages ready. Print in portrait at 100% scale.'));
+    }catch(_){put('hl-download',t('pdfFail'));}
+  };
   readStored();createPresets();setLanguage(lang);
   curve=M.generateCurve(params);
   resize();
   if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe($('canvas-wrap'));
   else window.addEventListener('resize',resize);
   window.addEventListener('resize',resize);
+  if(['#tasks','#music','#match','#print'].includes(location.hash))requestAnimationFrame(()=>focusBlock(location.hash.substring(1)));
   // Begin with the complete figure, without starting playback.
   fraction=1;renderTrace();
 })();
