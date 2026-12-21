@@ -8,6 +8,20 @@
   <script defer src="outreach/shared/entry.js" data-page="outreach/landing/page.html"></script>
 </head>
 <body>
+  <p id="accessible-fallback">
+    <a lang="pl" href="outreach/accessible/index.html?lang=pl">Dla osób niewidomych i słabowidzących</a> ·
+    <a lang="en" href="outreach/accessible/index.html?lang=en">For blind and low-vision users</a>
+  </p>
+  <template id="accessible-entry">
+    <section id="accessible" aria-labelledby="accessible-title">
+      <h2 id="accessible-title">
+        <span data-lang="pl" lang="pl"><a href="outreach/accessible/index.html?lang=pl">Dla osób niewidomych i słabowidzących</a></span>
+        <span data-lang="en" lang="en"><a href="outreach/accessible/index.html?lang=en">For blind and low-vision users</a></span>
+      </h2>
+      <p data-lang="pl" lang="pl">Deska Galtona i harmonograf z dźwiękiem oraz karty do Gry w drzewa i Gry w grafy w brajlu i dużym druku.</p>
+      <p data-lang="en" lang="en">Explore the Galton board and harmonograph through sound. Get braille and large-print cards for the Game of Trees and Game of Graphs.</p>
+    </section>
+  </template>
   <p role="status">Loading outreach activities… / Wczytywanie gier i materiałów…</p>
   <p><strong><span lang="pl">Matematyczne zębatki</span> / Gear Lab</strong> · <a href="GearLab.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="GearLab.html?lang=en" lang="en">Play in English</a></p>
   <p><strong>Counter</strong> · <a href="Counter.html?lang=en" lang="en">Open in English</a> · <a href="Counter.html?lang=pl" lang="pl">Otwórz po polsku</a></p>
@@ -53,9 +67,64 @@
   <script>
     // The shared loader replaces the body. Keep references to the fallback entries.
     (function () {
+      const accessible = document.getElementById('accessible-entry').content;
       const gears = document.getElementById('gear-lab-entry').content;
       const items = document.getElementById('counter-entries').content;
       document.addEventListener('outreach:ready', function () {
+        // The shared loader has now installed the real catalogue.
+        const content = document.getElementById('content');
+        if (content && !document.getElementById('accessible')) {
+          if (!document.querySelector('meta[name=viewport]')) {
+            const meta = document.createElement('meta');
+            meta.name = 'viewport';
+            meta.content = 'width=device-width, initial-scale=1';
+            document.head.append(meta);
+          }
+          const css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = 'outreach/accessible/catalog.css';
+          document.head.append(css);
+          const title = content.querySelector('h1');
+          if (title) title.after(accessible.cloneNode(true));
+          else content.prepend(accessible.cloneNode(true));
+          for (const [id,file,pl,en] of [
+            ['galton','Galton','Deska Galtona z dźwiękiem','Galton board with sound'],
+            ['lissajous','Harmonograph','Harmonograf dźwiękowy','Harmonograph with sound'],
+            ['trees','trees','Drzewa · brajl i duży druk','Trees · braille and large print'],
+            ['graphs','graphs','Grafy · brajl i duży druk','Graphs · braille and large print']
+          ]) {
+            const item = content.querySelector('#games #' + id);
+            if (!item || item.querySelector('a[href*="/accessible/"]')) continue;
+            const extra = document.createElement('span');
+            extra.className = 'outreach-extra accessible-alt';
+            for (const lang of ['pl','en']) {
+              const anchor = document.createElement('a');
+              anchor.href = 'outreach/accessible/' + file + '.html?lang=' + lang;
+              anchor.dataset.lang = anchor.lang = lang;
+              anchor.textContent = lang === 'pl' ? pl : en;
+              extra.append(anchor);
+            }
+            item.append(extra);
+          }
+          const skip = document.createElement('div');
+          skip.className = 'access-skip';
+          for (const link of content.querySelectorAll('#accessible-title [data-lang]')) {
+            skip.append(link.cloneNode(true));
+          }
+          const mainSkip = document.querySelector('.outreach-skip');
+          if (mainSkip) skip.append(mainSkip);
+          (document.getElementById('header') || document.body).prepend(skip);
+          content.tabIndex = -1;
+          const language = content.querySelector('.outreach-language');
+          for (const b of language?.querySelectorAll('button') || []) {
+            b.setAttribute('aria-label', b.lang === 'pl' ? 'PL · Polski' : 'EN · English');
+          }
+          document.getElementById('header')?.setAttribute('role','banner');
+          document.getElementById('menubar')?.setAttribute('role','navigation');
+          document.getElementById('footer')?.setAttribute('role','contentinfo');
+          document.querySelector('.sidebar')?.setAttribute('role','complementary');
+
+        }
         const games = document.querySelector('#games .outreach-games');
         if (games && !games.querySelector('#gearlab, a[href*="GearLab.html"]')) {
           const ramsey = games.querySelector('#ramsey');
@@ -77,6 +146,22 @@
                      'counter-print', 'Counter_96_cards_');
         addIfMissing(document.querySelector('#extend .outreach-resources tbody'),
                      'counter-data', 'Counter_generator.ipynb');
+        if (content) {
+          // One label for each resource, including repeated PL, EN and JSON links.
+          for (const a of content.querySelectorAll('table a')) {
+            const row = a.closest('tr');
+            const col = a.closest('td')?.cellIndex;
+            if (!row || !col) continue;
+            const header = a.closest('table').querySelector('thead tr').cells[col];
+            for (const th of [row.querySelector('th'),header]) {
+              if (!th) continue;
+              const info = document.createElement('span');
+              info.className = 'outreach-visually-hidden';
+              info.append(' · ',...Array.from(th.childNodes,n=>n.cloneNode(true)));
+              a.append(info);
+            }
+          }
+        }
       }, {once: true});
     })();
   </script>
