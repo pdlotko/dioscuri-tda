@@ -1,0 +1,1577 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wieszanie obrazów · Dioscuri TDA</title>
+<meta name="description" content="Ułóż sznurek, wyjmuj kołki i poznaj grupy wolne. A bilingual picture-hanging puzzle.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e43;--muted:#50677b;--line:#dce4ec;--teal:#007870;--bright:#54e1cb;--amber:#ffc259;--background:#f2f6f9;--soft:#e6f5f2}
+body{margin:0;background:var(--background);color:var(--ink);font:1rem/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(92%,1250px);margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,2.7vw,2.45rem);line-height:1.16;letter-spacing:-.04em;margin:4px 0 7px;font-weight:770}h2{font-size:1.3rem;letter-spacing:-.026em;line-height:1.25}h3{font-size:1.02rem;line-height:1.35}
+a{color:var(--teal);text-underline-offset:.2em}
+button{color:inherit;border:1px solid transparent;background:none;border-radius:10px;font:inherit;font-weight:650;font-size:.925rem;line-height:1.25;cursor:pointer;min-height:42px;padding:8px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,box-shadow .15s,transform .15s;touch-action:manipulation}
+button:hover:enabled{background:#e8eff5}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #0875de;outline-offset:3px}.board :focus-visible{outline-color:#ffdc88}
+svg{display:block}.ic{width:1.25em;height:1.25em;flex-shrink:0;vertical-align:middle}
+[hidden]{display:none!important}.sr,.jump{position:absolute;height:1px;width:1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}.jump:focus{clip-path:none;top:8px;left:8px;width:auto;height:auto;z-index:9;background:white;padding:12px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.row,nav,.brand,.prog,.tools,.lang,.intro,.spread,.actions,footer,.seq,.buttons,.dhead,.challenge,.traceStep{display:flex;align-items:center}
+nav{min-height:74px;gap:clamp(6px,1vw,17px)}
+.brand{font-size:clamp(1.25rem,1.85vw,1.62rem);font-weight:820;letter-spacing:-.045em;line-height:1.15;gap:10px;margin-right:auto}
+.brand b{color:var(--teal);font-weight:inherit}.logo{width:42px;height:42px;flex-shrink:0}
+.prog{gap:9px;font-size:.875rem;color:var(--muted);border-right:1px solid var(--line);padding-right:17px}
+.prog b{color:var(--ink)}.track{width:76px;height:7px;background:#dfe9ef;border-radius:5px;overflow:hidden}
+#fill{height:100%;background:#008f82}
+.tools{gap:2px}.tools button{padding-inline:10px}
+.lang{background:#edf2f6;padding:3px;border-radius:11px;gap:1px}
+.lang button{font-size:.875rem;min-height:34px;padding:6px 11px;color:#42596b;border-radius:8px}
+.lang [aria-pressed=true]{background:white!important;box-shadow:0 1px 5px #0e385324;color:var(--teal)}
+.intro{gap:20px;justify-content:space-between;padding:27px 0 23px}.kicker{color:var(--teal);font-weight:780;font-size:.82rem;letter-spacing:.115em;text-transform:uppercase}
+p{color:var(--muted)}#goal{font-size:1.04rem;max-width:780px}
+.actions,.buttons{gap:9px;flex-wrap:wrap}
+.actions{flex-shrink:0}
+.secondary,.actions button{background:white;border-color:#cfdae3;box-shadow:0 2px 3px #18394c04}
+.secondary:hover:enabled,.actions button:hover:enabled{background:#f8fbfd;border-color:#99afbf}
+.grid{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(352px,1fr);align-items:start;gap:20px}
+.board,.panel,dialog{border-radius:19px;box-shadow:0 3px 7px #19344a07,0 1px 2px #19344a06}
+.board{background:radial-gradient(circle,#7796b73d 1px,transparent 1.3px) center/20px 20px,radial-gradient(ellipse at 48% 35%,#21455e,#10263c 85%);color:white;overflow:hidden;min-width:0}
+.spread,.dhead,footer{justify-content:space-between;gap:8px}
+.bar{padding:14px 20px 0;min-height:51px;flex-wrap:wrap}
+.state{display:flex;align-items:center;gap:8px;font-size:.96rem;font-weight:660;color:#83f3db}
+.state.down{color:#ffd78a}.state .ic{font-size:1.09rem}
+.ghost{color:#d8e6f2;font-size:.9rem;padding-inline:7px}
+.board button:hover:enabled{background:#ffffff1a}
+#display{width:100%;position:relative;max-width:890px;margin:0 auto}
+#drawing{width:100%;height:auto;overflow:visible}
+#pins{position:absolute;inset:0;pointer-events:none}
+#pins button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:100%;width:10%;min-height:44px;min-width:44px;aspect-ratio:1;padding:0}
+#pins button:hover{background:#fff2;box-shadow:0 0 0 2px #e7fbffcc}
+#trials{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:6px 14px 19px}
+#trials button{font-size:.935rem;background:#11293cc9;border-color:#ffffff47;padding-inline:17px;gap:10px;min-height:45px}
+#trials button:hover{background:#2c4b65}#trials button.out{border-style:dashed}
+.dot{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;line-height:1;background:var(--pin);border-radius:50%;font-weight:820;color:#10273a;font-size:.9rem}
+.out .dot{background:none;color:var(--pin);border:1.5px dashed var(--pin)}
+.a{--pin:#62e8d0;--tile:#d7f6f0;--edge:#83dbcb}
+.b{--pin:#ffca68;--tile:#ffefcf;--edge:#edc279}
+.c{--pin:#c7acff;--tile:#eee5ff;--edge:#c9aff1}
+.d{--pin:#f99d91;--tile:#ffdfd8;--edge:#efa899}
+.summary{background:#081c30a6;display:flex;align-items:center;justify-content:space-between;padding:13px 20px;gap:10px;color:#ecf6fb;min-height:73px;flex-wrap:wrap}
+#resid{min-width:0;flex:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#resLabel{font-size:.91rem;color:#c7dce9;font-weight:570}
+#resWord{font-weight:700;word-break:break-word;letter-spacing:.02em;line-height:1.56}
+#resWord .mathSym{color:var(--pin);font-size:1.24rem;display:inline-block;margin-right:8px}
+#steps{border:1px solid #547084;font-size:.89rem}
+.panel{background:white;padding:22px;border:1px solid var(--line);min-width:0}
+#edit p{margin:6px 0 15px;font-size:.945rem}
+#moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 11px}
+.move,.token{font-weight:770;background:var(--tile);border:1px solid var(--edge)}
+.move{min-height:53px;font-size:1.22rem;gap:9px}
+.move svg{width:25px;height:25px}
+.move:hover:enabled,.token:hover:enabled{background:var(--pin);border-color:var(--pin)}
+.move:active:enabled{transform:scale(.97)}
+.divider{height:1px;background:var(--line);margin:19px 0 16px}
+.count{font-size:.885rem;color:var(--muted)}
+.seq{gap:6px;flex-wrap:wrap;min-height:47px;margin-top:11px}
+.token{min-height:41px;border-radius:9px;gap:4px;padding:6px 8px;font-size:1.025rem}
+.token .ic{width:18px;height:18px}
+.empty{font-size:.94rem;color:var(--muted);border:1px dashed #b6c8d6;padding:10px;border-radius:9px;width:100%;text-align:center}
+.editbar{margin:9px -5px 13px;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.editbar button{font-size:.89rem;padding-inline:7px;min-height:41px;color:#3e586c}
+#clear{margin-left:auto}
+.primary{min-height:48px;color:white;background:var(--teal);font-size:1rem;font-weight:720;box-shadow:0 2px 2px #006a6620}
+.primary:hover:enabled{background:#00645e}
+.full{width:100%}.subtle{font-size:.895rem;color:var(--teal);font-weight:680}
+#check{min-height:50px}
+#feedback{margin-top:13px;border-radius:11px;background:#fff2db;color:#694311;padding:13px;font-size:.965rem}
+#feedback.good{color:#065b52;background:var(--soft)}
+#feedback .row{flex-wrap:wrap;gap:8px;margin-top:8px}
+#feedback button{font-size:.9rem;padding-inline:8px;min-height:40px}
+#under{margin-top:10px;justify-content:space-between;display:flex;flex-wrap:wrap}
+#under button{font-size:.91rem;padding-inline:6px}
+footer{padding:20px 0 25px;color:var(--muted);font-size:.88rem;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+dialog{background:white;color:var(--ink);border:0;width:min(94vw,610px);max-height:88dvh;padding:0;box-shadow:0 14px 64px #091c3a50;overscroll-behavior:contain}
+dialog::backdrop{background:#071d31a8}
+body:has(dialog[open]){overflow:hidden}
+.dhead{border-bottom:1px solid var(--line);padding:13px 20px;position:sticky;top:0;background:white;z-index:1}
+#close{padding:7px;width:42px;border-radius:50%;background:#eef3f6}
+#copy{padding:20px 23px 24px}#copy p{margin:0 0 13px;color:#334e64}
+#copy h3{margin:19px 0 6px}
+#copy h3:first-child{margin-top:0}
+#copy ol,#copy ul{padding-left:22px;color:#364f62}#copy li{margin:.5em 0}
+#copy .buttons{margin-top:17px}
+.example{display:block;background:var(--soft);padding:14px;border-radius:10px;margin:12px 0;font-weight:670;color:#104b48}
+.challenge{gap:13px;justify-content:flex-start;border-radius:11px;padding:11px 12px;width:100%;text-align:left;font-size:1rem}
+.challenge[aria-current]{background:var(--soft);border-color:#93d0c8}
+.challenge .num{font-size:.84rem;color:var(--teal);font-weight:800}
+.challenge .ic{color:var(--teal);margin-left:auto}
+.maskrow{padding:8px;min-height:40px;border:1px solid #d6e0e6}
+table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line)}
+thead th{font-weight:630;color:var(--muted)}
+tbody tr.bad{color:#863c13;background:#fff4e3}
+tr.good{color:#07675f}
+.traceStep{gap:8px;flex-wrap:wrap;padding:7px 0;line-height:1.4}
+.traceStep .seq{margin:0}.traceStep .token{display:inline-flex;align-items:center;font-size:.97rem}
+#freeN{gap:5px;flex-wrap:wrap;margin-bottom:12px}
+#freeN button{min-width:42px;border:1px solid #d8e1e9}#freeN [aria-pressed=true]{background:var(--teal);color:white}
+@media(min-width:1200px){.panel{padding:25px}.move{min-height:57px}.divider{margin:22px 0 20px}.editbar{margin-block:12px 18px}.seq{margin-top:13px}}
+@media(max-width:1090px){.prog .track,#completedLabel{display:none}.grid{grid-template-columns:minmax(0,1.75fr) minmax(332px,1fr);gap:15px}.panel{padding:18px}.wrap{width:94%}.intro{gap:12px}.tools button{padding-inline:7px}.actions{gap:6px}.actions button{padding-inline:10px}#trials{gap:6px}#trials button{padding-inline:10px}}
+@media(max-width:910px){.prog{display:none}.brand{gap:6px}.tools button{font-size:.88rem}.intro{flex-wrap:wrap;padding:20px 0 16px}.actions{flex-wrap:wrap}.summary{padding:10px 13px}.bar{padding:8px 13px 0}#trials{padding-inline:8px}.grid{grid-template-columns:minmax(0,1fr) 316px;gap:12px}.panel{padding:16px}.move{min-height:48px}.editbar button{font-size:.86rem;padding-inline:6px}.board #steps{font-size:.85rem;padding-inline:7px}#resid{gap:6px}#trials button{font-size:.91rem}#trials:has(button:nth-child(4)) button{width:42%}}
+@media(max-width:770px){
+.wrap{width:min(94%,610px)}nav{display:grid;grid-template-columns:1fr auto;gap:0;min-height:auto;padding:8px 0 2px}.logo{width:34px;height:34px}.brand{font-size:1.21rem}.tools{grid-column:1/-1;grid-row:2;justify-content:space-between;padding-top:3px}.tools button{padding-inline:6px;gap:5px;min-height:39px}.lang button{padding-inline:9px}.grid{grid-template-columns:minmax(0,1fr)}.intro{padding:14px 0;gap:10px}.kicker{font-size:.78rem}h1{font-size:1.65rem;letter-spacing:-.033em;margin-bottom:4px}#goal{font-size:.965rem}.actions button{min-height:39px;font-size:.86rem;gap:5px;padding:6px 10px}.actions{gap:7px}
+.board,.panel{border-radius:16px}.state{font-size:.915rem}#drawing{width:109%;margin-left:-4.5%}#pins{left:-4.5%;right:-4.5%}.bar{padding:4px 13px 0;min-height:43px}.ghost{font-size:.84rem}.summary{min-height:58px;gap:5px;padding:7px 12px}#trials{padding-bottom:11px}#resLabel{font-size:.84rem}#trials button{min-height:42px}#resWord .mathSym{font-size:1.05rem;margin-right:5px}.panel h2{font-size:1.14rem}.divider{margin:14px 0}.move{min-height:49px}.seq{margin-top:6px}.editbar{margin:5px -5px 8px}#moves{gap:7px}#edit p{margin:4px 0 10px;font-size:.91rem}footer{padding-top:15px;font-size:.82rem}.panel{padding:15px}#copy{padding:16px}.dhead{padding:10px 14px}
+}
+@media(max-width:395px){.tools button{font-size:.82rem;padding-inline:3px;gap:4px}.tools .ic{width:15px}.brand{font-size:1.07rem}.logo{width:30px}.actions button{font-size:.82rem;padding-inline:8px}.actions{gap:5px}.editbar button{padding-inline:5px;font-size:.825rem}.bar{gap:3px}.state{font-size:.85rem}.state,.ghost{gap:5px}.summary #steps{font-size:.83rem}#trials button{padding-inline:7px}.summary #resid{gap:2px}#resLabel{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
+@media(forced-colors:active){button,.token,.dot{border:1px solid ButtonText}.board,#drawing{forced-color-adjust:none}.board button{forced-color-adjust:auto}.lang [aria-pressed=true]{border:2px solid Highlight}#pins button{forced-color-adjust:none}}
+#history{margin-top:11px;color:#23455b;background:#f7fafc}
+#history:hover{background:#e8f0f5}.version{border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px}
+.version.pinned{border-color:#52bcb2;background:#f4fffc}.version .buttons button{min-height:42px;font-size:.88rem;padding-inline:10px}
+#versions .buttons{margin-top:6px}#copy .muted{color:var(--muted);font-size:.92rem}.version .traceStep{margin:4px 0}
+#feedback .row:empty{display:none}
+.version details summary{color:var(--teal);font-weight:650;cursor:pointer;padding:7px 0}
+#copy p.better{color:#006258;font-weight:650}#copy p.worse{color:#8f4216;font-weight:650}
+#copy .explain{margin-top:7px;color:var(--muted);font-size:.92rem}
+.version details{margin-bottom:7px}#copy .version .traceStep{gap:5px}
+@media(max-width:480px){.version .buttons button{padding-inline:7px;font-size:.81rem}.version .buttons{gap:6px}.version{padding:10px}th,td{font-size:.84rem;padding-inline:3px;overflow-wrap:anywhere}.actions button .ic{width:16px}}
+@media(max-width:770px){.actions{flex-shrink:1;max-width:100%}.intro>div,.grid>section,header nav>*{min-width:0}.tools{flex-wrap:wrap}}
+@media(max-width:350px){.actions button{padding-inline:6px;gap:3px}.actions{gap:4px}.tools button{padding-inline:2px}.editbar{gap:0}.bar{padding-inline:9px}.tools button .ic{width:14px}.brand{font-size:1.04rem}}
+
+#transport{padding:10px 17px;display:flex;align-items:center;gap:10px;background:#10293d;border-top:1px solid #ffffff20}
+#transport button,#speed{font-size:.91rem;min-height:42px;font-weight:650;padding-inline:9px;color:white;border:1px solid #537187;border-radius:10px}
+#play{min-width:106px}
+#speed{font:inherit;font-weight:640;font-size:.95rem;background:#1a3b52;cursor:pointer}
+#seek{min-width:48px;width:100px;flex:1;accent-color:#58e6ce;cursor:pointer;min-height:32px}
+#energyPanel{border-top:1px solid #ffffff18;background:#0e263a}
+#energyPanel summary{padding:12px 20px;cursor:pointer;font-size:.93rem;font-weight:620;color:#d4e8f4}
+#energyPanel summary:focus-visible{outline-offset:-4px}
+.energyBody{padding:0 20px 14px}
+.energyBody p{font-size:.94rem;color:#d2e3ed;margin:.6em 0}
+#readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:6px 0 14px}
+#readings span{color:#bbdaea;font-size:.89rem}#readings b{display:block;color:#ffdd85;font-size:1.04rem}
+#demo{margin:0 0 18px;font-size:.91rem}.demoMath{margin-top:16px}
+#trials{padding-bottom:13px}.summary{min-height:64px;padding-block:10px}
+@media(max-width:1000px){#transport{gap:7px;padding:8px 10px;flex-wrap:wrap}#transport button{font-size:.865rem}}
+@media(max-width:940px){#readings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#transport{justify-content:space-between}#seek{order:-1;flex:1 0 94%;margin:0}#speed{padding-inline:6px}#play{min-width:90px}#transport button{padding-inline:8px}#energyPanel summary{padding:11px 12px}.summary{min-height:53px;padding:6px 11px}#readings{gap:5px}}
+@media(max-width:350px){#transport{gap:4px;padding-inline:7px}#transport button{font-size:.84rem;gap:4px}#play{min-width:78px}}
+
+#tutorial{margin:6px -5px -5px;padding:8px 7px;text-align:left;justify-content:start;line-height:1.35}
+.divider{margin-top:13px}
+#guideIntro,#guideIntro>div{display:flex;align-items:center;gap:12px}
+#guideIntro>div{flex:1;font-size:.95rem;line-height:1.32}
+#mini{width:100%;margin:16px auto;max-height:34vh;border-radius:14px;background:radial-gradient(circle,#7796b73d 1px,transparent 1.3px) center/18px 18px,radial-gradient(ellipse at 48% 35%,#21455e,#10263c 85%)}
+#lessonRead h3{margin:3px 0 6px;font-size:1.3rem}
+#lessonRead p{min-height:4.5em}
+#lessonKeys{gap:7px}.demoMath{margin-bottom:5px}
+@media(max-width:570px){#guideIntro{align-items:flex-start;flex-direction:column;gap:6px}
+#mini{margin:11px 0}#lessonKeys button{padding-inline:8px;font-size:.89rem}#lessonRead p{min-height:0}#lessonKeys{flex-wrap:wrap}
+#lessonNext{flex:1}#guideIntro>div{font-size:.875rem}
+#guideIntro .token{min-height:35px;font-size:.89rem}#guideIntro .token .ic{width:15px;height:15px}
+#tutorial{margin:3px -4px -6px;font-size:.87rem}}
+#guideIntro .token{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+#mini{max-height:min(34vh,300px)}
+#energyPanel .energyBody{line-height:1.55}
+
+#hint,#backToAttempt{color:#075b54;background:var(--soft);border-color:#9fcfc7}
+#hint:hover,#backToAttempt:hover{background:#d6eee9}
+#giveup .ic{color:#9e4f12}
+.caseHint{background:#edf5f9;border-radius:12px;padding:14px 16px;margin:12px 0 15px}
+.caseHint p,#examplePanel>p{font-size:.955rem;color:#344f62;margin:7px 0}
+#examplePanel .saveNote{font-size:.86rem;color:var(--muted);text-align:center;margin:10px 0 0}
+#answerMoves{margin:13px 0 3px;gap:8px}
+#answerMoves .later{background:#fff;border:1px dashed #7b909a;color:#546679}
+#answerMoves [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+#copy #hintExit{border-top:1px solid var(--line);padding-top:14px;justify-content:space-between}
+#copy #more:empty{display:none}
+.missing{color:var(--muted);font-size:.9rem}
+.choice,#blocks{display:flex;gap:7px;flex-wrap:wrap}
+.choice button{padding:7px 11px;font-size:.925rem;background:white;border-color:#cddae3}
+.choice button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#groupSource{background:#edf2f6;border-radius:11px;padding:4px;gap:3px}
+#groupSource button{flex:1;background:transparent;color:var(--muted);border:0}
+#groupSource [aria-pressed=true]{background:#fff;color:#01635b;box-shadow:0 1px 5px #0e385324}
+#blocks{font-size:1.04rem;gap:5px 25px;margin:10px 0 12px;color:#294961;font-weight:650}
+#splitLabel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:8px}
+#gSplit{flex:1;min-width:80px;accent-color:var(--teal)}
+#ops button{padding-inline:10px}
+#copy #opText{margin:10px 0;font-size:.965rem}
+.calculation{background:var(--soft);border-radius:11px;padding:12px 16px;line-height:1.6;margin:11px 0 16px;color:#144d49}
+.gWord{font-weight:725;letter-spacing:.015em}
+.gEnd{font-weight:720;border-top:1px solid #bbdcd4;margin-top:7px;padding-top:7px}
+.groupLab summary,.gMore summary{cursor:pointer;color:#115859;font-weight:720;padding:9px 0}
+.gMore{border-top:1px solid var(--line)}
+.gMore p{font-size:.96rem}
+.source{display:inline-block;margin-top:12px;font-size:.91rem}
+@media(min-width:911px) and (max-width:1170px){.actions{max-width:305px;justify-content:flex-end}.prog .track,#completedLabel{display:none}}
+@media(max-width:770px){.actions{width:100%}.actions button{flex:auto}.actions #hint,.actions #giveup{flex:1 1 43%}.actions #reset,.actions #next{flex:1 1 43%}.actions #backToAttempt:not([hidden])~#next{flex:0 1 auto}}
+@media(max-width:570px){#copy:has(.groupLab){padding:12px 14px 18px;font-size:.95rem}.choice button,#ops button{padding-inline:8px}.choice{gap:5px}.tools .ic{display:none}#copy #opText{font-size:.93rem}.gMore p{font-size:.93rem}#splitLabel{gap:5px}.calculation{padding:9px 12px}}
+@media(max-width:370px){.tools button{font-size:.79rem}.actions button{padding-inline:5px}.choice button{font-size:.86rem}}
+
+</style>
+</head>
+<body>
+<a class="jump" id="skip" href="#level" data-label="Przejdź do zadania|Skip to the puzzle"></a>
+<header><nav class="wrap">
+<div class="brand">
+<svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+<path d="M22 16c-6-10-17-7-17 3 0 10 12 13 19 2l2-4c7-11 17-8 17 2 0 9-10 13-16 5" fill="none" stroke="#007d74" stroke-width="4" stroke-linecap="round"/>
+<circle cx="13" cy="19" r="3" fill="#172e43"/><circle cx="35" cy="19" r="3" fill="#172e43"/>
+<path d="m13 28 3 5m19-5-3 5" fill="none" stroke="#172e43" stroke-width="2.6"/>
+<rect x="11" y="31" width="26" height="12" rx="2.5" fill="#ffc259" stroke="#172e43" stroke-width="2.8"/>
+</svg><span id="brand"></span>
+</div>
+<div class="prog"><div class="track"><div id="fill"></div></div><b id="completed"></b><span id="completedLabel" data-label="ukończonych|completed"></span></div>
+<div class="tools">
+<button id="tasks" data-i="grid" data-label="Zadania|Puzzles"></button>
+<button id="math" data-i="book" data-label="Działania w grupie|Group operations"></button>
+<button id="how" data-i="help" data-label="Jak grać?|How to play"></button>
+</div>
+<div class="lang"><button lang="pl" aria-label="Polski" id="pl">PL</button><button lang="en" aria-label="English" id="en">EN</button></div>
+</nav></header>
+<noscript>Włącz JavaScript, aby zagrać. Enable JavaScript to play.</noscript>
+<main class="wrap">
+<div class="intro">
+<div><div id="kicker" class="kicker"></div><h1 id="level" tabindex="-1"></h1><p id="goal"></p></div>
+<div class="actions">
+<button id="hint" data-i="bulb" data-label="Podpowiedź|Hint"></button>
+<button id="giveup"></button>
+<button id="backToAttempt" data-i="undo" data-label="Wróć do mojej próby|Back to my attempt" hidden></button>
+<button id="reset" data-i="reset" data-label="Od nowa|Restart"></button>
+<button id="next" data-i="skip" data-label="Pomiń|Skip"></button>
+</div>
+</div>
+<div class="grid">
+<section class="board" aria-labelledby="wallLabel">
+<h2 class="sr" id="wallLabel" data-label="Sprawdź, co się stanie po wyjęciu kołków|Try removing the pegs"></h2>
+<div class="bar spread">
+<div class="state" id="state"></div>
+<button id="restore" class="ghost" data-i="reset" data-label="Przywróć kołki|Restore pegs"></button>
+</div>
+<div id="display">
+<svg id="drawing" viewBox="0 0 800 393" aria-hidden="true">
+<defs>
+<linearGradient id="frame" x1="0" y1="0" x2="0.22" y2="1">
+<stop stop-color="#ffe2a5"/><stop offset=".23" stop-color="#cf8a49"/><stop offset=".5" stop-color="#ffc778"/><stop offset="1" stop-color="#b86734"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9ad"/><stop offset="1" stop-color="#d9944d"/></linearGradient>
+<linearGradient id="shine" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="white" stop-opacity=".42"/><stop offset=".5" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#071929" stop-opacity=".1"/></linearGradient>
+<filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#051626" flood-opacity=".56"/></filter>
+<g id="peg">
+<circle r="31" cy="5" fill="#081e2f" opacity=".8"/><circle r="29" cy="3" fill="currentColor"/><circle r="29" cy="4" fill="#06162d" opacity=".45"/>
+<circle r="29" stroke="#092639" stroke-width="2" fill="currentColor"/><circle r="26.5" stroke="white" stroke-opacity=".48" stroke-width="1.6" fill="url(#shine)"/>
+<circle r="21.5" fill="none" stroke="#0b2235" stroke-opacity=".32" stroke-width="1.2"/>
+</g>
+<path id="cord" fill="none"/>
+<g id="thread" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <use href="#cord" stroke="#0a1a28" stroke-width="11"/>
+ <use href="#cord" stroke="#bd7738" stroke-width="9"/>
+ <use href="#cord" stroke="#ffdc97" stroke-width="6.8"/>
+ <use href="#cord" stroke="#af702f" stroke-opacity=".52" stroke-width="5.6" stroke-dasharray=".9 6.2"/>
+</g></defs>
+<g id="camera">
+<g id="floor" opacity="0"><path d="M-225 579H1025" stroke="#bad1de" stroke-width="2" opacity=".6"/><path d="M-225 584H1025" stroke="#081e2f" stroke-width="7" opacity=".55"/></g>
+<g id="studs"></g><g id="cable"><use href="#thread"/><g id="arrowheads" stroke="#653814" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></g>
+<g id="picture">
+<g id="artwork" transform="translate(250,193)" filter="url(#shadow)">
+<rect x="-15" y="-16" width="330" height="186" rx="3" fill="#854227" stroke="#341f19" stroke-width="2"/>
+<rect x="-14" y="-16" width="328" height="182" rx="2" fill="url(#frame)" stroke="#ffda91" stroke-width="1.4"/>
+<path d="M-14-16H314L302-4H-2Z" fill="#ffe1a0" opacity=".62"/>
+<path d="M314-16V166L302 154V-4Z" fill="#974f2e" opacity=".58"/>
+<path d="M-14 166H314L302 154H-2Z" fill="#f3b364"/>
+<rect x="-10" y="-12" width="320" height="174" rx="1" stroke="#865025" stroke-width="1.5" fill="none"/>
+<rect x="-6" y="-8" width="312" height="166" fill="#fff1d2" stroke="url(#rim)" stroke-width="3"/>
+<g transform="translate(5,0) scale(.9666667)"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="154" viewBox="0 0 300 154" overflow="hidden">
+<defs>
+ <linearGradient id="illSky" x2="0" y2="100%"><stop stop-color="#f8a16b"/><stop offset=".54" stop-color="#ffdc99"/><stop offset="1" stop-color="#fff5c8"/></linearGradient>
+ <linearGradient id="illLake" x2="0" y2="100%"><stop stop-color="#fff2b0"/><stop offset=".27" stop-color="#8fe0c6"/><stop offset="1" stop-color="#158598"/></linearGradient>
+ <linearGradient id="illSun" x2="0" y2="100%"><stop stop-color="#ff582f"/><stop offset="1" stop-color="#ff9741"/></linearGradient>
+ <path id="illFir" d="M0 0-5 15-2 14-8 25-4 23-11 36-6 34-13 47-8 45-16 60-2 57-2 69H2V57L16 60 8 45 13 47 6 34 11 36 4 23 8 25 2 14 5 15Z"/>
+</defs>
+<path fill="url(#illSky)" d="M0 0H300V104H0Z"/>
+<circle cx="206" cy="47" r="30" fill="url(#illSun)"/>
+<path fill="#fff3c8" opacity=".82" d="M0 16H34L29 18H0ZM0 21H69L46 24H0ZM180 51H249L263 54H219L212 53H180ZM229 26H300V28H251ZM149 38H188L177 40H157ZM162 58H215L200 60H169Z"/>
+<g fill="none" stroke="#313d50" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M136 22l6 3 6-5M155 14l4 2 4-3M153 28l3 2 4-3"/></g>
+<path fill="#83b9bc" d="M0 69 44 48 73 66 106 54 129 61 162 44 191 68 209 61 218 67 259 36 300 60V104H0Z"/>
+<path fill="#ffefc0" d="M144 53 162 44 178 57 164 51 165 55 158 51 150 56ZM226 61 259 36 287 52 262 45 255 50 255 46 243 56 239 55Z"/>
+<path fill="#528da3" d="M125 86 166 62 180 72 186 70 210 86 240 61 250 64 272 49 300 62V105H125Z"/>
+<path fill="#fcb571" d="M166 62 180 72 186 70 210 86 185 78 182 80 178 75ZM210 86 240 61 250 64 238 65 235 70 231 70Z"/>
+<path fill="#296881" d="M0 62 36 33 53 48 60 45 83 68 82 100H0Z"/>
+<path fill="#ffdfaa" d="M17 48 36 33 53 48 60 45 83 68 57 54 54 58 38 43 33 49 32 43Z"/>
+<path fill="#164967" d="M0 96 48 65 62 60 100 16 117 38 125 36 147 61 155 63 189 93 204 101H0Z"/>
+<path fill="#347d90" d="M22 82 48 65 62 60 100 16 80 51 74 53 72 62 50 73ZM60 95 92 62 85 77 103 61 107 68ZM127 60 143 73 135 71 166 96 133 80Z"/>
+<path fill="#feeec8" d="M54 63 62 60 100 16 117 38 125 36 147 61 155 63 167 74 142 65 123 49 122 56 112 46 107 51 99 37 96 45 92 42 79 60 82 49 75 55 73 51 65 62Z"/>
+<path fill="#fba76c" d="M100 16 117 38 125 36 147 61 155 63 177 83 150 69 138 67 126 53 122 56 125 42 117 47 109 34 111 42ZM107 51 123 67 119 56 136 77 114 66Z"/>
+<path fill="#18858a" d="M0 63 26 74 46 72 70 81 89 78 135 91 164 85 188 92 214 84 232 83 246 74 258 72 279 61 300 63V106H0Z"/>
+<path fill="#09445b" d="M0 67 30 88 60 84 76 90 91 89 132 102H0ZM300 58 264 84 242 87 209 102H300Z"/>
+<path fill="url(#illLake)" d="M0 102H300V154H0Z"/>
+<path fill="#1e7a88" d="M0 102H132L86 109H110L76 116H0ZM300 102H209L257 107H244L300 118Z"/>
+<path fill="#ffe59e" d="M158 103H230L206 106 225 108 185 109 205 111 170 113 188 110 170 107 195 106ZM177 115H222L209 117H195L199 118H164ZM189 122H229L204 125H174ZM169 132H206L181 134H156Z"/>
+<path stroke="#bcead3" stroke-width="2" d="M59 114h46m11-6h23m-40 16h46m76-10h35m-133 24h52m-67-7h14m-41-12h6m123 9h40"/>
+<g fill="#0c324a">
+<path d="M0 96 24 99 37 104 61 108 85 121 106 124 146 154H0ZM300 87 276 101 248 116 229 125 216 135 183 154H300Z"/>
+<use href="#illFir" transform="translate(7 17) scale(1.48)"/><use href="#illFir" transform="translate(28 49) scale(1.02)"/><use href="#illFir" transform="translate(43 75) scale(.67)"/><use href="#illFir" transform="translate(55 66) scale(.92)"/><use href="#illFir" transform="translate(72 87) scale(.55)"/><use href="#illFir" transform="translate(90 104) scale(.35)"/>
+<use href="#illFir" transform="translate(299 27) scale(1.32)"/><use href="#illFir" transform="translate(278 50) scale(1)"/><use href="#illFir" transform="translate(262 74) scale(.71)"/><use href="#illFir" transform="translate(248 89) scale(.5)"/><use href="#illFir" transform="translate(233 104) scale(.36)"/>
+</g></svg>
+</g>
+<rect x="5" y="0" width="290" height="149" stroke="#865025" stroke-width="1" fill="none"/>
+</g>
+</g>
+<use href="#thread" id="front" visibility="hidden"/>
+<g id="ends"></g></g>
+</svg>
+<div id="pins" aria-hidden="true"></div>
+</div>
+<div id="trials"></div>
+<div id="transport" hidden>
+<button id="play"></button><button id="replay"></button>
+<input type="range" min="0" max="1000" value="0" step="1" id="seek">
+<select id="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+</div>
+<div class="summary"><div id="resid"><span id="resLabel" data-label="Po skróceniu|After cancellation"></span><span id="resWord"></span></div>
+<button id="steps" data-i="list" data-label="Krok po kroku|Step by step"></button></div>
+<details id="energyPanel">
+<summary data-label="Jak porusza się sznurek? · Energia|How does the rope move? · Energy"></summary>
+<div class="energyBody">
+<div id="readings">
+<div><span data-label="Rozciąganie|Stretch"></span><b id="stretch"></b></div>
+<div><span data-label="Zginanie|Bending"></span><b id="bending"></b></div>
+<div><span data-label="Odpychanie|Repulsion"></span><b id="repulsion"></b></div>
+<div><span data-label="Suma|Sum"></span><b id="potential"></b></div>
+</div>
+<p data-label="Wartości w jednostkach umownych opisują energię wewnętrzną sznurka w bieżącym położeniu. Przesuń suwak czasu, żeby porównać kolejne ułożenia.|These values show the rope’s internal energy in relative units. Drag the time slider to compare shapes."></p>
+<p data-label="Tak jak w KnotLab, sznurek dąży do mniejszego rozciągnięcia i łagodniejszych zgięć. Oddalone wzdłuż sznurka fragmenty odpychają się. W rzucie na ekran mogą się krzyżować. Kołki stanowią przeszkody.|As in KnotLab, the rope tends to relax its stretch and sharp bends. Parts far apart along the rope repel one another. Strands may cross in the screen projection. Pegs are solid obstacles."></p>
+<p data-label="To uproszczony model sprężystej nici. Podczas zsuwania zmieniamy liczbę punktów obliczeniowych. Ruch ramki, grawitacja i zmiana liczby punktów mogą zwiększać sumę. Nie jest to całkowita energia mechaniczna układu.|The model uses a simplified elastic string. As it slides, the number of sample points changes. This, gravity and frame motion can increase the sum. The readout excludes the motion and gravitational energy of the system."></p>
+</div></details>
+</section>
+<section class="panel" id="sidePanel" aria-labelledby="creator">
+<div id="examplePanel" hidden></div>
+<div id="playingPanel">
+<div id="freeN" class="row" hidden></div><button id="demo" class="secondary full" hidden data-label="Załaduj komutator A i B|Load the A and B commutator"></button>
+<div id="edit">
+<h2 id="creator" data-label="Ułóż sznurek|Wrap the rope"></h2>
+<p data-label="Wybierz kołek i kierunek owinięcia.|Choose a peg and a direction."></p>
+<div id="moves"></div>
+<button id="tutorial" class="subtle" data-i="help" data-label="Samouczek · Co oznaczają A i A⁻¹?|Tutorial · What do A and A⁻¹ mean?"></button>
+</div>
+<div class="divider"></div>
+<div class="spread"><h3 data-label="Twoje ruchy|Your moves"></h3><span id="count" class="count"></span></div>
+<div class="seq" id="sequence"></div>
+<div class="editbar">
+<button id="undo" data-i="undo" data-label="Cofnij|Undo"></button>
+<button id="redo" data-i="redo" data-label="Ponów|Redo"></button>
+<button id="clear" data-i="bin" data-label="Wyczyść|Clear"></button>
+</div>
+<button id="check" class="primary full"></button>
+<div id="feedback" hidden></div>
+<button id="history" class="full secondary"></button><div id="under"><button id="all" class="subtle" data-i="table" data-label="Wyniki prób|All trials"></button><button id="lab" class="subtle" data-i="flask"></button></div>
+</div>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>Paweł Dłotko · Dioscuri Centre in Topological Data Analysis</span><a id="outreach" href="https://dioscuri-tda.org/outreach.html" data-label="Wszystkie gry Dioscuri TDA|All Dioscuri TDA games"></a></footer>
+<div class="sr" role="status" id="live" aria-atomic="true"></div>
+<dialog id="modal" aria-labelledby="modalTitle">
+<div class="dhead"><h2 id="modalTitle"></h2><button id="close" autofocus></button></div>
+<div id="copy"></div>
+</dialog>
+<script>
+'use strict';
+/* Each move is a turn around one peg: a = clockwise, A = counterclockwise.
+   A set bit in the mask removes a peg (A=1, B=2, C=4, D=8). */
+const Puzzle = (() => {
+  'use strict';
+  const bit = {a:1, A:1, b:2, B:2, c:4, C:4, d:8, D:8};
+  const inverse = {a:'A', A:'a', b:'B', B:'b', c:'C', C:'c', d:'D', D:'d'};
+
+  function project(word, mask) {
+    if (typeof word !== 'string' || /[^a-dA-D]/.test(word))
+      throw new TypeError('Expected a word in aAbBcCdD');
+    if (!Number.isInteger(mask) || mask < 0 || mask > 15)
+      throw new RangeError('Invalid peg mask');
+    return mask ? Array.from(word).filter(c => !(bit[c] & mask)).join('') : word;
+  }
+
+  // The stack is always reduced. Record a snapshot only for a traced trial.
+  function cancel(word, steps) {
+    const stack = [];
+    for (let i = 0; i < word.length; ++i) {
+      const c = word[i];
+      if (stack[stack.length - 1] === inverse[c]) {
+        stack.pop();
+        if (steps) steps.push(stack.join('') + word.slice(i + 1));
+      } else {
+        stack.push(c);
+      }
+    }
+    return stack.join('');
+  }
+
+  function reduce(word, mask = 0) {
+    return cancel(project(word, mask));
+  }
+
+  function trace(word, mask = 0) {
+    const first = project(word, mask);
+    const steps = [first];
+    cancel(first, steps);
+    return steps;
+  }
+
+  function test(word, n, minimums) {
+    if (!Number.isInteger(n) || n < 1 || n > 4)
+      throw new RangeError('Use one to four pegs');
+    const limit = 1 << n;
+    if (!Array.isArray(minimums) || minimums.some(m => !Number.isInteger(m) || m < 0 || m >= limit))
+      throw new RangeError('Invalid minimal set');
+    if ([...word].some(c => bit[c] >= limit))
+      throw new RangeError('Word uses an inactive peg');
+    const weight = m => m.toString(2).split('1').length - 1;
+    const masks = Array.from({length: limit}, (_, i) => i);
+    masks.sort((a, b) => weight(a) - weight(b) || a - b);
+    return masks.map(mask => {
+      const reduced = reduce(word, mask);
+      const falls = reduced.length === 0;
+      const expected = minimums.some(m => (mask & m) === m);
+      return {mask, falls, expected, ok: falls === expected, reduced};
+    });
+  }
+
+  return Object.freeze({reduce, trace, test});
+})();
+
+// Each entry has a starting word, a sample solution, and a list of minimal removal sets.
+// The verifier checks the complete truth table, not a match with the sample solution.
+const tasks = [
+ {n:2,sets:[1,2],start:'ab',answer:'abAB',
+ name:'Dwa kołki, jeden obraz|Two pegs, one picture',
+ goal:'Obraz ma wisieć na obu kołkach i spaść po wyjęciu dowolnego z nich.|The picture must hang with both pegs in place and fall when either one is removed.'},
+ {n:2,sets:[3],start:'abAB',answer:'ab',limit:2,
+ name:'Podwójne zabezpieczenie|Double protection',
+ goal:'Użyj najwyżej dwóch ruchów. Obraz ma spaść dopiero po wyjęciu obu kołków.|Use at most two moves. The picture must fall only when both pegs are removed.'},
+ {n:3,sets:[3,5,6],start:'abc',answer:'abcABC',
+ name:'Dwa z trzech|Two out of three',
+ goal:'Po wyjęciu jednego kołka obraz ma wisieć. Po wyjęciu dowolnych dwóch ma spaść.|The picture must stay up when one peg is removed and fall when any two are removed.'},
+ {n:3,sets:[1,6],start:'abcABC',answer:'abcACB',
+ name:'Jeden albo para|One or a pair',
+ goal:'Obraz ma spaść, gdy wyjmiesz A lub oba kołki B i C. Samo wyjęcie B albo C nie wystarczy.|Make it fall when A is removed or when both B and C are removed. Removing just B or C must leave it hanging.'},
+ {n:3,sets:[3,5],start:'abc',answer:'abcBC',
+ name:'Kołek zapasowy|A spare peg',
+ goal:'A sam utrzyma obraz. Bez A potrzeba obu pozostałych kołków.|A alone must hold the picture. Without A, both other pegs are needed.'},
+ {n:3,sets:[1,2,4],start:'abcBC',answer:'abcBCAcbCB',
+ name:'Każdy jest ważny|Every peg matters',
+ goal:'Obraz ma wisieć, dopóki wszystkie trzy kołki są na miejscu. Wyjęcie któregokolwiek ma go uwolnić.|The picture must hang with all three pegs in place. Removing any one of them must release it.'},
+ {n:4,sets:[7,11,13,14],start:'abcd',answer:'abcdABCD',limit:8,
+ name:'Trzy z czterech|Three out of four',
+ goal:'W najwyżej ośmiu ruchach spraw, by obraz spadł dopiero po wyjęciu dowolnych trzech kołków.|Use at most eight moves. The picture must fall only once any three pegs have been removed.'},
+ {n:4,sets:[3,12],start:'abcdABCD',answer:'abcdBADC',
+ name:'Dwie drużyny|Two teams',
+ goal:'Obraz ma spaść, gdy zabraknie całej pary A i B lub całej pary C i D. Po jednym z każdej pary wystarczy do utrzymania obrazu.|Make it fall if both A and B or both C and D are missing. One peg from each pair must be enough to hold it.'},
+ {n:4,sets:[1,14],start:'abcdABCD',answer:'abcdADCB',
+ name:'Jeden albo trzy|One or three',
+ goal:'Obraz ma spaść po wyjęciu A lub wszystkich trzech pozostałych kołków. W każdym innym przypadku ma wisieć.|Removing A or all three other pegs must release the picture. Otherwise it must stay up.'},
+ {n:4,sets:[1,2,4,8],start:'abABcdCD',answer:'abABcdCDbaBAdcDC',
+ name:'Cztery niezbędne kołki|Four essential pegs',
+ goal:'Zawieś obraz na czterech kołkach tak, by wyjęcie dowolnego z nich wystarczyło do jego uwolnienia.|Hang the picture on four pegs so that removing any single peg makes it fall.'}
+];
+const sandbox={n:3,start:'abcACB',sets:[],name:'Własne eksperymenty|Free play',goal:'Ułóż własne zawieszenie. Przewiduj, kiedy obraz spadnie, a potem sprawdź wszystkie możliwości.|Create a hanging. Predict when the picture will fall, then test all combinations.'};
+
+/* Rope geometry in board units. Screen y grows downwards. No DOM needed. */
+const Rope=(()=>{
+ const X=(n,i)=>400+(i-(n-1)/2)*[0,0,264,218,165][n], Y=76, R=35;
+ const clamp=x=>Math.max(0,Math.min(1,x)), smooth=x=>(x=clamp(x),x*x*(3-2*x));
+ const mix=(a,b,t)=>a+(b-a)*t, dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const id=c=>'abcd'.indexOf(c.toLowerCase()), PI=Math.PI;
+ function resample(p,step=7,count){
+  const ds=[0];
+  for(let i=1;i<p.length;i++)ds.push(ds[i-1]+dist(p[i],p[i-1]));
+  const length=ds.at(-1),N=count||Math.max(2,Math.ceil(length/step)),out=[p[0]];
+  for(let i=1,j=1;i<N;i++){
+   const s=length*i/N;
+   while(j<ds.length-1&&ds[j]<s)j++;
+   const k=(s-ds[j-1])/(ds[j]-ds[j-1]||1);
+   out.push([mix(p[j-1][0],p[j][0],k),mix(p[j-1][1],p[j][1],k)])
+  }
+  out.push(p.at(-1));return out
+ }
+ function layout(n,w){
+  const points=[[330,177]],count=[0,0,0,0];
+  function curve(cx,cy,dx,dy,x,y){
+   const [u,v]=points.at(-1);
+   for(let j=1;j<=24;j++){
+    const t=j/24,s=1-t;
+    points.push([u*s**3+3*cx*s*s*t+3*dx*s*t*t+x*t**3,v*s**3+3*cy*s*s*t+3*dy*s*t*t+y*t**3])
+   }
+  }
+  function arc(p,start){
+   for(let j=1;j<=12;j++){
+    const a=PI/2*(j/12+(start?-1:0));
+    points.push([p.x+p.s*p.r*Math.sin(a),Y-p.r*Math.cos(a)])
+   }
+  }
+  const pieces=[...w].map(c=>{
+    const i=id(c),s=c===c.toLowerCase()?1:-1,r=38+Math.min(count[i]++,3)*10,x=X(n,i);
+    return {i,s,x,r,y:Y-r,entry:x-s*r,exit:x+s*r}
+  });
+  for(let k=0;k<pieces.length;k++){
+   const p=pieces[k],prev=pieces[k-1];
+   if(!prev){
+    curve(330,159,p.entry,145,p.entry,Y);arc(p,true)
+   }else if(p.s===prev.s&&p.i-prev.i===p.s){
+    const mid=(p.x+prev.x)/2;
+    curve(mid,prev.y,mid,p.y,p.x,p.y)
+   }else{
+    arc(prev,false);
+    const y=128+((k-1)%5)*8,dir=Math.sign(p.entry-prev.exit),b=Math.min(46,Math.abs(p.entry-prev.exit)/2);
+    curve(prev.exit,y-12,prev.exit+dir*b*.28,y,prev.exit+dir*b,y);
+    points.push([p.entry-dir*b,y]);curve(p.entry-dir*b*.28,y,p.entry,y-12,p.entry,Y);
+    arc(p,true)
+   }
+   if(k===pieces.length-1){arc(p,false);curve(p.exit,145,470,159,470,177)}
+  }
+  if(!w)curve(351,220,449,220,470,177);
+  return resample(points)
+ }
+ // KnotLab_Dynamika, open-path model. The two terminal points belong to
+ // the picture. Positions are measured in units of one nominal 7 px bond.
+ const bond=7,spring=4,bend=1.75,lambda=5,repel=.48,K=27.08*repel;
+ // A 2D crossing is a projection. Allow overpasses by softening pair distances.
+ // A shifted-force cut-off gives zero pair energy and derivative at the boundary.
+ const soft2=1.15**2,range=4,cut2=range*range+soft2,
+       cut5=cut2**(-2.5),cut7=cut2**(-3.5);
+ const buckets=new Int32Array(4096);
+ let fx,fy,next,coeff,buffer;
+ function evaluate(p,forces=false){
+  const n=p.length,end=n-1;
+  if(!fx||fx.length<n){
+   fx=new Float64Array(n);fy=new Float64Array(n);next=new Int32Array(n);
+   coeff=new Float64Array(n);buffer=Array.from({length:n},()=>[0,0]);
+   for(let i=1;i<n;i++)coeff[i]=1/(1+2*lambda-lambda*lambda*coeff[i-1])
+  }
+  if(forces){fx.fill(0,0,n);fy.fill(0,0,n)}
+  let stretch=0,bending=0,repulsion=0;
+  buckets.fill(-1);
+  for(let i=0;i<n;i++){
+   const x=p[i][0]/bond,y=p[i][1]/bond,j=i+1;
+   if(i<end){
+    const dx=p[j][0]/bond-x,dy=p[j][1]/bond-y,l=Math.sqrt(dx*dx+dy*dy);
+    const compressed=Math.min(0,l-.815);
+    stretch+=l*l*l/3+spring*(l-1)*(l-1)/2+16*compressed*compressed;
+    if(forces){
+     const m=l+(spring*(l-1)+32*compressed)/Math.max(l,1e-10);
+     fx[i]+=m*dx;fy[i]+=m*dy;fx[j]-=m*dx;fy[j]-=m*dy;
+    }
+    if(i>0){
+     const bx=dx-x+p[i-1][0]/bond,by=dy-y+p[i-1][1]/bond;
+     bending+=.5*bend*(bx*bx+by*by);
+     if(forces){
+      fx[i]+=2*bend*bx;fy[i]+=2*bend*by;
+      fx[j]-=bend*bx;fy[j]-=bend*by;
+      fx[i-1]-=bend*bx;fy[i-1]-=bend*by;
+     }
+    }
+   }
+   // Hash 4-bond cells; only nine buckets can contribute to the short-range term.
+   const cell=((Math.floor(y/range)+6)*64+Math.floor(x/range)+6)&4095;
+   for(let h=-64;h<=64;h+=64)for(let k=-1;k<=1;k++){
+    for(let a=buckets[(cell+h+k)&4095];a>=0;a=next[a]){
+     if(a===i-1||(!a&&i===end))continue;
+     const vx=x-p[a][0]/bond,vy=y-p[a][1]/bond,s=vx*vx+vy*vy+soft2;
+     if(s>=cut2)continue;
+     const inv5=1/(s*s*Math.sqrt(s));
+     repulsion+=K*((inv5-cut5)/5+.5*cut7*(s-cut2));
+     if(forces){
+      const f=K*(inv5/s-cut7);
+      fx[i]+=vx*f;fy[i]+=vy*f;fx[a]-=vx*f;fy[a]-=vy*f;
+     }
+    }
+   }
+   next[i]=buckets[cell];buckets[cell]=i
+  }
+  return {stretch,bending,repulsion,potential:stretch+bending+repulsion}
+ }
+ // KnotLab's openFilter: solve (I + lambda L) a = F on the interior vertices.
+ function openFilter(v,end){
+  v[0]=v[end]=0;
+  for(let i=1;i<end;i++)v[i]=(v[i]+lambda*v[i-1])*coeff[i];
+  for(let i=end-1;i>=1;i--)v[i]+=lambda*coeff[i]*v[i+1]
+ }
+ // This downhill correction is separate from remeshing, gravity and the moving
+ // anchors. Only its own fixed-mesh, fixed-end internal energy must decrease.
+ function descentTrial(p,xs){
+  const e=evaluate(p,true),n=p.length,last=n-1;
+  openFilter(fx,last);openFilter(fy,last);
+  let peak=0;
+  for(let i=1;i<last;i++)peak=Math.max(peak,fx[i]*fx[i]+fy[i]*fy[i]);
+  if(peak<1e-14)return p;
+  let step=bond*Math.min(.23,.138/Math.sqrt(peak));
+  const q=buffer.slice(0,n);q[0]=p[0];q[last]=p[last];
+  for(let trial=0;trial<5;trial++,step*=.5){
+   for(let i=1;i<last;i++){
+    let u=p[i][0]+step*fx[i],v=p[i][1]+step*fy[i];
+    for(const px of xs){
+     const A=u-px,B=v-Y,d=A*A+B*B;
+     if(d<R*R){const r=R/Math.sqrt(d);u=px+A*r;v=Y+B*r}
+    }
+    q[i][0]=u;q[i][1]=v;
+   }
+   if(evaluate(q).potential<=e.potential+1e-13*n)return q;
+  }
+  return p
+ }
+
+ // Adaptive string relaxation. Tangential motion is free, so redistribute samples
+ // by arc length. Project after each small step to enforce unilateral peg contact.
+ function relax(p,xs,pulled,step,left,right){
+  if(step%2===1)p=descentTrial(p,xs);
+  const q=[left],m=p.length-1;
+  for(let i=1;i<m;i++){
+   const [x,y]=p[i],h=Math.min(i,m-i,5);
+   const a=p[i-h],b=p[i+h],a1=p[i-1],b1=p[i+1];
+   const tx=.5*(a[0]+b[0])-x,ty=.5*(a[1]+b[1])-y;
+   let dx=.48*tx+.36*(.5*(a1[0]+b1[0])-x),dy=.48*ty+.36*(.5*(a1[1]+b1[1])-y);
+   const free=Math.min(1,step/13),g=Math.max(0,1-step/32);
+   let boost=0;
+   for(const px of pulled)boost=Math.max(boost,clamp(1.7-Math.abs(px-x)/100));
+   dx*=free;dy=dy*free+.068+g*(.28+3.1*boost);
+   const cap=Math.min(1,4.3/(Math.sqrt(dx*dx+dy*dy)||1));
+   let u=x+dx*cap,v=y+dy*cap;
+   for(const px of xs){
+    const A=u-px,B=v-Y,d=A*A+B*B;
+    if(d<R*R){const r=R/Math.sqrt(d);u=px+A*r;v=Y+B*r}
+   }
+   q.push([u,v])
+  }
+  q.push(right);return resample(q);
+ }
+ function pose(cx,cy,angle){
+  const u=70*Math.cos(angle),v=70*Math.sin(angle);
+  return {cx,cy,angle,left:[cx-u,cy-v],right:[cx+u,cy+v]}
+ }
+ const initial=(n,w)=>({...pose(400,177,0),points:layout(n,w),zoom:1,phase:'ready'});
+ // The released string and frame now accelerate together. The frame hits the floor
+ // first. The free string keeps its inertia, with distance constraints and damping.
+ function fall(start){
+  const frames=[],N=32,dt=1/96,gravity=1500,base=390;
+  let p=resample(start.points,7,N),past=p.map(([x,y])=>[x,y-.65]);
+  let y=start.cy,vy=44,touch=-1;
+  let len=0;for(let i=1;i<=N;i++)len+=dist(p[i-1],p[i]);
+  for(let k=1;k<=156;k++){
+   vy+=gravity*dt;
+   y+=vy*dt;
+   if(y>=base){
+    y=base;
+    if(touch<0)touch=k;
+    vy=Math.abs(vy)>40?-vy*.17:0
+   }
+   const angle=start.angle*clamp((base-y)/(base-start.cy));
+   const a=pose(start.cx,y,angle);
+   evaluate(p,true);openFilter(fx,N);openFilter(fy,N);
+   const proj=p.map(([x,v],i)=>[x+(x-past[i][0])*.982+.08*fx[i],v+(v-past[i][1])*.982+dt*dt*gravity+.08*fy[i]]);
+   past=p;p=proj;
+   p[0]=a.left;p[N]=a.right;
+   const rest=mix(len,213,smooth(k/52))/N;
+   for(let j=0;j<14;j++){
+    for(let i=0;i<N;i++){
+     const l=(j%2)?N-1-i:i,r=l+1;
+     const x=p[r][0]-p[l][0],v=p[r][1]-p[l][1];
+     const mult=(1-rest/(Math.sqrt(x*x+v*v)||1))*(l===0||r===N?1:.5);
+     if(l){p[l][0]+=x*mult;p[l][1]+=v*mult}
+     if(r<N){p[r][0]-=x*mult;p[r][1]-=v*mult}
+    }
+   }
+   for(let i=1;i<N;i++)p[i][1]=Math.max(116,p[i][1]);
+   frames.push({...a,points:p,phase:touch<0?'drop':'land',zoom:mix(start.zoom,.65,smooth(k/45))});
+  }
+  return frames
+ }
+ function run(n,w,removed,prior=null,oldMask=0){
+  const out=Puzzle.reduce(w,removed),xs=[],pull=[];
+  for(let i=0;i<n;i++)if(!(removed&(1<<i)))xs.push(X(n,i));else if(!(oldMask&(1<<i)))pull.push(X(n,i));
+  const first=prior||initial(n,w),steps=[first];
+  const dx=out?Math.max(-200,Math.min(200,(X(n,id(out[0]))+X(n,id(out.at(-1))))*.5-400)):first.cx-400;
+  const targetY=out?211+10*(n-xs.length):Math.max(first.cy,210);
+  let p=first.points,free=false;
+  const budget=Math.max(520,w.length*96),skip=Math.max(1,Math.floor(w.length/12));
+  for(let k=1;k<=budget;k++){
+   const h=smooth(k/88)+.06*Math.sin((k-72)*.084)*smooth((k-72)/17)*(1-smooth((k-86)/56));
+   const x=mix(first.cx,400+dx,h), y=mix(first.cy,targetY,smooth(k/48))+
+       6*Math.sin((k-20)*.093)*smooth((k-20)/18)*(1-smooth((k-36)/70));
+   const tilt=first.angle*(1-smooth(k/40))-Math.min(1,Math.max(-1,(400+dx-first.cx)/136))*Math.sin(k/14)*.095*(1-smooth((k-14)/105));
+   const a=pose(x,y,tilt);
+   p=relax(p,xs,pull,k,a.left,a.right);
+   free=!out&&p.every(q=>q[1]>116);
+   const last=free||(out&&k>=Math.max(152,Math.min(680,56+15*w.length)))||k===budget;
+   if(k%skip===0||last){
+    const zoom=mix(first.zoom,Math.min(.94,385/(targetY+196)),smooth(k/48));
+    steps.push({...a,points:p,zoom,phase:last&&out?'held':'slip'})
+   }
+   if(last)break
+  }
+  const tumble=free?fall(steps.at(-1)):[];
+  const slideMS=Math.min(4400,Math.max(840,(steps.length-1)*skip*15));
+  const timeMS=slideMS+(free?1640:0);
+  return {duration:timeMS,slideMS,free,word:out,steps,tumble,at(time){
+    if(time>slideMS&&free)return tumble[Math.min(tumble.length-1,Math.floor((time-slideMS)/1640*tumble.length))];
+    return steps[Math.round(clamp(time/slideMS)*(steps.length-1))]
+  }}
+ }
+ return Object.freeze({layout,run,initial,X,energy:evaluate});
+})();
+
+const $=id=>document.getElementById(id);
+const paths={
+ grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ book:'M12 6Q8 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.2Q12 12 12 14 M12 17h.1',
+ bulb:'M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9z M10 21h4',
+ reset:'M3 4v6h6 M3 10a9 9 0 1 1 1 7',
+ skip:'M5 5l11 7-11 7z M19 5v14',
+ undo:'M9 4 3 10l6 6M3 10h10q8 0 8 9',
+ redo:'M15 4l6 6-6 6M21 10H11q-8 0-8 9',
+ bin:'M3 6h18M6 6l1 15h10l1-15 M9 6V3h6v3 M10 10v7m4-7v7',
+ table:'M3 4h18v16H3z M3 9h18M3 14h18M10 9v11',
+ flask:'M9 3h6 M10 3v7L3 20q0 1 1 1h16q1 0 1-1l-7-10V3 M7 15h10',
+ close:'M5 5l14 14M19 5 5 19', ok:'M4 13l5 5L20 6',
+ check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M7 12l3 3 7-7',
+ list:'M4 6h1 M4 12h1 M4 18h1 M9 6h12 M9 12h12 M9 18h12',
+ frame:'M2 9h20v12H2z M5 9l7-6 7 6 M2 18l6-5 5 5 3-3 6 5',
+ down:'M4 3v5M10 2v3M17 3v5 M3 9l18 3-1 10-18-3z',
+ cw:'M20 10a8.3 8.3 0 1 0-.8 6.4 M20.5 4v6h-6',
+ ccw:'M4 10a8.3 8.3 0 1 1 .8 6.4 M3.5 4v6h6'
+};
+const icon=k=>'<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="'+paths[k]+'"/></svg>';
+const q=new URLSearchParams(location.search);
+const read=(k,s)=>{try{return localStorage.getItem('picture-v1-'+k)||s}catch{return s}};
+function save(k,s){try{localStorage.setItem('picture-v1-'+k,s)}catch{}}
+let lang=q.get('lang')||read('lang','pl'); if(lang!=='en')lang='pl';
+const tr=s=>s.split('|')[lang==='en'?1:0]||s.split('|')[0];
+const T=(pl,en)=>lang==='en'?en:pl, two=n=>String(n).padStart(2,'0');
+const done=new Set(read('done','').split(',').filter(x=>/^([0-9])$/.test(x)).map(Number));
+const cache=new Map();
+let index=-2,previous=0,task,word='',mask=0,before=[],after=[],hintNo=0,feedback=null,loaded=false;
+const alphabet='abcd',peg=i=>'ABCD'[i], id=c=>alphabet.indexOf(c.toLowerCase());
+const cw=c=>c===c.toLowerCase(), flip=c=>cw(c)?c.toUpperCase():c.toLowerCase();
+const describe=c=>c.toUpperCase()+', '+(cw(c)?T('zgodnie z ruchem wskazówek zegara','clockwise'):T('przeciwnie do ruchu wskazówek zegara','counterclockwise'));
+const nameMask=m=>[...alphabet].filter((c,i)=>m&(1<<i)).join(', ').toUpperCase()||T('żaden','none');
+const sayWord=w=>w?[...w].map(describe).join('. '):T('brak owinięć','no turns');
+const stateText=f=>f?T('Obraz spada','Picture falls'):T('Obraz wisi','Picture hangs');
+const notation=c=>c.toUpperCase()+(cw(c)?'':'⁻¹');
+const graphic=c=>notation(c)+icon(cw(c)?'cw':'ccw');
+const tiles=s=>s?[...s].map(c=>'<span class="token '+c.toLowerCase()+'"><span aria-hidden="true">'+notation(c)+'</span>'+icon(cw(c)?'cw':'ccw')+'<span class="sr">'+describe(c)+'</span></span>').join(''):'<span class="empty">'+T('Brak owinięć','No turns')+'</span>';
+const results=()=>Puzzle.test(word,task.n,example?.model.sets||task.sets);
+function speak(s){$('live').replaceChildren(document.createTextNode(s))}
+function updateProgress(){
+ $('completed').textContent=done.size+' / '+tasks.length;
+ $('fill').style.width=done.size*100/tasks.length+'%';
+}
+function localize(){
+ document.documentElement.lang=lang;
+ document.title=T('Wieszanie obrazów','Hanging Pictures')+' · Dioscuri TDA';
+ $('brand').innerHTML=T('Wieszanie <b>obrazów</b>','Hanging <b>Pictures</b>');
+ document.querySelectorAll('[data-label]').forEach(el=>{el.innerHTML=(el.dataset.i?icon(el.dataset.i):'')+tr(el.dataset.label)});
+ $('outreach').href='https://dioscuri-tda.org/outreach.html?lang='+lang;
+ $('close').innerHTML=icon('close');$('close').setAttribute('aria-label',T('Zamknij','Close'));
+ for(const l of ['pl','en'])$(l).setAttribute('aria-pressed',String(l===lang));
+ updateProgress();
+}
+function click(id,fn){$(id).onclick=fn}
+function btn(html,cl,fn,label){
+ const el=document.createElement('button');el.className=cl;el.innerHTML=html;el.onclick=fn;
+ if(label){el.setAttribute('aria-label',label);el.title=label}
+ return el;
+}
+// The continuous string is drawn from the simulation samples. Visible peg buttons
+// are matched to the zoomed SVG. Keyboard controls below it use the same actions.
+const pegX=i=>Rope.X(task.n,i),pegY=76;
+const paint=['#62e8d0','#ffca68','#c7acff','#f99d91'];
+paths.pause='M8 5v14M16 5v14';paths.play='M6 4l13 8-13 8z';
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let movie=null,frame=null,raf=0,playing=false,stamp=0,elapsed=0,speed=1;
+function pins(){
+ let studs='';
+ for(let i=0;i<task.n;i++){
+   const off=mask&(1<<i),x=pegX(i);
+   studs+='<g transform="translate('+x+' '+pegY+')" color="'+paint[i]+'">'+(off?
+   '<circle r="28" fill="#0b2336" stroke="currentColor" stroke-width="2.3" stroke-dasharray="5 6"/>':'<use href="#peg"/>')+
+   '<text y="9" font-size="26" font-weight="830" text-anchor="middle" fill="'+(off?'currentColor':'#10283a')+'">'+peg(i)+'</text></g>';
+   const b=$('try'+i),out=!!off,action=out?T('Włóż','Insert'):T('Wyjmij','Remove');
+   b.classList.toggle('out',out);b.innerHTML='<span class="dot">'+peg(i)+'</span>'+action;
+   b.setAttribute('aria-label',action+T(' kołek ',' peg ')+peg(i));
+   $('stud'+i).title=b.getAttribute('aria-label');
+ }
+ $('studs').innerHTML=studs;$('restore').disabled=!mask
+}
+const round=x=>Math.round(x*10)/10;
+const symbolHTML=r=>r?'<span aria-hidden="true">'+[...r].map(c=>'<span class="mathSym '+c.toLowerCase()+'">'+notation(c)+'</span>').join('')+'</span><span class="sr">'+sayWord(r)+'</span>':T('Brak owinięć','No turns');
+// When two turns project onto the same side of a peg, separate their drawn
+// centrelines by up to one thread diameter. The radial offsets vanish outside
+// the small contact annulus and do not change the order of the ray crossings.
+function showLayers(p,active){
+ const seen=active.map(()=>[]);
+ const out=p.map(([x,y],k)=>{
+  if(k===0||k===p.length-1||y>143)return [x,y];
+  for(let j=0;j<active.length;j++){
+   const X=active[j][1],a=x-X,b=y-pegY,r2=a*a+b*b;
+   if(r2>=66*66||r2<30*30)continue;
+   const r=Math.sqrt(r2);let push=0;
+   for(const v of seen[j]){
+    if(k-v.k<5)continue;
+    const d=(v.x-x)**2+(v.y-y)**2;
+    if(d<196)push=Math.max(push,10*Math.pow(1-d/196,2))
+   }
+   seen[j].push({x,y,k});
+   const t=Math.min(1,Math.max(0,(66-r)/16))*push/r;
+   return [x+a*t,y+b*t]
+  }
+  return [x,y]
+ });
+ return out
+}
+function draw(f,finished){
+ frame=f;
+ if($('energyPanel').open)readEnergy();
+ const {cx,cy,angle,points:p,zoom:z}=f;
+ $('camera').setAttribute('transform','translate('+(400-400*z)+' 0) scale('+z+')');
+ $('picture').setAttribute('transform','translate('+cx+' '+cy+') rotate('+(angle*180/Math.PI)+') translate(-400 -177)');
+ for(let i=0;i<task.n;i++){
+  const a=$('stud'+i);
+  a.style.left=(400+(pegX(i)-400)*z)/8+'%';a.style.top=pegY*z/3.93+'%';
+ }
+ // Crossings of the upward rays give a running geometric record of the turns.
+ let raw='',heads='',d='',ends='';
+ const active=[];
+ for(let i=0;i<task.n;i++)if(!(mask&(1<<i)))active.push([i,pegX(i)]);
+ const drawn=showLayers(p,active);
+ for(let k=0;k<p.length;k++){
+  const x=drawn[k][0],y=drawn[k][1];
+  d+=(k?'L':'M')+round(x)+' '+round(y);
+  if(!k)continue;
+  const [u,v]=drawn[k-1];
+  if(v>=76&&y>=76)continue;
+  for(const [i,X] of active)if((x<X)!==(u<X)){
+   const h=v+(X-u)*(y-v)/(x-u);
+   if(h>=pegY)continue;
+   raw+=x>u?alphabet[i]:peg(i);
+   if(!movie||finished)heads+='<path d="M-5-4L1 0-5 4" transform="translate('+X+' '+round(h)+') scale('+(x>u?1:-1)+' 1)"/>';
+  }
+ }
+ for(const a of [f.left,f.right])ends+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="6" fill="#f3bd72" stroke="#573014" stroke-width="2.5"/>';
+ $('cord').setAttribute('d',d);$('arrowheads').innerHTML=heads;$('ends').innerHTML=ends;
+ const loose=f.phase==='drop'||f.phase==='land';
+ $('front').setAttribute('visibility',loose?'visible':'hidden');
+ $('floor').setAttribute('opacity',Math.max(0,Math.min(1,(.78-z)/.11)));
+ const result=Puzzle.reduce(word,mask);
+ if(finished)raw=result;
+ const status=finished?(result?stateText(false):T('Obraz spadł','Picture down')):f.phase==='land'?T('Obraz na dole','Picture down'):f.phase==='drop'?T('Obraz spada','Picture falling'):T('Sznurek się przesuwa','Rope sliding');
+ if($('state').textContent!==status){
+  $('state').classList.toggle('down',loose||(!result&&finished));
+  $('state').innerHTML=icon(loose||(!result&&finished)?'down':'frame')+status
+ }
+ const label=finished?T('Po skróceniu','After cancellation'):T('Na kołkach','On the pegs');
+ if($('resLabel').textContent!==label)$('resLabel').textContent=label;
+ if($('resWord').dataset.raw!==raw||$('resWord').dataset.language!==lang){
+  $('resWord').innerHTML=symbolHTML(raw);$('resWord').dataset.raw=raw;$('resWord').dataset.language=lang;
+ }
+}
+function controls(){
+ $('transport').hidden=!movie;
+ if(!movie)return;
+ $('play').innerHTML=icon(playing?'pause':'play')+(playing?T('Pauza','Pause'):elapsed>=movie.duration?T('Powtórz','Replay'):T('Wznów','Resume'));
+ $('replay').innerHTML=icon('skip')+T('Do końca','Jump to end');
+ $('replay').disabled=elapsed>=movie.duration;
+ $('speed').setAttribute('aria-label',T('Tempo odtwarzania','Playback speed'));
+ $('seek').setAttribute('aria-label',T('Przewiń symulację','Seek through the simulation'));
+ $('speed').value=String(speed)
+}
+function stopMotion(){cancelAnimationFrame(raf);raf=0;stamp=0;playing=false}
+function report(){
+ const r=Puzzle.reduce(word,mask);
+ speak(T('Wyjęte kołki. ','Removed pegs. ')+nameMask(mask)+'. '+stateText(!r)+'. '+T('Pozostaje. ','Remaining. ')+sayWord(r))
+}
+function showTime(t){
+ if(!movie)return;
+ elapsed=Math.max(0,Math.min(t,movie.duration));
+ const finished=elapsed>=movie.duration,part=Math.round(elapsed/movie.duration*1000);
+ draw(movie.at(elapsed),finished);
+ $('seek').value=part;
+ $('seek').setAttribute('aria-valuetext',Math.round(part/10)+'%. '+$('state').textContent);
+ if(finished&&playing){stopMotion();controls();report()}
+}
+function tick(t){
+ if(!playing||!movie)return;
+ if(!stamp)stamp=t;
+ const delta=Math.min(75,t-stamp);stamp=t;showTime(elapsed+speed*delta);
+ if(playing)raf=requestAnimationFrame(tick);
+}
+function resume(restart=false){
+ if(!movie)return;
+ if(movie.redoFull&&(restart||elapsed>=movie.duration)){
+  movie=Object.assign(Rope.run(task.n,Puzzle.reduce(word),mask),{source:word,n:task.n,mask,newMask:mask});elapsed=0
+ }
+ stopMotion();
+ if(restart||elapsed>=movie.duration)elapsed=0;
+ playing=true;showTime(elapsed);controls();
+ const m=movie.newMask;
+ speak(T('Wyjęto: ','Removed: ')+nameMask(m)+'. '+T('Sznurek się przesuwa.','Rope sliding.'));
+ raf=requestAnimationFrame(tick)
+}
+function pause(){
+ stopMotion();controls();
+ speak(T('Pauza. ','Paused. ')+$('seek').getAttribute('aria-valuetext')+'. '+sayWord($('resWord').dataset.raw))
+}
+function wall(announce=false){
+ const r=Puzzle.reduce(word,mask);
+ pins();
+ if(movie&&movie.source===word&&movie.n===task.n&&movie.mask===mask){
+  showTime(elapsed);controls()
+ }else{
+  stopMotion();movie=null;elapsed=0;
+  if(mask&&Puzzle.reduce(word)){
+   movie=Rope.run(task.n,Puzzle.reduce(word),mask);
+   Object.assign(movie,{source:word,n:task.n,mask,newMask:mask});showTime(movie.duration)
+  }else if(!r){
+   const f=Rope.initial(task.n,'');f.cx=400;f.cy=390;f.zoom=.65;f.phase='land';
+   f.points=f.points.map(([x,y])=>[x,y+213]);f.left=f.points[0];f.right=f.points.at(-1);
+   draw(f,true)
+  }else draw(Rope.initial(task.n,r),true);
+  controls()
+ }
+ if(announce)report()
+}
+function setMask(m,full=false){
+ const old=mask,base=Puzzle.reduce(word),more=!full&&m!==old&&(m&old)===old;
+ if(!m||!base){mask=m;wall(true);return}
+ // Start another removal from the settled or paused string. Reinserting pegs
+ // rebuilds the exact original path before testing the requested subset.
+ if(more&&['land','drop'].includes(frame?.phase)&&!Puzzle.reduce(word,old)){
+  mask=m;pins();
+  if(movie){movie.mask=m;movie.newMask=m;movie.redoFull=true}
+  draw(frame,!playing&&elapsed>=movie.duration);controls();report();return
+ }
+ const prior=more&&old&&frame&&frame.phase!=='land'&&frame.phase!=='drop'?frame:null;
+ stopMotion();mask=m;pins();
+ movie=Rope.run(task.n,base,m,prior,prior?old:0);
+ Object.assign(movie,{source:word,n:task.n,mask:m,newMask:prior?m&~old:m});
+ if(reduceMotion.matches){showTime(movie.duration);controls();report()}
+ else resume(true)
+}
+click('play',()=>playing?pause():resume());
+click('replay',()=>{if(movie){stopMotion();showTime(movie.duration);controls();$('play').focus();report()}});
+$('speed').onchange=()=>{speed=Number($('speed').value)};
+$('seek').oninput=e=>{if(movie){stopMotion();showTime(movie.duration*Number(e.target.value)/1000);controls()}};
+$('seek').onchange=()=>{if(movie)elapsed>=movie.duration?report():pause()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+reduceMotion.addEventListener?.('change',()=>{if(playing&&reduceMotion.matches)showTime(movie.duration)});
+
+
+function readEnergy(){
+ if(!frame)return;
+ const energies=Rope.energy(frame.points);
+ for(const key of ['stretch','bending','repulsion','potential'])$(key).textContent=energies[key].toFixed(2).replace('.',T(',','.'))
+}
+$('energyPanel').ontoggle=()=>{if($('energyPanel').open)readEnergy()};
+function demo(){
+ leaveExample();
+ if($('modal').open)hide();
+ if(index!==-1)start(-1);
+ sandbox.n=2;sandbox.start='abAB';word=sandbox.start;
+ before=[];after=[];mask=0;feedback=null;hintNo=0;prep();update();
+ $('try0').focus({preventScroll:true});window.scrollTo(0,0);speak(tr(task.goal))
+}
+click('demo',demo);
+function prep(){
+ $('kicker').textContent=index<0?T('Pracownia','Playground'):T('Zadanie ','Puzzle ')+two(index+1)+' / '+tasks.length+(done.has(index)?T(' · Ukończone',' · Completed'):'');
+ $('level').textContent=tr(task.name);$('goal').textContent=tr(task.goal);
+ $('demo').hidden=index>=0;
+ const viewing=!!example;
+ for(const el of ['hint','reset','giveup','playingPanel'])$(el).hidden=viewing;
+ $('giveup').innerHTML=icon(index<0?'book':'flag')+(index<0?T('Pokaż przykład','Show example'):T('Poddaję się','I give up'));
+ $('giveup').title=T('Pokaż przykładowe rozwiązanie i zachowaj moją próbę','Show an example solution and keep my attempt');
+ $('backToAttempt').hidden=$('examplePanel').hidden=!viewing;
+ $('sidePanel').setAttribute('aria-labelledby',viewing?'answerTitle':'creator');
+ $('next').hidden=index<0;
+ $('next').innerHTML=icon('skip')+(done.has(index)?T('Dalej','Next'):T('Pomiń','Skip'));
+ $('lab').innerHTML=icon(index<0?'grid':'flask')+(index<0?T('Wróć do zadania','Back to puzzle'):T('Eksperyment','Free play'));
+ $('all').hidden=index<0;
+ $('check').innerHTML=icon(index<0?'table':'check')+(index<0?T('Sprawdź wszystkie próby','Test all cases'):T('Sprawdź rozwiązanie','Check solution'));
+ $('freeN').hidden=index>=0;
+ $('freeN').textContent=T('Liczba kołków','Pegs');
+ if(index<0)for(let i=1;i<=4;i++){
+  const b=btn(i,'',()=>{if(task.n!==i){hintNo=0;sandbox.n=i;word=word.split('').filter(c=>id(c)<i).join('');sandbox.start=word;before=[];after=[];mask=0;prep();update();$('freeN').children[i-1].focus();speak(T('Liczba kołków ','Peg count ')+i+'. '+sayWord(word))}});
+  b.setAttribute('aria-pressed',String(i===task.n));$('freeN').append(b)
+ }
+ for(const area of ['moves','trials','pins'])$(area).replaceChildren();
+ for(let i=0;i<task.n;i++){
+  for(const c of [alphabet[i],peg(i)]){
+   const b=btn(graphic(c),'move '+alphabet[i],()=>change(word+c,describe(c)),describe(c));
+   $('moves').append(b);
+  }
+  const act=()=>setMask(mask^(1<<i)),b=btn('',alphabet[i],act);
+  b.id='try'+i;$('trials').append(b);
+  const a=btn('','',act);a.id='stud'+i;a.tabIndex=-1;
+  a.style.left=pegX(i)/8+'%';a.style.top=pegY/3.93+'%';$('pins').append(a);
+ }
+}
+function update(){
+ if(example){renderExample();wall();return}
+ if(index<0){
+  const special=task.n===2&&word==='abAB';
+  $('demo').hidden=special;
+  $('level').textContent=special?T('Komutator A i B','The A and B commutator'):tr(task.name);
+  $('goal').textContent=special?T('Wyjmij A lub B i obserwuj, jak sznurek zsuwa się z drugiego kołka. Przywróć kołki i spróbuj odwrotnie.','Remove A or B and watch the rope slip off the other peg. Restore the pegs and try the other way round.'):tr(task.goal);
+ }
+ $('sequence').replaceChildren();
+ if(!word)$('sequence').innerHTML='<div class="empty">'+T('Dodaj pierwszy ruch','Add your first turn')+'</div>';
+ [...word].forEach((c,i)=>{
+  const b=btn(graphic(c),'token '+c.toLowerCase(),()=>edit(i),T('Edytuj ruch ','Edit turn ')+(i+1)+'. '+describe(c));
+  $('sequence').append(b);
+ });
+ $('count').textContent=T('Liczba ruchów: ','Moves: ')+word.length+(task.limit?' / '+task.limit:'');
+ $('undo').disabled=!before.length;$('redo').disabled=!after.length;$('clear').disabled=!word;
+ for(const el of $('moves').children)el.disabled=word.length>=48;
+ if(word.length>=48)$('count').textContent+=T(' (limit)',' (limit)');
+ $('feedback').hidden=!feedback; if(feedback)drawFeedback();
+ wall();
+}
+function change(w,note,history=true){
+ if(w===word)return;
+ if(history){before.push(word);after=[]}
+ const restored=mask!==0;
+ word=w;mask=0;feedback=null;update();
+ speak((note?note+'. ':'')+(restored?T('Przywrócono kołki. ','Pegs restored. '):'')+T('Ruchów: ','Moves: ')+word.length+'. '+stateText(!Puzzle.reduce(word))+(word.length===48?T('. Limit 48 ruchów.','. Limit of 48 moves.'):'')); 
+}
+function start(i,focus=true){
+ leaveExample();
+ if(index>=-1){cache.set(index,{word,before,after,mask,hintNo,feedback});if(index>=0)previous=index}
+ index=i;task=index<0?sandbox:tasks[index];
+ const s=cache.get(index);
+ word=s?s.word:task.start;before=s?s.before:[];after=s?s.after:[];mask=s?s.mask:0;hintNo=s?s.hintNo:0;feedback=s?s.feedback:null;
+ loaded=false;prep();update();historyCount();loaded=true;
+ if(focus){$('level').focus({preventScroll:true});window.scrollTo(0,0);speak(tr(task.goal))}
+}
+function reset(){
+ if(word!==task.start)before.push(word);after=[];word=task.start;feedback=null;mask=0;hintNo=0;update();
+ speak(T('Przywrócono początek. ','Restarted. ')+sayWord(word)+'. '+stateText(!Puzzle.reduce(word)))
+}
+
+// Activity history. An attempt is a distinct submitted word, never an intermediate keystroke.
+// Only the word and a local serial number are needed. Recompute the failure and its explanation.
+const Archive=(()=>{
+ const recentLimit=10, pinLimit=3;
+ const key=i=>'picture-v1-history-'+i;
+ const memo=new Map();
+ let persistent=true;
+ function readAll(i){
+  if(!memo.has(i)){
+   let list=[];
+   try{
+    const raw=JSON.parse(localStorage.getItem(key(i))||'[]');
+    if(Array.isArray(raw))list=raw.filter(t=>t&&typeof t.w==='string'&&t.w.length<=48&&[...t.w].every(c=>id(c)>=0&&id(c)<tasks[i].n)&&Number.isSafeInteger(t.no)&&t.no>0&&typeof t.pin==='boolean').slice(0,13);
+   }catch{persistent=false}
+   memo.set(i,list);
+  }
+  return memo.get(i)
+ }
+ function commit(i,a){
+  const keep=a.filter(t=>t.pin).slice(0,pinLimit).concat(a.filter(t=>!t.pin).slice(0,recentLimit));
+  memo.set(i,keep);
+  try{localStorage.setItem(key(i),JSON.stringify(keep))}catch{persistent=false}
+ }
+ function record(i,w){
+  const a=readAll(i),prev=a.find(t=>t.w===w);
+  const no=prev?prev.no:Math.max(0,...a.map(t=>t.no))+1;
+  commit(i,[{w,no,pin:!!prev?.pin},...a.filter(t=>t.w!==w)]);
+ }
+ function toggle(i,w){
+  const a=readAll(i),old=a.find(t=>t.w===w);
+  if(!old||(!old.pin&&a.filter(t=>t.pin).length>=pinLimit))return false;
+  commit(i,[{...old,pin:!old.pin},...a.filter(t=>t.w!==w)]);return true
+ }
+ return {readAll,record,toggle,isSaved:()=>persistent}
+})();
+function analyse(w,model=task){
+ const rows=Puzzle.test(w,model.n,model.sets),bad=rows.filter(r=>!r.ok),long=!!model.limit&&w.length>model.limit;
+ return {rows,bad,long,ok:!long&&!bad.length};
+}
+function fault(a,w,model=task){
+ const f=a.bad[0];
+ let msg='';
+ if(f){
+  const when=f.mask?T('Po wyjęciu ','After removing ')+nameMask(f.mask):T('Gdy wszystkie kołki są na miejscu,','With all pegs in place');
+  msg=when+T(f.falls?' obraz spada, a powinien wisieć.':' obraz wisi, a powinien spaść.',f.falls?', the picture falls but should stay up.':', the picture stays up but should fall.');
+ }
+ if(a.long)msg+=' '+T('Liczba ruchów: ','Moves: ')+w.length+T('. Limit: ','. Limit: ')+model.limit+'.';
+ return msg.trim()
+}
+function historyCount(){
+ $('history').hidden=index<0;
+ if(index>=0)$('history').innerHTML=icon('clock')+T('Historia prób','Attempts')+' ('+Archive.readAll(index).length+')'
+}
+function dialog(title,content){
+ if(playing)pause();
+ $('modalTitle').textContent=title;$('copy').innerHTML=content;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;$('close').focus({preventScroll:true})
+}
+const hide=()=>$('modal').close();
+function historyList(focusNo){
+ const a=Archive.readAll(index),pins=a.filter(t=>t.pin).length;
+ dialog(T('Historia prób','Attempt history')+' · '+two(index+1),'<p>'+T('Po sprawdzeniu zapisujemy 10 ostatnich różnych nieudanych prób w tym zadaniu. Możesz dodatkowo przypiąć 3 wersje.','Each check saves up to 10 distinct unsuccessful attempts for this puzzle. You can also pin 3 versions.')+'</p><p class="muted">'+(Archive.isSaved()?T('Historia pozostaje w tej przeglądarce.','History is stored in this browser.'):T('Zapis lokalny jest niedostępny. Historia będzie dostępna do zamknięcia strony.','Storage is unavailable. History lasts until this page is closed.'))+'</p><div id="versions"></div>');
+ if(!a.length)$('versions').innerHTML='<div class="empty">'+T('Użyj przycisku „Sprawdź rozwiązanie”, żeby zapisać pierwszą nieudaną próbę.','Use “Check solution” to save your first unsuccessful attempt.')+'</div>';
+ for(const item of a){
+  const {w,no,pin}=item,old=analyse(w),f=old.bad[0];
+  const box=document.createElement('section');box.className='version'+(pin?' pinned':'');
+  const label=T('Próba ','Attempt ')+no;
+  box.innerHTML='<div class="spread"><h3>'+label+'</h3><span class="count">'+(pin?T('Przypięta','Pinned'):T('Zgodne próby','Cases passed')+' '+(old.rows.length-old.bad.length)+' / '+old.rows.length)+'</span></div><div class="traceStep">'+tiles(w)+'</div><p>'+fault(old,w)+'</p><div class="buttons"></div>';
+  if(f){
+   const why=document.createElement('details');
+   why.innerHTML='<summary>'+T('Dlaczego?','Why?')+'</summary>';
+   const trial=Puzzle.trace(w,f.mask);
+   const desc=T('Po usunięciu ruchów wokół ','After removing turns around ')+nameMask(f.mask);
+   why.innerHTML+='<div class="explain">'+(f.mask?desc:T('Wszystkie kołki na miejscu','All pegs in place'))+'</div>';
+   trial.forEach((v,j)=>{if(j)why.innerHTML+='<div class="explain">'+T('Po skreśleniu pary','After cancelling a pair')+'</div>';why.innerHTML+='<div class="traceStep">'+tiles(v)+'</div>'});
+   why.innerHTML+='<p>'+(f.falls?T('Sznurka nie trzyma już żaden kołek.','No peg holds the rope any longer.'):T('Zostały ruchy, których nie można już skrócić.','The remaining turns cannot cancel.'))+'</p>';
+   box.insertBefore(why,box.querySelector('.buttons'));
+  }
+  const bar=box.querySelector('.buttons');
+  const b=btn(icon('pin')+(pin?T('Odepnij','Unpin'):T('Przypnij','Pin')),'secondary',()=>{Archive.toggle(index,w);historyList(no)},label+'. '+(pin?T('Odepnij','Unpin'):T('Przypnij','Pin')));
+  b.id='pin'+no;b.disabled=!pin&&pins>=3;
+  const compare=btn(T('Porównaj','Compare'),'secondary',()=>compareTrial(item),T('Porównaj z bieżącą. ','Compare with current. ')+label);
+  const restore=btn(T('Wczytaj','Load'),'primary',()=>restoreTrial(item),T('Wczytaj. ','Load. ')+label);
+  restore.disabled=w===word;
+  if(w===word){restore.textContent=T('Na planszy','On board');restore.setAttribute('aria-label',label+'. '+restore.textContent)}
+  bar.append(compare,b,restore);$('versions').append(box);
+ }
+ if(focusNo&&$('pin'+focusNo))$('pin'+focusNo).focus();
+}
+function compareTrial(item){
+ const w=item.w,prev=analyse(w),now=analyse(word);
+ let i=0;while(i<w.length&&w[i]===word[i])i++;
+ const fixes=prev.rows.filter((r,k)=>!r.ok&&now.rows[k].ok);
+ const misses=prev.rows.filter((r,k)=>r.ok&&!now.rows[k].ok);
+ const names=rows=>rows.map(r=>r.mask?nameMask(r.mask).replaceAll(', ',' + '):T('wszystkie na miejscu','all in place')).join(' / ');
+ const head=T('Próba ','Attempt ')+item.no,cur=T('Teraz','Current');
+ const mark='<span aria-hidden="true"> ✕</span><span class="sr">'+T(' błąd',' incorrect')+'</span>';
+ const diff=word===w?T('Układy są identyczne.','The sequences are identical.'):T('Pierwsza różnica w ruchu ','First difference at move ')+(i+1)+'.';
+ let html='<h3>'+head+'</h3><div class="traceStep">'+tiles(w)+'</div><p>'+fault(prev,w)+'</p><h3>'+cur+'</h3><div class="traceStep">'+tiles(word)+'</div><p>'+(now.ok?T('Ten układ spełnia warunki.','This hanging meets the goal.'):fault(now,word))+'</p><p class="example">'+diff+'</p>';
+ if(fixes.length)html+='<p class="better">'+T('Poprawione przypadki (wyjęte kołki): ','Fixed cases (removed pegs): ')+names(fixes)+'.</p>';
+ if(misses.length)html+='<p class="worse">'+T('Nowe błędy (wyjęte kołki): ','New errors (removed pegs): ')+names(misses)+'.</p>';
+ if(!fixes.length&&!misses.length&&w!==word)html+='<p>'+T('Mimo zmiany ruchów wszystkie próby dają ten sam wynik.','The turns changed, but all removal tests have the same results.')+'</p>';
+ html+='<table><thead><tr><th>'+T('Wyjęte','Removed')+'</th><th>'+head+'</th><th>'+cur+'</th><th>'+T('Cel','Goal')+'</th></tr></thead><tbody>';
+ prev.rows.forEach((r,j)=>{
+  const n=now.rows[j];
+  html+='<tr><th scope="row">'+nameMask(r.mask)+'</th><td>'+short(r.falls)+(r.ok?'':mark)+'</td><td>'+short(n.falls)+(n.ok?'':mark)+'</td><td>'+short(r.expected)+'</td></tr>';
+ });
+ dialog(T('Porównanie prób','Compare attempts'),html+'</tbody></table><div class="buttons" id="compareBtns"></div>');
+ const load=btn(T('Wczytaj próbę','Load attempt'),'primary',()=>restoreTrial(item));load.disabled=w===word;
+ $('compareBtns').append(btn(T('Historia prób','History'),'secondary',()=>historyList(item.no)),load);
+}
+function restoreTrial(item){
+ hide();change(item.w,T('Wczytano próbę ','Loaded attempt ')+item.no);
+ feedback=analyse(word);drawFeedback();$('undo').focus();
+ speak(T('Wczytano. Cofnij przywróci poprzednią wersję. ','Loaded. Undo restores the previous version. ')+fault(feedback,word))
+}
+function check(){
+ if(example)return;
+ if(index<0){table();return}
+ feedback=analyse(word);
+ if(feedback.ok){
+  done.add(index);save('done',[...done].join(','));updateProgress();prep();wall()
+ }else{Archive.record(index,word);historyCount()}
+ drawFeedback();speak($('message').textContent+(feedback.ok?'':T(' Zapisano w historii prób.',' Saved to attempt history.')));
+}
+function drawFeedback(){
+ const a=feedback,f=a.bad[0],root=$('feedback');root.hidden=false;root.classList.toggle('good',a.ok);
+ const pass=a.rows.length-a.bad.length;
+ const msg=a.ok?T('Brawo! Wszystkie próby są zgodne z celem.','Well done! Every case matches the goal.'):fault(a,word);
+ root.innerHTML='<div id="message"><b>'+pass+' / '+a.rows.length+'</b> · '+msg+'</div><div class="row"></div>';
+ const bar=root.lastElementChild;
+ if(a.ok)bar.append(btn(index===tasks.length-1?T('Lista zadań','Puzzle list'):T('Następne zadanie','Next puzzle'),'primary',advance));
+ else if(f)bar.append(btn(T('Pokaż tę próbę','Show this case'),'secondary',()=>{setMask(f.mask,true);$('state').scrollIntoView({block:'center'});$('steps').focus({preventScroll:true})}));
+ if(!a.ok)bar.append(btn(T('Porównaj próby','Compare attempts'),'secondary',()=>historyList()),
+    btn(icon('bulb')+T('Podpowiedz mi','Give me a hint'),'secondary',()=>hints(1)),btn(T('Pokaż rozwiązanie','Show solution'),'secondary',showSolution));
+}
+function advance(){if(index===tasks.length-1)taskList();else start(index+1)}
+function taskList(){
+ dialog(T('Zadania','Puzzles')+' · '+done.size+' / '+tasks.length,'<div id="menu"></div>');
+ tasks.forEach((t,i)=>{
+  const b=btn('<span class="num">'+two(i+1)+'</span>'+tr(t.name)+(done.has(i)?icon('check')+'<span class="sr">'+T('ukończone','completed')+'</span>':''),'challenge',()=>{hide();start(i)});
+  if(index===i)b.setAttribute('aria-current','step');$('menu').append(b);
+ });
+ $('menu').append(btn(icon('flask')+tr(sandbox.name),'challenge',()=>{hide();start(-1)}));
+}
+function edit(i){
+ dialog(T('Edytuj ruch ','Edit turn ')+(i+1),'<p>'+describe(word[i])+'</p><div id="modify" class="buttons"></div>');
+ function set(w,j){hide();change(w,T('Zmieniono układ','Sequence changed'));($('sequence').querySelectorAll('button')[j]||$('moves').firstChild).focus()}
+ const b=$('modify'),chars=[...word];
+ for(const dir of [-1,1]){
+  const j=i+dir,el=btn(dir<0?T('Zamień z poprzednim','Swap with previous'):T('Zamień z następnym','Swap with next'),'secondary',()=>{[chars[i],chars[j]]=[chars[j],chars[i]];set(chars.join(''),j)});
+  el.disabled=j<0||j>=word.length;b.append(el)
+ }
+ b.append(btn(T('Odwróć kierunek','Reverse turn'),'secondary',()=>{chars[i]=flip(chars[i]);set(chars.join(''),i)}),
+ btn(T('Usuń ruch','Delete turn'),'secondary',()=>{chars.splice(i,1);set(chars.join(''),Math.min(i,chars.length-1))}))
+}
+const short=falls=>falls?T('Spada','Falls'):T('Wisi','Hangs');
+function table(){
+ let html='<p>'+T('Wybierz zestaw wyjętych kołków, żeby sprawdzić go na planszy. Każda próba zaczyna się od pełnego układu.','Select a set of removed pegs to test it on the board. Every trial starts from the complete hanging.')+'</p><table><thead><tr><th>'+T('Wyjęte','Removed')+'</th><th>'+T('Wynik','Result')+'</th>'+(index<0&&!example?'':'<th>'+T('Cel','Goal')+'</th><th>'+T('Ocena','Match')+'</th>')+'</tr></thead><tbody>';
+ for(const r of results()){
+   html+='<tr class="'+(index<0&&!example?'':r.ok?'good':'bad')+'"><th scope="row"><button class="maskrow" data-case="'+r.mask+'">'+nameMask(r.mask)+'</button></th><td>'+short(r.falls)+'</td>'+(index<0&&!example?'':'<td>'+short(r.expected)+'</td><td>'+(r.ok?T('Tak','Yes'):T('Nie','No'))+'</td>')+'</tr>';
+ }
+ dialog(T('Wyniki prób','All trials'),html+'</tbody></table>');
+ $('copy').querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{hide();setMask(+b.dataset.case,true);$('steps').focus()})
+}
+
+function trace(){
+ const lines=Puzzle.trace(word,mask);
+ let html='<h3>'+(example?T('Ruchy w przykładzie','Example moves'):T('Twoje ruchy','Your moves'))+'</h3><div class="traceStep">'+tiles(word)+'</div>';
+ if(mask)html+='<h3>'+T('Usuń wszystkie ruchy wokół ','Remove all turns around ')+nameMask(mask)+'</h3><div class="traceStep">'+tiles(lines[0])+'</div>';
+ if(lines.length===1&&lines[0])html+='<p>'+T('Nie ma sąsiednich przeciwnych ruchów na tym samym kołku.','No neighbouring turns on the same peg cancel.')+'</p>';
+ for(let i=1;i<lines.length;i++){
+  const prev=lines[i-1],j=[...prev].findIndex((c,k)=>flip(c)===prev[k+1]);
+  html+='<h3>'+T('Skreśl parę na kołku ','Cancel a pair on peg ')+prev[j].toUpperCase()+T(' na pozycjach ',' at positions ')+(j+1)+T(' i ',' and ')+(j+2)+'</h3><div class="traceStep">'+tiles(lines[i])+'</div>'
+ }
+ const falls=!lines.at(-1);
+ dialog(T('Krok po kroku','Step by step'),html+'<div class="example">'+stateText(falls)+'. '+(falls?T('Nie pozostało żadne owinięcie.','There are no turns left.'):T('Pozostał niepusty ciąg ruchów.','Some turns remain.'))+'</div>');
+}
+const clues = [
+  {
+    first:'Wyjmij A. Co musiałoby się stać z ruchami wokół B, żeby obraz spadł?|Remove A. What would have to happen to the turns around B for the picture to fall?',
+    second:'Na każdym kołku wykonaj dwa przeciwne ruchy. Rozdziel je ruchem wokół drugiego kołka, żeby nie skreśliły się od razu.|Make two opposite turns on each peg. Separate them with a turn on the other peg so they cannot cancel straight away.',
+    why:'W komutatorze [A,B] = A B A⁻¹ B⁻¹ żadne dwa sąsiednie ruchy się nie znoszą. Bez A zostaje B B⁻¹ = 1, a bez B zostaje A A⁻¹ = 1. Bez obu kołków nie zostaje nic.|In the commutator [A,B] = A B A⁻¹ B⁻¹ no adjacent turns cancel. Removing A leaves B B⁻¹ = 1, and removing B leaves A A⁻¹ = 1. Removing both leaves nothing.'
+  },
+  {
+    first:'Czy obraz może wisieć na samym A, jeśli sznurek nigdy go nie owija?|Can A hold the picture on its own if the rope never goes around it?',
+    second:'Zacznij od jednego ruchu na A. Został Ci tylko jeden ruch. Wybierz go tak, żeby po wyjęciu A obraz nadal wisiał.|Start with one turn on A. You have one move left. Choose it so that the rope still has support when A is removed.',
+    why:'W układzie A B nic się nie skraca. Po wyjęciu jednego kołka pozostaje jedno owinięcie, a po wyjęciu obu zostaje 1. Każdy kołek musi sam utrzymać obraz, więc trzeba owinąć każdy przynajmniej raz. Dwa ruchy to minimum.|No turns cancel in A B. Removing one peg leaves one turn, and removing both leaves 1. Each peg must be able to hold the picture alone, so each needs at least one turn. Two moves are the minimum.'
+  },
+  {
+    first:'Gdy na planszy zostanie tylko jeden kołek, co ma się stać z jego owinięciami?|When just one peg remains, what should happen to the turns around it?',
+    second:'Owiń każdy kołek w obie strony. Sprawdź, czy po wyjęciu C ruchy na A i B przeplatają się jak w pierwszym zadaniu. Powtórz test dla pozostałych par.|Wrap each peg in both directions. Remove C and check whether the turns on A and B alternate as in the first puzzle. Test the other pairs too.',
+    why:'W obu częściach kolejność kołków jest taka sama, a kierunki ruchów są przeciwne. Gdy zostają co najmniej dwa kołki, żaden ruch nie sąsiaduje ze swoją odwrotnością. Na jednym kołku oba ruchy się znoszą, a bez kołków zostaje pusty ciąg.|Both halves visit the pegs in the same order but turn in opposite directions. With at least two pegs left, no turn is next to its inverse. On a single peg the two turns cancel, and with no pegs the sequence is empty.'
+  },
+  {
+    first:'Gdy wyjmiesz A, w jakiej kolejności trzeba cofnąć ruchy B i C, żeby oba zniknęły?|Once A is removed, in what order must you undo B and C to cancel both turns?',
+    second:'Potraktuj ruchy B C jak jeden blok X. Użyj pomysłu z zadania pierwszego dla A i X. Cofając X, zacznij od ostatniego ruchu.|Treat B C as one block X. Use the idea from the first puzzle with A and X. When undoing X, start at its last turn.',
+    why:'Dla X = B C mamy X⁻¹ = C⁻¹ B⁻¹, a zawieszenie to [A,X]. Bez A zostaje X X⁻¹ = 1, a bez B i C zostaje A A⁻¹ = 1. Gdy A i choć jeden z kołków B, C pozostają na miejscu, ruchy wokół A oddzielają od siebie dwa przeciwne bloki i nic się nie skraca.|With X = B C, its inverse is X⁻¹ = C⁻¹ B⁻¹ and the hanging is [A,X]. Without A we get X X⁻¹ = 1, and without B and C we get A A⁻¹ = 1. If A and at least one of B or C remain, the turns on A keep the opposite blocks apart and nothing cancels.'
+  },
+  {
+    first:'Wyobraź sobie, że A już wyjęto. Które wcześniejsze zadanie przypomina układ na B i C?|Imagine A has already been removed. Which earlier puzzle does the hanging on B and C resemble?',
+    second:'Zbuduj na B i C zawieszenie, które wymaga obu kołków. Dodaj osobny ruch na A i sprawdź, czy cokolwiek może go skreślić.|Build a hanging on B and C that needs both pegs. Add a separate turn on A and check whether anything can cancel it.',
+    why:'Układ to A [B,C], gdzie [B,C] = B C B⁻¹ C⁻¹. Dopóki jest A, jego jedyny ruch nie ma pary i obraz wisi. Bez A zostaje komutator, w którym nic się nie skraca, gdy są oba kołki B i C. Wyjęcie choć jednego z nich sprowadza ten komutator do 1.|The hanging is A [B,C], where [B,C] = B C B⁻¹ C⁻¹. While A remains, its single turn cannot cancel, so the picture hangs. Without A the commutator remains intact if both B and C are present. Removing either of them reduces that commutator to 1.'
+  },
+  {
+    first:'Czy możesz zastąpić jeden kołek z pierwszego zadania całym układem, który sam wymaga dwóch kołków?|Could you replace one peg in the first puzzle with a whole hanging that needs two pegs of its own?',
+    second:'Z czterech ruchów na B i C utwórz blok X, który znika bez któregokolwiek z tych kołków. Użyj A i X jak dwóch kołków. Odwracając X, zmień kolejność i kierunki ruchów.|Use four turns on B and C to build a block X that vanishes if either peg is removed. Use A and X like two pegs. To invert X, reverse both the order and the direction of the turns.',
+    why:'Niech X = [B,C]. W zawieszeniu [A,X] = A X A⁻¹ X⁻¹ nie ma sąsiednich par do skreślenia, bo X nie zawiera A i sam jest już skrócony. Bez A zostaje X X⁻¹ = 1. Bez B lub C blok X znika i cały układ również skraca się do 1.|Let X = [B,C]. In [A,X] = A X A⁻¹ X⁻¹ there are no adjacent turns to cancel because X is already reduced and contains no A. Without A we get X X⁻¹ = 1. Removing B or C reduces X to 1, so the whole hanging also reduces to 1.'
+  },
+  {
+    first:'Jeśli jeden kołek to za mało, ale dowolne dwa wystarczą, ile razy co najmniej trzeba owinąć każdy kołek?|If one peg is insufficient but any two must do, how many turns does each peg need at a minimum?',
+    second:'Każdy kołek owiń raz w każdą stronę. Ułóż ruchy tak, żeby po pozostawieniu dowolnej pary jej litery występowały na przemian.|Wrap each peg once in each direction. Arrange the turns so that keeping any pair leaves their letters alternating.',
+    why:'Obie części odwiedzają kołki w tej samej kolejności, w przeciwnych kierunkach owinięcia. Przy co najmniej dwóch kołkach nic się nie skraca, a przy jednym lub żadnym zostaje 1. Każdy kołek musi wystąpić, bo inaczej para z nim działałaby jak jeden kołek. Gdy zostaje tylko jeden kołek, jego ruchy muszą się znosić, więc potrzeba co najmniej 4 × 2 = 8 ruchów.|Both halves visit the pegs in the same order with opposite turns. With at least two pegs nothing cancels, and with one or none the result is 1. Each peg must occur, or a pair containing it would act like just one peg. Its turns must cancel when it is the only peg left, so at least 4 × 2 = 8 moves are needed.'
+  },
+  {
+    first:'Czy wystarczy wiedzieć, czy w każdej drużynie został choć jeden kołek?|Is it enough to know whether each team still has at least one peg?',
+    second:'Zbuduj dwa bloki, jeden na A i B, drugi na C i D. Każdy ma znikać dopiero po wyjęciu całej swojej pary. Połącz bloki jak dwa kołki w pierwszym zadaniu.|Build two blocks, one on A and B and one on C and D. Each should vanish only when its whole pair is removed. Combine the blocks like the two pegs in puzzle one.',
+    why:'Dla X = A B i Y = C D układ to [X,Y] = X Y X⁻¹ Y⁻¹. Usunięcie całej pary zamienia jeden z bloków w 1, więc drugi skraca się ze swoją odwrotnością. Jeśli z każdej pary zostaje choć jeden kołek, oba bloki są niepuste i używają różnych liter, więc nic się nie skraca.|With X = A B and Y = C D, the hanging is [X,Y] = X Y X⁻¹ Y⁻¹. Removing a whole pair turns one block into 1, so the other cancels with its inverse. If each pair keeps at least one peg, the two nonempty blocks use disjoint letters and nothing cancels.'
+  },
+  {
+    first:'Które ruchy powinny się skreślić po wyjęciu A, nawet gdy część pozostałych kołków już zniknęła?|Which turns must cancel after A is removed, even if some of the other pegs are already gone?',
+    second:'Potraktuj B C D jako jeden blok X. Połącz A i X jak w zadaniu czwartym. Gdy cofasz X, pierwszy odwrotny ruch wykonaj na D.|Treat B C D as one block X. Combine A and X as in puzzle four. When you undo X, make the first inverse turn on D.',
+    why:'Niech X = B C D. Bez A komutator [A,X] skraca się do X X⁻¹ = 1, a po wyjęciu całej trójki do A A⁻¹ = 1. Gdy pozostają A i choć jeden kołek z trójki, ruchy wokół A rozdzielają niepuste bloki X i X⁻¹ i nic się nie skraca.|Let X = B C D. Without A the commutator [A,X] reduces to X X⁻¹ = 1, and without all three other pegs it reduces to A A⁻¹ = 1. If A and at least one of the three remain, the turns around A separate the nonempty blocks X and X⁻¹ and nothing cancels.'
+  },
+  {
+    first:'Wróć myślą do układu początkowego. Co zostanie z pierwszych czterech ruchów po wyjęciu A? Czy ostatnie cztery ruchy też wtedy znikną?|What would remain of the first four starting turns if you removed A? Would the last four disappear as well?',
+    second:'Nazwij pierwsze cztery ruchy X, a kolejne cztery Y. Oba bloki muszą być potrzebne jednocześnie. Wykorzystaj konstrukcję z pierwszego zadania, tym razem na całych blokach.|Call the first four turns X and the next four Y. You need both blocks at once. Apply the construction from the first puzzle to whole blocks.',
+    why:'Niech X = [A,B] i Y = [C,D]. W komutatorze [X,Y] = X Y X⁻¹ Y⁻¹ każdy blok jest skrócony, a sąsiednie bloki używają rozłącznych zbiorów liter, więc obraz wisi. Wyjęcie dowolnego kołka sprowadza przynajmniej jeden z bloków do 1. Drugi blok znosi się ze swoją odwrotnością i obraz spada.|Let X = [A,B] and Y = [C,D]. In the commutator [X,Y] = X Y X⁻¹ Y⁻¹ every block is reduced, and neighbouring blocks use disjoint sets of letters, so the picture hangs. Removing any peg reduces at least one block to 1. The other cancels with its inverse and the picture falls.'
+  }
+]
+;
+// Hints stay separate from the answer. Viewing a solution never submits a word.
+let example=null;
+const singlePeg={
+ n:1,sets:[1],answer:'a',name:'Jeden kołek|One peg',
+ goal:'Zawieś obraz na A tak, żeby spadł po wyjęciu kołka.|Hang the picture on A so that it falls when you remove the peg.'
+};
+const singleClue={
+ first:'Czy dwa owinięcia w przeciwnych kierunkach mogą utrzymać obraz?|Can two opposite turns hold the picture?',
+ second:'Spróbuj użyć tylko jednego kierunku owinięcia.|Try winding in just one direction.',
+ why:'Jednego owinięcia A nie da się skrócić. Po wyjęciu A słowo jest puste i obraz spada.|A single turn A cannot cancel. Removing A leaves the empty word and the picture falls.'
+};
+function sampleFor(){
+ const i=index<0?[-1,-1,0,5,9][task.n]:index;
+ return i<0?{model:singlePeg,clue:singleClue}:{model:tasks[i],clue:clues[i]};
+}
+function hintPrefix(answer){return answer.slice(0,Math.min(answer.length-1,Math.ceil(answer.length*.6)))}
+function hints(level){
+ if(example)return;
+ hintNo=Number.isInteger(level)?Math.max(1,Math.min(3,level)):hintNo||1;
+ const {model,clue}=sampleFor(),prefix=hintPrefix(model.answer);
+ const intro=index<0?'<p class="muted">'+T('W pracowni sam wybierasz cel. Oto propozycja. ','You choose the goal in free play. Here is a suggestion. ')+tr(model.goal)+'</p>':'';
+ let body='',trial=null;
+ if(hintNo===1){
+  const a=analyse(word,model),f=a.bad[0];
+  body='<h3>'+T('Sprawdź swój układ','Check your hanging')+'</h3>';
+  if(a.ok)body+='<div class="example">'+T('Twój układ już spełnia wszystkie warunki.','Your hanging already satisfies every condition.')+'</div>';
+  else{
+   body+='<p>'+fault(a,word,model)+'</p>';
+   if(f){
+    trial=f.mask;
+    body+='<div class="caseHint"><b>'+T('Po skróceniu','After cancellation')+'</b><div class="traceStep">'+tiles(f.reduced)+'</div><button id="hintTrial" class="secondary">'+T('Zobacz tę próbę na planszy','Test this case on the board')+'</button></div>';
+   }
+   body+='<p>'+tr(clue.first)+'</p>';
+  }
+ }else if(hintNo===2){
+  body='<h3>'+T('Pomysł na konstrukcję','A strategy')+'</h3><p>'+tr(clue.second)+'</p>';
+ }else{
+  body='<h3>'+T('Dokończ układ','Complete the hanging')+'</h3>';
+  if(prefix){
+   body+='<p>'+T('Oto początek jednego z rozwiązań. Jakie ruchy dopiszesz na końcu?','Here is the start of one solution. Which moves would you add at the end?')+'</p><div class="traceStep">'+tiles(prefix)+'<b class="missing">+ '+(model.answer.length-prefix.length)+' '+T('do uzupełnienia','to add')+'</b></div>';
+  }else body+='<p>'+T('Wystarczy jeden ruch. Wybierz dowolny kierunek.','One turn is enough. Choose either direction.')+'</p>';
+ }
+ dialog(T('Podpowiedź ','Hint ')+hintNo+' / 3',intro+body+'<div class="buttons" id="more"></div><div class="buttons" id="hintExit"></div>');
+ if(trial!==null)click('hintTrial',()=>{hide();setMask(trial,true);$('steps').focus({preventScroll:true});$('state').scrollIntoView({block:'center'})});
+ if(hintNo>1)$('more').append(btn(T('Poprzednia','Previous hint'),'secondary',()=>hints(hintNo-1)));
+ if(hintNo<3)$('more').append(btn(T('Kolejna podpowiedź','Next hint'),'primary',()=>hints(hintNo+1)));
+ $('hintExit').append(btn(T('Spróbuję samodzielnie','Let me try'),hintNo===3?'primary':'secondary',hide),
+     btn(T('Pokaż rozwiązanie','Show solution'),'subtle',showSolution));
+}
+function showSolution(){
+ if(example)return;
+ if($('modal').open)hide();
+ stopMotion();
+ example={...sampleFor(),saved:{word,mask,feedback,movie,elapsed}};
+ word=example.model.answer;mask=0;feedback=null;movie=null;elapsed=0;
+ prep();update();
+ $('answerTitle').focus({preventScroll:true});window.scrollTo(0,0);
+ speak(T('Przykładowe rozwiązanie. ','Example solution. ')+sayWord(word)+'. '+T('Twoja próba jest zachowana.','Your attempt is preserved.'));
+}
+function leaveExample(){
+ if(!example)return;
+ stopMotion();
+ ({word,mask,feedback,movie,elapsed}=example.saved);example=null;
+}
+function backToAttempt(){
+ leaveExample();prep();update();historyCount();
+ $('giveup').focus({preventScroll:true});window.scrollTo(0,0);
+ speak(T('Przywrócono Twoją próbę. ','Your attempt is restored. ')+sayWord(word)+'. '+T('Wyjęte kołki. ','Removed pegs. ')+nameMask(mask));
+}
+function showPrefix(count){
+ const answer=example.model.answer;
+ word=answer.slice(0,count);mask=0;wall();markPrefix();
+ speak(T('Liczba ruchów na planszy. ','Moves on the board. ')+count+'. '+sayWord(word)+'. '+stateText(!Puzzle.reduce(word)));
+}
+function markPrefix(){
+ const full=word.length===example.model.answer.length;
+ $('partCount').textContent=T('Na planszy ','On board ')+word.length+' / '+example.model.answer.length;
+ $('whole').disabled=full;
+ for(const [i,b] of [...$('answerMoves').children].entries()){
+  b.classList.toggle('later',i>=word.length);
+  b.setAttribute('aria-pressed',String(i===word.length-1));
+ }
+ $('kicker').textContent=(index<0?T('Pracownia','Free play'):T('Zadanie ','Puzzle ')+two(index+1))+' · '+(full?T('Rozwiązanie','Solution'):T('Fragment rozwiązania','Partial solution'));
+}
+function renderExample(){
+ const {model,clue}=example;
+ $('goal').textContent=tr(model.goal);$('level').textContent=tr(model.name);
+ $('examplePanel').innerHTML='<h2 id="answerTitle" tabindex="-1">'+T('Przykładowe rozwiązanie','Example solution')+'</h2>'+
+ '<p>'+T('Wybierz ruch, żeby zobaczyć układ do tego miejsca.','Select a move to see the hanging up to that point.')+'</p>'+
+ '<div class="seq" id="answerMoves"></div><div class="spread"><b class="count" id="partCount"></b><button class="subtle" id="whole">'+T('Pokaż całość','Show all moves')+'</button></div>'+
+ '<div class="caseHint"><h3>'+T('Dlaczego to działa?','Why does it work?')+'</h3><p>'+tr(clue.why)+'</p></div>'+
+ '<button id="trialAnswer" class="secondary full">'+icon('table')+T('Sprawdź całe rozwiązanie','Test the full solution')+'</button>'+
+ '<button id="explainAnswer" class="subtle full">'+icon('book')+T('Działania w grupie','Group operations')+'</button>'+
+ '<button id="returnBelow" class="primary full">'+T('Wróć do mojej próby','Back to my attempt')+'</button>'+
+ '<p class="saveNote">'+T('Twoje ruchy są zachowane. Podgląd nie zalicza zadania.','Your moves are safe. Viewing a solution does not complete the puzzle.')+'</p>';
+ [...model.answer].forEach((c,i)=>{
+  const b=btn(graphic(c),'token '+c.toLowerCase(),()=>showPrefix(i+1),T('Pokaż układ do ruchu ','Show up to move ')+(i+1)+'. '+describe(c));
+  $('answerMoves').append(b);
+ });
+ click('whole',()=>{showPrefix(model.answer.length);$('answerMoves').lastElementChild.focus({preventScroll:true})});
+ click('trialAnswer',()=>{if(word!==model.answer)showPrefix(model.answer.length);table()});
+ click('returnBelow',backToAttempt);click('explainAnswer',()=>maths(true));markPrefix();
+}
+click('giveup',showSolution);click('backToAttempt',backToAttempt);
+
+function how(){
+ dialog(T('Jak grać?','How to play'),T(
+ '<p>Na początku pierwszego zadania sznurek już wisi na dwóch kołkach. Wyjmij A. Obraz wciąż trzyma się na B. Jak zmienić sznurek, żeby spadł?</p><ol><li>Dodaj ruch za pomocą przycisku z literą i kierunkiem. Lewa kolumna oznacza obrót zgodny z ruchem wskazówek zegara, prawa przeciwny.</li><li>Kliknij dowolny ruch w sekcji „Twoje ruchy”, żeby go odwrócić, usunąć albo zamienić z sąsiednim.</li><li>Po wyjęciu kołka obserwuj sznurek. Możesz zatrzymać ruch, zmienić tempo i przewijać symulację suwakiem lub klawiszami strzałek. Po włożeniu kołka gra odtwarza układ od początku. „Krok po kroku” wyjaśnia wynik. Edycja ruchów przywraca kołki.</li><li>Wybierz „Sprawdź rozwiązanie”. Gra sprawdzi wszystkie zestawy wyjętych kołków. W historii znajdziesz nieudane próby i porównasz je z aktualnym układem.</li><li>„Podpowiedź” pozwala stopniowo odkrywać rozwiązanie. Wybierz „Poddaję się”, żeby obejrzeć przykład na planszy. Twoja próba zostanie zachowana. W „Działaniach w grupie” możesz przeliczyć swój układ krok po kroku.</li></ol><h3>Klawiatura i czytnik ekranu</h3><p>Przechodź klawiszem Tab lub Shift + Tab. Użyj spacji lub Enter, by wykonać ruch, i Escape, by zamknąć okno. Pod rysunkiem znajdziesz przyciski do wyjmowania i wkładania kołków. Po zmianie czytnik ogłasza wynik.</p>',
+ '<p>The first puzzle starts with the rope already on two pegs. Remove A. The picture still hangs on B. How can you change the rope so it falls?</p><ol><li>Use the peg buttons to add a turn. The left column turns clockwise and the right column counterclockwise.</li><li>Select any tile under “Your moves” to reverse, remove or swap it with a neighbour.</li><li>Pull a peg to watch the rope. Pause, adjust the speed or use the slider and its arrow keys to inspect the motion. Reinserting pegs reconstructs the trial from the original hanging. Choose “Step by step” for the reasoning. Editing restores all pegs.</li><li>Choose “Check solution” to test every combination of pegs. Compare your current sequence with earlier unsuccessful attempts in the history.</li><li>Choose “Hint” for gradual help. “I give up” opens a worked solution on the board and keeps your attempt. Use “Group operations” to calculate with your own turns.</li></ol><h3>Keyboard and screen reader</h3><p>Navigate with Tab or Shift + Tab. Activate with Enter or Space and close dialogs with Escape. Each peg has a button below the diagram. A status message announces each result.</p>')+
+ '<div class="traceStep">'+tiles('a')+T('zgodnie z ruchem wskazówek zegara','clockwise')+'</div><div class="traceStep">'+tiles('A')+T('przeciwnie do ruchu wskazówek zegara','counterclockwise')+'</div>');
+}
+// The algebra demonstration uses the exact same projection and reduction as the game.
+function inverseWord(w){return [...w].reverse().map(flip).join('')}
+function groupWord(op,u,v){
+ switch(op){
+  case 0:return u+v;
+  case 1:return v+u;
+  case 2:return inverseWord(u+v);
+  case 3:return u+v+inverseWord(u+v);
+  case 4:return u+v+inverseWord(u)+inverseWord(v);
+ }
+}
+function gWord(w){
+ return '<span class="gWord"><span aria-hidden="true">'+([...w].map(notation).join(' ')||'1')+'</span><span class="sr">'+(w?sayWord(w):T('jeden, element neutralny','one, identity element'))+'</span></span>';
+}
+function maths(fromBoard=false){
+ let own=fromBoard===true,op=0,cut=Math.ceil(word.length/2),removed=own?mask:0;
+ const operationNames=['U · V','V · U','(UV)⁻¹','UV · (UV)⁻¹','[U,V]'];
+ const spoken=T(['Iloczyn U razy V','Iloczyn V razy U','Odwrotność iloczynu U V','Iloczyn U V i jego odwrotności','Komutator U i V'],['Product U times V','Product V times U','Inverse of product U V','Product U V times its inverse','Commutator of U and V']);
+ const explanations=T([
+ 'Wykonaj U, potem V. Tak mnożymy w grupie wolnej. Zapisz oba słowa jedno za drugim i skróć sąsiednie pary odwrotne.',
+ 'Teraz zacznij od V. W grupie wolnej na dwóch kołkach <b>AB ≠ BA</b>. Obraz w obu przypadkach wisi, ale są to różne elementy grupy.',
+ 'Cofnij ostatni ruch jako pierwszy i zmień kierunek każdego ruchu. Dlatego <b>(UV)⁻¹ = V⁻¹U⁻¹</b>. Na przykład (AB)⁻¹ = B⁻¹A⁻¹.',
+ 'Wykonaj oba bloki i wróć tą samą drogą. Każdy ruch ma parę, więc <b>UV · (UV)⁻¹ = 1</b>. Porównaj to z komutatorem.',
+ 'Przyjmujemy <b>[U,V] = UVU⁻¹V⁻¹</b>. Cofasz najpierw U, potem V. Wynik to 1 dokładnie wtedy, gdy UV = VU. Dla A i B wyjmij jeden kołek i zobacz, co się skróci.'
+ ],[
+ 'Do U, then V. To multiply in the free group, put the words one after the other and cancel adjacent inverse pairs.',
+ 'Start with V this time. In the free group on two pegs <b>AB ≠ BA</b>. Both hold the picture, yet they represent different group elements.',
+ 'Undo the last turn first and reverse every direction. Thus <b>(UV)⁻¹ = V⁻¹U⁻¹</b>. For instance, (AB)⁻¹ = B⁻¹A⁻¹.',
+ 'Do both blocks and retrace the same path. Every turn cancels, so <b>UV · (UV)⁻¹ = 1</b>. Compare this with the commutator.',
+ 'We use <b>[U,V] = UVU⁻¹V⁻¹</b>. Undo U first, then V. The result is 1 exactly when UV = VU. With A and B, remove one peg to see what cancels.'
+ ]);
+ dialog(T('Działania w grupie wolnej','Operations in a free group'),
+ '<p>'+T('Obrót wokół kołka A zgodnie z ruchem wskazówek zegara to <b>generator</b> A. Obrót w drugą stronę to jego <b>odwrotność</b> A⁻¹. Czytając ruchy od lewej do prawej, dostajesz <b>słowo</b>.','One clockwise turn around peg A gives a <b>generator</b> A. A turn in the other direction gives its <b>inverse</b> A⁻¹. Read the turns from left to right to get a <b>word</b>.')+'</p>'+
+ '<div class="groupLab"><div class="choice" id="groupSource"></div>'+
+ '<label id="splitLabel" for="gSplit">'+T('Liczba początkowych ruchów w U','Number of initial moves in U')+'<input type="range" min="0" step="1" id="gSplit" max="'+word.length+'" value="'+cut+'"></label>'+
+ '<div id="blocks" aria-live="polite"></div>'+
+ '<div class="choice" id="ops" role="group" aria-label="'+T('Wybierz działanie','Choose an operation')+'"></div>'+
+ '<p id="opText"></p><div id="groupPegs" class="choice"></div>'+
+ '<div class="calculation" id="gResult" aria-live="polite" aria-atomic="true"></div></div>'+
+ T('<details class="gMore"><summary>Skąd tu grupa?</summary><p>Śledź sznurek od lewego końca ramki. Przejście nad A w prawo daje A, a w lewo A⁻¹. Każdy kołek ma własną literę. Gdy domkniesz drogę wzdłuż ramki, otrzymasz pętlę na płaszczyźnie z usuniętymi punktami. Klasy homotopii takich pętli z ustalonym punktem bazowym tworzą grupę wolną na tych literach.</p><p><b>Skracanie.</b> Skreślaj sąsiednie pary AA⁻¹ i A⁻¹A, tak samo dla pozostałych liter. Dwa słowa opisują ten sam element dokładnie wtedy, gdy po skróceniu są identyczne. W ABA⁻¹ litera B rozdziela parę, więc nic nie można skreślić.</p><p><b>Element neutralny</b> to puste słowo 1. Mamy 1U = U1 = U oraz UU⁻¹ = U⁻¹U = 1. Mnożenie jest <b>łączne</b>, bo (UV)W i U(VW) zapisują te same ruchy w tej samej kolejności.</p></details>'+
+ '<details class="gMore"><summary>Co oznacza wyjęcie kołka?</summary><p>Wyjęcie A zastępuje A i A⁻¹ przez 1. Pozostałe litery zostają. Dla dwóch kołków dostajemy <b>homomorfizm</b> φ z F(A,B) do F(B). Zachowuje on mnożenie, czyli φ(UV) = φ(U)φ(V).</p><p>W tej grze <b>obraz spada dokładnie wtedy, gdy φ(w) = 1</b>. Mówimy, że w należy do jądra φ. Aby rozwiązać pierwsze zadanie, znajdź słowo różne od 1, które po wyjęciu A lub po wyjęciu B daje 1.</p><p>O wyniku decyduje skracanie słowa. Animacja przybliża ruch sznurka w tym modelu.</p></details>',
+ '<details class="gMore"><summary>Where is the group?</summary><p>Read the rope from the left end of the frame. A rightward crossing above A gives A, a leftward one gives A⁻¹. Each peg has its own letter. Closing the path along the frame gives a loop in a punctured plane. Homotopy classes of these loops with a fixed base point form the free group on these letters.</p><p><b>Reduction.</b> Cancel neighbouring AA⁻¹ or A⁻¹A pairs, likewise for the other letters. Two words give the same element exactly when their reduced words agree. In ABA⁻¹ the B separates the pair, so nothing cancels.</p><p>The <b>identity</b> is the empty word 1. We have 1U = U1 = U and UU⁻¹ = U⁻¹U = 1. Multiplication is <b>associative</b> because (UV)W and U(VW) describe the same turns in the same order.</p></details>'+
+ '<details class="gMore"><summary>What does removing a peg mean?</summary><p>Removing A sends A and A⁻¹ to 1 and leaves the other letters alone. With two pegs this defines a <b>homomorphism</b> φ from F(A,B) to F(B). It preserves products, so φ(UV) = φ(U)φ(V).</p><p>In this game <b>the picture falls exactly when φ(w) = 1</b>. We say w belongs to the kernel of φ. To solve puzzle one, find a word different from 1 that becomes 1 when either A or B is removed.</p><p>Reduction determines the outcome. The animation approximates rope motion in this model.</p></details>')+
+ '<a class="source" href="https://people.csail.mit.edu/rivest/pubs/DDMMx14.pdf" target="_blank" rel="noopener noreferrer">E. Demaine et al. · Picture-Hanging Puzzles (PDF)</a>');
+ const sources=[T('Przykład A i B','Example A and B'),T('Układ z planszy','From the board')];
+ sources.forEach((s,i)=>$('groupSource').append(btn(s,'',()=>{own=!!i;removed=own?mask:0;op=0;setup()})));
+ operationNames.forEach((s,i)=>$('ops').append(btn(i===4?T('Komutator ','Commutator ')+s:s,'',()=>{op=i;calculate()},spoken[i])));
+ $('gSplit').oninput=e=>{cut=Number(e.target.value);calculate()};
+ function setup(){
+  [...$('groupSource').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(own===!!i)));
+  $('splitLabel').hidden=!own||!word;
+  $('groupPegs').replaceChildren();
+  for(let i=0;i<(own?task.n:2);i++){
+   const b=btn('','secondary',()=>{removed^=1<<i;calculate()});
+   $('groupPegs').append(b);
+  }
+  calculate();
+ }
+ function calculate(){
+  const u=own?word.slice(0,cut):'a',v=own?word.slice(cut):'b';
+  $('blocks').innerHTML='<div>U = '+gWord(u)+'</div><div>V = '+gWord(v)+'</div>';
+  $('opText').innerHTML=explanations[op];
+  [...$('ops').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===op)));
+  [...$('groupPegs').children].forEach((b,i)=>{
+   b.textContent=((removed&(1<<i))?T('Włóż ','Restore '):T('Wyjmij ','Remove '))+peg(i);
+  });
+  const w=groupWord(op,u,v),steps=Puzzle.trace(w,removed),end=steps.at(-1);
+  let html='<div><b>'+operationNames[op]+'</b> = '+gWord(w)+'</div>';
+  if(removed)html+='<div>'+T('Bez ','Without ')+nameMask(removed)+' → '+gWord(steps[0])+'</div>';
+  if(steps.length>1){
+   const line=steps.slice(1).map(s=>' → '+gWord(s)).join('');
+   html+=(steps.length>5||w.length>20)?'<details><summary>'+T('Kolejne skrócenia','Cancellations')+'</summary>'+line+'</details>':line;
+  }
+  html+='<div class="gEnd">'+stateText(!end)+' · '+(end?T('Po skróceniu zostaje ','Reduced word ')+gWord(end):T('1 to puste słowo','1 is the empty word'))+'</div>';
+  $('gResult').innerHTML=html;
+ }
+ setup();
+}
+
+paths.flag='M5 21V4q3-3 7 0t8 0v10q-4 3-8 0t-7 0';
+paths.clock='M3 10a9 9 0 1 1 1 7 M3 4v6h6 M12 7v5l3 2';
+paths.pin='M7 3h10l-2 2 1 6 3 3H5l3-3 1-6z M12 14v7';
+for(const l of ['pl','en'])click(l,()=>{
+ lang=l;save('lang',l);
+ try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch{}
+ localize();prep();update();historyCount();speak($('level').textContent+'. '+$('goal').textContent)
+});
+// The tutorial has its own rope and clock. It never writes to the puzzle or its history.
+let lessonRAF=0;
+function lesson(){
+ const title=T('Co oznaczają A i A⁻¹?','What do A and A⁻¹ mean?');
+ dialog(title,'<div id="guideIntro"><div>'+tiles('a')+'<span>'+T('Zgodnie z ruchem wskazówek zegara','Clockwise')+'</span></div><div>'+tiles('A')+'<span>'+T('Przeciwnie do ruchu wskazówek zegara','Counterclockwise')+'</span></div></div>'+
+  '<svg id="mini" viewBox="90 0 620 392" aria-hidden="true"><g id="miniCamera"><g id="miniPins"></g>'+
+  '<use id="miniFrame" href="#artwork"/><path id="miniRope" fill="none" stroke="#ffce82" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<circle id="tracker" r="9" stroke="#173548" stroke-width="3" fill="white"/><g id="miniDir"></g></g></svg>'+
+  '<div id="lessonRead" aria-live="polite" aria-atomic="true"><div class="kicker" id="lessonCount"></div><h3 id="lessonFormula"></h3><p id="lessonText"></p></div>'+
+  '<div class="buttons" id="lessonKeys"><button id="lessonBack" class="secondary"></button><button id="lessonNext" class="primary"></button><button id="lessonExit" class="subtle">'+T('Do gry','Back to game')+'</button></div>');
+ let step=0;
+ const parts=[
+  ['',T('Jeden kołek, dwa kierunki','One peg, two directions'),T('Patrz na planszę od przodu. Śledź sznurek od lewego zaczepu ramki. Litera wskazuje kołek, a małe −1 odwraca kierunek owinięcia. Spróbuj najpierw ruchu A.','Face the board and follow the rope from the left hook. The letter tells you which peg to use. The small −1 reverses the direction. Try A first.'),T('Wykonaj A','Try A')],
+  ['a','A',T('Sznurek przechodzi nad kołkiem A z lewej na prawą, tak jak wskazówka zegara na górze tarczy. Biały punkt pokazuje kierunek. Teraz zobacz osobno ruch odwrotny.','The rope passes over peg A from left to right, like a clock hand at the top of the dial. The white dot shows the direction. Now try the reverse turn on its own.'),T('Zobacz A⁻¹','Try A⁻¹')],
+  ['A','A⁻¹',T('To ten sam kołek A. Tym razem sznurek przechodzi nad nim z prawej na lewą. Co się stanie, jeśli zrobisz A, a zaraz po nim A⁻¹?','It is still peg A. This time the rope passes over it from right to left. What happens if you do A immediately followed by A⁻¹?'),T('Połącz oba ruchy','Combine both turns')],
+  ['aA','A A⁻¹ = A⁻¹ A = 1',T('Dwa sąsiednie ruchy na tym samym kołku w przeciwnych kierunkach znoszą się. Sznurek się zsuwa. Symbol 1 oznacza, że nie zostało żadne owinięcie.','Adjacent opposite turns on the same peg cancel. The rope slips off. The symbol 1 means no turns remain.'),T('Wstaw B między ruchy','Insert B between turns')],
+  ['abA','A B A⁻¹',T('Teraz między A i A⁻¹ jest ruch wokół B. Nie można skreślić tych dwóch ruchów na A. Obraz wisi. Przewidź, co się stanie po wyjęciu B.','A turn on B now separates A and A⁻¹, so the two turns on A cannot cancel. The picture hangs. Predict what happens if you remove B.'),T('Wyjmij B','Remove B')],
+  ['abA','A B A⁻¹ → A A⁻¹ → 1',T('Po wyjęciu B oba ruchy na A znów sąsiadują. Pętla zsuwa się z A i obraz spada. Dla B, C i D działa ta sama zasada.','Without B, the turns on A are neighbours again. The loop slips off A and the picture falls. The same rule works for B, C and D.'),T('Jeszcze raz','Start again')]
+ ];
+ function renderStep(){
+  cancelAnimationFrame(lessonRAF);
+  const [w,formula,desc,action]=parts[step],release=step===3||step===5,off=step===5;
+  $('lessonCount').textContent=T('Krok ','Step ')+(step+1)+' / '+parts.length;
+  $('lessonFormula').textContent=formula;$('lessonText').textContent=desc;
+  $('lessonNext').textContent=action;$('lessonBack').textContent=T('Wstecz','Back');$('lessonBack').disabled=step===0;
+  $('lessonNext').setAttribute('aria-label',step===1?T('Zobacz A⁻¹, ruch odwrotny do A','Try A⁻¹, the inverse of A'):action);
+  $('miniPins').innerHTML=[0,1].map(i=>'<g transform="translate('+Rope.X(2,i)+' 76)" color="'+paint[i]+'">'+(i===1&&off?'<circle r="28" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/>':'<use href="#peg"/>')+'<text font-weight="790" font-size="26" text-anchor="middle" fill="'+(i===1&&off?paint[i]:'#10283a')+'" y="9">'+peg(i)+'</text></g>').join('');
+  const p=Rope.initial(2,w),clip=release?Rope.run(2,w,off?2:0):null;
+  if(!w){p.cy=390;p.zoom=.65;p.points=p.points.map(([x,y])=>[x,y+213])}
+  const drawMS=off?0:step===3?1530:step===4?1780:step===0?0:1350;
+  const duration=drawMS+(clip?clip.duration:0);
+  const head=(x,y,r,direction)=>'<path d="M-9-7 L2 0 -9 7" transform="translate('+x+' '+(y-r)+') scale('+direction+' 1)" fill="none" stroke="#6e380d" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>';
+  let stamp=null;
+  function show(t){
+   if(!$('mini')||!$('modal').open)return;
+   if(stamp===null)stamp=t;
+   const now=reduceMotion.matches?duration:Math.min(t-stamp,duration),u=drawMS?Math.min(1,now/drawMS):1;
+   const fr=clip&&now>drawMS?clip.at(now-drawMS):p;
+   $('miniCamera').setAttribute('transform','translate('+(400-400*fr.zoom)+' 0) scale('+fr.zoom+')');
+   $('miniFrame').setAttribute('transform','translate('+fr.cx+' '+fr.cy+') rotate('+(fr.angle*180/Math.PI)+') translate(-400 -177)');
+   let line=showLayers(fr.points,off?[[0,268]]:[[0,268],[1,532]]);
+   if(now<drawMS){
+    const j=Math.floor((line.length-1)*u);
+    line=line.slice(0,Math.max(1,j+1))
+   }
+   $('miniRope').setAttribute('d',line.map(([x,y],j)=>(j?'L':'M')+round(x)+' '+round(y)).join(''));
+   $('tracker').setAttribute('visibility',now<drawMS?'visible':'hidden');
+   $('tracker').setAttribute('cx',line.at(-1)[0]);$('tracker').setAttribute('cy',line.at(-1)[1]);
+   $('miniDir').innerHTML=(step===1||step===2)&&u>.28?head(268,76,38,step===1?1:-1):'';
+   if(now<duration)lessonRAF=requestAnimationFrame(show)
+  }
+  show(performance.now());
+ }
+ click('lessonNext',()=>{step=(step+1)%parts.length;renderStep()});
+ click('lessonBack',()=>{if(step>0)step--;renderStep();if(step===0)$('lessonNext').focus()});
+ click('lessonExit',hide);
+ renderStep()
+}
+$('modal').addEventListener('close',()=>cancelAnimationFrame(lessonRAF));
+click('tutorial',lesson);
+
+
+click('close',hide);click('tasks',taskList);click('next',advance);click('reset',reset);
+click('math',maths);click('how',how);click('hint',hints);click('history',()=>historyList());
+click('restore',()=>{setMask(0);$('try0').focus()});
+click('undo',()=>{if(before.length){after.push(word);change(before.pop(),T('Cofnięto','Undone'),false);if($('undo').disabled)$('redo').focus()}});
+click('redo',()=>{if(after.length){before.push(word);change(after.pop(),T('Ponowiono','Redone'),false);if($('redo').disabled)$('undo').focus()}});
+click('clear',()=>{change('',T('Usunięto ruchy','Moves cleared'));$('moves').firstChild.focus()});
+click('check',check);click('all',table);click('steps',trace);
+click('lab',()=>start(index<0?previous:-1));
+localize();
+const requested=Number(q.get('task'));
+if(q.get('mode')==='demo'){sandbox.n=2;sandbox.start='abAB'}
+start(['demo','free'].includes(q.get('mode'))?-1:(Number.isInteger(requested)&&requested>=1&&requested<=tasks.length?requested-1:0),false);
+
+
+if(q.get('mode')==='tutorial')lesson();
+
+if(q.get('mode')==='groups')maths();
+if(q.get('mode')==='hints')hints();
+
+</script>
+</body>
+</html>
