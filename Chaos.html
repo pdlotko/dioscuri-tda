@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a40">
+<title>ChaosLab · Gramy w chaos · Dioscuri TDA</title>
+<meta name="description" content="Efekt motyla, podwójne wahadło i atraktor Lorenza. Explore prediction and symbolic dynamics with two chaotic systems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%23037670'/%3E%3Cpath d='M21 22C7 -2 -1 16 11 27S24 18 29 13S42 14 33 26S22 24 21 22' fill='none' stroke='white' stroke-width='2.6'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#172e43;--muted:#50677b;--line:#dce4ec;--teal:#007870;--bright:#54e1cb;--amber:#ffc259;--background:#f2f6f9;--soft:#e6f5f2}
+body{margin:0;background:var(--background);color:var(--ink);font:1rem/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(92%,1250px);margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,2.7vw,2.45rem);line-height:1.16;letter-spacing:-.04em;margin:4px 0 7px;font-weight:770}h2{font-size:1.3rem;letter-spacing:-.026em;line-height:1.25}h3{font-size:1.02rem;line-height:1.35}
+a{color:var(--teal);text-underline-offset:.2em}
+button{color:inherit;border:1px solid transparent;background:none;border-radius:10px;font:inherit;font-weight:650;font-size:.925rem;line-height:1.25;cursor:pointer;min-height:42px;padding:8px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,box-shadow .15s,transform .15s;touch-action:manipulation}
+button:hover:enabled{background:#e8eff5}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #0875de;outline-offset:3px}.board :focus-visible{outline-color:#ffdc88}
+svg{display:block}.ic{width:1.25em;height:1.25em;flex-shrink:0;vertical-align:middle}
+[hidden]{display:none!important}.sr,.skip{position:absolute;height:1px;width:1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}.skip:focus{clip-path:none;top:8px;left:8px;width:auto;height:auto;z-index:9;background:white;padding:12px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.row,nav,.brand,.prog,.tools,.lang,.intro,.spread,.actions,footer,.seq,.buttons,.dhead,.challenge,.traceStep{display:flex;align-items:center}
+
+:root{--ink:#152f43;--muted:#486276;--teal:#00776e;--soft:#e1f5f0;--line:#d6e1e8}
+body{background:#f1f5f8}
+nav,.navlinks,.lang,.systems,.tabrow,.spread,.boardtop,.boardfoot,#transport,.pace,#legend,.under,.twinHead,.field,.keys,.storyfoot,#operations,.dhead,footer,.tag,.inline,.trackbar{display:flex;align-items:center}
+.spread,.intro,.boardtop,.field,footer,.dhead,.under,.trackbar{justify-content:space-between;gap:12px}
+nav{min-height:74px;gap:20px}
+.brand{font-size:1.66rem;letter-spacing:-.05em;line-height:1;font-weight:820;gap:9px;margin-right:auto}
+.brand b,.teal{color:var(--teal)}
+.navlinks{gap:4px}.navlinks button{font-weight:620}.navlinks svg{color:#3f6277}
+.lang,.toggle{gap:2px;background:#edf2f6;padding:4px;border-radius:11px}
+.lang button,.toggle button{border-radius:8px;min-height:33px;padding:6px 11px;color:#42596b;font-size:.88rem}
+.lang [aria-pressed=true],.toggle [aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 1px 5px #0e385324}
+p,.small,.note{color:var(--muted)}
+.intro{padding:27px 0 15px}
+.intro p{font-size:1.04rem}h1{margin-top:0;font-size:clamp(1.95rem,3vw,2.52rem)}
+h2{font-size:1.4rem}
+.systems{padding:4px;background:white;border:1px solid var(--line);border-radius:14px;flex-shrink:0;gap:3px}
+.systems button{min-height:45px;padding:7px 15px}.systems svg{width:26px;height:26px}
+.systems [aria-pressed=true],.primary{background:var(--teal);color:white}
+.systems button[aria-pressed=true]:hover,.primary:hover:enabled{background:#00645e}
+.tabrow{gap:27px;border-bottom:1px solid #ccdbe4;margin-bottom:20px}
+.tabrow button{color:var(--muted);font-size:1rem;border-radius:0;padding:13px 3px;position:relative;gap:9px}
+.tabrow [aria-pressed=true]{color:var(--teal)}
+.tabrow [aria-pressed=true]:after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--teal);border-radius:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(375px,1fr);gap:20px;align-items:start}
+.left,.grid>*{min-width:0}
+.panel,.board,dialog{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 7px #19394a08,0 1px 2px #19344a05}
+.panel{padding:clamp(19px,1.9vw,28px)}
+.board{background:#0d2438;color:#f6fbff;position:relative;overflow:hidden;border:0}
+.boardtop,.boardfoot{padding:17px 22px;position:relative}
+.boardtop{padding-top:10px;padding-bottom:3px;font-weight:610;font-size:.925rem;background:#0d2438;contain:layout paint;isolation:isolate;transform:translateZ(0)}
+.clockArea,#clock{display:flex;align-items:center;flex-shrink:0;gap:4px;white-space:nowrap}
+#clock{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.04rem;color:#eff8ff;line-height:1.5;letter-spacing:0;font-variant-numeric:tabular-nums lining-nums;gap:0}
+#clockValue{display:inline-flex;min-width:6ch;justify-content:flex-end;align-items:baseline;line-height:1.5;white-space:pre}
+#clockValue span{display:inline-block;width:1ch;contain:layout paint;text-align:center;transition:none;animation:none}
+.board #clockSwitch{color:#bed7e6;min-height:36px;width:36px;flex-shrink:0;padding:6px;border-radius:10px}
+.board #clockSwitch:hover{background:#203f56}
+#clockSwitch[aria-expanded=true] #eyeStrike{display:none}
+#searchCount,#firstTime,#gvalue{font-variant-numeric:tabular-nums lining-nums}
+#firstTime{display:inline-block;min-width:7ch;text-align:right;white-space:nowrap}
+#legend{gap:18px;flex-wrap:wrap}.tag{gap:8px}.tag:before{content:'';display:block;width:24px;border-top:3px solid #5ae6d2}
+.tag.b:before{border-top:3px dashed #ffc46d}.tag.b{color:#ffcb7a}.tag.a{color:#6bebdb}
+.scene{position:relative;margin-top:0;isolation:isolate;contain:paint}
+#canvas{display:block;width:100%;height:clamp(330px,30vw,425px)}
+.wings{position:absolute;bottom:2.4%;left:0;right:0;display:flex;justify-content:space-around;color:#ccdeeb;font-size:.87rem;font-weight:570}
+#transport{gap:9px;flex-wrap:wrap}
+.boardfoot{padding-top:13px;border-top:1px solid #a9d8fa24;margin-top:3px;flex-wrap:wrap;justify-content:space-between;gap:10px;container-type:inline-size}
+.boardfoot #pacePicker{margin-left:auto;display:flex;align-items:center;gap:6px}
+.boardfoot #pacePicker button{padding-inline:13px}
+#slower{color:#85f3e3;border-color:#50958f;background:#153e50}
+#slower:hover:enabled{background:#20555f}
+#pacePicker select{height:44px;width:92px;text-align:center}
+.compute{display:flex;align-items:center;gap:9px;font-size:.93rem;margin:14px 0 8px;color:var(--ink);cursor:pointer}
+.compute input{margin:0;width:19px;height:19px;accent-color:var(--teal)}
+#modelNotes{border-radius:13px;background:white;border:1px solid var(--line);margin:12px 0 0;padding:0 16px}
+#modelNotes summary{padding:12px 0;font-size:1rem}
+#modelEquations{padding-bottom:15px;overflow-wrap:anywhere;line-height:1.56}
+#modelEquations p{margin:8px 0;color:#3c566a}
+#modelEquations strong{color:var(--ink)}
+#modelEquations .eq,#copy .eq{font-size:1.05rem;overflow-wrap:anywhere;max-width:100%;overflow-x:auto}
+#modelEquations .eq{margin:12px 0}
+#modelEquations sub,#modelEquations sup{line-height:0}
+.board button{min-height:44px;font-weight:680}
+#run{background:#62e1cd;color:#0c343a;min-width:110px}
+#run:hover{background:#95f6e5}
+.dark,.pace select,#boardstatus button{background:#1b394f;color:white;border:1px solid #476376}
+.dark:hover:enabled,#boardstatus button:hover:enabled{background:#2b5069}
+.pace{gap:10px;font-size:.92rem;color:#cbdde8;margin-left:auto}
+select{appearance:none;min-height:40px;padding:7px 32px 7px 12px;color:var(--ink);font:inherit;font-weight:650;font-size:.94rem;border-radius:9px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23527183' stroke-width='2'/%3E%3C/svg%3E") right 10px center / 15px no-repeat;border:1px solid #cddbe4;cursor:pointer}
+.pace select{background:#1b394f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23deecf9' stroke-width='2'/%3E%3C/svg%3E") right 9px center / 15px no-repeat}
+.under{margin-top:13px;padding:14px 18px;font-size:.91rem;background:white;border:1px solid var(--line);border-radius:14px}
+.twinHead{gap:12px;font-weight:640}
+.first{color:var(--muted);text-align:right}.first strong{margin-left:9px;color:var(--teal)}
+#boardstatus{flex:1 1 270px;min-width:0;font-size:.94rem;min-height:44px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#story{display:flex;flex-direction:column;min-height:clamp(435px,35vw,515px)}
+.small{font-size:.91rem}.note{font-size:.865rem;line-height:1.48}
+#progress{display:flex;gap:7px;margin:10px 0 23px}
+#progress button{min-height:10px;background:#e1ebef;flex:1;padding:0;border:0;border-radius:8px;height:7px}
+#progress .done{background:#79cbc0}#progress .now{background:var(--teal)}
+#chapter h2{font-size:clamp(1.39rem,1.78vw,1.64rem);letter-spacing:-.034em}
+#chapter p,#copy p{margin:12px 0;color:#3c566a;line-height:1.56}
+#chapter strong,#copy strong{color:var(--ink)}
+.prompt{padding:13px 15px;background:#e6f6f2;color:#155752;border-radius:12px;margin:17px 0 3px;font-size:.94rem;line-height:1.48}
+.prompt b{color:#075b54}
+.storyfoot{margin-top:auto;padding-top:20px;gap:9px}
+.primary,.secondary{min-height:46px}.primary{font-size:.99rem;font-weight:690}
+.secondary{background:white;border-color:#cddbe4}
+.storyfoot .primary,#submit{flex:auto}
+.data,.experiments{margin-top:19px}
+.data{display:grid;grid-template-columns:minmax(270px,.87fr) minmax(0,1.32fr);align-items:center;gap:36px}
+.data h2,.experiments h2{font-size:1.25rem}
+.data p{margin-top:10px;font-size:.97rem}
+.subtle{color:var(--teal);font-size:.93rem;padding:5px 0;min-height:38px}
+.subtle:hover:enabled{text-decoration:underline;background:none}
+#details{margin-top:9px}
+#plot{width:100%;height:155px;display:block;touch-action:pan-y}#gvalue{font-weight:740;color:var(--teal)}
+.coinKey{display:flex;gap:6px;align-items:center}.coinKey:before{content:'';border-top:2px dashed #ad6012;width:20px}
+.experiments p{margin-top:7px}.experiments .actions{margin-top:10px;gap:19px;flex-wrap:wrap}
+footer{padding:23px 0 32px;color:var(--muted);font-size:.9rem;flex-wrap:wrap}
+#play>p{margin:9px 0 15px;font-size:.97rem}
+.field{margin:9px 0}.field label,#wordLabel{font-size:.93rem;font-weight:650;color:var(--ink)}
+.field select{max-width:57%}
+.toggle{display:grid;grid-template-columns:1fr 1fr;margin:15px 0}
+.toggle button{padding-inline:6px;min-height:36px}
+textarea{display:block;width:100%;resize:vertical;font:650 1.12rem/1.35 ui-monospace,monospace;letter-spacing:.13em;color:var(--ink);padding:10px;border:1px solid #b9ccd7;border-radius:10px;margin:7px 0 9px;min-height:51px;overflow-wrap:anywhere;word-break:break-all}
+.keys,#operations,.inline{gap:8px}
+.pick{flex:1;min-height:49px;font-size:1.03rem;border-color:#aedbd5;color:#006359;background:#e1f6f1}
+.pick.r{border-color:#f0d5aa;color:#834508;background:#fff1df}
+.pick:hover:enabled{box-shadow:0 0 0 2px currentColor}
+.keys .secondary{padding:6px 11px}#operations{margin-top:12px}
+#feedback:empty,#scores:empty,#advice:empty{display:none}
+#feedback,#scores,#advice{margin-top:14px}
+#feedback{font-size:.94rem;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere;background:#e4f6f1;color:#075b54}#feedback.warn{background:#fff3df;color:#734408}
+#feedback button{display:inline-flex;margin-top:6px;font-size:.88rem;padding:5px;min-height:32px}
+#scores{padding-top:14px;border-top:1px solid var(--line)}
+#scores h3{margin-bottom:7px}.trackbar{font-size:.9rem;margin-top:7px}.rail{background:#ecf0f3;height:7px;border-radius:4px;margin:5px 0;overflow:hidden;position:relative}
+.rail:after{content:'';left:50%;position:absolute;top:0;bottom:0;border-right:2px solid #43586b}
+.rail span{display:block;height:100%;background:#00988a}.rail.alt span{background:#da8c2c}
+#advice{font-size:.9rem;color:var(--muted)}
+#sequence{display:block}
+#sequence p{font-size:.9rem;margin:5px 0}.tape{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.token{border-radius:6px;padding:4px 7px;min-width:25px;text-align:center;background:#e7edf3;font-weight:680;color:#31495f}
+.token.match{background:#d4f4eb;color:#006259}.token.miss{background:#fff0dd;color:#85430f}
+.line{font:650 1rem/1.55 ui-monospace,monospace;letter-spacing:.12em;word-break:break-all}
+#sequence .inline{flex-wrap:wrap}
+dialog{background:#fff;max-height:88dvh;width:min(94vw,720px);padding:0;color:var(--ink);border:0;overscroll-behavior:contain}
+dialog::backdrop{background:#061a2da8}body:has(dialog[open]){overflow:hidden}
+.dhead{background:white;position:sticky;top:0;padding:14px 22px;z-index:1;border-bottom:1px solid var(--line)}
+#close{background:#edf2f6;padding:8px;width:42px;border-radius:50%}
+#copy{padding:19px 24px 25px;overflow-wrap:anywhere}#copy h3{font-size:1.08rem;margin-top:19px}#copy h3:first-child{margin-top:0}
+#copy .inline{flex-wrap:wrap;margin-top:12px}details{margin-top:14px}summary{cursor:pointer;color:var(--teal);font-weight:650}
+.eq{font-family:Georgia,serif;background:#f2f6f8;padding:12px 16px;line-height:1.7;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+#copy li{margin-bottom:8px}#copy ul{padding-left:22px}
+@media(min-width:1000px){#story{min-height:clamp(475px,38vw,544px)}}
+@media(max-width:1100px){.wrap{width:94%}.grid{gap:14px;grid-template-columns:minmax(0,1.55fr) minmax(342px,1fr)}.systems button{padding:7px 10px}.intro p{font-size:.96rem}.under{flex-wrap:wrap;gap:8px}.first{text-align:left}.data{gap:20px}.navlinks button{padding-inline:7px}.intro{gap:20px}.boardtop,.boardfoot{padding-inline:15px}}
+@media(max-width:850px){.grid,.data{grid-template-columns:minmax(0,1fr)}.wrap{width:min(94%,730px)}.intro{flex-direction:column;align-items:stretch;gap:15px;padding:18px 0 7px}.systems button{flex:1}.navlinks button{font-size:0;padding:7px;gap:0}.navlinks button svg{width:22px;height:22px}nav{gap:10px;min-height:62px}.brand{font-size:1.38rem;gap:5px}.brand svg{width:40px}.tabrow{gap:7px;justify-content:space-between;margin-bottom:14px}.tabrow button{font-size:.94rem}#story{min-height:0}#canvas{height:clamp(255px,54vw,395px)}.data{gap:10px}.intro h1{font-size:1.95rem}#progress{margin-bottom:15px}}
+@media(max-width:540px){.wrap{width:94%}.navlinks{gap:0}.navlinks button{padding:5px;min-height:38px}.lang button{padding:4px 7px}.brand svg{width:34px}.brand{font-size:1.25rem}nav{gap:6px}.lang{padding:2px}.lang button{font-size:.79rem;min-height:30px}
+.systems button{padding:7px 4px;gap:6px;font-size:.86rem;line-height:1.15}.systems button svg{width:22px;height:22px;flex-shrink:0}.tabrow{gap:3px}.tabrow button{font-size:.84rem;flex:1;gap:4px;flex-direction:column;padding:10px 0;line-height:1.2}.tabrow button svg{width:20px;height:20px}
+.boardtop{padding:12px 13px 0;font-size:.8rem}#legend{gap:10px}.tag{gap:5px}.tag:before{width:16px}#clock{font-size:.81rem}.wings{font-size:.76rem;bottom:3%}
+.boardfoot{padding:10px 11px}.board button{min-height:41px;font-size:.86rem;padding-inline:9px}#run{min-width:85px}.pace span{display:none}.pace select{font-size:.87rem;padding-left:9px}.under{font-size:.86rem;padding:11px 14px}.twinHead,.first{display:flex;align-items:center;justify-content:space-between;width:100%}.panel{padding:18px}#canvas{height:clamp(222px,61vw,310px)}.note{font-size:.81rem}.small{font-size:.87rem}.data .spread{flex-wrap:wrap;gap:4px}.keys{gap:6px}.keys .secondary{padding-inline:8px}.pick{padding-inline:7px}.grid{gap:13px}.experiments .actions{gap:6px}.pace{gap:5px}#transport{gap:6px}#copy{padding:16px}.dhead{padding:11px 16px}footer{font-size:.84rem}}
+@media(max-width:370px){.navlinks #help{display:none}.systems button{font-size:.8rem}.tabrow button{font-size:.78rem}#restart svg{display:none}.tag:before{width:11px}.keys .secondary{padding:6px}.pace select{padding-right:25px}.field select{max-width:51%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+#twinSettings{padding:10px 15px}
+.twinHead{gap:9px;flex-wrap:wrap}
+#eps{width:125px;min-height:40px;padding:8px 10px;font:inherit;color:var(--ink);font-weight:550;border-radius:9px;border:1px solid #b9ccd7}
+#eform button{min-height:40px;font-size:.87rem}
+#epsilonHelp{padding:9px 3px 0}
+.shortcuts{display:inline-flex;margin-left:10px;flex-wrap:wrap;gap:4px}
+.shortcuts button{padding:4px 8px;font-size:.84rem;min-height:31px}
+#twintape{display:block;margin-top:8px;padding:10px 16px}
+#twintape .subtle{font-size:.875rem;min-height:33px}#strips{min-width:0}
+.strip{display:flex;align-items:center;gap:3px;white-space:nowrap;margin:5px 0}
+.strip b{width:24px;color:var(--teal);font-size:.94rem}.strip:nth-child(2) b{color:#995513}
+.strip span{font:bold .91rem/1.6 ui-monospace,monospace;text-align:center;border-radius:5px;flex:1;min-width:0;max-width:31px;background:#edf2f6}
+.strip span.diff{background:#ffead2;color:#843c06;box-shadow:inset 0 -2px #c46c22}
+.strip span.ok{background:#d9f5ee;color:#006658}
+.compare b,.compare:nth-child(2) b{width:98px;color:var(--ink);font-size:.89rem}
+#twinNote{margin-top:8px}#report{margin-top:17px}
+#report .reportgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+#report p{margin:10px 0 0}#report svg{width:100%;height:auto;margin:15px 0 5px}
+.chance{display:block;font-size:1.55rem;color:var(--teal)}
+#plot{cursor:crosshair}
+#copy td{overflow-wrap:anywhere}
+#report sup,#scores sup{font-size:.75em}
+#sequence .spread{flex-wrap:wrap}
+@media(min-width:1050px){#story{min-height:clamp(470px,39vw,540px)}#panel:has(#story:not([hidden])){position:sticky;top:15px}}
+@media(max-width:850px){#report .reportgrid{grid-template-columns:minmax(0,1fr)}.shortcuts{margin:4px 0 0}.first{width:100%}}
+@media(max-width:560px){.twinHead{gap:6px;align-items:center}.twinHead>label{max-width:100px}#eps{width:105px}#eform button{padding:5px 9px}#eform{gap:5px}.strip b{font-size:.83rem}#twintape .spread{flex-wrap:wrap;gap:4px}#twintape .subtle{font-size:.82rem}#twintape{padding:10px 11px}.compare b,.compare:nth-child(2) b{font-size:.8rem;width:83px}.compare span{font-size:.85rem}.strip span{min-width:0}#twinSettings{padding:10px}#sequence{padding-inline:13px}.twinHead>label{max-width:103px}.navlinks button{font-size:0}.navlinks button svg{width:21px;height:21px}}
+
+
+
+#boardstatus .inline{flex-wrap:wrap}
+#boardstatus #doing{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@container(max-width:645px){
+ #transport,#boardstatus,.boardfoot #pacePicker{width:100%;margin-left:0;flex-basis:100%}
+ #transport button,#pacePicker button{flex:1}
+ #boardstatus .inline{gap:6px}
+}
+@container(max-width:385px){
+ .boardfoot #pacePicker{gap:6px}
+ .boardfoot #pacePicker button{font-size:.85rem;padding:6px}
+ #pacePicker select{width:82px;padding-inline:5px 24px;background-position:right 5px center}
+}
+@media(max-width:540px){
+ .boardtop{padding:4px 10px 1px;gap:3px}
+ #clock{font-size:.885rem}
+ #clockSwitch{min-width:30px}
+ .clockArea{gap:2px}
+ #legend{gap:5px}
+ .tag{gap:4px}
+ #modelEquations .eq,#copy .eq{font-size:.98rem;padding:10px}
+ #modelNotes{padding-inline:12px}
+ #boardstatus{font-size:.87rem}
+}
+@media(max-width:370px){
+ .tag:before{width:9px}
+ #legend{font-size:.79rem}
+ #clock{font-size:.819rem}
+}
+</style>
+</head>
+<body>
+<a href="#demo" class="skip" data-t="Przejdź do doświadczenia|Skip to the experiment"></a>
+<header><nav class="wrap">
+<div class="brand"><svg viewBox="0 0 52 46" width="49" height="44" aria-hidden="true"><g fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="#16384b" d="M25 28C33 10 46 2 49 12C53 26 34 44 26 30C19 20 14 10 9 14C2 20 17 38 24 28"/><path stroke="#009d8f" d="M27 29C17 8 4 1 3 14C1 28 20 44 26 29C34 13 42 9 43 18C44 26 32 36 27 29"/></g><circle cx="26" cy="29" r="3.2" fill="#00796f"/></svg><span>Chaos<b>Lab</b></span></div>
+<div class="navlinks"><button id="math" data-icon="book" data-t="Matematyka|Mathematics"></button><button id="history" data-icon="history" data-t="Historia|History"></button><button id="help" data-icon="help" data-t="Jak grać?|How to play"></button></div>
+<div class="lang"><button lang="pl" aria-label="Polski" id="pl">PL</button><button lang="en" aria-label="English" id="en">EN</button></div>
+</nav></header>
+<noscript>Włącz JavaScript, aby uruchomić symulację. Enable JavaScript to run the simulation.</noscript>
+<main class="wrap">
+<div class="intro"><div><h1 data-t="Gramy w chaos|Playing with chaos"></h1><p id="subtitle"></p></div>
+<div class="systems" role="group" id="systemSwitch">
+<button id="lor" data-icon="lor" data-t="Układ Lorenza|Lorenz system"></button>
+<button id="pend" data-icon="pend" data-t="Podwójne wahadło|Double pendulum"></button>
+</div></div>
+<div class="tabrow" role="group" id="demo">
+<button data-mode="intro" data-icon="butterfly" data-t="Efekt motyla|Butterfly effect"></button>
+<button data-mode="guess" data-icon="target" data-t="Przewidywanie|Prediction"></button>
+<button data-mode="seek" data-icon="word" data-t="Szukanie ciągu|Find a sequence"></button>
+</div>
+<div class="grid">
+<div class="left">
+<section class="board">
+<div class="boardtop"><div id="legend"></div>
+<div class="clockArea">
+<span id="clock" role="timer" aria-live="off"><span>t = </span><span id="clockValue"></span></span>
+<button id="clockSwitch" type="button" aria-controls="clock"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.1"/><path id="eyeStrike" d="M3 3 21 21"/></svg></button>
+</div></div>
+<div class="scene"><canvas id="canvas" role="img"></canvas><div class="wings" aria-hidden="true"><span id="leftWing"></span><span id="rightWing"></span></div></div>
+<div class="boardfoot"><div id="transport">
+<button id="run"></button><button class="dark" id="restart" data-icon="reset" data-t="Od początku|Restart"></button>
+</div>
+<div id="boardstatus" hidden></div>
+<div class="pace" id="pacePicker">
+<button id="slower" type="button" class="dark" data-t="Zwolnij|Slow down"></button>
+<select id="speed"><option value="0.015625">1/64×</option><option value="0.03125">1/32×</option><option value="0.0625">1/16×</option><option value="0.125">⅛×</option><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+<button id="faster" type="button" class="dark" data-t="Przyspiesz|Speed up"></button>
+</div>
+</div>
+</section>
+<details id="modelNotes"><summary id="modelHeading"></summary><div id="modelEquations"></div></details>
+<div class="under" id="twinSettings"><div class="twinHead"><label for="eps" data-t="Różnica na starcie|Initial difference"></label><form id="eform" class="inline"><input id="eps" type="text" list="offsets" value="0.001" spellcheck="false" autocomplete="off"><datalist id="offsets"><option>0</option><option>0.1</option><option>0.001</option><option>0.000001</option><option>1e-12</option><option>1e-50</option></datalist><button class="secondary" data-t="Zastosuj|Apply"></button></form></div><div class="first"><span data-t="Pierwsze różne litery|First different symbols"></span><strong id="firstTime"></strong></div></div>
+<div id="epsilonHelp" class="note"></div><div id="twintape" class="under"></div>
+<div id="sequence" class="under" hidden></div>
+</div>
+<aside id="panel" class="panel">
+<section id="story"><div class="spread small"><strong class="teal" data-t="Wprowadzenie|Introduction"></strong><span id="storyNum"></span></div>
+<div id="progress"></div><article id="chapter"></article>
+<div class="storyfoot"><button id="before" class="secondary" data-t="Wstecz|Back"></button><button id="forward" class="primary"></button></div>
+</section>
+<section id="play" hidden>
+<h2 id="question"></h2>
+<p id="observe"></p>
+<div class="field" id="axes"><label for="axis" data-t="Ramię|Rod"></label><select id="axis"><option value="1" data-t="Dolne|Lower"></option><option value="0" data-t="Górne|Upper"></option></select></div>
+<div class="field"><label for="delta" data-t="Odstęp odczytów|Sampling interval"></label><select id="delta"></select></div>
+<div id="seektype" class="toggle"><button id="adjacent" data-t="Kolejne odczyty|Consecutive"></button><button id="skip" data-t="Z przerwami|Allow gaps"></button></div>
+<div id="gtype" class="toggle"><button id="batch" data-t="Cała seria|Full sequence"></button><button id="single" data-t="Jeden typ|One guess"></button></div>
+<div id="edit"><div class="spread small"><label id="wordLabel" for="word"></label><span id="amount"></span></div>
+<textarea id="word" autocomplete="off" autocapitalize="characters" spellcheck="false" rows="2" placeholder="LPPLPL"></textarea>
+</div>
+<div class="keys">
+<button id="keyL" class="pick l"></button><button id="keyR" class="pick r"></button>
+<button id="erase" class="secondary" data-icon="erase"></button><button id="clear" class="secondary" data-icon="clear"></button>
+</div>
+<label class="compute" id="quickMode"><input type="checkbox" id="quick"><span data-t="Oblicz bez animacji|Calculate without animation"></span></label>
+<div id="operations"><button id="submit" class="primary"></button><button id="abort" class="secondary" data-t="Przerwij|Cancel"></button></div>
+<div id="feedback" aria-live="polite"></div><div id="scores"></div><div id="advice"></div>
+</section></aside>
+</div>
+<section class="panel" id="report" hidden></section>
+<section class="data panel" id="data"><div class="explain"><div class="spread"><h2 data-t="Jak długo prognoza jest trafna?|How long does a forecast stay accurate?"></h2></div><p id="method"></p>
+<button class="subtle" id="details" data-icon="chart" data-t="Zobacz dane i metodę|View data and method"></button></div>
+<div class="graph"><div class="spread small"><b id="gtitle"></b><span id="gvalue"></span></div><canvas id="plot" role="img"></canvas><div class="spread note"><span id="xtitle"></span><span class="coinKey" data-t="Uczciwa moneta · 50%|Fair coin · 50%"></span></div></div>
+</section>
+<section class="experiments panel" id="ideas"></section>
+</main>
+<footer class="wrap"><span>Paweł Dłotko · Dioscuri Centre in Topological Data Analysis</span><a id="outreach" href="https://dioscuri-tda.org/outreach.html" data-t="Wszystkie gry Dioscuri TDA|All Dioscuri TDA games"></a></footer>
+<div class="sr" role="status" id="live" aria-atomic="true"></div>
+<dialog id="dialog" aria-labelledby="dtitle"><div class="dhead"><h2 id="dtitle"></h2><button id="close" data-icon="close" autofocus></button></div><div id="copy"></div></dialog>
+<script>
+'use strict';
+// Fixed-step, deterministic model shared by the animation and sequence search.
+function createPhysics() {
+  'use strict';
+  const dt = Object.freeze({pend:0.005, lor:0.005});
+  const g = 9.81, tau = 2*Math.PI;
+  function init(system) {
+    if (system === 'pend') return [2.3,1.4,0,0];
+    const s = [1,1,1];
+    // Start the display after a transient of 30 Lorenz time units.
+    for (let i=0;i<6000;i++) lorenz(s);
+    return s;
+  }
+
+  function lorenz(s) {
+    // RK4 for σ = 10, ρ = 28, β = 8/3.
+    const h=dt.lor, b=8/3, x=s[0], y=s[1], z=s[2];
+    const kx=10*(y-x), ky=x*(28-z)-y, kz=x*y-b*z;
+    let X=x+h/2*kx, Y=y+h/2*ky, Z=z+h/2*kz;
+    const lx=10*(Y-X), ly=X*(28-Z)-Y, lz=X*Y-b*Z;
+    X=x+h/2*lx; Y=y+h/2*ly; Z=z+h/2*lz;
+    const mx=10*(Y-X), my=X*(28-Z)-Y, mz=X*Y-b*Z;
+    X=x+h*mx; Y=y+h*my; Z=z+h*mz;
+    const nx=10*(Y-X), ny=X*(28-Z)-Y, nz=X*Y-b*Z;
+    s[0]=x+h/6*(kx+2*lx+2*mx+nx);
+    s[1]=y+h/6*(ky+2*ly+2*my+ny);
+    s[2]=z+h/6*(kz+2*lz+2*mz+nz);
+  }
+
+  // State [θ₁, θ₂, ω₁, ω₂]. Angles measured from the downward vertical
+  // in the fixed frame. Point masses 1 kg, massless rigid rods 1 m.
+  function energy(s) {
+    const a=s[0],b=s[1],u=s[2],v=s[3];
+    return u*u+v*v/2+u*v*Math.cos(a-b)-g*(2*Math.cos(a)+Math.cos(b));
+  }
+  function derivative(out,a,b,u,v) {
+    const d=Math.sin(a-b), c=Math.cos(a-b);
+    const f=-2*g*Math.sin(a)-v*v*d, r=-g*Math.sin(b)+u*u*d;
+    const inv=1/(2-c*c);
+    out[0]=u; out[1]=v;
+    out[2]=(f-c*r)*inv; out[3]=(2*r-c*f)*inv;
+  }
+  // Six-stage fifth-order Runge–Kutta method. All stage storage is reused.
+  const k1=new Float64Array(4), k2=new Float64Array(4), k3=new Float64Array(4);
+  const k4=new Float64Array(4), k5=new Float64Array(4), k6=new Float64Array(4);
+  const t=new Float64Array(4);
+  function pendulum(s) {
+    const h=dt.pend, E=energy(s);
+    derivative(k1,s[0],s[1],s[2],s[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/4*k1[i];
+    derivative(k2,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/8*(k1[i]+k2[i]);
+    derivative(k3,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/2*(-k2[i]+2*k3[i]);
+    derivative(k4,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/16*(3*k1[i]+9*k4[i]);
+    derivative(k5,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/7*(-3*k1[i]+2*k2[i]+12*k3[i]-12*k4[i]+8*k5[i]);
+    derivative(k6,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) s[i]+=h/90*(7*k1[i]+32*k3[i]+12*k4[i]+32*k5[i]+7*k6[i]);
+    for(let i=0;i<2;i++) {
+      if(s[i]>Math.PI) s[i]-=tau;
+      else if(s[i]<-Math.PI) s[i]+=tau;
+    }
+    // Project the tiny numerical drift back to the previous energy shell.
+    // Avoid rescaling at a simultaneous turning point.
+    const a=s[0], b=s[1], u=s[2], v=s[3];
+    const T=u*u+v*v/2+u*v*Math.cos(a-b);
+    const target=E+g*(2*Math.cos(a)+Math.cos(b));
+    if(T>1e-9 && target>0) {
+      const factor=Math.sqrt(target/T);
+      s[2]*=factor; s[3]*=factor;
+    }
+  }
+  function step(system,state) {
+    if(system==='pend') pendulum(state);
+    else lorenz(state);
+  }
+  function bit(system,state,axis=1) {
+    return +(state[system==='pend' ? 2+axis : 0]>=0);
+  }
+  return {init,step,bit,energy,dt};
+}
+
+// Natural logarithms keep very small reference probabilities meaningful.
+function logFactorial(n) {
+  if(n<32){let a=0;for(let i=2;i<=n;i++)a+=Math.log(i);return a}
+  const x=1/n;
+  return (n+.5)*Math.log(n)-n+.9189385332046727+x*(1/12+x*x*(-1/360+x*x/1260));
+}
+function fairTest(n,k){
+  if(!Number.isSafeInteger(n)||!Number.isSafeInteger(k)||k<0||k>n)throw RangeError('invalid score');
+  const logAll=-n*Math.LN2;
+  const point=j=>logAll+(logFactorial(n)-logFactorial(j)-logFactorial(n-j));
+  // Inclusive upper tail from the smaller side; relative error below roundoff
+  // once the geometric bound for the remaining terms is negligible.
+  function tail(j) {
+    if(j>n)return -Infinity;
+    let v=1,z=1;
+    for(let i=j;i<n;i++){
+      const ratio=(n-i)/(i+1);
+      z*=ratio;v+=z;
+      if(ratio<1 && z<2e-16*(1-ratio)*v)break;
+    }
+    return Math.min(0,point(j)+Math.log(v));
+  }
+  const upper=k>n/2?tail(k):Math.log1p(-Math.exp(tail(n-k+1)));
+  return {logAll,point:point(k),upper,lower: k>n/2?Math.log1p(-Math.exp(upper)):tail(n-k+1)};
+}
+function newCoins(n){
+  const c=new Uint8Array(n);
+  if(globalThis.crypto?.getRandomValues){
+    for(let i=0;i<n;i+=65536)globalThis.crypto.getRandomValues(c.subarray(i,i+65536));
+    for(let j=0;j<n;j++)c[j]&=1;
+  }else for(let j=0;j<n;j++)c[j]=+(Math.random()<.5);
+  return c
+}
+function prefixTable(word){
+  const fail=new Uint32Array(word.length);
+  for(let i=1,j=0;i<word.length;i++){
+    while(j && word[j]!==word[i])j=fail[j-1];
+    if(word[j]===word[i])j++;
+    fail[i]=j;
+  }
+  return fail;
+}
+// Expected number of fair flips until the first completed copy of a word.
+// Sum 2^j over all nonempty prefix-suffix lengths j, including the full word.
+// A scaled summation keeps the result meaningful for very long inputs.
+function expectedFlips(word, gaps){
+  const n=word.length;
+  if(gaps||!n)return {integer:2*n};
+  const f=prefixTable(word);
+  let scaled=0;
+  for(let i=n;i>0&&n-i<=54;i=f[i-1])scaled+=2**(i-n);
+  if(n<=52)return {integer:scaled*2**n};
+  const a=n*Math.LOG10E*Math.LN2+Math.log10(scaled),power=Math.floor(a);
+  return {mantissa:10**(a-power),power};
+}
+function matcher(word,gaps){
+  const fail=gaps?null:prefixTable(word);
+  let m=0;
+  return v=>{
+    if(!gaps)while(m && word[m]!==v)m=fail[m-1];
+    if(word[m]===v)m++;
+    return m;
+  }
+}
+function prohibited(sys,d,w,gaps,s){
+  if(gaps||sys!=='lor'||d<=0||s[0]**2/10+s[1]**2+(s[2]-29)**2>898)return false;
+  let previous=-Infinity;
+  for(let i=1;i<w.length;i++)if(w[i]!==w[i-1]){
+    if((i-previous+1)*d*.005<Math.PI/Math.sqrt(290))return true;
+    previous=i;
+  }
+  return false
+}
+// One decoder serves playback, testing and search. d is in integration steps.
+// d = -1 indicates a z maximum detected by a positive-to-nonpositive z' crossing.
+function readNow(sys,d,tick,s,wasRising){
+  if(d>0)return tick%d===0;
+  return wasRising && s[0]*s[1]-(8/3)*s[2]<=0
+}
+function makeTrial(physics,sys,axis,origin,d,word,kind,gaps=false,coins=null){
+  const search=kind==='seek',m=word.length;
+  if(!m)throw RangeError('empty word');
+  const detect=search?matcher(word,gaps):null;
+  // Circular buffer for the states of the most recent m observations.
+  const width=origin.length+1, memory=search?new Float64Array(m*width):null;
+  const indexes=search&&gaps?new Float64Array(m):null;
+  const t={sys,axis,origin:origin.slice(),state:origin.slice(),d,word,kind,gaps,
+    ticks:0,n:0,matched:0,best:0,right:0,hits:0,coinHits:0,same:0,done:false,
+    result:search?null:new Uint8Array(m),recent:[],indexes,
+    coins:search?null:(coins||newCoins(m))};
+  let last=physics.bit(sys,t.state,axis);
+  function put(index){
+    const j=index*width;
+    memory[j]=t.ticks;memory.set(t.state,j+1)
+  }
+  t.get=i=>{
+    const slot=(gaps?i:(t.n-m+i)%m)*width;
+    return {tick:memory[slot],index:gaps?indexes[i]:t.n-m+1+i,state:Array.from(memory.subarray(slot+1,slot+width))}
+  };
+  t.advance=()=>{
+    if(t.done)return false;
+    const s=t.state;
+    const rising=d<0&&s[0]*s[1]-8/3*s[2]>0;
+    physics.step(sys,s);
+    t.ticks++;
+    if(!readNow(sys,d,t.ticks,s,rising))return false;
+    const b=physics.bit(sys,s,axis),i=t.n++;
+    t.right+=b;t.same+=+(b===last);last=b;
+    if(search){
+      if(t.recent.length>=48)t.recent.shift();
+      t.recent.push(b);
+      if(!gaps)put(i%m);
+      const old=t.matched;
+      t.matched=detect(b);
+      if(gaps && t.matched>old){indexes[old]=i+1;put(old)}
+      t.best=Math.max(t.best,t.matched);
+      t.done=t.matched===m;
+    }else{
+      t.result[i]=b;t.hits+=+(word[i]===b);t.coinHits+=+(t.coins[i]===word[i]);
+      t.done=t.n===m;
+    }
+    return true
+  };
+  return t
+}
+
+// Return log10 ε without ever converting a tiny ε to a floating-point number.
+// Accept a decimal dot or comma and forms such as 0.001, 1e-500 and 10^-3.5.
+// The sentinel −Infinity means exactly zero. Bad input returns NaN.
+function parseEpsilon(inputString){
+  const text=String(inputString).trim().replace(/−/g,'-').replace(/,/g,'.');
+  const power=/^10\s*\^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/.exec(text);
+  if(power){
+    const e=Number(power[1]);
+    return Number.isFinite(e) && e<=0 ? (e||0) : NaN;
+  }
+  const m=/^\+?(\d+(?:\.\d*)?|\.\d+)(?:[eE]([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/.exec(text);
+  if(!m)return NaN;
+  const [whole,fraction='']=m[1].split('.');
+  const digits=whole+fraction, start=digits.search(/[1-9]/);
+  if(start<0)return -Infinity;
+  const exponent=Number(m[2]||0);
+  if(!Number.isFinite(exponent))return NaN;
+  const order=exponent+(whole.length-start-1);
+  if(order>0 || (order===0 && (digits[start]!=='1'||/[1-9]/.test(digits.slice(start+1)))))return NaN;
+  const mantissa=Number(digits[start]+'.'+digits.slice(start+1,start+19));
+  const result=order+Math.log10(mantissa);
+  return result<=0 ? result : NaN;
+}
+
+// Propagate A with the ordinary integrator. While ||δ|| < 10^-7, propagate
+// the direction of B−A by the linearized ODE v' = DF(A)v, using RK4 stages
+// for both the reference state and its tangent, restarted from A each step.
+// Rescale the tangent every step and accumulate log10 ||δ|| separately.
+// When adding δ to A would round back to A, b is only a display approximation.
+// On reaching the threshold, initialize B=A+δ and integrate it nonlinearly
+// from then on. This is a first-order approximation, not arbitrary precision.
+function makeTwin(physics,sys,initial,logEps){
+  'use strict';
+  if(!(logEps<=0) || typeof logEps!=='number')throw RangeError('invalid log10 epsilon');
+  const a=initial.slice(), b=initial.slice(), pend=sys==='pend', n=a.length;
+  const zero=logEps===-Infinity, h=physics.dt[sys], cutoff=-7;
+  const twin={a,b,advance,linear:!zero && logEps<cutoff,logDistance:logEps};
+  if(!zero)b[0]+=10**logEps;
+  // Reuse stage storage. The first n entries of each array store the
+  // reference state, the other n entries the normalized variation.
+  const length=2*n, y=new Float64Array(length), stage=new Float64Array(length);
+  const k1=new Float64Array(length), k2=new Float64Array(length);
+  const k3=new Float64Array(length), k4=new Float64Array(length);
+  y[n]=1;
+  let correction=0;
+  function lorenz(s,out){
+    const x=s[0], y=s[1], z=s[2], u=s[3], v=s[4], w=s[5], beta=8/3;
+    out[0]=10*(y-x); out[1]=x*(28-z)-y; out[2]=x*y-beta*z;
+    out[3]=10*(v-u); out[4]=(28-z)*u-x*w-v; out[5]=u*y+x*v-beta*w;
+  }
+  function pendulum(s,out){
+    const g=9.81, a=s[0], b=s[1], u=s[2], v=s[3];
+    const p=s[4], q=s[5], r=s[6], t=s[7];
+    const c=Math.cos(a-b), d=Math.sin(a-b), inv=1/(2-c*c);
+    const f=-2*g*Math.sin(a)-v*v*d, l=-g*Math.sin(b)+u*u*d;
+    out[0]=u; out[1]=v; out[2]=(f-c*l)*inv; out[3]=(2*l-c*f)*inv;
+    // Differentiate M α = F, M = [[2,c],[c,1]], so M δα = δF − (δM)α.
+    const dc=-d*(p-q), dd=c*(p-q);
+    const df=-2*g*Math.cos(a)*p-2*v*t*d-v*v*dd-dc*out[3];
+    const dl=-g*Math.cos(b)*q+2*u*r*d+u*u*dd-dc*out[2];
+    out[4]=r; out[5]=t; out[6]=(df-c*dl)*inv; out[7]=(2*dl-c*df)*inv;
+  }
+  const rhs=pend?pendulum:lorenz;
+  function variation(){
+    for(let i=0;i<n;i++)y[i]=a[i];
+    rhs(y,k1);
+    for(let i=0;i<length;i++)stage[i]=y[i]+h/2*k1[i];
+    rhs(stage,k2);
+    for(let i=0;i<length;i++)stage[i]=y[i]+h/2*k2[i];
+    rhs(stage,k3);
+    for(let i=0;i<length;i++)stage[i]=y[i]+h*k3[i];
+    rhs(stage,k4);
+    let sum=0;
+    for(let i=n;i<length;i++){
+      y[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);
+      sum+=y[i]*y[i];
+    }
+    const norm=Math.sqrt(sum);
+    for(let i=n;i<length;i++)y[i]/=norm;
+    // Compensated sum for small changes on a large negative exponent.
+    const change=Math.log10(norm)-correction, next=twin.logDistance+change;
+    correction=(next-twin.logDistance)-change;
+    twin.logDistance=next;
+  }
+  function advance(){
+    if(twin.linear)variation();
+    physics.step(sys,a);
+    if(zero){
+      for(let i=0;i<n;i++)b[i]=a[i];
+    }else if(twin.linear){
+      const size=twin.logDistance < -324 ? 0 : 10**twin.logDistance;
+      for(let i=0;i<n;i++)b[i]=a[i]+size*y[n+i];
+      if(twin.logDistance>=cutoff)twin.linear=false;
+    }else{
+      physics.step(sys,b);
+      let sum=0;
+      for(let i=0;i<n;i++){
+        let delta=b[i]-a[i];
+        if(pend && i<2)delta-=2*Math.PI*Math.round(delta/(2*Math.PI));
+        sum+=delta*delta;
+      }
+      twin.logDistance=Math.log10(Math.sqrt(sum));
+    }
+  }
+  return twin;
+}
+
+// Theoretical distribution of the number of matches with an independent fair coin.
+function galtonSVG(n,k,lang) {
+  if (n<1 || !Number.isSafeInteger(n) || !Number.isSafeInteger(k) || k<0 || k>n) return '';
+  const pl=lang!=='en' && lang!==1;
+  const ink='#152f43', teal='#00776e', amber='#c66b18';
+  const mean=n/2, mode=Math.floor(mean);
+  // Equal-width groups for long sequences. Put the cut at k between groups.
+  const radius=Math.ceil(2.2*Math.sqrt(n));
+  const size=n<=36 ? 1 : Math.ceil((2*radius+1)/36);
+  const count=n<=36 ? n+1 : Math.ceil((2*radius+1)/size);
+  const span=count*size;
+  let start=Math.round((n+1-span)/2);
+  if (size>1) start=k-Math.round((k-start)/size)*size;
+  const end=start+span-1, zoom=start>0 || end<n;
+  // Symmetric binomial recurrence. Scale by the modal mass, then normalize.
+  const probs=Array(count).fill(0);
+  let total=0, w=1;
+  function collect(j){
+    total+=w;
+    if(j>=start && j<=end)probs[Math.floor((j-start)/size)]+=w;
+  }
+  for(let j=mode;j>=0 && w>1e-19;j--){
+    collect(j);
+    if(n-j!==j)collect(n-j);
+    w*=j/(n-j+1);
+  }
+  const peak=Math.max(...probs), slot=548/count;
+  const width=Math.min(68,slot*.83), x=j=>46+slot*((j-start+.5)/size);
+  const center=x(mean), inView=k>=start && k<=end;
+  const score=inView?x(k+(size-1)/2):(k<start?23:617);
+  const fmt=p=>(100*p).toLocaleString(pl?'pl-PL':'en-US',{maximumSignificantDigits:4})+'%';
+  const label=pl?'Liczba trafień przy zgadywaniu monetą':'Number of hits from fair coin guesses';
+  const tail=pl?'Wynik co najmniej tak dobry jak Twój':'A score at least as high as yours';
+  const range=pl?'Pokazany zakres':'Displayed range';
+  const axis=pl?'Średnia 50%':'Mean 50%';
+  const title=pl?'Twój wynik':'Your score';
+  const info=label+'. '+title+' '+k+'/'+n+'. '+axis+'. '+tail+' ≥ '+k+'. '+range+' '+start+'–'+end+'.';
+  const step=size>1?(pl?'grupy po ':'bin size ')+size:(zoom?(pl?'fragment':'zoom'):'');
+  const font=n>=1e10?13:n>=1e7?18:21;
+  let s='<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 640 204" style="display:block;height:auto;background:white" role="img" aria-label="'+info+'" font-family="system-ui,sans-serif" font-size="'+font+'" fill="'+ink+'"><title>'+info+'</title>';
+  s+='<text x="12" y="26" font-weight="650">'+title+' '+k+'/'+n+'</text>';
+  s+='<rect x="410" y="10" width="17" height="17" rx="3" fill="'+amber+'"/><text x="436" y="26">'+(k>=1e5?'≥ ':pl?'Co najmniej ':'At least ')+k+'</text>';
+  s+='<path d="M46 156H594" stroke="#99adba" stroke-width="1.5"/>';
+  for(let i=0;i<count;i++){
+    const a=start+i*size, h=100*probs[i]/peak, mid=46+slot*(i+.5);
+    const color=a<k?teal:amber;
+    const value=size===1?String(a):a+'–'+(a+size-1);
+    s+='<g><title>'+value+' · '+fmt(probs[i]/total)+'</title>';
+    s+='<rect x="'+(mid-width/2)+'" y="'+(156-h)+'" width="'+width+'" height="'+h+'" rx="'+Math.min(3,h/3)+'" fill="'+color+'"/>';
+    s+='<rect x="'+(mid-slot/2)+'" y="45" width="'+slot+'" height="111" fill="transparent"/></g>';
+  }
+  s+='<path d="M'+center+' 45V165" stroke="white" stroke-width="4"/><path d="M'+center+' 45V165" stroke="'+ink+'" stroke-dasharray="5 5" stroke-width="2.5"/>';
+  if(inView) {
+    const cut=score-width/2;
+    s+='<path d="M'+cut+' 161H'+(594-slot*.5+width/2)+'" stroke="'+amber+'" stroke-width="4"/>';
+    s+='<path d="M'+score+' 164l-8 10h16z" fill="'+ink+'" stroke="white" stroke-width="1.5"/>';
+  } else {
+    if(k<start)s+='<path d="M46 161H594" stroke="'+amber+'" stroke-width="4"/>';
+    s+='<path d="M'+score+' 155l'+(k<start?13:-13)+' -9v18z" fill="'+amber+'"/>';
+  }
+  const left=String(start),right=String(end);
+  const first=Math.max(46+slot*.5,8+font*.33*left.length), last=Math.min(594-slot*.5,632-font*.33*right.length);
+  s+='<text x="'+first+'" y="196" text-anchor="middle">'+left+'</text><text x="'+last+'" y="196" text-anchor="middle">'+right+'</text>';
+  s+='<text x="320" y="196" text-anchor="middle" font-weight="600">'+axis+(step?' · '+step:'')+'</text></svg>';
+  return s;
+}
+
+const $=id=>document.getElementById(id);
+function loadState(k,fallback){try{return JSON.parse(localStorage.getItem('chaos-lab-1-'+k))??fallback}catch{return fallback}}
+function saveState(k,v){try{localStorage.setItem('chaos-lab-1-'+k,JSON.stringify(v));return true}catch{return false}}
+const query=new URLSearchParams(location.search);
+let lang=(query.get('lang')||loadState('lang','pl'))==='en'?'en':'pl';
+const T=(pl,en)=>lang==='pl'?pl:en;
+const split=s=>T(...s.split('|'));
+const fmt=(x,n=2)=>Number(x).toFixed(n).replace('.',T(',','.'));
+const num=x=>String(x).replace('.',T(',','.'));
+const pct=x=>fmt(100*x,1)+'%';
+const letters=x=>x?'PR'[+(lang==='en')]:'L';
+const asWord=a=>Array.from(a,letters).join('');
+const clean=s=>s.toUpperCase().replace(/\s+/gu,'').replace(/R/g,'P');
+const bits=s=>Uint8Array.from(clean(s),c=>+(c==='P'));
+const galton=()=>`<a href="https://dioscuri-tda.org/Galton.html?lang=${lang}" target="_blank" rel="noopener">${T('Deska Galtona','Galton board')}</a>`;
+const icons={
+  book:'<path d="M12 6C8 3 5 4 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3 0-6-1-10 2v14"/>',
+  history:'<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/>',
+  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3h.01"/>',
+  lor:'<path d="M12 15C6 3 0 2 2 11S12 22 14 12 23 3 22 11 15 21 12 15ZM10 14C6 7 3 8 5 13S10 18 10 14M14 14C17 8 20 7 19 12S13 19 14 14"/>',
+  pend:'<path d="M6 3h12M12 3l-5 8m1 3 7 4"/><circle cx="7" cy="12" r="2.4"/><circle cx="17" cy="19" r="2.6"/>',
+  butterfly:'<path d="M12 13C9 5 2 1 2 7c0 3 1 5 4 6-7 6 3 10 6 1 3 9 13 5 6-1 3-1 4-3 4-6 0-6-7-2-10 6ZM12 10l-2-6m2 6 2-6"/>',
+  target:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1"/>',
+  word:'<circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/>',
+  play:'<path fill="currentColor" d="M6 4v16l14-8Z"/>',pause:'<path stroke-width="4" d="M8 5v14m8-14v14"/>',
+  reset:'<path d="M4 10a8.6 8.6 0 1 1 1 7M4 4v6h6"/>',
+  close:'<path d="M6 6l12 12M6 18 18 6"/>',clear:'<path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/>',
+  erase:'<path d="M9 5h13v14H9l-7-7Zm3 4 6 6m-6 0 6-6"/>',
+  chart:'<path d="M4 3v17h17M8 15l4-6 4 3 5-7"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/>'
+};
+function icon(k){return k?`<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">${icons[k]}</svg>`:''}
+const label=(el,s)=>{el.title=s;el.setAttribute('aria-label',s)};
+function translate(){
+ document.documentElement.lang=lang;
+ document.title='ChaosLab · '+T('Gramy w chaos','Playing with chaos')+' · Dioscuri TDA';
+ $('outreach').href='https://dioscuri-tda.org/outreach.html?lang='+lang;
+ for(const el of document.querySelectorAll('[data-t],[data-icon]')){
+  let s=el.dataset.t?split(el.dataset.t):'';
+  el.innerHTML=icon(el.dataset.icon)+s;
+  if(s && el.tagName==='BUTTON')el.setAttribute('aria-label',s);
+ }
+ for(const v of ['en','pl'])press(v,v===lang);
+ label($('close'),T('Zamknij','Close'));label($('erase'),T('Usuń ostatnią literę','Delete last symbol'));label($('clear'),T('Wyczyść ciąg','Clear sequence'));
+ label($('systemSwitch'),T('Wybierz układ','Choose a system'));label($('demo'),T('Części pokazu','Sections'));
+ $('word').placeholder=asWord(bits('LPPPLPPPLLLP'));
+}
+function storyPages(){
+ const x=sys==='lor'?'x':'θ₁',test=sys==='lor'?T('współrzędną x','the x coordinate'):T('kąt górnego ramienia','the upper rod’s angle');
+ return [
+ [T('Czy chaos to przypadek?','Is chaos random?'),
+  T(`W grze ${galton()} ustaw szansę skrętu w prawo na ½. Na każdym kołku kulka skręca tak, jakbyśmy od nowa rzucali monetą. Nawet z tego samego miejsca może ruszyć w obie strony. To <strong>model losowy</strong>.`,`On the ${galton()}, set the chance of a right turn to ½. At each pin the ball turns as if we tossed a fresh coin. Even from the same spot it can go either way. This is a <strong>random model</strong>.`),
+  sys==='lor'?T('Czy punkt też losuje skrzydło? Z tych samych współrzędnych x, y, z zawsze ruszy tą samą drogą. Wystarczy jednak drobna zmiana na starcie, by później mógł trafić na inne skrzydło. To <strong>chaos deterministyczny</strong>.','Does the point pick a wing at random too? From the same coordinates x, y, z it always follows the same path. Yet a tiny change at the start can later send it to the other wing. This is <strong>deterministic chaos</strong>.'):T('Czy wahadło też losuje kierunek? Z tych samych kątów i prędkości zawsze otrzymamy ten sam ruch. Jednak po drobnej zmianie kąta na starcie ramię może później obrócić się w drugą stronę. To <strong>chaos deterministyczny</strong>.','Does the pendulum pick a direction at random too? The same angles and speeds always give the same motion. Yet a tiny change in one starting angle can later make a rod turn the other way. This is <strong>deterministic chaos</strong>.'),
+  T('Sprawdź to. Ustaw różnicę na 0 i porównaj oba rzędy liter. Potem zmień ją na 0,001. Kiedy zobaczysz pierwszą różnicę?','Try it. Set the initial difference to 0 and compare the two rows of symbols. Then change it to 0.001. When do they first disagree?')],
+ [T('Efekt motyla','The butterfly effect'),
+  T(`Zmieniamy wyłącznie ${test} w kopii B. Różnica może być tak mała, że oba punkty zlewają się na ekranie. Po pewnym czasie jeden może dać literę L, a drugi P.`,`We change only ${test} in copy B. The difference can be too small to see on screen. After some time one motion can give L while the other gives R.`),
+  T('To właśnie <strong>efekt motyla</strong>. Niewielka zmiana na starcie może z czasem dać zupełnie inny przebieg. Pierwsza różna litera zależy też od momentów odczytu. Późniejsze litery mogą znów być takie same.','This is the <strong>butterfly effect</strong>. A small change at the start can lead to very different motion. The first different symbol also depends on when we sample. Later symbols may agree again.'),
+  T(`Zmień ${x} o 0,001, a potem o 0,000001. Możesz też wpisać własne przesunięcie. Porównaj czas pierwszej różnicy. Zmiana ustawienia uruchamia obie kopie od początku.`,`Shift ${x} by 0.001 and then 0.000001, or enter your own offset. Compare the times of the first mismatch. A change restarts both copies.`)],
+ [T('Czy za miesiąc spadnie deszcz?','Will it rain a month from now?'),
+  T('Edward Lorenz badał uproszczony model ruchu ogrzewanej cieczy. Dwa skrzydła, które widzisz w jego układzie, przedstawiają stany modelu. Nie są mapą pogody.','Edward Lorenz studied a simplified model of convection in a heated fluid. The two wings in his system represent model states. They are not a weather map.'),
+  T('Nie znamy dokładnie temperatury, wiatru i wilgotności w każdym punkcie atmosfery. Tak jak w doświadczeniu z dwiema kopiami, różnice mogą narastać. Dlatego nie da się wiarygodnie przewidywać <strong>pogody w konkretnym miejscu</strong> dowolnie daleko w przyszłość.','We cannot measure temperature, wind and humidity perfectly everywhere in the atmosphere. As with our two copies, tiny errors can grow. This limits how far ahead we can reliably predict <strong>local weather</strong>.'),
+  T('Same modele też są przybliżone. Meteorolodzy porównują wiele prognoz. Jeśli większość przewiduje deszcz, to cenna wskazówka, nawet gdy nie znamy godziny pierwszej kropli.','Models are approximations too. Weather services run many slightly different forecasts. If most predict rain, that is useful even if we cannot predict the first drop.')],
+ [T('Pamiętasz deskę Galtona?','Remember the Galton board?'),
+  T('W symetrycznym modelu na każdym kołku kulka niezależnie losuje lewo lub prawo. To <strong>proces stochastyczny</strong>. Znamy rozkład wyników, chociaż nie znamy drogi pojedynczej kulki.','In the symmetric model the ball independently goes left or right at each pin. This is a <strong>stochastic process</strong>. We know the distribution of outcomes without knowing an individual path.'),
+  T('Tutaj każda litera wynika z ruchu. Czy rozpoznasz w nim dość prawidłowości, żeby wygrać z monetą? Zapisz prognozę, zanim zobaczysz przyszłe litery.','Here each symbol comes from the motion. Can you find enough structure to beat a coin? Write your forecast before seeing the future symbols.'),
+  T(`${galton()} · Ustaw szansę skrętu w prawo na ½. Liczba skrętów w prawo ma taki sam rozkład jak liczba trafień przy losowym typowaniu.`,`${galton()} · Set the probability of a right turn to ½. The number of right turns has the same distribution as the number of hits when guessing at random.`)]
+ ];
+}
+function reading(){
+ return sys==='lor'?T('Patrzymy na znak x. Po lewej zapisujemy L, po prawej P.','We read the sign of x. The left wing gives L and the right wing gives R.'):
+ T('Odczytujemy kierunek obrotu ramienia względem pionu. L oznacza obrót zgodny z ruchem wskazówek zegara, P przeciwny.','We read the rotation of the rod in a fixed frame. L means clockwise and R counterclockwise.');
+}
+function equationsContent(model=sys){
+ if(model==='lor')return `
+ <p>${T('Lorenz opisał ruch płynu ogrzewanego od dołu za pomocą trzech zmiennych. Stan układu to punkt (x, y, z). Na ekranie widzisz x w poziomie i z w pionie. Choć nie widzisz y, ta współrzędna też wpływa na ruch.','Lorenz used three variables to model the motion of a fluid heated from below. The state is a point (x, y, z). The display shows x horizontally and z vertically. The hidden coordinate y affects where the point goes next.')}</p>
+ <div class="eq">
+  dx/dt = σ(y − x)<br>
+  dy/dt = x(ρ − z) − y<br>
+  dz/dt = xy − βz<br>
+  σ = 10, &nbsp; ρ = 28, &nbsp; β = 8/3
+ </div>
+ <p>${T('Każdy wiersz mówi, jak szybko zmienia się jedna współrzędna. Na przykład gdy y &gt; x, punkt przesuwa się w prawo. Iloczyny xz i xy sprawiają, że układ jest <strong>nieliniowy</strong>. To, jak zmiana x wpłynie na ruch, zależy także od y i z.','Each equation gives the rate of change of one coordinate. For example, when y &gt; x, the point moves to the right. The products xz and xy make the system <strong>nonlinear</strong>. The effect of changing x depends on y and z too.')}</p>
+ <p>${T('<strong>Start i odczyt.</strong> Zaczynamy w punkcie (1, 1, 1). Po 30 jednostkach czasu modelu zerujemy zegar i pokazujemy ruch. Gdy x &lt; 0, zapisujemy L. Gdy x ≥ 0, zapisujemy P. Litera wskazuje stronę, po której jest punkt, niezależnie od kierunku jego ruchu.','<strong>Start and readout.</strong> We start at (1, 1, 1). After 30 model time units we reset the clock and show the motion. We record L when x &lt; 0 and R when x ≥ 0. The symbol tells us which side the point is on, regardless of its direction of travel.')}</p>`;
+ return `
+ <p>${T('Dwa sztywne pręty mają po 1 m długości. Na końcu każdego znajduje się masa punktowa 1 kg. Pomijamy masę prętów i tarcie. Kąty θ₁ i θ₂ mierzymy od pionu skierowanego w dół, osobno dla górnego i dolnego ramienia.','Two rigid rods are each 1 m long, with a 1 kg point mass at each tip. We ignore friction and the mass of the rods. We measure the upper and lower angles θ₁ and θ₂ separately from the downward vertical.')}</p>
+ <p>${T('Dla każdego ramienia ω oznacza prędkość kątową, a α przyspieszenie kątowe. Różnicę kątów oznaczamy przez δ. Po podstawieniu mas i długości otrzymujemy równania ruchu.','For each rod, ω is angular velocity and α is angular acceleration. The difference between the angles is δ. Substituting the masses and lengths gives these equations of motion.')}</p>
+ <div class="eq">
+  δ = θ₁ − θ₂<br>
+  ω<sub>i</sub> = dθ<sub>i</sub>/dt, &nbsp; α<sub>i</sub> = dω<sub>i</sub>/dt &nbsp; (i = 1, 2)<br>
+  2α₁ + α₂ cos δ = <wbr>−2g sin θ₁ − ω₂² sin δ<br>
+  α₁ cos δ + α₂ = <wbr>−g sin θ₂ + ω₁² sin δ<br>
+  g = ${T('9,81','9.81')} m/s²
+ </div>
+ <p>${T('W obu równaniach występują przyspieszenia obu ramion. Gdy jedno zmienia ruch, wpływa na drugie. Sinusy, cosinusy i kwadraty prędkości sprawiają, że układ jest <strong>nieliniowy</strong>.','Both equations involve the accelerations of both rods. A change in the motion of one rod affects the other. The sines, cosines and squared velocities make this system <strong>nonlinear</strong>.')}</p>
+ <p>${T('<strong>Start i odczyt.</strong> Puszczamy wahadło ze spoczynku przy θ₁ = 2,3 rad i θ₂ = 1,4 rad. Czas mierzymy w sekundach. Gdy wybrane ramię obraca się zgodnie z ruchem wskazówek zegara (ω &lt; 0), zapisujemy L. Przy obrocie przeciwnym (ω &gt; 0) zapisujemy P. Dla ω = 0 umownie przyjmujemy P.','<strong>Start and readout.</strong> We release the pendulum from rest at θ₁ = 2.3 rad and θ₂ = 1.4 rad. Time is in seconds. Clockwise rotation of the selected rod (ω &lt; 0) gives L. Counterclockwise rotation (ω &gt; 0) gives R. At ω = 0 we use R by convention.')}</p>`;
+}
+function theory(){
+ const systems=[sys,sys==='lor'?'pend':'lor'].map(model=>`<details><summary>${model==='lor'?T('Równania Lorenza','Lorenz equations'):T('Równania podwójnego wahadła','Double pendulum equations')}</summary>${equationsContent(model)}</details>`).join('');
+ return systems+T(`<h3>Od ruchu do liter</h3><p>${reading()} Przy zerze przyjmujemy P. W wahadle dodatni kąt rośnie od pionu w dół ku prawej stronie. Śledzimy obrót pręta, więc ciężarek będący u góry może w tej samej chwili przesuwać się w przeciwną stronę.</p>
+ <p>W stałym rytmie pierwszy odczyt następuje po Δ, kolejne po 2Δ, 3Δ itd. W dodatkowym wariancie Lorenza zapisujemy stronę przy każdym lokalnym maksimum z. Rozpoznajemy je przy pierwszym kroku, w którym pochodna z przestaje być dodatnia.</p>
+ <h3>Jak daleko od losowego zgadywania?</h3><p>Ustal n typów z góry. Gdyby odpowiedzi dawały niezależne rzuty uczciwą monetą, liczba trafień K miałaby rozkład dwumianowy. Przegródka k na symetrycznej desce Galtona odpowiada k trafieniom. ${galton()}</p>
+ <div class="eq">Pr(K = k) = C(n,k) / 2ⁿ<br>Pr(K ≥ k) = ∑<sub>j=k…n</sub> C(n,j) / 2ⁿ<br>E(K) = n/2 &nbsp; · &nbsp; SD(K) = √n / 2</div>
+ <p>Ten sam rachunek działa dla losowo wybranych typów przeciw ustalonej trajektorii. Różnica 10 punktów procentowych waży więcej przy 1000 próbach niż przy 10. Wybór najlepszej z wielu serii po obejrzeniu wyników zmienia interpretację.</p>
+ <h3>Czy chaos daje 50%?</h3><p>Dla klasycznego Lorenza naturalna miara na atraktorze jest symetryczna i mieszająca. Jeśli znamy tylko jeden pomiar o skończonej liczbie wyników, najlepsza trafność prognozy skrzydła dąży do 50% wraz z wydłużaniem horyzontu. Przy kolejnych wskazówkach przewidujemy wciąż jeden krok. Znaki mogą być zależne, a liczba trafień może mieć inny rozkład niż dla monety. Dla wahadła wynik zależy również od energii i rodzaju ruchu.</p>
+ <h3>Czy wystarczy poczekać?</h3><p>Dla ergodycznego próbkowania każde słowo o dodatniej mierze powraca na prawie każdej trajektorii. Sam chaos nie gwarantuje dodatniej miary wszystkich słów. Przy dopuszczeniu przerw wystarczy, że obie litery wracają nieskończenie często.</p>
+ <p>Dla używanego startu Lorenza zera x są oddalone o co najmniej π/√290 ≈ 0,1845. Przy Δ = 0,05 wzorzec LPL wymagałby dwóch zmian strony w czasie 0,1. Żadne przesunięcie początku okna nie pomoże.</p>
+ <details><summary>Skąd ograniczenie?</summary><p>Wielkość V = x²/10 + y² + (z − 29)² spełnia V′ + 2V ≤ β²·29² / [2(β − 1)] &lt; 1796. Zatem dla V(0) ≤ 898 mamy zawsze z &lt; 59. Funkcja u = exp(11t/2)x spełnia u″ + q(t)u = 0, gdzie q = 10(z − 27) − 121/4 &lt; 290. Między dwoma zerami, na odcinku długości d, całkowanie przez części i nierówność Wirtingera dają (π/d)²∫u² ≤ ∫(u′)² = ∫qu² ≤ 290∫u². Poza osią z daje to żądane ograniczenie. Na osi wynik pozostaje stały.</p></details>`,
+ `<h3>From motion to symbols</h3><p>${reading()} Zero gives R by convention. A positive angle increases from the downward vertical towards the right. We follow rotation, so a bob above its pivot may be moving horizontally the other way.</p>
+ <p>Regular sampling begins at Δ and continues at 2Δ, 3Δ and so on. The extra Lorenz setting reads the side at every local maximum of z. We use the first step at which its derivative ceases to be positive.</p>
+ <h3>How far from random guessing?</h3><p>Fix n guesses in advance. If the outcomes were independent fair tosses, the hit count K would be binomial. Bin k on the symmetric Galton board represents k correct guesses. ${galton()}</p>
+ <div class="eq">Pr(K = k) = C(n,k) / 2ⁿ<br>Pr(K ≥ k) = ∑<sub>j=k…n</sub> C(n,j) / 2ⁿ<br>E(K) = n/2 &nbsp; · &nbsp; SD(K) = √n / 2</div>
+ <p>The same calculation holds for random guesses against a fixed trajectory. Ten percentage points mean more over 1,000 trials than over ten. Selecting your best attempt after seeing many results changes the interpretation.</p>
+ <h3>Does chaos imply 50%?</h3><p>The classical Lorenz attractor has a symmetric, mixing natural measure. With one initial measurement with finitely many possible outcomes, optimal wing prediction accuracy tends to 50% at long horizons. With fresh observations you keep predicting just one step ahead. Symbols can be dependent, so hit counts need not be binomial. For the pendulum the energy and type of motion also matter.</p>
+ <h3>Will waiting be enough?</h3><p>Under ergodic sampling every positive-measure word recurs along almost every orbit. Chaos alone does not ensure every word has positive measure. With gaps, it suffices for both symbols to recur infinitely often.</p>
+ <p>In the Lorenz system with this start, distinct zeros of x are separated by at least π/√290 ≈ 0.1845. At Δ = 0.05, LRL would require two changes in 0.1. Moving the window later cannot help.</p>
+ <details><summary>Why is there a bound?</summary><p>V = x²/10 + y² + (z − 29)² satisfies V′ + 2V ≤ β²·29² / [2(β − 1)] &lt; 1796. Starting with V(0) ≤ 898 gives z &lt; 59. Set u = exp(11t/2)x. Then u″ + q(t)u = 0, with q = 10(z − 27) − 121/4 &lt; 290. On an interval of length d between zeros, integration by parts and the Wirtinger inequality give (π/d)²∫u² ≤ ∫(u′)² = ∫qu² ≤ 290∫u². Off the z-axis this proves the bound. On the axis the symbol is constant.</p></details>`)+
+ `<h3>${T('Jak liczymy ruch?','How is motion computed?')}</h3>
+ <p>${T('Co 0,005 jednostki czasu program wyznacza kolejny stan. Stosujemy metody Rungego–Kutty czwartego rzędu dla Lorenza i piątego rzędu z korektą energii dla wahadła. Tempo animacji zmienia tylko szybkość odtwarzania. Przy długich obliczeniach nawet błędy zaokrągleń mogą zmienić czas znalezienia słowa.','The program computes a new state every 0.005 time units. We use fourth-order Runge–Kutta for Lorenz and fifth-order Runge–Kutta with energy correction for the pendulum. Changing playback speed only changes how fast you see the motion. Over long runs, even rounding errors can change when a word first appears.')}</p>
+ <h3>${T('Lektury','Further reading')}</h3><ul>
+ <li><a href="https://arxiv.org/abs/math/0410231" target="_blank" rel="noopener">Luzzatto, Melbourne &amp; Paccaut · The Lorenz attractor is mixing</a></li>
+ <li><a href="https://arxiv.org/abs/1311.5017" target="_blank" rel="noopener">Araújo, Melbourne &amp; Varandas · Rapid mixing for the Lorenz attractor</a></li>
+ <li><a href="https://arxiv.org/abs/2209.10132" target="_blank" rel="noopener">Kaheman et al. · Saddle Transport and Chaos in the Double Pendulum</a></li>
+ <li><a href="https://www.ecmwf.int/en/about/media-centre/focus/2017/fact-sheet-ensemble-weather-forecasting" target="_blank" rel="noopener">ECMWF · Ensemble weather forecasting</a></li></ul>`;
+}
+
+// All paths come from the same equations as the numerical readouts.
+const surface=$('canvas'),pen=surface.getContext('2d'),back=document.createElement('canvas');
+let W,H,D,backKey='',pathA=[],pathB=[];
+const mint='#58ffe2',gold='#ffbc63',PI=Math.PI;
+function circle(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=color;c.fill()}
+function segment(c,x,y,u,v,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function point(s){
+ if(sys==='lor')return [W/2+s[0]*Math.min(.0225*W,.032*H),H*.456+(25-s[2])*Math.min(.0164*H,.012*W)];
+ let len=Math.min(H*.218,W*.21),x=W/2+len*Math.sin(s[0]),y=H*.49+len*Math.cos(s[0]);
+ return [x+len*Math.sin(s[1]),y+len*Math.cos(s[1]),x,y]
+}
+function resize(){
+ let r=surface.getBoundingClientRect();D=Math.min(2.5,Math.max(1,window.devicePixelRatio||1));W=r.width;H=r.height;
+ if(!W||!H)return;
+ surface.width=back.width=Math.round(W*D);surface.height=back.height=Math.round(H*D);
+ pen.setTransform(D,0,0,D,0,0);backKey='';drawScene();drawPlot()
+}
+function backdrop(){
+ const c=back.getContext('2d');
+ c.setTransform(D,0,0,D,0,0);
+ const shade=c.createRadialGradient(W*.5,H*.48,0,W*.5,H*.48,H*.65);
+ shade.addColorStop(0,'#1c4057');shade.addColorStop(.65,'#102d44');shade.addColorStop(1,'#0d2438');
+ c.fillStyle=shade;c.fillRect(0,0,W,H);
+ for(let i=0;i<W/2;i+=23)for(let y=13;y<H;y+=23)for(const x of [W/2-i,W/2+i])circle(c,x,y,.85,'#91c3dc29');
+ c.setLineDash([4,7]);segment(c,W/2,11,W/2,H*.94,'#9ccadc4d');c.setLineDash([]);
+ if(sys==='lor'){
+  // A contextual x-z projection. A separate orbit never enters the game state.
+  let s=physics.init('lor');
+  const g=c.createLinearGradient(W*.12,0,W*.86,0);
+  g.addColorStop(0,'#67fbec');g.addColorStop(.28,'#46e6dd');g.addColorStop(.49,'#48a6df');g.addColorStop(.75,'#53e1e9');g.addColorStop(1,'#63ece1');
+  c.globalCompositeOperation='lighter';c.strokeStyle=g;c.lineWidth=Math.max(.56,W/1100);
+  c.globalAlpha=W>510?.118:.094;
+  for(let j=0;j<390;j++){
+    let p=point(s);c.beginPath();c.moveTo(...p);
+    for(let i=0;i<152;i++){physics.step('lor',s);if(!(i%2)){p=point(s);c.lineTo(...p)}}
+    c.stroke();
+  }
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ }else{
+  const len=Math.min(H*.218,W*.21);
+  for(const r of [len,2*len]){
+   c.strokeStyle='#9bd3f132';c.beginPath();c.arc(W*.5,H*.49,r,0,2*PI);c.stroke();
+  }
+  for(let i=0;i<60;i++){
+    let a=i*PI/30,r=2*len;segment(c,W/2+r*Math.sin(a),H*.49+r*Math.cos(a),W/2+(r-(i%5?4:9))*Math.sin(a),H*.49+(r-(i%5?4:9))*Math.cos(a),'#91d5e44d')
+  }
+ }
+ backKey=sys
+}
+function tail(a=state,b=null){
+ pathA.push(a.slice());if(b)pathB.push(b.slice());
+ if(pathA.length>720)pathA.shift();if(pathB.length>720)pathB.shift()
+}
+function drawTail(arr,color,dashed=false){
+ const c=pen,n=arr.length;if(n<2)return;
+ c.save();c.lineJoin='round';c.lineCap='round';c.strokeStyle=color;
+ c.lineWidth=Math.min(2.55,W/245+.5);if(dashed)c.setLineDash([6,5]);
+ const q=Math.ceil(n/26);
+ for(let j=0;j<n-1;j+=q){
+  c.globalAlpha=.05+.91*Math.pow((j+q)/(n+q),1.32);
+  c.beginPath();let p=point(arr[j]);c.moveTo(p[0],p[1]);
+  for(let i=j+1;i<=Math.min(n-1,j+q);i++){p=point(arr[i]);c.lineTo(p[0],p[1])}
+  c.stroke()
+ }
+ c.restore()
+}
+function ball(x,y,r,col){
+ const c=pen;
+ c.save();c.shadowColor=col;c.shadowBlur=15;circle(c,x,y,r,col);c.restore();
+ circle(c,x,y,r*.76,'#13334d');circle(c,x,y,r*.56,col);circle(c,x-r*.17,y-r*.18,r*.19,'#fff')
+}
+function rods(s,col,dashed=false){
+ const [x,y,a,b]=point(s),c=pen;let p=[W/2,H*.49,a,b,x,y];
+ c.save();c.lineCap='round';if(dashed)c.setLineDash([8,6]);
+ for(let i=0;i<4;i+=2){
+  segment(c,...p.slice(i,i+4),'#08223694',8);
+  segment(c,...p.slice(i,i+4),mode==='intro'||axis===i/2?col:'#b0c5d3',4.6)
+ }
+ c.restore();ball(a,b,8,col);ball(x,y,11,col);
+ if(mode!=='intro'&&Math.abs(s[axis+2])>.0001){
+  const u=p[axis*2],v=p[axis*2+1],dir=Math.sign(s[axis+2]),r=Math.min(30,H*.095),
+   end=PI/2-s[axis]-.65*dir;
+  c.save();c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(u,v,r,end+dir*1.35,end,dir>0);c.stroke();
+  c.translate(u+r*Math.cos(end),v+r*Math.sin(end));c.rotate(end-dir*PI/2);
+  c.fillStyle='#fff';c.beginPath();c.moveTo(6,0);c.lineTo(-4,-4);c.lineTo(-4,4);c.fill();c.restore();
+ }
+ circle(c,W/2,H*.49,9,'#0d2438');circle(c,W/2,H*.49,6,'#e1f4ff');circle(c,W/2,H*.49,3,'#284359')
+}
+// At low speeds, draw the fraction of a step between numerical states
+// from angular velocity. This is display-only, never fed back into a trial.
+function rodPose(s){
+ if(speed>=1 || fastTwin || job==='fast' || (!running && !job) || paused || carry<=0 || carry>=1)return s;
+ const dt=carry*physics.dt.pend;
+ return [s[0]+s[2]*dt,s[1]+s[3]*dt,s[2],s[3]];
+}
+function drawScene(){
+ if(!W||!H||!state)return;
+ if(backKey!==sys)backdrop();
+ pen.drawImage(back,0,0,W,H);const two=mode==='intro';
+ const a=point(state),b=two?point(twin.b):null;
+ drawTail(pathA,mint);
+ if(two)drawTail(pathB,gold,true);
+ if(sys==='pend'){
+   if(two)rods(rodPose(twin.b),gold,true);
+   rods(rodPose(state),mint);
+ }else{
+   if(two)ball(...b,Math.max(8,Math.min(W/75,11)),gold);
+   ball(...a,Math.min(8,Math.max(5.5,W/105)),mint);
+ }
+}
+let values=[],count=0,focusIdx=24,chartKey='',chartRun=0;
+const sampleCount=192,maxH=24;
+function refreshChart(){
+ let key=sys+'/'+axis+'/'+logEps;
+ if(key===chartKey)return drawPlot();
+ chartKey=key;const generation=++chartRun;
+ values=new Uint32Array(maxH*2+1);count=0;
+ let base=physics.init(sys);focusIdx=24;
+ if(logEps===-Infinity){values.fill(sampleCount);count=sampleCount;drawPlot();return}
+ // Computing a batch should not cause the counter and chart to flash.
+ let lastPaint=performance.now();
+ drawPlot();
+ function batchGraph(){
+   if(generation!==chartRun)return;
+   let stop=performance.now()+7;
+   do{
+    for(let i=0;i<437;i++)physics.step(sys,base);
+    let z=makeTwin(physics,sys,base,logEps);
+    for(let k=0;k<values.length;k++){
+     if(k)for(let l=0;l<100;l++)z.advance();
+     if(physics.bit(sys,z.a,axis)===physics.bit(sys,z.b,axis))values[k]++;
+    }
+    count++;
+   }while(count<sampleCount&&performance.now()<stop);
+   const now=performance.now();
+   if(count===sampleCount||now-lastPaint>=CLOCK_MS){drawPlot();lastPaint=now}
+   if(count<sampleCount)setTimeout(batchGraph,15);
+ }
+ if(!$('data').hidden)setTimeout(batchGraph,15);else chartKey='';
+}
+function drawPlot(){
+ const el=$('plot'),r=el.getBoundingClientRect(),w=r.width,h=r.height;
+ if(!w||!h||!values.length)return;
+ const d=window.devicePixelRatio||1;
+ const width=Math.round(w*d),height=Math.round(h*d);
+ if(el.width!==width)el.width=width;
+ if(el.height!==height)el.height=height;
+ const c=el.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,width,height);
+ c.setTransform(d,0,0,d,0,0);c.setLineDash([]);
+ const X=i=>42+(w-64)*i/48,Y=v=>11+(h-36)*(1-v);
+ c.font='12px system-ui';c.fillStyle='#50677b';c.textAlign='right';
+ for(let i=0;i<=4;i++){
+   let y=Y(i/4);c.fillText(i*25+'%',36,y+4);
+   segment(c,42,y,w-12,y,'#dfe8ee')
+ }
+ c.textAlign='center';for(let i=0;i<=48;i+=(w<345?16:8))c.fillText(fmt(i/2),X(i),h-5);
+ if(count){
+   c.beginPath();for(let i=0;i<=48;i++)c.lineTo(X(i),Y(values[i]/count));
+   c.strokeStyle='#007d76';c.lineWidth=2.6;c.lineJoin='round';c.stroke();
+   c.lineTo(X(48),Y(0));c.lineTo(X(0),Y(0));c.fillStyle='#149c8913';c.fill();
+   let xx=X(focusIdx),yy=Y(values[focusIdx]/count);
+   segment(c,xx,Y(1),xx,Y(0),'#0a928e61');circle(c,xx,yy,5,'#00776e');circle(c,xx,yy,2.4,'white');
+ }
+ c.setLineDash([6,4]);segment(c,X(0),Y(.5),X(48),Y(.5),'#b66210',1.8);
+ setReadout('gvalue',count===sampleCount?'t = '+fmt(focusIdx/2)+' · '+pct(values[focusIdx]/count):T('Obliczanie ','Computing ')+count+'/'+sampleCount);
+ el.setAttribute('aria-valuetext',$('gvalue').textContent);el.setAttribute('aria-valuenow',focusIdx/2)
+}
+function graphMove(e){
+ const r=$('plot').getBoundingClientRect();
+ const idx=Math.max(0,Math.min(48,Math.round((e.clientX-r.left-42)*48/(r.width-64))));
+ if(idx!==focusIdx){focusIdx=idx;drawPlot()}
+}
+
+const speeds={lor:1,pend:.125};
+const physics=createPhysics(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// A long waiting-time calculation can take hours if played in real time.
+const quickByMode={seek:true,guess:reduced};
+let sys=query.get('system')==='pend'?'pend':'lor',axis=1,mode='intro',chapter=0,
+  state,clock=0,twin,first=null,tapeA=[],tapeB=[],epsText='0.001',logEps=-3,fastTwin=false,
+  running=!reduced,speed=speeds[sys],batch=true,gaps=false,delta=700,guessDraft='',seekDraft='LPPPLPPPLLLP',
+  trial=null,atStart=0,job='',paused=false,carry=0,consec=[],result=null,
+  historyRows=loadState('history',[]),invalid=false,blocked=false,localOK=true;
+const isIntro=()=>mode==='intro',isGuess=()=>mode==='guess',isSearch=()=>mode==='seek';
+const editMode=()=>isSearch()||(isGuess()&&batch);
+const press=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+const show=(id,on)=>$(id).hidden=!on;
+const nameOf=(s=sys,a=axis)=>s==='lor'?T('Układ Lorenza','Lorenz system'):a===0?T('Górne ramię','Upper rod'):T('Dolne ramię','Lower rod');
+// Integer time steps are 5 ms (or 0.005 Lorenz units). Round before division
+// to avoid floating-point tie errors. CSV retains the original step times.
+const time=(ticks,model=sys)=>fmt(Math.round(ticks/2)/100,2)+(model==='pend'?' s':'');
+const CLOCK_MS=1000;
+let clockStamp=-Infinity,clockHidden=false;
+// Keep the time separate from the drawing canvas. The decimal separator,
+// suffix and unchanged digits stay in the same live text nodes.
+function paintClock(){
+ const value=time(clock).padStart(sys==='pend'?8:6,' ');
+ const cells=$('clockValue');
+ while(cells.children.length<value.length){
+  const cell=document.createElement('span');
+  cell.appendChild(document.createTextNode(' '));cells.prepend(cell)
+ }
+ while(cells.children.length>value.length)cells.firstChild.remove();
+ for(let i=0;i<value.length;i++){
+  const node=cells.children[i].firstChild;
+  if(node.data!==value[i])node.data=value[i];
+ }
+}
+function clockVisibility(){
+ show('clock',!clockHidden);
+ $('clockSwitch').setAttribute('aria-expanded',String(!clockHidden));
+ label($('clockSwitch'),clockHidden?T('Pokaż czas','Show time'):T('Ukryj czas','Hide time'))
+}
+function setReadout(id,value){
+ const el=$(id);
+ if(el && el.textContent!==value){
+   if(el.firstChild && el.firstChild.nodeType===3)el.firstChild.data=value;
+   else el.textContent=value;
+ }
+}
+function syncClock(force=false){
+ const now=performance.now();
+ if(!force && now-clockStamp<CLOCK_MS)return;
+ clockStamp=now;
+ if(!clockHidden)paintClock();
+ if(job && job!=='replay')workInfo();
+}
+function syncFirst(){
+ if(isIntro())setReadout('firstTime',first===null?(logEps===-Infinity?T('identyczne','identical'):T('jeszcze brak','none yet')):time(first));
+}
+const duration=d=>d===-1?T('Maksima z','Peaks of z'):time(d);
+const miniButton=(id,txt,cls='secondary')=>`<button class="${cls}" id="${id}">${txt}</button>`;
+const click=(id,fn)=>{if($(id))$(id).onclick=fn};
+function announce(s){$('live').textContent=s}
+function addHistory(row){
+ historyRows.unshift({...row,sys,axis,delta,date:Date.now()});historyRows.length=Math.min(100,historyRows.length);
+ localOK=saveState('history',historyRows);
+}
+function modal(title,html){
+ syncClock(true);
+ $('dtitle').textContent=title;$('copy').innerHTML=html;
+ if(!$('dialog').open)$('dialog').showModal();
+ $('dialog').scrollTop=0
+}
+function showHistory(){
+ const entries=historyRows.map(r=>`<tr><td>${new Date(r.date).toLocaleString(T('pl-PL','en-GB'),{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}<br>${nameOf(r.sys,r.axis)}<br>${r.delta<0?T('Maksima z','z peaks'):'Δ = '+time(r.delta,r.sys)}</td><td>${r.type==='seek'?(r.gaps?T('Z przerwami','With gaps'):T('Kolejne','Consecutive')):r.type==='batch'?T('Seria','Batch'):T('Jeden typ','One guess')}<br><span class="line">${asWord(bits(r.word))}${r.len>r.word.length?'…':''}</span></td><td>${r.type==='seek'?(r.stop?T('Przerwano','Stopped'):T('Znaleziono','Found'))+'<br>'+r.n+' · t = '+time(r.t,r.sys):r.k+' / '+r.n+' · '+pct(r.k/r.n)+'<br>'+T('Moneta','Coin')+' '+r.c+' / '+r.n}</td></tr>`).join('');
+ modal(T('Historia prób','Attempt history'),`<p>${T('Ostatnie 100 prób w tej przeglądarce. Przy wyszukiwaniu podajemy liczbę odczytów i czas oczekiwania.','The latest 100 attempts in this browser. Searches show the sample count and waiting time.')}</p>${!localOK?T('Historia jest dostępna tylko do zamknięcia strony.','History is available only until this page is closed.'):''}${!entries?T('Brak prób.','No attempts yet.'):`<table><thead><tr><th>${T('Układ','System')}</th><th>${T('Typy lub wzór','Guesses or pattern')}</th><th>${T('Wynik','Result')}</th></tr></thead><tbody>${entries}</tbody></table><div class="inline">${miniButton('wipe',T('Wyczyść historię','Clear history'))}</div>`}`);
+ click('wipe',()=>{if(confirm(T('Usunąć historię prób z tej przeglądarki?','Delete attempt history in this browser?'))){historyRows=[];saveState('history',[]);showHistory()}})
+}
+function instructions(){
+ modal(T('Jak grać?','How to play'),T(
+ `<h3>Efekt motyla</h3><p>Przełączaj układy nad planszą. Śledź turkusową trajektorię A oraz jej pomarańczową kopię B. Możesz zatrzymać ruch i zmieniać tempo. Wahadło startuje w tempie ⅛×. W każdej części pokazu przycisk „Zwolnij” zmniejsza tempo o połowę, aż do 1/64×. Zegar pokazuje czas w modelu. Ikoną oka możesz go ukryć. Wpisz przesunięcie, np. 1e-8, i użyj „Zastosuj”. Dwa rzędy pod planszą pokazują kolejne odczyty obu kopii.</p>
+ <h3>Przewidywanie</h3><p>Przejście do gry zamraża widoczny stan A. Wybierz odstęp. Wpisz dowolny ciąg L i P lub użyj przycisków. „Sprawdź serię” zatwierdza wszystkie typy naraz. Po zakończeniu zobaczysz, ile razy trafiasz i jak często tak samo dobrze lub lepiej wypada uczciwa moneta. W trybie „Jeden typ” kolejna litera jest odsłaniana po każdym wyborze.</p>
+ <h3>Szukanie ciągu</h3><p>Domyślnie program szuka bez animacji. Kliknij „Zwolnij” przed startem lub w trakcie obliczeń, aby oglądać ruch. Program od obecnego stanu A sprawdza każdą kolejną pozycję. Domyślnie nie pomija żadnych liter w szukanym słowie. Wariant „Z przerwami” dopuszcza pomijanie liter. „Od początku” wraca do stałego startu układu.</p>
+ <p>Klawisze L i P wybierają litery, Enter zatwierdza serię. Zmiana układu zeruje zegar. Przełączenie części pokazu zachowuje stan A, z wyjątkiem powrotu do doświadczenia z dwiema kopiami.</p>`,
+ `<h3>Butterfly effect</h3><p>Change systems above the board. Follow the teal path A and its orange copy B. Pause or change speed. The pendulum starts at ⅛×. In every section, Slow down halves the speed down to 1/64×. The clock shows model time. Use the eye button to hide it. Enter an offset such as 1e-8 and press Apply. Two rows below the board show both symbol streams.</p>
+ <h3>Prediction</h3><p>Opening the game freezes the visible state A. Select a sampling interval. Type any sequence of L and R or use the buttons. Check sequence commits all guesses at once. Your score shows how often a fair coin would do as well or better. In One guess mode the next symbol is revealed after each choice.</p>
+ <h3>Find a sequence</h3><p>Search runs without animation by default. Choose Slow down before or during a search to watch the motion. The search checks every starting position from the current state A. By default all symbols must be consecutive. Allow gaps lets you skip observations. Restart returns to the fixed system start.</p>
+ <p>Use L and R to choose symbols and Enter to submit. Changing systems resets the clock. Switching sections keeps the current A state except when returning to the two-copy experiment.</p>`));
+}
+function graphInfo(){
+ let rows='';
+ if(count)for(let k=0;k<values.length;k++)rows+=`<tr><td>${fmt(k/2)}</td><td>${values[k]} / ${count}</td><td>${pct(values[k]/count)}</td></tr>`;
+ modal(T('Prognoza z błędem pomiaru','Forecast with measurement error'),
+ `<p>${T('Co 2,185 jednostki czasu pobieramy stan z jednej trajektorii i tworzymy jego kopię z wybranym przesunięciem. Sprawdzamy zgodność liter po każdym z podanych czasów, bez aktualizowania prognozy. Punkty startowe są powiązane. Wykres opisuje to doświadczenie i nie jest dowodem granicy 50%.','Every 2.185 time units we take a state from one orbit and create a copy with your chosen offset. We compare symbols at each horizon without updating the forecast. The starts are related. This experiment does not prove a 50% limit.')}</p><p>${nameOf()} · ε = ${epsText}</p><table><thead><tr><th>${T('Czas','Time')}</th><th>${T('Zgodne','Equal')}</th><th>%</th></tr></thead><tbody>${rows}</tbody></table>`)
+}
+function renderStory(){
+ const [title,a,b,c]=storyPages()[chapter];$('chapter').innerHTML=`<h2>${title}</h2><p>${a}</p><p>${b}</p><div class="prompt">${c}</div>`;
+ $('storyNum').textContent=(chapter+1)+' / 4';
+ $('progress').innerHTML=storyPages().map(([h],i)=>`<button class="${i===chapter?'now':i<chapter?'done':''}" aria-label="${h}" title="${h}" data-page="${i}"></button>`).join('');
+ $('before').hidden=chapter===0;
+ $('forward').textContent=chapter===3?T('Sprawdź swoją prognozę','Make a prediction'):T('Dalej','Next')+' · '+[T('Efekt motyla','Butterfly effect'),T('Pogoda','Weather'),T('Deska Galtona','Galton board')][chapter]
+}
+function setChapter(i){
+ if(i===4)return switchMode('guess');
+ chapter=i;if(i===1){if(logEps===-Infinity){epsText='0.001';logEps=-3;$('eps').value=num(epsText)}reset(true)}
+ renderStory()
+}
+function reset(auto=false){
+ interrupt();clock=0;running=auto;tapeA=[];tapeB=[];first=null;fastTwin=false;
+ state=physics.init(sys);pathA=[];pathB=[];consec=[];result=null;blocked=false;
+ if(isIntro()){twin=makeTwin(physics,sys,state,logEps);state=twin.a}
+ tail(state,isIntro()?twin.b:null);refresh()
+}
+function interrupt(){
+ clearTimeout(fastTimer);fastTimer=0;
+ if(trial&&isSearch()&&!trial.done&&trial.n)addHistory({type:'seek',stop:true,word:seekDraft.slice(0,40),len:seekDraft.length,n:trial.n,t:trial.ticks,gaps});
+ if(job==='replay'&&result){state=result.state.slice();clock=atStart+result.ticks;pathA=[]}
+ trial=null;job='';paused=false;running=false;fastTwin=false;carry=0;
+}
+function switchMode(next){
+ if(mode===next)return;
+ interrupt();mode=next;result=null;blocked=false;consec=[];invalid=false;
+ if(isIntro()){axis=1;return reset(!reduced)}
+ pathB=[];if(editMode())$('word').value=asWord(bits(isSearch()?seekDraft:guessDraft));
+ refresh()
+}
+function chooseSystem(s){
+ if(sys===s)return;invalid=false;
+ interrupt();sys=s;speed=speeds[sys];axis=1;if(delta<0)delta=700;
+ reset(isIntro()&&!reduced)
+}
+function applyEps(raw){
+ let v=parseEpsilon(raw);
+ if(Number.isNaN(v)){ $('epsilonHelp').textContent=T('Wpisz liczbę od 0 do 1, np. 0,001 lub 1e-40.','Enter a number from 0 to 1 such as 0.001 or 1e-40.');$('eps').focus();return}
+ epsText=raw.trim().replace(',','.');logEps=v;if(chapter===0||chapter===1)chapter=1;reset(true)
+}
+function renderTwin(){
+ $('eps').value=num(epsText);
+ $('epsilonHelp').innerHTML=`${T('Zmieniamy','We shift')} ${sys==='lor'?'x':'θ₁ (rad)'} · ${T('Wpisz liczbę od 0 do 1, np. 1e-40.','Enter a number from 0 to 1, e.g. 1e-40.')}<div class="inline shortcuts">${['0','0.001','0.000001','1e-20'].map(v=>`<button class="secondary" data-eps="${v}">${num(v)}</button>`).join('')}</div>
+ ${logEps<-7&&Number.isFinite(logEps)?T('Bardzo małe różnice liczymy w przybliżeniu liniowym do osiągnięcia 10⁻⁷. Potem całkujemy oba ruchy osobno.','Tiny differences use a linear approximation up to 10⁻⁷. We then integrate both motions separately.'):''}`;
+ $('twintape').innerHTML=`<div class="spread small"><b>${T('Kolejne litery','Symbol streams')} · Δ = ${time(100)}</b>${miniButton('jump',T('Do pierwszej różnicy','Find first difference'),'subtle')}</div><div id="strips"></div><div id="twinNote" class="note"></div>`;
+ $('jump').disabled=logEps===-Infinity;
+ click('jump',()=>{
+  if(fastTwin){fastTwin=false;running=false}
+  else {if(first!==null)reset(false);fastTwin=true;running=true}
+  transport();drawScene();drawTwinTape()
+ });drawTwinTape()
+}
+function drawTwinTape(){
+ if(!isIntro()||!$('strips'))return;
+ const n=Math.min(24,Math.max(8,Math.floor(($('strips').clientWidth-29)/27))),start=Math.max(0,tapeA.length-n);
+ let out='';
+ for(let j=0;j<2;j++){
+  const a=j?tapeB:tapeA;
+  out+=`<div class="strip"><b>${j?'B':'A'}</b>`;
+  for(let i=0;i<n;i++){
+   let idx=start+i,empty=idx>=a.length,changed=!empty&&tapeA[idx]!==tapeB[idx];
+   out+=`<span class="${changed?'diff':''}" title="t = ${time((idx+1)*100)}">${empty?'·':letters(a[idx])}</span>`
+  }
+  out+='</div>'
+ }
+ $('strips').innerHTML=out;
+ $('twinNote').textContent=(tapeA.length?T('Odczyty ','Samples ')+(start+1)+'–'+tapeA.length+' · ':'')+(sys==='lor'?T('L i P oznaczają skrzydła.','L and R denote the wings.'):T('Obrót dolnego ramienia. L zgodnie z zegarem, P przeciwnie.','Lower rod rotation. L clockwise, R counterclockwise.'))+' '+(first!==null?T('Wyróżniono różne litery.','Different symbols are highlighted.'):twin.linear?T('Trwa przybliżenie liniowe.','Linear approximation active.'):T('Obie kopie dają te same litery.','Both copies give the same symbols.'));
+ $('jump').textContent=fastTwin?T('Zatrzymaj','Stop'):first===null?T('Do pierwszej różnicy','Find first difference'):T('Pokaż pierwszą różnicę','Show first difference');
+}
+function introStep(){
+ twin.advance();clock++;
+ if(!fastTwin||clock%10===0)tail(state,twin.b);
+ if(clock%100===0){
+   const a=physics.bit(sys,state),b=physics.bit(sys,twin.b);
+   tapeA.push(a);tapeB.push(b);
+   if(first===null&&a!==b){first=clock;syncFirst();announce(T('Pierwsze różne litery po ','First mismatch after ')+time(clock));
+     if(fastTwin){running=false;fastTwin=false;transport()}
+   }
+   if(!fastTwin)drawTwinTape()
+ }
+}
+function syncPace(){
+ $('speed').value=String(speed);
+ $('speed').setAttribute('aria-label',T('Tempo','Speed'));
+ const quick=job?job==='fast':!!quickByMode[mode];
+ $('slower').disabled=speed<=1/64&&!quick&&!fastTwin;
+ $('faster').disabled=speed>=8;
+ $('quick').checked=quick;
+ show('quickMode',job!=='replay');
+}
+function setComputation(on){
+ if(job!=='fast'&&job!=='animate'){syncPace();return}
+ if(on===(job==='fast')){syncPace();return}
+ // Change only the execution mode. Keep the integrator, sample index,
+ // word matcher, accumulated hits and pause state intact.
+ clearTimeout(fastTimer);fastTimer=0;
+ job=on?'fast':'animate';carry=0;frameMark=performance.now();
+ transport();drawScene()
+}
+function setSpeed(rate){
+ speed=speeds[sys]=Math.max(1/64,Math.min(8,rate));
+ if(!isIntro()&&job!=='replay')quickByMode[mode]=false;
+ if(job==='fast'){setComputation(false);return}
+ if(fastTwin){
+  fastTwin=false;running=true;pathA=[];pathB=[];tail(state,twin.b);
+  carry=0;frameMark=performance.now();
+  drawTwinTape();drawScene()
+ }
+ syncPace()
+}
+function transport(){
+ syncClock(true);syncFirst();syncPace();
+ const ordinary=isIntro()||(!job&&isSearch()&&!result);
+ show('transport',ordinary);show('boardstatus',!ordinary);
+ if(ordinary){
+   $('run').innerHTML=icon(running?'pause':'play')+(running?T('Pauza','Pause'):T('Uruchom','Play'));
+   return
+ }
+ let status='';
+ if(job)status=`<span id="doing"></span><div class="inline">${miniButton('hold',paused?T('Wznów','Resume'):T('Pauza','Pause'),'dark')}${job!=='fast'?miniButton('speedup',T('Do końca','Finish now'),'dark'):''}</div>`;
+ else status=`<span id="current"></span>${miniButton('startAgain',icon('reset')+T('Od początku','Restart'),'dark')}`;
+ $('boardstatus').innerHTML=status;
+ click('startAgain',()=>reset(false));click('hold',()=>{paused=!paused;transport();renderGame();drawScene()});
+ click('speedup',()=>{if(job==='replay')endReplay();else setComputation(true)});
+ progress()
+}
+function progress(){
+ if(!job&&$('current'))$('current').textContent=T('Teraz','Now')+' · '+letters(physics.bit(sys,state,axis))+'   '+(sys==='lor'?'x = '+fmt(state[0]):(axis?'ω₂':'ω₁')+' = '+fmt(state[axis+2])+' rad/s');
+ if(job&&$('doing'))setReadout('doing',(job==='replay'?T('Odtwarzanie','Playback'):isSearch()?T('Sprawdzono','Checked'):T('Odczyty','Samples'))+' · '+(job==='replay'?replayed:trial.n)+(isSearch()&&job!=='replay'?'':' / '+trial.word.length));
+}
+function refresh(){
+ clockVisibility();
+ const details=$('modelEquations'),key=lang+sys;
+ if(details.dataset.key!==key){
+  $('modelHeading').textContent=sys==='lor'?T('Równania Lorenza','Lorenz equations'):T('Równania podwójnego wahadła','Double pendulum equations');
+  details.innerHTML=equationsContent();details.dataset.key=key
+ }
+ for(const el of document.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',String(el.dataset.mode===mode));
+ for(const v of ['pend','lor'])press(v,v===sys);
+ $('subtitle').textContent=isIntro()?T('Dwa niemal identyczne początki. Jak długo ruch pozostanie taki sam?','Two nearly identical starts. How long will the motions agree?'):isGuess()?T('O ile lepiej od monety potrafisz przewidzieć ruch?','How much better than a coin can you predict the motion?'):T('Jak długo trzeba czekać na pierwsze wystąpienie Twojego ciągu?','How long until your sequence first appears?');
+ show('story',isIntro());show('play',!isIntro());
+ for(const id of ['twintape','twinSettings','epsilonHelp','data'])show(id,isIntro());
+ show('sequence',!isIntro());show('report',false);
+ $('legend').innerHTML=isIntro()?`<span class="tag a">${T('Tor A','Path A')}</span><span class="tag b">${T('Tor B','Path B')}</span>`:`<span class="tag a">${nameOf()}</span>`;
+ document.querySelector('.wings').hidden=sys!=='lor';
+ $('leftWing').textContent=T('L · Lewe skrzydło','L · Left wing');$('rightWing').textContent=T('P · Prawe skrzydło','R · Right wing');
+ surface.setAttribute('aria-label',sys==='lor'?T('Rzut atraktora Lorenza na płaszczyznę x, z','Lorenz attractor in the x, z plane'):T('Ruch podwójnego wahadła','Double pendulum motion'));
+ if(isIntro()){
+  renderStory();renderTwin();
+  $('method').textContent=T('Porównujemy litery z 192 par bliskich stanów. Dla każdej pary zmieniamy początek o wybrane ε i sprawdzamy, po jakim czasie trafność zbliża się do wyniku monety.','We compare symbols for 192 pairs of nearby states. For each pair we shift the start by your chosen ε and check when agreement approaches the coin baseline.');
+  $('gtitle').textContent=T('Zgodność liter A i B','Agreement between A and B');$('xtitle').textContent=sys==='lor'?T('Czas w modelu','Model time'):T('Czas (s)','Time (s)');
+  refreshChart()
+ }else renderGame();
+ transport();drawScene();
+ $('ideas').innerHTML=`<h2>${T('Spróbuj też','Try another experiment')}</h2><p>${isIntro()?T('Zmień przesunięcie o kilka rzędów wielkości. Czy sto razy dokładniejszy pomiar pozwala przewidywać sto razy dłużej?','Change the offset by several orders of magnitude. Does measuring a hundred times more precisely let you predict a hundred times further?'):isGuess()?T('Przy odstępie 0,05 spróbuj zawsze powtarzać ostatnią literę. Potem zwiększ odstęp do 10. Co się zmieniło?','At an interval of 0.05, try repeating the latest symbol. Then increase the interval to 10. What changes?'):T('Sprawdź ten sam wzór w obu układach. Porównaj liczbę odczytów potrzebnych do pierwszego trafienia.','Look for the same pattern in both systems. Compare how many samples it takes to find the first match.')}</p><div class="actions">${miniButton('demo1',T('Próba z monetą','Coin challenge'),'subtle')}${miniButton('demo2',T('Pierwsze wystąpienie','First occurrence'),'subtle')}${galton()}</div>`;
+ click('demo1',()=>{switchMode('guess');$('demo').scrollIntoView()});click('demo2',()=>{switchMode('seek');$('demo').scrollIntoView()})
+}
+
+function renderGame(){
+ const seq=editMode(),busy=!!job;
+ $('question').textContent=isGuess()?T('Lewo czy prawo?','Left or right?'):T('Znajdź pierwsze wystąpienie','Find the first occurrence');
+ $('observe').textContent=reading();
+ show('axes',sys==='pend');$('axis').value=String(axis);
+ $('delta').innerHTML=[10,20,100,200,700,2000,...(sys==='lor'?[-1]:[])].map(d=>`<option value="${d}">${duration(d)}</option>`).join('');
+ $('delta').value=String(delta);
+ show('gtype',isGuess());show('seektype',isSearch());press('single',!batch);press('batch',batch);press('adjacent',!gaps);press('skip',gaps);
+ show('edit',seq);show('erase',seq);show('clear',seq);show('operations',seq||busy);show('abort',busy);
+ $('wordLabel').textContent=isGuess()?T('Twoje typy','Your predictions'):T('Szukany ciąg','Sequence to find');
+ $('keyL').textContent=seq?'L':T('L · Lewo','L · Left');$('keyR').textContent=seq?letters(1):T('P · Prawo','R · Right');
+ $('submit').innerHTML=busy?(paused?T('Wznów','Resume'):T('Pauza','Pause')):isGuess()?T('Sprawdź serię','Check sequence'):icon('search')+T('Szukaj od teraz','Search from now');
+ for(const id of ['word','erase','clear','keyL','keyR','delta','axis','adjacent','skip','batch','single'])$(id).disabled=busy;
+ $('advice').innerHTML=isGuess()?(batch?T('Wpisz lub wklej wszystkie typy przed startem. Kolejne litery dotyczą coraz dalszej przyszłości.','Type or paste all guesses before you start. Each symbol predicts further ahead.'):T('Wybierz literę. Przed kolejnym typem zobaczysz nowy stan.','Pick a symbol. You see the new state before your next guess.')):gaps?T('Można pominąć dowolną liczbę odczytów. Zachowujemy kolejność liter.','Any number of readings may be skipped. The symbols stay in order.'):T('Sprawdzamy każde możliwe miejsce początku słowa bez pomijania liter. Nie każdy ciąg musi się pojawić.','We check every possible starting position without skipping symbols. Some patterns may never occur.');
+ if(delta<0)$('advice').innerHTML+=' '+T('Odczyt przy każdym lokalnym maksimum z.','Read at each local maximum of z.');
+ if(seq&&!invalid)$('word').value=asWord(bits(isSearch()?seekDraft:guessDraft));
+ inputs();renderOutcome();
+}
+function inputs(){
+ const n=(isSearch()?seekDraft:guessDraft).length;
+ $('amount').textContent=invalid?'—':n+' '+T('liter','symbols');
+ $('submit').disabled=!job&&(!n||invalid);
+ if(!job){$('erase').disabled=$('clear').disabled=!$('word').value.length}
+}
+function changeWord(){
+ if(job)return;
+ const s=clean($('word').value);invalid=/[^LP]/.test(s);
+ if(!invalid){if(isSearch())seekDraft=s;else guessDraft=s}
+ const hadResult=!!result;result=null;trial=null;blocked=false;inputs();if(hadResult)transport();renderOutcome()
+}
+function choose(bit){
+ if(job||isIntro())return;
+ if(editMode()){
+  let box=$('word');box.setRangeText(letters(bit),box.selectionStart,box.selectionEnd,'end');box.scrollTop=box.scrollHeight;
+  changeWord()
+ }else begin(Uint8Array.of(bit))
+}
+function newSetting(){
+ interrupt();blocked=false;consec=[];invalid=false;result=null;refresh()
+}
+function begin(word){
+ if(job||invalid||!word.length)return;
+ running=false;result=null;blocked=false;atStart=clock;carry=0;
+ if(isSearch()&&prohibited(sys,delta,word,gaps,state)){blocked=true;refresh();return}
+ trial=makeTrial(physics,sys,axis,state,delta,word,mode,gaps);state=trial.state;
+ job=quickByMode[mode]?'fast':'animate';paused=false;
+ renderGame();transport();frameMark=performance.now()
+}
+function summarize(t){
+ if(t.kind==='seek')return t;
+ if(!batch){
+   consec.push([t.word[0],t.result[0],t.coins[0]]);
+   let v={kind:'guess',single:true,n:consec.length,word:[],result:[],coins:[],hits:0,coinHits:0,right:0};
+   for(const [w,b,c] of consec){v.word.push(w);v.result.push(b);v.coins.push(c);v.hits+=+(w===b);v.coinHits+=+(w===c);v.right+=b}
+   return v
+ }
+ return t
+}
+function done(){
+ job='';paused=false;running=false;result=summarize(trial);
+ addHistory({type:isSearch()?'seek':batch?'batch':'single',k:trial.hits,c:trial.coinHits,n:trial.n,t:trial.ticks,gaps,word:Array.from(trial.word.slice(0,40),b=>'LP'[b]).join(''),len:trial.word.length});
+ refresh();
+ if(isGuess()&&batch)$('word').setSelectionRange(0,$('word').value.length);
+ announce($('feedback').innerText)
+}
+function endReplay(){interrupt();trial=result;refresh()}
+let replayed=0,replayTick=0,replayLast=0;
+function replay(){
+ if(job||!result||!isSearch())return;
+ trial=result;replayed=0;replayTick=0;replayLast=0;
+ const a=result.get(0);state=a.state;clock=atStart+a.tick;pathA=[];tail();job='replay';paused=false;
+ replayed=1;replayTick=a.tick;replayLast=performance.now();carry=0;
+ transport();renderGame();drawScene()
+}
+function replayFrame(now,dt){
+ if(now-replayLast<400)return;
+ if(replayed>=trial.word.length){endReplay();return}
+ const target=trial.get(replayed);
+ carry+=dt*200*speed;
+ const n=Math.min(3000,Math.floor(carry),target.tick-replayTick);carry-=n;
+ for(let i=0;i<n;i++){physics.step(sys,state);if(i%3===0)tail()}
+ replayTick+=n;clock=atStart+replayTick;
+ if(replayTick===target.tick){
+  state=target.state;replayed++;replayLast=now;carry=0;syncClock();progress();renderOutcome()
+ }
+}
+function probability(logp){
+ if(logp===-Infinity)return '0%';
+ if(logp>=-1e-14)return '100%';
+ const x=100*Math.exp(logp);
+ if(x>=.01&&x<99.99)return fmt(x,x<.1?4:2)+'%';
+ if(x>=99.99)return '100% − '+probability(Math.log(-Math.expm1(logp)));
+ const p=logp/Math.LN10+2,k=Math.floor(p);return fmt(10**(p-k),2)+' × 10<sup>'+k+'</sup>%'
+}
+const signs=(k,n)=>(k/n>.5?'+':'')+fmt(100*k/n-50,1)+T(' p.p.',' pp');
+function score(t){
+ const n=t.n,k=t.hits,p=fairTest(n,k);
+ let diff=signs(k,n);
+ const ref=p.lower===-Infinity?'100%':p.lower<-9?'100% − '+probability(p.lower):probability(p.upper);
+ const last=t.word[n-1]===t.result[n-1];
+ $('feedback').classList.toggle('warn',k<n/2);
+ $('feedback').innerHTML=`<strong>${t.single?(last?T('Trafienie!','Correct!'):T('Pudło.','Miss.')):T('Twój wynik','Your score')} ${k} / ${n} · ${pct(k/n)}</strong><br>${diff} ${T('względem 50%','relative to 50%')}`;
+ $('scores').innerHTML=`<p>${T('Szansa na co najmniej tyle trafień przy losowym zgadywaniu','Chance of at least this many hits by guessing randomly')}</p><b class="chance">${ref}</b>${miniButton('viewreport',T('Zobacz porównanie','See comparison'),'subtle')}`;
+ click('viewreport',()=>$('report').scrollIntoView({block:'start'}));
+ $('report').innerHTML=`<div class="reportgrid"><div><h2>${T('Ty i uczciwa moneta','You and a fair coin')}</h2>
+ <p>${T(`Liczba trafień wynosi <strong>${k} z ${n}</strong>. Przy losowym zgadywaniu oczekujemy ${num(n/2)}. Różnica względem 50% wynosi <strong>${diff}</strong>`,`You scored <strong>${k} out of ${n}</strong>. Random guessing averages ${num(n/2)} hits. Your difference is <strong>${diff}</strong>.`)}</p>
+ <table><tbody><tr><td>${T('Trafienia ≥','Hits ≥')} ${k}</td><th>${ref}</th></tr>
+ <tr><td>${T('Trafienia =','Hits =')} ${k}</td><td>${probability(p.point)}</td></tr>
+ <tr><td>${T('Cały ustalony ciąg bez błędu','Exact fixed sequence')} (2<sup>−${n}</sup>)</td><td>${probability(p.logAll)}</td></tr></tbody></table>
+ <p class="note">${T('Prawdopodobieństwa dotyczą niezależnych rzutów uczciwą monetą przy ustalonych typach. Nie opisują rozkładu znaków układu ani szansy, że sam układ jest losowy.','These probabilities concern independent fair tosses for fixed guesses. They do not describe the distribution of the system’s symbols or the chance the system is random.')}</p></div>
+ <div><h3>${T('Gdzie wyląduje kulka?','Where would the ball land?')}</h3>${galtonSVG(n,k,lang)}
+ <p>${galton()} · ${T('Każde trafienie przesuwa kulkę w prawo. Pomarańczowe słupki to wyniki tak dobre jak Twój lub lepsze.','Each hit sends the ball right. Orange bars mark scores as good as yours or better.')}</p>
+ <p class="note">${t.single?T('Po każdym typie dostajesz świeżą informację. Wartość dla monety jest punktem odniesienia przy ustalonej liczbie prób.','You get a fresh observation each time. The coin comparison assumes a fixed number of trials.'):T('To porównanie jednej serii. Jeśli wybierzesz najlepszy wynik z wielu prób, łatwiej o pozornie niezwykłe trafienie.','This compares a single attempt. If you select the best of many, an impressive result is easier to get.')}</p>
+ </div></div>`;
+ show('report',true);
+}
+function downloadCSV(rows,name){
+ let url=URL.createObjectURL(new Blob(['\ufeff',...rows],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)
+}
+let page=0;
+function comparison(t){
+ const s=$('sequence'),n=t.n,m=Math.max(6,Math.min(20,Math.floor((s.clientWidth-142)/28)));
+ page=Math.max(0,Math.min(page,Math.ceil(n/m)-1));
+ const start=page*m,end=Math.min(n,start+m);
+ function row(title,a,mark){
+  let r=`<div class="strip compare"><b>${title}</b>`;
+  for(let i=start;i<end;i++)r+=`<span class="${mark?(a[i]===t.word[i]?'ok':'diff'):''}" title="${i+1}">${letters(a[i])}</span>`;
+  return r+'</div>'
+ }
+ s.innerHTML=`<div class="spread small"><b>${T('Porównaj litery','Compare symbols')}</b><span>${start+1}–${end} / ${n}</span></div>
+ ${row(T('Twoje typy','Your guesses'),t.word,false)}${row(T('Układ','System'),t.result,true)}${row(T('Moneta','Coin'),t.coins,true)}
+ <p>${T('Trafienia dla układu','Your hits against the system')} <b>${t.hits}/${n}</b> · ${T('dla jednej serii rzutów','against one run of tosses')} <b>${t.coinHits}/${n}</b></p>
+ <div class="inline">${start?miniButton('prevSymbols',T('Wcześniejsze','Earlier'),'subtle'):''}${end<n?miniButton('nextSymbols',T('Dalsze','Later'),'subtle'):''}${miniButton('csv',T('Pobierz CSV','Download CSV'),'subtle')}</div>`;
+ click('prevSymbols',()=>{page--;comparison(t)});click('nextSymbols',()=>{page++;comparison(t)});
+ click('csv',()=>{const out=['i,guess,system,coin,hit,coin_hit\n'];for(let i=0;i<n;i++)out.push([i+1,letters(t.word[i]),letters(t.result[i]),letters(t.coins[i]),+(t.word[i]===t.result[i]),+(t.word[i]===t.coins[i])].join(',')+'\n');downloadCSV(out,'ChaosLab.csv')})
+}
+function displayFound(t){
+ const a=t.get(0),b=t.get(t.word.length-1);
+ $('feedback').innerHTML=`<b>${T('Pierwsze wystąpienie','First match')} · ${a.index}–${b.index}</b><br>${T('Do pierwszej litery','To the first symbol')} <b>${time(a.tick)}</b><br>${T('Do potwierdzenia całości','To confirm the whole word')} <b>${time(b.tick)}</b>`;
+ const n=t.word.length;
+ let example=asWord(t.word.slice(0,96))+(n>96?'…':'');
+ let ids=[];for(let i=0;i<Math.min(n,28);i++)ids.push(t.get(i).index);
+ $('sequence').innerHTML=`<div class="spread"><b>${T('Znaleziony ciąg','Matched word')}</b><span>${n} ${T('liter','symbols')}</span></div>
+ <div class="line">${example}</div>
+ <p>${T('Początek pomiaru','Search launched at')} t = ${time(atStart)} · ${T('Pierwsza litera','First symbol')} t = ${time(atStart+a.tick)} · ${T('Ostatnia','Last')} t = ${time(atStart+b.tick)}</p>
+ ${t.gaps?`<p>${T('Pozycje','Indices')} ${ids.join(', ')}${n>28?'…':''}</p>`:''}
+ ${job==='replay'?`<strong>${T('Odczyt','Sample')} ${replayed} / ${n} · ${letters(t.word[replayed-1])}</strong>`:`<div class="inline">${miniButton('replay',icon('play')+T('Odtwórz fragment','Replay match'))}${miniButton('csv',T('Pobierz CSV','Download CSV'),'subtle')}</div>`}
+ <p class="note">${T('To pierwsze trafienie w tej symulacji numerycznej. Długi przebieg może różnić się między przeglądarkami.','This is the first hit in this numerical simulation. Long runs may differ between browsers.')}</p>`;
+ click('replay',replay);click('csv',()=>{let rows=['index,symbol,elapsed,t,'+(sys==='lor'?'x,y,z':'theta1,theta2,omega1,omega2')+'\n'];for(let i=0;i<n;i++){const a=t.get(i);rows.push([a.index,letters(t.word[i]),a.tick/200,(atStart+a.tick)/200,...a.state].join(',')+'\n')}downloadCSV(rows,'ChaosLab-match.csv')})
+}
+function renderOutcome(){
+ const feedback=$('feedback'),seq=$('sequence');
+ show('report',false);$('scores').innerHTML='';feedback.className='';feedback.innerHTML='';
+ seq.innerHTML=`<strong>${isGuess()?T('Prognoza','Forecast'):T('Obserwowana trajektoria','Observed trajectory')}</strong><p>${isGuess()?(batch?T('Ustal serię z góry. Porównamy ją z rzeczywistym ruchem i jedną serią rzutów uczciwą monetą.','Commit a sequence in advance. We compare it with the motion and with one run of fair tosses.'):T('Po każdym typie zegar zatrzyma się przy następnym odczycie.','After each guess, the clock stops at the next sample.')):T('Uruchom ruch lub zacznij szukanie od razu. Odliczanie rozpocznie się w chwili wybrania „Szukaj od teraz”.','Watch the motion or start searching immediately. The timer begins when you choose Search from now.')}</p><p class="note">${sys==='lor'?T('Czas w jednostkach modelu.','Time in model units.'):T('Czas w sekundach.','Time in seconds.')} ${delta>0?T('Pierwsza litera po ','First symbol after ')+duration(delta)+'.':''}</p>`;
+ if(invalid){feedback.className='warn';feedback.textContent=T('Użyj liter L i P. Akceptujemy też R oraz spacje.','Use L and R. P and spaces are accepted too.');return}
+ if(blocked){
+  feedback.className='warn';feedback.innerHTML=`<b>${T('To słowo jest wykluczone.','This word is impossible.')}</b> ${T('Dwie zmiany strony zajęłyby mniej niż 0,1845. Dla tej trajektorii Lorenza to za krótko, nawet przy dowolnie późnym początku. Zwiększ odstęp.','Two changes of side would take less than 0.1845. That is too fast for this Lorenz orbit, even if you wait. Increase the interval.')}<br>${miniButton('proof',T('Dlaczego?','Why?'),'subtle')}`;
+  click('proof',()=>$('math').click());return
+ }
+ if(job&&job!=='replay'){
+  seq.innerHTML=`<b id="searchCount"></b><div id="recent" class="line"></div><p id="stepInfo"></p>`;
+  workInfo();return
+ }
+ if(isSearch()&&seekDraft.length){
+  const mean=expectedFlips(seekDraft,gaps);
+  const number=mean.integer??(fmt(mean.mantissa,3)+' × 10<sup>'+mean.power+'</sup>');
+  $('scores').innerHTML=`<h3>${T('A gdyby rzucać monetą?', 'What about a coin?')}</h3><p class="note">${T('Średnia liczba niezależnych rzutów uczciwą monetą do potwierdzenia tego ciągu','Mean number of independent fair tosses to complete this sequence')}${gaps?T(' z przerwami',' with gaps'):''} <b>${number}</b>.</p>${miniButton('waiting',T('Skąd ten wynik?', 'Why this number?'),'subtle')}`;
+  click('waiting',()=>modal(T('Pierwsze wystąpienie','First occurrence'),T(`<p>Przy niezależnych rzutach uczciwą monetą każde słowo długości m ma w ustalonym miejscu prawdopodobieństwo 2<sup>−m</sup>. Sąsiednie okna jednak zachodzą na siebie.</p>
+  <p>Średnią liczbę rzutów do pierwszego pełnego dopasowania liczymy, dodając 2<sup>j</sup> dla wszystkich niezerowych długości j, dla których początek słowa jest też jego końcem. Wliczamy całe słowo.</p>
+  <p>Dla <strong>LPPPLPPPLLLP</strong> pasują LP i całe słowo, więc średnia to 2² + 2¹² = 4100. Przy dozwolonych przerwach na każdą literę czekamy średnio dwa rzuty, razem 2m. Te liczby nie wyznaczają czasu oczekiwania w układzie deterministycznym.</p>`,`<p>For independent fair tosses, a fixed word of length m has probability 2<sup>−m</sup> at a specified position. Neighbouring windows overlap.</p>
+  <p>To compute the mean number of tosses until completion, sum 2<sup>j</sup> over all positive lengths j for which the prefix also ends the word. Include the whole word.</p>
+  <p>For <strong>LRRRLRRRLLLR</strong> the matches are LR and the full word, so the mean is 2² + 2¹² = 4100. Allowing gaps takes an average of two tosses per letter, or 2m. These values do not determine the waiting time in a deterministic system.</p>`)))
+ }
+ if(!result)return;
+ if(isGuess()){page=0;comparison(result);score(result)}else displayFound(result);
+}
+function workInfo(){
+ if(!$('searchCount')||!trial)return;
+ let t=trial;setReadout('searchCount',T('Od startu','Elapsed')+' · '+time(t.ticks));
+ $('recent').textContent=asWord(isSearch()?t.recent:t.result.slice(Math.max(0,t.n-40),t.n));
+ $('stepInfo').textContent=isSearch()?T('Pasujący początek','Matched prefix')+' '+t.matched+'/'+t.word.length+' · '+T('Najdłuższy','Longest')+' '+t.best+'/'+t.word.length:T('Trafienia','Hits')+' '+t.hits+'/'+t.n
+}
+
+
+// Fast searches yield to the event loop so pause and cancel remain available.
+let frameMark=0,displayMark=0,fastTimer=0;
+function pump(){
+ fastTimer=0;
+ if(job!=='fast'||paused||$('dialog').open)return;
+ const stop=performance.now()+12;
+ let i=0;
+ do{trial.advance();i++;if(trial.done)break}while(i%128||performance.now()<stop);
+ clock=atStart+trial.ticks;pathA=[];tail();
+ if(trial.done){done();return}
+ fastTimer=setTimeout(pump,4);
+}
+function frame(now){
+ const dt=Math.max(0,Math.min(.09,(now-frameMark)/1000));frameMark=now;
+ requestAnimationFrame(frame);
+ if(document.hidden||$('dialog').open||paused||!running&&!job)return;
+ if(job==='replay'){replayFrame(now,dt);syncClock();drawScene();return}
+ if(job==='fast'){
+   if(!fastTimer)pump();
+   if(!job)return;
+   syncClock();
+   if(now-displayMark<100)return;
+ }else if(isIntro()&&fastTwin){
+   const stop=performance.now()+10;
+   do{introStep()}while(running&&(clock%128||performance.now()<stop));
+ }else{
+   carry+=dt*speed*200;
+   let steps=Math.floor(carry);carry-=steps;
+   for(let i=0;i<steps;i++){
+     if(job==='animate'){
+       trial.advance();clock=atStart+trial.ticks;tail();
+       if(trial.done){done();return}
+     }else if(isIntro())introStep();
+     else{physics.step(sys,state);clock++;tail()}
+   }
+ }
+ if(job!=='fast')syncClock();
+ // Fast computation skips turns, so only animate consecutive states.
+ if(!fastTwin&&job!=='fast')drawScene();
+ if(now-displayMark>400){displayMark=now;progress();if(isIntro()&&fastTwin)drawTwinTape()}
+}
+function changeLanguage(l){
+ if(lang===l)return;
+ lang=l;saveState('lang',l);translate();refresh()
+}
+for(const v of ['en','pl'])click(v,()=>changeLanguage(v));
+for(const v of ['pend','lor'])click(v,()=>chooseSystem(v));
+for(const el of document.querySelectorAll('[data-mode]'))el.onclick=()=>switchMode(el.dataset.mode);
+click('math',()=>modal(T('Matematyka chaosu','Mathematics of chaos'),theory()));
+click('help',instructions);click('history',showHistory);click('close',()=>$('dialog').close());
+click('before',()=>setChapter(chapter-1));click('forward',()=>setChapter(chapter+1));
+$('progress').onclick=e=>{if(e.target.dataset.page!==undefined)setChapter(Number(e.target.dataset.page))};
+$('epsilonHelp').onclick=e=>{if(e.target.dataset.eps!==undefined)applyEps(e.target.dataset.eps)};
+$('eform').onsubmit=e=>{e.preventDefault();applyEps($('eps').value)};
+click('run',()=>{running=!running;fastTwin=false;transport();drawScene();if(isIntro())drawTwinTape()});
+click('restart',()=>reset(false));
+click('clockSwitch',()=>{clockHidden=!clockHidden;clockVisibility();if(!clockHidden)syncClock(true)});
+$('speed').onchange=()=>setSpeed(Number($('speed').value));
+click('slower',()=>setSpeed(speed/2));
+click('faster',()=>setSpeed(speed*2));
+$('quick').onchange=()=>setComputation(quickByMode[mode]=$('quick').checked);
+click('details',graphInfo);
+const plot=$('plot');plot.tabIndex=0;
+plot.setAttribute('role','slider');plot.setAttribute('aria-valuemin','0');plot.setAttribute('aria-valuemax','24');plot.setAttribute('aria-labelledby','gtitle');
+plot.onpointermove=graphMove;plot.onpointerdown=graphMove;
+plot.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();focusIdx=Math.max(0,Math.min(48,focusIdx+(e.key==='ArrowRight'?1:-1)));drawPlot()}};
+$('axis').onchange=()=>{axis=Number($('axis').value);newSetting()};
+$('delta').onchange=()=>{delta=Number($('delta').value);newSetting()};
+for(const v of ['batch','single'])click(v,()=>{batch=v==='batch';newSetting()});
+for(const v of ['adjacent','skip'])click(v,()=>{gaps=v==='skip';newSetting()});
+click('keyL',()=>choose(0));click('keyR',()=>choose(1));
+$('word').oninput=changeWord;
+click('clear',()=>{$('word').value='';changeWord();$('word').focus()});
+click('erase',()=>{let el=$('word');el.value=el.value.trimEnd().slice(0,-1);changeWord()});
+click('submit',()=>{
+ if(job){paused=!paused;transport();renderGame();drawScene();return}
+ begin(bits(isSearch()?seekDraft:guessDraft))
+});
+click('abort',()=>{
+ if(job==='replay'){endReplay();return}
+ const n=trial.n;interrupt();result=null;refresh();
+ $('feedback').textContent=T('Przerwano po ','Stopped after ')+n+T(' odczytach.',' samples.')
+});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||$('dialog').open||isIntro()||job||e.target.matches('input,select'))return;
+ if(e.key==='Enter'&&editMode()&&e.target.tagName!=='BUTTON'&&!e.shiftKey){e.preventDefault();$('submit').click();return}
+ if(e.target.tagName==='TEXTAREA')return;
+ if(/^[lLrRpP]$/.test(e.key)){e.preventDefault();choose(+(e.key.toUpperCase()!=='L'))}
+});
+$('dialog').addEventListener('click',e=>{if(e.target===$('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+window.addEventListener('resize',()=>{resize();if(isIntro())drawTwinTape();else if(isGuess()&&result&&!job)comparison(result)});
+translate();reset(!reduced);resize();requestAnimationFrame(frame);
+if(query.get('mode')==='guess'||query.get('mode')==='seek')switchMode(query.get('mode'));
+
+
+</script>
+</body></html>
