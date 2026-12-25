@@ -25,6 +25,9 @@
   <p role="status">Loading outreach activities… / Wczytywanie gier i materiałów…</p>
   <p><strong><span lang="pl">Matematyczne zębatki</span> / Gear Lab</strong> · <a href="GearLab.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="GearLab.html?lang=en" lang="en">Play in English</a></p>
   <p><strong>Counter</strong> · <a href="Counter.html?lang=en" lang="en">Open in English</a> · <a href="Counter.html?lang=pl" lang="pl">Otwórz po polsku</a></p>
+  <p><strong><span lang="pl">Gramy w chaos</span> / Playing with chaos</strong> · <a href="Chaos.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="Chaos.html?lang=en" lang="en">Play in English</a></p>
+  <p><strong><span lang="pl">Wieszanie obrazów</span> / Hanging Pictures</strong> · <a href="HangingPictures.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="HangingPictures.html?lang=en" lang="en">Play in English</a></p>
+  <p><strong><span lang="pl">WaveLab · Gra w fale</span> / WaveLab · Wave puzzles</strong> · <a href="WaveLab.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="WaveLab.html?lang=en" lang="en">Play in English</a></p>
   <noscript>
     <p><strong>Counter</strong> · 96 cards / 96 kart
       <a href="outreach/counter/Counter_96_cards_EN.pdf" download>EN</a> ·
@@ -56,6 +59,39 @@
         <span class="outreach-description">
           <span data-lang="pl" lang="pl">Czy to ten sam węzeł? Przeciągaj nić w przestrzeni, obracaj węzły i rozwiązuj zadania.</span>
           <span data-lang="en" lang="en">Is it the same knot? Drag a strand in 3D, rotate knots and solve puzzles.</span>
+        </span>
+      </li>
+      <li id="chaos">
+        <strong>
+          <span data-lang="pl" lang="pl"><a href="Chaos.html?lang=pl">Gramy w chaos</a></span>
+          <span data-lang="en" lang="en"><a href="Chaos.html?lang=en">Playing with chaos</a></span>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Czy przewidzisz kierunek obrotu wahadła lub skrzydło atraktora Lorenza? Porównaj swoje typy z serią rzutów monetą.</span>
+          <span data-lang="en" lang="en">Can you predict which way a double pendulum will turn or which wing of the Lorenz attractor the point will visit? Compare your predictions with a series of coin tosses.</span>
+        </span>
+      </li>
+      <li id="hanging-pictures">
+        <strong>
+          <span data-lang="pl" lang="pl"><a href="HangingPictures.html?lang=pl">Wieszanie obrazów</a></span>
+          <span data-lang="en" lang="en"><a href="HangingPictures.html?lang=en">Hanging Pictures</a></span>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Jak owinąć sznurek wokół dwóch kołków, żeby obraz spadł po wyjęciu dowolnego z nich?</span>
+          <span data-lang="en" lang="en">How can you wind a string around two pegs so the picture falls when either peg is removed?</span>
+        </span>
+      </li>
+      <li id="wavelab">
+        <strong>
+          <span data-lang="pl" lang="pl"><a href="WaveLab.html?lang=pl">WaveLab · Gra w fale</a></span>
+          <span data-lang="en" lang="en"><a href="WaveLab.html?lang=en">WaveLab · Wave puzzles</a></span>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Odtwórz sygnał z czujnika. Przesuwaj źródła, zmieniaj ich częstotliwości i obserwuj, jak sumują się fale.</span>
+          <span data-lang="en" lang="en">Recreate the signal recorded by a sensor. Move the sources, change their frequencies and see how the waves add up.</span>
         </span>
       </li>
     </ul>
@@ -142,6 +178,9 @@
         }
         addIfMissing(games, 'counter', 'Counter.html');
         addIfMissing(games, 'knotlab', 'KnotLab.html');
+        addIfMissing(games, 'chaos', 'Chaos.html');
+        addIfMissing(games, 'hanging-pictures', 'HangingPictures.html');
+        addIfMissing(games, 'wavelab', 'WaveLab.html');
         addIfMissing(document.querySelector('#print .outreach-resources tbody'),
                      'counter-print', 'Counter_96_cards_');
         addIfMissing(document.querySelector('#extend .outreach-resources tbody'),
