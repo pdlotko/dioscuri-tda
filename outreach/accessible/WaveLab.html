@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveLab · Gra słuchowa</title>
+<meta name="theme-color" content="#122d43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%2301746a' rx='11'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' stroke-linecap='round' d='M8 18v6m6-11v16m7-22v28m7-21v14m6-11v8'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#122c41;--muted:#425d6c;--paper:#f1f5f6;--panel:white;--line:#c3d1d6;--teal:#006b61;--dark:#102d43;--on:#fff;--light:#daf6ef;--sun:#ffda8b;--hint:#fff2cd;--radius:20px;--mint:#81f1d4;--grid:#39576a;--track:#dbe5e8;color-scheme:light}
+body.contrast{--ink:white;--muted:white;--paper:#000;--panel:#0b0b0b;--line:#fff;--teal:#96fff4;--dark:#090909;--on:#000;--light:#172927;--hint:#291d00;--grid:#60778a;--track:#505050;color-scheme:dark}
+html{scroll-padding-block:20px}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.04rem/1.49 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);padding:0;margin:-1px;border:0}
+.skip:focus{display:block;background:var(--hint);padding:10px;text-align:center}
+a{color:var(--teal);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{min-height:46px;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:9px 15px;cursor:pointer;font-size:1rem}
+button{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;font-weight:690;line-height:1.27}
+button:not(:disabled):hover{box-shadow:inset 0 0 0 2px currentColor}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.59;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #0452c1;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.console :focus-visible,.contrast :focus-visible{outline-color:#ffdc76;box-shadow:0 0 0 3px black}
+svg{display:block}.ic{height:1.23em;width:1.23em;flex:none}
+.major{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.hint{background:var(--hint);border-color:#dcaf51}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.03em}
+h1{font-size:clamp(1.86rem,3vw,2.52rem);font-weight:770;margin:6px 0}
+h2{font-size:1.4rem}h3{font-size:1.13rem}label{font-weight:670}
+.wrap{width:min(92%,1190px);margin-inline:auto}
+.line,.between,.top,.wordmark,nav,.intro,footer,.sheetHead,.transport label,.selectSource,#probeRow{display:flex;align-items:center;gap:10px}
+.line,.between,footer,.selectSource,#probeRow{flex-wrap:wrap}
+.between,.top,.intro,footer,.selectSource,#probeRow{justify-content:space-between}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.top{min-height:78px;padding-block:12px}
+.wordmark{gap:11px;white-space:nowrap}
+.wordmark strong{font-size:1.58rem;letter-spacing:-.048em}
+.wordmark strong span{color:var(--teal)}
+.byline{border-left:1px solid var(--line);padding-left:14px;color:var(--muted);font-size:.98rem;font-weight:610;margin-left:4px}
+nav{gap:6px}nav button:not(.outline),.utility button,#undo{background:none;border-color:transparent;padding-inline:12px}
+#lang{padding-inline:13px;font-size:.95rem;margin-left:8px;min-width:50px}
+.intro{padding:24px 0;gap:22px}
+.eyebrow{font-size:.87rem;font-weight:760;text-transform:uppercase;letter-spacing:.085em;color:var(--teal)}
+#goal{color:var(--muted);max-width:760px}
+.pager{flex:none}.pager #skip{flex-direction:row-reverse}
+.game,.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+.game>*{min-width:0;border-radius:var(--radius);padding:22px 26px;border:1px solid var(--line);box-shadow:0 3px 8px #122c4107}
+.console{color:white;background:var(--dark);border-color:var(--dark);--line:#8aa6b6}
+.stop,.console button,.console select{background:#203e53;color:white;border-color:#7896a7}
+.console h2{color:#fff}.console .stop{padding:7px 13px;min-height:42px}
+.console #where{color:#d1e4ed;margin-top:3px;font-size:1rem}
+#chart{margin:17px 0;user-select:none}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:630;font-size:.94rem}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key span:before{content:'';width:23px;border-top:3px solid var(--sun)}
+.key span+span:before{border-color:var(--mint);border-top-style:dashed}
+#traces{display:block;width:100%;height:clamp(84px,8.5vw,120px);margin-top:5px}
+.axis{display:flex;justify-content:space-between;font-size:.87rem;color:#c3dce6}
+.audioGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.audioGrid button{min-height:52px;font-size:1.07rem;padding:10px}
+.console .targetBtn,.console .nowBtn{font-size:1.11rem;color:#0f2c3c;background:var(--sun);border-color:transparent;min-height:58px}
+.console .nowBtn{background:var(--mint)}
+.console .ic{width:1.2em;height:1.2em}
+.transport{margin:14px 0 0;font-size:.95rem;color:#d7e9ef}
+.transport label{font-weight:570}.console select{min-height:42px;padding:6px 10px;font-weight:670}
+#earTip{border-top:1px solid var(--grid);padding-top:12px;margin-top:13px;color:#d7e9ef;font-size:.97rem}
+#probeRow{margin-top:10px}#probeRow select{max-width:100%}
+.tuning{background:var(--panel)}
+#undo{font-size:.98rem;color:var(--teal);min-height:42px}
+#sourceRow{margin-top:12px}#source{max-width:100%}
+.position{color:var(--muted);margin:7px 0 15px}
+#extras,#focusRow{margin:12px 0}
+#dials{display:grid;gap:13px}
+.dial .between{gap:4px}.dial label{font-size:1.04rem}
+.dial b{font-size:1.5rem;color:var(--teal);line-height:1.3}
+.slider{display:grid;align-items:center;grid-template-columns:48px minmax(0,1fr) 48px;gap:15px;margin-top:8px}
+.slider button{font-size:1.52rem;min-height:48px;padding:2px;background:var(--paper)}
+button[aria-disabled=true]{opacity:.64}input[type=range]{width:100%;margin:0;min-height:44px;accent-color:var(--teal);cursor:pointer}
+input[type=range].mainSlider{appearance:none;-webkit-appearance:none;background:transparent;--pc:50%}
+.mainSlider::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--teal) var(--pc),var(--track) var(--pc));height:8px;border-radius:4px}
+.mainSlider::-moz-range-track{background:linear-gradient(to right,var(--teal) var(--pc),var(--track) var(--pc));height:8px;border-radius:4px}
+.mainSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;background:var(--teal);border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--teal);margin-top:-9px}
+.mainSlider::-moz-range-thumb{width:22px;height:22px;background:var(--teal);border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--teal)}
+.scale{display:flex;justify-content:space-between;margin:0 63px;color:var(--muted);font-size:.9rem;font-weight:570}
+#tuneTip{font-size:.98rem;color:var(--muted);margin-top:13px}
+#feedback{margin-top:19px;border-top:1px solid var(--line);padding-top:14px}
+#score{font-weight:780;font-size:1.28rem;color:var(--teal)}
+.meter{height:10px;border-radius:8px;position:relative;background:var(--track);overflow:hidden;margin:7px 0}
+.meter i{height:100%;display:block;background:var(--teal);border-radius:8px}
+.meter:after{content:'';position:absolute;inset:0 auto 0 var(--goal);width:3px;background:var(--ink)}
+#verdict{font-size:1rem}
+#feedback.success{background:var(--light);padding:12px 15px;border:0;border-radius:13px}
+.actions{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:17px}
+.actions button,#next{min-height:52px}
+#next{width:100%;margin-top:12px}
+.utility{padding-block:12px 18px;gap:5px}
+.utility button{font-size:.98rem}
+#solved{margin-left:auto;font-size:.95rem;color:var(--muted);font-weight:620}
+.education{padding:20px 0 26px;border-top:1px solid var(--line)}
+.education h2{font-size:1.23rem;margin-bottom:15px}
+.pair{grid-template-columns:1fr 1fr;align-items:stretch}
+.lab{display:grid;grid-template-columns:auto 1fr auto;text-align:left;gap:15px;padding:18px;border-radius:16px}
+.labIcon{border-radius:13px;background:var(--light);color:var(--teal);display:grid;place-items:center;width:50px;height:50px;font-size:1.46rem}
+.lab+.lab .labIcon{background:var(--hint);color:#804306}.contrast .labIcon{color:white!important}
+.lab b{font-size:1.08rem}.lab small{display:block;margin-top:5px;color:var(--muted);font-size:.98rem;font-weight:460}
+footer{padding:19px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+dialog{background:var(--panel);color:var(--ink);padding:0;border:1px solid var(--line);border-radius:18px;width:min(94vw,740px);max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#081c30a8}
+body:has(dialog[open]){overflow:hidden}
+.sheetHead{position:sticky;top:0;padding:14px 21px;background:var(--panel);border-bottom:1px solid var(--line);z-index:2;flex-wrap:wrap}
+.sheetHead h2{flex:1;font-size:1.33rem}
+.sheetHead button{padding:8px 11px}
+#sheetBody{padding:20px 23px 26px}
+#sheetBody :focus-visible{scroll-margin-block:150px 20px}
+#sheetSound{background:var(--light);padding:10px 24px}
+.stack{display:flex;flex-direction:column;align-items:stretch;gap:15px}
+.stack h3:not(:first-child){margin-top:5px}
+.note{background:var(--light);border-radius:12px;padding:12px 16px}
+.stack ul,.stack ol{margin:0;padding-inline-start:24px}
+.stack li+li{margin-top:5px}
+select{max-width:100%}
+.checkLabel{display:flex;align-items:center;gap:11px;min-height:42px}
+input[type=checkbox]{width:24px;height:24px;flex-shrink:0;accent-color:var(--teal)}
+table{font-size:1rem;border-collapse:collapse;width:100%;text-align:right}
+caption{text-align:left;font-weight:720;padding-block:12px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line)}th:first-child{text-align:left}
+.tableWrap{overflow:auto}
+summary{font-weight:700;color:var(--teal);cursor:pointer;padding:9px 0}
+.contrast .console{border-color:white}.contrast button:disabled{opacity:.78}
+@media(min-width:881px) and (max-width:1060px){.wrap{width:94%}.game,.pair{gap:13px}.game>*{padding:16px}.byline{display:none}.pager button{padding-inline:10px}}
+@media(max-width:880px){
+ .wrap{width:min(94%,690px)}.top,.intro{flex-wrap:wrap;gap:12px}
+ .wordmark{width:100%;justify-content:center}.wordmark svg{width:37px;height:37px}
+ nav{width:100%;justify-content:space-between;gap:3px}nav button:not(.outline),#lang{padding-inline:8px;margin:0}
+ .game,.pair{grid-template-columns:minmax(0,1fr);gap:14px}
+ .intro{padding:16px 0}#chart{margin-block:12px}#traces{height:85px}
+ .pager{gap:8px}.pager button{min-height:44px}
+ .game>*{padding:18px}.utility{gap:3px}#solved{margin-left:10px}
+}
+@media(max-width:540px){
+ .wrap{width:94%}.game>*{padding:14px 15px;border-radius:16px}
+ .top{padding:10px 0 6px;gap:8px}.intro{gap:10px}
+ nav button:not(.outline),#lang{font-size:.94rem;padding:6px;min-width:auto}
+ nav button .ic{display:none}h2{font-size:1.2rem}.wordmark strong{font-size:1.34rem}
+ .pager button{padding:7px 10px}.byline{font-size:.88rem}
+ .audioGrid{gap:9px}.audioGrid button,.console button,#undo{padding:7px;font-size:.96rem}
+ #traces{height:68px}.key{gap:5px 15px}
+ .slider{gap:11px}.scale{margin-inline:59px}
+ .actions{grid-template-columns:auto auto;gap:7px}.actions button{padding:7px;font-size:.95rem}
+ .utility{justify-content:flex-start}.lab{gap:10px;padding:14px 11px}.labIcon{width:38px;height:40px}
+ .sheetHead{padding:11px;gap:7px}.sheetHead button{padding-inline:7px}
+ .sheetHead h2{flex:1 0 100%;font-size:1.15rem}#sheetBody{padding:15px}
+ .transport{gap:6px}#sound{font-size:.92rem}.console select{padding-inline:6px}
+ .selectSource select{width:100%}body{font-size:1rem}
+}
+@media(max-width:395px){.audioGrid button .ic,.actions button .ic,.sheetHead button .ic{display:none}.actions{grid-template-columns:1fr}.wordmark{gap:6px}.byline{padding-left:6px}nav{flex-wrap:wrap}.console .stop .ic{display:none}#earTip{font-size:.94rem}.transport{flex-wrap:wrap}}
+@media(forced-colors:active){input[type=range].mainSlider{appearance:auto;-webkit-appearance:auto}.meter i{background:Highlight}button{border:2px solid ButtonText}#chart{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#listenTarget" data-t="Przejdź do odsłuchu|Skip to listening"></a>
+<a class="skip" href="#tuneTitle" data-t="Przejdź do ustawień oscylatora|Skip to oscillator controls"></a>
+<a class="skip" href="#check" data-t="Przejdź do wyniku|Skip to the result"></a>
+<a class="skip" href="#labs" data-t="Przejdź do doświadczeń|Skip to experiments"></a>
+<header><div class="wrap top">
+<div class="wordmark"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#00756c"/><path stroke-width="3.3" stroke-linecap="round" fill="none" stroke="white" d="M8 19v6m7-12v18m7-24v30m7-22v14m7-10v6"/></svg><strong>Wave<span>Lab</span></strong><span class="byline" data-t="Gra słuchowa|Audio game"></span></div>
+<nav><button id="tasks" data-i="list" data-t="Zadania|Puzzles"></button>
+<button id="help" data-i="help" data-t="Jak grać|How to play"></button>
+<button id="prefs" data-i="gear" data-t="Opcje|Settings"></button>
+<button id="lang" class="outline"></button></nav>
+</div></header>
+<main class="wrap">
+<noscript>Włącz JavaScript, aby rozpocząć grę. Enable JavaScript to play.</noscript>
+<section class="intro">
+<div><p class="eyebrow" id="meta"></p><h1 id="title" tabindex="-1" aria-describedby="meta goal"></h1>
+<p id="goal"></p></div>
+<div class="line pager"><button class="outline" id="previous" data-i="back" data-t="Poprzednie|Previous"></button><button class="outline" id="skip" data-i="next" data-t="Pomiń|Skip"></button></div>
+</section>
+<div class="game">
+<section class="console" aria-labelledby="listenTitle">
+<div class="between"><h2 id="listenTitle"></h2><button id="stop" class="stop" data-i="stop" data-t="Stop|Stop"></button></div>
+<div id="probeRow" hidden><label for="probe" data-t="Punkt pomiarowy|Measurement point"></label><select id="probe"></select></div>
+<p id="where"></p>
+<div id="chart" aria-hidden="true"><div class="key"><span id="targetKey"></span><span id="modelKey"></span></div><svg id="traces" role="presentation" viewBox="0 0 580 120" preserveAspectRatio="none"></svg><div class="axis"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div></div>
+<div class="audioGrid">
+<button class="targetBtn" id="listenTarget" data-i="play" data-t="Wzór|Target"></button>
+<button class="nowBtn" id="listenMine" data-i="play" data-t="Twój sygnał|Your signal"></button>
+<button id="compare" data-i="compare" data-t="Porównaj|Compare" aria-describedby="sequence"></button>
+<button id="listenDiff" data-i="wave" data-t="Różnica|Difference" aria-describedby="diffWhat"></button>
+</div>
+<p class="sr" id="sequence" data-t="Najpierw wzór, potem twój sygnał. Oddziela je krótki stuk.|First the target, then your signal. A short tap separates them."></p>
+<p class="sr" id="diffWhat" data-t="Wzór minus twój sygnał. Przy dokładnej zgodności usłyszysz ciszę.|Target minus your signal. An exact match is silent."></p>
+<div class="between transport"><span id="sound" aria-live="off"></span><label for="rate"><span data-t="Tempo|Speed"></span> <select id="rate"></select></label></div>
+<p id="earTip"></p>
+</section>
+<section class="tuning" aria-labelledby="tuneTitle">
+<div class="between"><h2 id="tuneTitle" tabindex="-1" data-t="Twój oscylator|Your oscillator"></h2><button id="undo" data-i="undo" data-t="Cofnij|Undo"></button></div>
+<div class="selectSource" id="sourceRow" hidden><label for="source" data-t="Wybierz oscylator|Select oscillator"></label><select id="source"></select></div>
+<p class="position" id="known"></p>
+<div class="line" id="extras" hidden><button class="major" id="insert" data-i="plus" data-t="Dodaj oscylator|Add oscillator"></button><button class="outline" id="remove" data-t="Usuń wybrany|Remove selected"></button></div>
+<div id="dials"></div>
+<p class="sr" id="dialKeys" data-t="Na suwaku Enter odtwarza porównanie. Shift i Enter odtwarza różnicę. Escape zatrzymuje dźwięk.|On this slider Enter plays the comparison. Shift and Enter plays the difference. Escape stops audio."></p>
+<p id="tuneTip"></p>
+<div id="focusRow" class="line" hidden><button id="sourceListen" class="outline" data-i="play"></button><button id="sourceCompare" class="outline"></button></div>
+<div id="feedback">
+<div class="between"><h3 data-t="Dopasowanie|Match"></h3><span id="score"></span></div>
+<div class="meter" aria-hidden="true"><i id="fill"></i></div>
+<p id="verdict"></p>
+</div>
+<div class="actions"><button id="check" class="major" data-i="check" data-t="Sprawdź wynik|Check result"></button><button id="hint" class="hint" data-i="hint" data-t="Podpowiedź|Hint"></button></div>
+<button id="next" class="major" hidden></button>
+</section>
+</div>
+<div class="utility line">
+<button id="describe" data-i="info" data-t="Opisz układ|Describe setup"></button>
+<button id="samples" data-i="table" data-t="Próbki i widmo|Samples and spectrum"></button>
+<button id="newNoise" data-i="repeat" data-t="Nowy pomiar|New measurement" hidden></button>
+<button id="reset" data-i="repeat" data-t="Od nowa|Reset puzzle"></button>
+<span id="solved"></span>
+</div>
+<div class="sr" role="status" aria-atomic="true" id="readout"></div>
+<section aria-labelledby="labs" class="education">
+<h2 id="labs" tabindex="-1" data-t="Doświadczenia słuchowe|Listening experiments"></h2>
+<div class="pair">
+<button class="lab" id="sumLab"><span class="labIcon" aria-hidden="true" data-i="layers"></span><span><b data-t="Superpozycja fal|Wave superposition"></b><small data-t="Usłysz wzmocnienie i wygaszenie.|Hear reinforcement and cancellation."></small></span><i data-i="next"></i></button>
+<button class="lab" id="probeLab"><span class="labIcon" aria-hidden="true" data-i="pin"></span><span><b data-t="Dwa miejsca, jeden sygnał|Two locations, one signal"></b><small data-t="Znajdź punkt, w którym usłyszysz różnicę.|Find a point where the signals sound different."></small></span><i data-i="next"></i></button>
+</div></section>
+</main>
+<footer class="wrap"><span>Paweł Dłotko · Dioscuri Centre in Topological Data Analysis</span><a href="https://dioscuri-tda.org/outreach.html" data-t="Pozostałe gry|More games"></a></footer>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+<div class="sheetHead"><h2 id="sheetTitle" tabindex="-1"></h2><button id="sheetStop" class="outline" data-i="stop" data-t="Stop|Stop"></button><button id="close" class="outline" data-i="close" data-t="Zamknij|Close"></button></div>
+<div id="sheetSound" hidden></div><div class="sr" id="sheetRead" role="status" aria-atomic="true"></div>
+<div id="sheetBody"></div>
+</dialog>
+<script type="application/json" id="taskBank">
+[
+  {"pl": "Policz drgania · 1", "en": "Count the cycles · 1", "fixed": [], "probes": [[14, 5]], "answer": [[5.0, 5, 1.0]], "guide": {"stage": 1, "mode": "tune", "aid": true}},
+  {"pl": "Policz drgania · 2", "en": "Count the cycles · 2", "fixed": [], "probes": [[14, 5]], "answer": [[2.0, 5, 0.5]], "guide": {"stage": 1, "mode": "tune", "aid": true}},
+  {"pl": "Policz drgania · 3", "en": "Count the cycles · 3", "fixed": [], "probes": [[14, 5]], "answer": [[8.0, 5, 0.75]], "guide": {"stage": 1, "mode": "tune", "aid": false}},
+  {"pl": "Policz drgania · 4", "en": "Count the cycles · 4", "fixed": [], "probes": [[14, 5]], "answer": [[2.0, 5, 1.0]], "guide": {"stage": 1, "mode": "tune", "aid": false}},
+  {"pl": "Wzdłuż linii · 1", "en": "Along the line · 1", "fixed": [], "probes": [[14, 5]], "answer": [[4.0, 5, 0.5]], "guide": {"stage": 1, "mode": "move", "aid": true}},
+  {"pl": "Wzdłuż linii · 2", "en": "Along the line · 2", "fixed": [], "probes": [[14, 5]], "answer": [[6.0, 5, 0.75]], "guide": {"stage": 1, "mode": "move", "aid": true}},
+  {"pl": "Wzdłuż linii · 3", "en": "Along the line · 3", "fixed": [], "probes": [[14, 5]], "answer": [[3.0, 5, 1.0]], "guide": {"stage": 1, "mode": "move", "aid": false}},
+  {"pl": "Wzdłuż linii · 4", "en": "Along the line · 4", "fixed": [], "probes": [[14, 5]], "answer": [[5.0, 5, 0.5]], "guide": {"stage": 1, "mode": "move", "aid": false}},
+  {"pl": "Rytm jednej fali · 1", "en": "A single rhythm · 1", "fixed": [], "probes": [[14, 5]], "answer": [[3.0, 3.0, 0.75]], "guide": {"stage": 2, "mode": "tune", "aid": true}},
+  {"pl": "Rytm jednej fali · 2", "en": "A single rhythm · 2", "fixed": [], "probes": [[14, 5]], "answer": [[11.5, 8.0, 0.5]], "guide": {"stage": 2, "mode": "tune", "aid": true}},
+  {"pl": "Rytm jednej fali · 3", "en": "A single rhythm · 3", "fixed": [], "probes": [[14, 5]], "answer": [[6.5, 3.5, 1.0]], "guide": {"stage": 2, "mode": "tune", "aid": false}},
+  {"pl": "Rytm jednej fali · 4", "en": "A single rhythm · 4", "fixed": [], "probes": [[14, 5]], "answer": [[9.0, 2.0, 0.75]], "guide": {"stage": 2, "mode": "tune", "aid": false}},
+  {"pl": "Wokół punktu A · 1", "en": "Around point A · 1", "fixed": [], "probes": [[14, 5]], "answer": [[7.0, 4.0, 0.75]], "guide": {"stage": 2, "mode": "move", "aid": true}},
+  {"pl": "Wokół punktu A · 2", "en": "Around point A · 2", "fixed": [], "probes": [[14, 5]], "answer": [[11.0, 3.0, 0.5]], "guide": {"stage": 2, "mode": "move", "aid": true}},
+  {"pl": "Wokół punktu A · 3", "en": "Around point A · 3", "fixed": [], "probes": [[14, 5]], "answer": [[7.5, 6.5, 1.0]], "guide": {"stage": 2, "mode": "move", "aid": false}},
+  {"pl": "Wokół punktu A · 4", "en": "Around point A · 4", "fixed": [], "probes": [[14, 5]], "answer": [[12.0, 1.0, 0.75]], "guide": {"stage": 2, "mode": "move", "aid": false}},
+  {"pl": "Dwa rytmy · 1", "en": "Two rhythms · 1", "fixed": [], "probes": [[14, 5]], "answer": [[8.5, 4.0, 0.75], [4.0, 6.0, 1.0]], "guide": {"stage": 3, "mode": "tune", "aid": true}},
+  {"pl": "Dwa rytmy · 2", "en": "Two rhythms · 2", "fixed": [], "probes": [[14, 5]], "answer": [[5.0, 3.0, 0.5], [10.5, 6.0, 0.75]], "guide": {"stage": 3, "mode": "tune", "aid": true}},
+  {"pl": "Dwa rytmy · 3", "en": "Two rhythms · 3", "fixed": [], "probes": [[14, 5]], "answer": [[8.5, 4.5, 1.0], [5.5, 6.0, 0.5]], "guide": {"stage": 3, "mode": "tune", "aid": false}},
+  {"pl": "Dwa rytmy · 4", "en": "Two rhythms · 4", "fixed": [], "probes": [[14, 5]], "answer": [[9.0, 6.5, 0.75], [1.5, 3.0, 1.0]], "guide": {"stage": 3, "mode": "tune", "aid": false}},
+  {"pl": "Dwa źródła na planszy · 1", "en": "Two sources on the board · 1", "fixed": [], "probes": [[14, 5]], "answer": [[3.0, 7.0, 0.75], [10.0, 6.5, 1.0]], "guide": {"stage": 3, "mode": "move", "aid": true}},
+  {"pl": "Dwa źródła na planszy · 2", "en": "Two sources on the board · 2", "fixed": [], "probes": [[14, 5]], "answer": [[2.0, 2.0, 0.5], [8.5, 8.5, 0.75]], "guide": {"stage": 3, "mode": "move", "aid": true}},
+  {"pl": "Dwa źródła na planszy · 3", "en": "Two sources on the board · 3", "fixed": [], "probes": [[14, 5]], "answer": [[3.5, 2.5, 1.0], [8.5, 2.0, 0.5]], "guide": {"stage": 3, "mode": "move", "aid": false}},
+  {"pl": "Dwa źródła na planszy · 4", "en": "Two sources on the board · 4", "fixed": [], "probes": [[14, 5]], "answer": [[6.5, 9.0, 0.75], [1.5, 3.5, 1.0]], "guide": {"stage": 3, "mode": "move", "aid": false}},
+  {"pl": "Pomiar na osi · 1", "en": "Measurement on a line · 1", "fixed": [], "probes": [[14, 5]], "answer": [[6.5, 5, 0.5]], "guide": {"stage": 1, "mode": "tune", "aid": true, "noise": 0.06}},
+  {"pl": "Pomiar na osi · 2", "en": "Measurement on a line · 2", "fixed": [], "probes": [[14, 5]], "answer": [[3.5, 5, 0.75]], "guide": {"stage": 1, "mode": "tune", "aid": true, "noise": 0.14}},
+  {"pl": "Pomiar na osi · 3", "en": "Measurement on a line · 3", "fixed": [], "probes": [[14, 5]], "answer": [[9.5, 5, 1.0]], "guide": {"stage": 1, "mode": "tune", "aid": false, "noise": 0.14}},
+  {"pl": "Pomiar na osi · 4", "en": "Measurement on a line · 4", "fixed": [], "probes": [[14, 5]], "answer": [[1.5, 5, 0.5]], "guide": {"stage": 1, "mode": "tune", "aid": false, "noise": 0.25}},
+  {"pl": "Pomiar na osi · 5", "en": "Measurement on a line · 5", "fixed": [], "probes": [[14, 5]], "answer": [[10.0, 5, 0.75]], "guide": {"stage": 1, "mode": "move", "aid": true, "noise": 0.06}},
+  {"pl": "Pomiar na osi · 6", "en": "Measurement on a line · 6", "fixed": [], "probes": [[14, 5]], "answer": [[11.0, 5, 1.0]], "guide": {"stage": 1, "mode": "move", "aid": true, "noise": 0.14}},
+  {"pl": "Pomiar na osi · 7", "en": "Measurement on a line · 7", "fixed": [], "probes": [[14, 5]], "answer": [[9.0, 5, 0.5]], "guide": {"stage": 1, "mode": "move", "aid": false, "noise": 0.14}},
+  {"pl": "Pomiar na osi · 8", "en": "Measurement on a line · 8", "fixed": [], "probes": [[14, 5]], "answer": [[7.0, 5, 0.75]], "guide": {"stage": 1, "mode": "move", "aid": false, "noise": 0.25}},
+  {"pl": "Pomiar na płaszczyźnie · 1", "en": "Measurement on a plane · 1", "fixed": [], "probes": [[14, 5]], "answer": [[1.5, 6.0, 0.5]], "guide": {"stage": 2, "mode": "tune", "aid": true, "noise": 0.06}},
+  {"pl": "Pomiar na płaszczyźnie · 2", "en": "Measurement on a plane · 2", "fixed": [], "probes": [[14, 5]], "answer": [[11.0, 4.5, 1.0]], "guide": {"stage": 2, "mode": "tune", "aid": true, "noise": 0.14}},
+  {"pl": "Pomiar na płaszczyźnie · 3", "en": "Measurement on a plane · 3", "fixed": [], "probes": [[14, 5]], "answer": [[9.0, 8.5, 0.75]], "guide": {"stage": 2, "mode": "tune", "aid": false, "noise": 0.14}},
+  {"pl": "Pomiar na płaszczyźnie · 4", "en": "Measurement on a plane · 4", "fixed": [], "probes": [[14, 5]], "answer": [[10.0, 5.5, 0.5]], "guide": {"stage": 2, "mode": "tune", "aid": false, "noise": 0.25}},
+  {"pl": "Pomiar na płaszczyźnie · 5", "en": "Measurement on a plane · 5", "fixed": [], "probes": [[14, 5]], "answer": [[9.5, 8.0, 0.5]], "guide": {"stage": 2, "mode": "move", "aid": true, "noise": 0.06}},
+  {"pl": "Pomiar na płaszczyźnie · 6", "en": "Measurement on a plane · 6", "fixed": [], "probes": [[14, 5]], "answer": [[10.5, 3.0, 1.0]], "guide": {"stage": 2, "mode": "move", "aid": true, "noise": 0.14}},
+  {"pl": "Pomiar na płaszczyźnie · 7", "en": "Measurement on a plane · 7", "fixed": [], "probes": [[14, 5]], "answer": [[2.5, 5.5, 0.75]], "guide": {"stage": 2, "mode": "move", "aid": false, "noise": 0.14}},
+  {"pl": "Pomiar na płaszczyźnie · 8", "en": "Measurement on a plane · 8", "fixed": [], "probes": [[14, 5]], "answer": [[12.0, 9.0, 0.5]], "guide": {"stage": 2, "mode": "move", "aid": false, "noise": 0.25}},
+  {"pl": "Pomiar dwóch fal · 1", "en": "Measuring two waves · 1", "fixed": [], "probes": [[14, 5]], "answer": [[12.0, 6.5, 0.5], [1.0, 3.5, 0.75]], "guide": {"stage": 3, "mode": "tune", "aid": true, "noise": 0.06}},
+  {"pl": "Pomiar dwóch fal · 2", "en": "Measuring two waves · 2", "fixed": [], "probes": [[14, 5]], "answer": [[4.5, 4.5, 1.0], [4.0, 8.5, 0.5]], "guide": {"stage": 3, "mode": "tune", "aid": true, "noise": 0.14}},
+  {"pl": "Pomiar dwóch fal · 3", "en": "Measuring two waves · 3", "fixed": [], "probes": [[14, 5]], "answer": [[12.5, 7.0, 0.75], [5.5, 4.5, 1.0]], "guide": {"stage": 3, "mode": "tune", "aid": false, "noise": 0.14}},
+  {"pl": "Pomiar dwóch fal · 4", "en": "Measuring two waves · 4", "fixed": [], "probes": [[14, 5]], "answer": [[9.5, 5.5, 0.5], [4.5, 3.0, 0.75]], "guide": {"stage": 3, "mode": "tune", "aid": false, "noise": 0.25}},
+  {"pl": "Pomiar dwóch fal · 5", "en": "Measuring two waves · 5", "fixed": [], "probes": [[14, 5]], "answer": [[2.0, 7.0, 0.5], [7.5, 4.0, 0.75]], "guide": {"stage": 3, "mode": "move", "aid": true, "noise": 0.06}},
+  {"pl": "Pomiar dwóch fal · 6", "en": "Measuring two waves · 6", "fixed": [], "probes": [[14, 5]], "answer": [[3.5, 1.0, 1.0], [1.0, 9.0, 0.5]], "guide": {"stage": 3, "mode": "move", "aid": true, "noise": 0.14}},
+  {"pl": "Pomiar dwóch fal · 7", "en": "Measuring two waves · 7", "fixed": [], "probes": [[14, 5]], "answer": [[7.5, 2.0, 0.75], [1.5, 1.5, 1.0]], "guide": {"stage": 3, "mode": "move", "aid": false, "noise": 0.14}},
+  {"pl": "Pomiar dwóch fal · 8", "en": "Measuring two waves · 8", "fixed": [], "probes": [[14, 5]], "answer": [[1.5, 8.0, 0.5], [12.5, 8.0, 0.75]], "guide": {"stage": 3, "mode": "move", "aid": false, "noise": 0.25}},
+  {"pl": "Pierwsza fala", "en": "First wave", "fixed": [[4, 7, 1.25], [6.5, 3, 1.25]], "probes": [[12, 5]], "answer": [[10, 6.5, 1]]},
+  {"pl": "Okręgi wokół A · 2", "en": "Circles around A · 2", "fixed": [[10.0, 5.5, 1.5]], "probes": [[12.0, 1.5]], "answer": [[14.0, 8.5, 0.5]]},
+  {"pl": "Okręgi wokół A · 3", "en": "Circles around A · 3", "fixed": [[2.0, 7.0, 0.75]], "probes": [[11.0, 8.0]], "answer": [[1.0, 4.5, 1.0]]},
+  {"pl": "Okręgi wokół A · 4", "en": "Circles around A · 4", "fixed": [[6.0, 4.5, 1.5]], "probes": [[10.5, 7.0]], "answer": [[8.5, 2.0, 0.5]]},
+  {"pl": "Okręgi wokół A · 5", "en": "Circles around A · 5", "fixed": [[7.5, 5.0, 1.5]], "probes": [[5.0, 5.0]], "answer": [[8.5, 2.5, 0.75]]},
+  {"pl": "Okręgi wokół A · 6", "en": "Circles around A · 6", "fixed": [[13.5, 7.5, 0.75]], "probes": [[1.5, 3.0]], "answer": [[7.5, 4.0, 1.0]]},
+  {"pl": "Okręgi wokół A · 7", "en": "Circles around A · 7", "fixed": [[14.0, 8.5, 1.75]], "probes": [[11.0, 5.5]], "answer": [[8.0, 9.0, 0.75]]},
+  {"pl": "Okręgi wokół A · 8", "en": "Circles around A · 8", "fixed": [[10.5, 3.5, 1.5]], "probes": [[7.0, 3.0]], "answer": [[4.5, 4.5, 0.5]]},
+  {"pl": "Wygaszanie fal", "en": "Destructive interference", "fixed": [[4, 5, 0.75], [12, 5, 0.75]], "probes": [[8, 5]], "answer": [[8, 7, 0.75]]},
+  {"pl": "Osłabianie sygnału · 2", "en": "Reducing the signal · 2", "fixed": [[4.5, 7.5, 1.0]], "probes": [[5.0, 5.0]], "answer": [[11.0, 1.5, 1.0]]},
+  {"pl": "Osłabianie sygnału · 3", "en": "Reducing the signal · 3", "fixed": [[4.5, 9.0, 1.25]], "probes": [[12.5, 1.5]], "answer": [[8.5, 4.5, 1.25]]},
+  {"pl": "Osłabianie sygnału · 4", "en": "Reducing the signal · 4", "fixed": [[15.0, 8.5, 1.75]], "probes": [[14.0, 2.0]], "answer": [[8.5, 1.5, 1.75]]},
+  {"pl": "Osłabianie sygnału · 5", "en": "Reducing the signal · 5", "fixed": [[1.5, 6.5, 2.0]], "probes": [[13.0, 8.5]], "answer": [[8.5, 2.0, 2.0]]},
+  {"pl": "Osłabianie sygnału · 6", "en": "Reducing the signal · 6", "fixed": [[2.5, 7.0, 1.75]], "probes": [[9.0, 2.0]], "answer": [[11.0, 1.5, 1.75]]},
+  {"pl": "Osłabianie sygnału · 7", "en": "Reducing the signal · 7", "fixed": [[9.5, 8.0, 1.5]], "probes": [[12.0, 9.0]], "answer": [[11.0, 5.5, 1.5]]},
+  {"pl": "Osłabianie sygnału · 8", "en": "Reducing the signal · 8", "fixed": [[11.5, 9.0, 1.5]], "probes": [[3.5, 3.5]], "answer": [[6.0, 3.0, 1.5]]},
+  {"pl": "Dwa punkty pomiaru", "en": "Two probes", "fixed": [[5, 3, 1], [9, 7.5, 0.5]], "probes": [[3, 7], [13, 3]], "answer": [[9, 4, 1.5]]},
+  {"pl": "Przecięcie okręgów · 2", "en": "Intersecting circles · 2", "fixed": [[14.5, 7.0, 1.25], [6.5, 2.5, 1.5]], "probes": [[3.0, 2.0], [8.5, 3.0]], "answer": [[4.5, 4.5, 1.75]]},
+  {"pl": "Przecięcie okręgów · 3", "en": "Intersecting circles · 3", "fixed": [[11.0, 6.5, 0.75], [14.5, 9.0, 1.0]], "probes": [[1.0, 1.0], [1.0, 7.0]], "answer": [[6.5, 3.0, 1.0]]},
+  {"pl": "Przecięcie okręgów · 4", "en": "Intersecting circles · 4", "fixed": [[12.5, 4.5, 1.0], [4.5, 6.5, 1.25]], "probes": [[15.0, 3.0], [7.0, 6.5]], "answer": [[11.0, 1.5, 1.0]]},
+  {"pl": "Przecięcie okręgów · 5", "en": "Intersecting circles · 5", "fixed": [[12.0, 1.0, 0.5], [11.5, 7.5, 1.5]], "probes": [[8.0, 7.5], [3.0, 8.5]], "answer": [[2.0, 6.0, 1.0]]},
+  {"pl": "Przecięcie okręgów · 6", "en": "Intersecting circles · 6", "fixed": [[13.0, 2.5, 2.0], [14.0, 6.5, 0.5]], "probes": [[10.0, 5.0], [12.0, 8.5]], "answer": [[1.5, 7.5, 1.75]]},
+  {"pl": "Przecięcie okręgów · 7", "en": "Intersecting circles · 7", "fixed": [[10.5, 9.0, 1.5], [13.0, 3.5, 0.75]], "probes": [[7.5, 4.0], [9.0, 2.0]], "answer": [[5.0, 3.5, 1.0]]},
+  {"pl": "Przecięcie okręgów · 8", "en": "Intersecting circles · 8", "fixed": [[2.0, 8.0, 1.5], [14.0, 2.5, 1.0]], "probes": [[4.0, 7.5], [8.0, 2.0]], "answer": [[7.0, 4.0, 1.25]]},
+  {"pl": "Dwa rytmy", "en": "Two rhythms", "fixed": [[3, 5, 0.75]], "probes": [[11, 5]], "answer": [[6, 7.5, 0.75], [8, 2, 1.25]]},
+  {"pl": "Dwa okresy · 2", "en": "Two periods · 2", "fixed": [[4.5, 8.0, 0.75]], "probes": [[4.0, 5.5]], "answer": [[11.0, 2.5, 1], [11.0, 8.5, 1.5]]},
+  {"pl": "Dwa okresy · 3", "en": "Two periods · 3", "fixed": [[7.5, 1.0, 1.5]], "probes": [[9.5, 8.5]], "answer": [[1.0, 8.5, 1.25], [10.5, 5.0, 0.5]]},
+  {"pl": "Dwa okresy · 4", "en": "Two periods · 4", "fixed": [[10.5, 3.0, 1.0]], "probes": [[3.5, 3.5]], "answer": [[14.0, 6.0, 0.5], [14.0, 3.0, 1.25]]},
+  {"pl": "Dwa okresy · 5", "en": "Two periods · 5", "fixed": [[8.5, 8.5, 0.75]], "probes": [[8.5, 6.5]], "answer": [[5.5, 1.0, 2.0], [4.5, 3.5, 1.75]]},
+  {"pl": "Dwa okresy · 6", "en": "Two periods · 6", "fixed": [[2.0, 2.5, 1.5]], "probes": [[9.5, 5.0]], "answer": [[12.5, 3.5, 1.25], [3.5, 5.0, 1.75]]},
+  {"pl": "Dwa okresy · 7", "en": "Two periods · 7", "fixed": [[5.5, 2.5, 1.75]], "probes": [[4.5, 8.5]], "answer": [[11.0, 7.5, 0.75], [3.5, 1.5, 2.0]]},
+  {"pl": "Dwa okresy · 8", "en": "Two periods · 8", "fixed": [[4.0, 4.5, 2.0]], "probes": [[6.0, 5.0]], "answer": [[10.0, 8.5, 2.0], [11.0, 2.0, 1.25]]},
+  {"pl": "Wzmocnienie", "en": "Reinforcement", "fixed": [[3, 5, 1]], "probes": [[11, 5], [6, 2]], "answer": [[11, 8, 1.25], [11, 2, 1.25]]},
+  {"pl": "Dwie sondy, dwa źródła · 2", "en": "Two probes, two sources · 2", "fixed": [[7.0, 5.5, 2.0], [11.0, 3.5, 2.0]], "probes": [[3.5, 6.0], [10.5, 6.0]], "answer": [[1.0, 3.5, 1.0], [6.0, 3.5, 1.0]]},
+  {"pl": "Dwie sondy, dwa źródła · 3", "en": "Two probes, two sources · 3", "fixed": [[2.0, 4.0, 0.75], [10.0, 6.5, 1.75]], "probes": [[5.5, 2.0], [13.5, 5.5]], "answer": [[1.5, 2.0, 1.75], [9.5, 2.0, 1.75]]},
+  {"pl": "Dwie sondy, dwa źródła · 4", "en": "Two probes, two sources · 4", "fixed": [[6.0, 4.0, 1.75], [12.0, 6.5, 1.0]], "probes": [[14.0, 6.5], [1.0, 9.0]], "answer": [[13.0, 2.5, 2.0], [10.0, 5.5, 2.0]]},
+  {"pl": "Dwie sondy, dwa źródła · 5", "en": "Two probes, two sources · 5", "fixed": [[4.0, 9.0, 0.75], [1.5, 1.0, 0.75]], "probes": [[15.0, 1.5], [6.5, 9.0]], "answer": [[10.0, 1.0, 1.75], [14.5, 6.5, 1.75]]},
+  {"pl": "Dwie sondy, dwa źródła · 6", "en": "Two probes, two sources · 6", "fixed": [[14.0, 7.5, 1.75], [12.0, 8.0, 1.5]], "probes": [[11.5, 1.5], [8.5, 5.5]], "answer": [[12.0, 3.5, 0.5], [9.5, 2.0, 0.5]]},
+  {"pl": "Dwie sondy, dwa źródła · 7", "en": "Two probes, two sources · 7", "fixed": [[10.5, 6.0, 2.0], [6.5, 1.5, 2.0]], "probes": [[12.5, 7.0], [7.5, 8.0]], "answer": [[14.5, 9.0, 2.0], [10.5, 9.0, 2.0]]},
+  {"pl": "Dwie sondy, dwa źródła · 8", "en": "Two probes, two sources · 8", "fixed": [[5.0, 8.5, 0.75], [14.0, 8.0, 0.75]], "probes": [[7.5, 7.0], [2.0, 5.0]], "answer": [[11.5, 3.5, 1.75], [3.5, 3.5, 1.75]]},
+  {"pl": "Trzy pomiary", "en": "Three measurements", "fixed": [[4, 5, 0.5], [9, 7, 1.5]], "probes": [[3, 8], [12, 6], [9, 2]], "answer": [[5.5, 2.5, 1], [13, 3, 1.75]]},
+  {"pl": "Trzeci pomiar · 2", "en": "A third measurement · 2", "fixed": [[15.0, 5.5, 1.75], [8.5, 3.5, 1.25]], "probes": [[9.0, 8.5], [10.0, 1.0], [3.5, 2.0]], "answer": [[3.5, 6.5, 1.75], [5.5, 7.0, 1.0]]},
+  {"pl": "Trzeci pomiar · 3", "en": "A third measurement · 3", "fixed": [[8.0, 5.5, 2.0], [2.5, 5.0, 2.0]], "probes": [[5.5, 5.5], [1.0, 1.5], [1.5, 7.0]], "answer": [[15.0, 7.5, 2.0], [13.0, 9.0, 1.75]]},
+  {"pl": "Trzeci pomiar · 4", "en": "A third measurement · 4", "fixed": [[11.5, 6.5, 0.75], [6.0, 3.5, 2.0]], "probes": [[4.0, 9.0], [14.0, 7.5], [8.5, 3.5]], "answer": [[1.0, 7.0, 1.0], [7.5, 6.5, 1.25]]},
+  {"pl": "Trzeci pomiar · 5", "en": "A third measurement · 5", "fixed": [[14.5, 1.5, 0.5], [13.0, 6.5, 1.75]], "probes": [[6.0, 6.0], [7.0, 2.5], [2.0, 6.0]], "answer": [[5.0, 2.0, 1.25], [10.0, 5.0, 1.25]]},
+  {"pl": "Trzeci pomiar · 6", "en": "A third measurement · 6", "fixed": [[7.0, 2.5, 2.0], [1.5, 7.5, 0.75]], "probes": [[6.0, 9.0], [5.0, 3.5], [13.0, 3.0]], "answer": [[8.0, 7.0, 1.0], [4.0, 7.0, 1.0]]},
+  {"pl": "Trzeci pomiar · 7", "en": "A third measurement · 7", "fixed": [[5.5, 1.5, 1.75], [2.5, 7.0, 0.5]], "probes": [[7.5, 1.5], [9.5, 4.0], [5.0, 4.0]], "answer": [[7.5, 7.0, 1.0], [13.0, 1.5, 1.0]]},
+  {"pl": "Trzeci pomiar · 8", "en": "A third measurement · 8", "fixed": [[4.5, 5.5, 1.75], [11.0, 6.0, 2.0]], "probes": [[9.0, 5.5], [4.5, 9.0], [7.0, 3.0]], "answer": [[13.0, 5.0, 1.25], [8.5, 1.5, 1.25]]},
+  {"pl": "Trzy fale razem", "en": "Three waves combined", "fixed": [[5, 7, 0.75]], "probes": [[11, 5]], "answer": [[3, 3, 0.5], [9, 7, 1], [12, 2, 1.5]]},
+  {"pl": "Trzy składowe · 2", "en": "Three components · 2", "fixed": [[3.0, 8.5, 1.25]], "probes": [[9.5, 6.5]], "answer": [[13.5, 1.5, 1.75], [12.0, 8.5, 1.5], [7.5, 3.0, 2.0]]},
+  {"pl": "Trzy składowe · 3", "en": "Three components · 3", "fixed": [[10.0, 6.0, 1.0]], "probes": [[15.0, 3.5]], "answer": [[11.0, 1.5, 1.5], [5.5, 6.0, 0.75], [1.5, 2.0, 2.0]]},
+  {"pl": "Trzy składowe · 4", "en": "Three components · 4", "fixed": [[1.0, 7.5, 1.0]], "probes": [[14.0, 3.5]], "answer": [[13.5, 6.0, 2.0], [12.0, 1.0, 1.25], [15.0, 9.0, 0.75]]},
+  {"pl": "Trzy składowe · 5", "en": "Three components · 5", "fixed": [[6.0, 1.5, 0.5]], "probes": [[1.0, 5.5]], "answer": [[3.5, 6.5, 1.75], [10.0, 7.0, 2.0], [12.0, 5.5, 1.5]]},
+  {"pl": "Trzy składowe · 6", "en": "Three components · 6", "fixed": [[10.5, 3.0, 1.5]], "probes": [[4.5, 5.0]], "answer": [[7.0, 1.0, 0.5], [10.0, 6.5, 2.0], [3.0, 8.0, 1.0]]},
+  {"pl": "Trzy składowe · 7", "en": "Three components · 7", "fixed": [[5.0, 9.0, 1.25]], "probes": [[11.0, 3.0]], "answer": [[7.0, 3.0, 1.0], [4.0, 6.5, 0.5], [11.0, 8.0, 2.0]]},
+  {"pl": "Trzy składowe · 8", "en": "Three components · 8", "fixed": [[6.0, 3.5, 0.5]], "probes": [[13.5, 1.0]], "answer": [[6.0, 7.5, 1.5], [14.0, 9.0, 0.75], [11.5, 6.5, 1.0]]},
+  {"pl": "Wspólna częstotliwość", "en": "A shared frequency", "fixed": [[13, 7, 1.25], [8, 2, 0.75]], "probes": [[5, 5], [11, 3]], "answer": [[2, 5, 0.75], [5, 8, 0.75], [9, 6.5, 1.25]]},
+  {"pl": "Para i solista · 2", "en": "A pair and a solo · 2", "fixed": [[8.0, 3.0, 2.0], [5.5, 8.5, 2.0]], "probes": [[3.5, 4.0], [3.5, 1.5]], "answer": [[5.0, 6.5, 1.5], [15.0, 1.5, 0.5], [6.0, 2.5, 1.5]]},
+  {"pl": "Para i solista · 3", "en": "A pair and a solo · 3", "fixed": [[6.0, 7.0, 2.0], [15.0, 1.5, 1.5]], "probes": [[13.5, 9.0], [2.0, 2.5]], "answer": [[11.5, 5.5, 1.0], [10.0, 7.0, 1.0], [7.0, 5.0, 0.5]]},
+  {"pl": "Para i solista · 4", "en": "A pair and a solo · 4", "fixed": [[13.5, 6.5, 1.5], [3.0, 1.5, 1.5]], "probes": [[2.0, 9.0], [5.0, 5.0]], "answer": [[10.0, 3.5, 1.25], [7.0, 9.0, 0.5], [2.0, 4.0, 0.5]]},
+  {"pl": "Para i solista · 5", "en": "A pair and a solo · 5", "fixed": [[4.0, 2.5, 1.75], [4.0, 8.0, 2.0]], "probes": [[10.5, 1.0], [7.5, 4.5]], "answer": [[9.0, 6.0, 1.25], [12.0, 6.0, 1.25], [3.0, 5.0, 1.0]]},
+  {"pl": "Para i solista · 6", "en": "A pair and a solo · 6", "fixed": [[5.5, 6.0, 2.0], [7.5, 1.0, 1.5]], "probes": [[2.0, 5.0], [6.5, 3.0]], "answer": [[7.5, 5.5, 1.0], [2.0, 8.0, 0.75], [2.0, 2.0, 0.75]]},
+  {"pl": "Para i solista · 7", "en": "A pair and a solo · 7", "fixed": [[8.5, 1.0, 1.0], [6.0, 4.5, 1.25]], "probes": [[6.5, 2.5], [12.5, 4.5]], "answer": [[11.0, 2.5, 1.25], [2.0, 2.5, 1.25], [13.0, 7.5, 1.0]]},
+  {"pl": "Para i solista · 8", "en": "A pair and a solo · 8", "fixed": [[15.0, 8.0, 2.0], [13.5, 6.5, 2.0]], "probes": [[10.5, 8.0], [5.5, 8.5]], "answer": [[1.0, 8.5, 1.5], [9.0, 3.0, 0.75], [5.5, 6.5, 0.75]]},
+  {"pl": "Trójkąt sond", "en": "Triangle of probes", "fixed": [[2, 6, 0.5], [12, 6, 1]], "probes": [[4, 2], [13, 2], [8, 8]], "answer": [[4, 8, 1.75], [7, 4.5, 1.5], [14, 8, 0.75]]},
+  {"pl": "Trzy źródła, trzy sondy · 2", "en": "Three sources, three probes · 2", "fixed": [[1.0, 7.0, 0.5], [9.5, 3.5, 0.75], [14.0, 8.5, 0.75]], "probes": [[13.5, 3.5], [7.5, 4.0], [6.0, 8.5]], "answer": [[13.5, 1.0, 1.0], [6.5, 6.0, 1.5], [11.5, 8.5, 1.75]]},
+  {"pl": "Trzy źródła, trzy sondy · 3", "en": "Three sources, three probes · 3", "fixed": [[8.0, 4.5, 1.75], [9.0, 8.5, 1.75], [9.0, 1.0, 0.5]], "probes": [[5.5, 2.5], [2.5, 8.5], [1.5, 4.0]], "answer": [[11.5, 4.0, 2.0], [14.0, 3.5, 1.5], [5.0, 7.5, 1.25]]},
+  {"pl": "Trzy źródła, trzy sondy · 4", "en": "Three sources, three probes · 4", "fixed": [[8.5, 5.0, 1.75], [5.0, 4.5, 2.0], [9.5, 2.5, 0.75]], "probes": [[14.0, 3.0], [13.5, 7.0], [2.5, 5.5]], "answer": [[6.0, 1.0, 1.0], [2.0, 2.0, 1.75], [9.5, 7.5, 1.5]]},
+  {"pl": "Trzy źródła, trzy sondy · 5", "en": "Three sources, three probes · 5", "fixed": [[9.0, 5.5, 1.25], [6.5, 5.0, 1.75], [14.0, 2.0, 1.75]], "probes": [[1.0, 7.5], [1.0, 2.5], [4.5, 6.0]], "answer": [[8.0, 7.5, 1.0], [2.5, 6.0, 1.5], [2.5, 9.0, 1.5]]},
+  {"pl": "Trzy źródła, trzy sondy · 6", "en": "Three sources, three probes · 6", "fixed": [[10.0, 8.0, 1.25], [1.0, 3.0, 1.25], [8.0, 7.0, 0.75]], "probes": [[12.5, 2.5], [5.0, 1.0], [14.0, 8.0]], "answer": [[11.0, 5.5, 1.5], [3.5, 6.5, 1.0], [9.5, 4.0, 1.5]]},
+  {"pl": "Trzy źródła, trzy sondy · 7", "en": "Three sources, three probes · 7", "fixed": [[10.5, 6.0, 0.5], [1.0, 2.0, 1.5], [1.0, 5.0, 0.75]], "probes": [[10.0, 3.0], [7.5, 6.5], [12.0, 7.5]], "answer": [[6.5, 1.0, 1.5], [4.0, 7.5, 1.25], [13.5, 5.0, 1.5]]},
+  {"pl": "Trzy źródła, trzy sondy · 8", "en": "Three sources, three probes · 8", "fixed": [[9.0, 8.5, 0.75], [12.0, 8.5, 1.75], [2.5, 6.0, 2.0]], "probes": [[3.5, 4.0], [15.0, 8.5], [11.0, 4.5]], "answer": [[1.5, 2.0, 1.25], [5.5, 2.0, 1.25], [1.0, 9.0, 1.75]]},
+  {"pl": "Cztery składowe", "en": "Four components", "fixed": [[6, 5, 1.25]], "probes": [[3, 6], [12, 4]], "answer": [[3, 2, 0.5], [7, 8, 0.75], [9, 3, 1], [13, 7, 1.5]]},
+  {"pl": "Cztery rytmy · 2", "en": "Four rhythms · 2", "fixed": [[2.0, 6.5, 1.5], [8.5, 6.5, 0.75]], "probes": [[4.5, 3.5], [1.0, 2.0]], "answer": [[14.0, 9.0, 1.75], [6.5, 5.0, 1.25], [4.0, 9.0, 0.75], [12.5, 6.5, 1.0]]},
+  {"pl": "Cztery rytmy · 3", "en": "Four rhythms · 3", "fixed": [[4.5, 1.5, 2.0], [1.5, 5.5, 1.0]], "probes": [[3.5, 5.0], [8.5, 4.5]], "answer": [[10.0, 8.0, 2.0], [9.5, 1.5, 0.5], [2.0, 2.0, 1.0], [6.0, 5.0, 0.75]]},
+  {"pl": "Cztery rytmy · 4", "en": "Four rhythms · 4", "fixed": [[9.0, 9.0, 1.0], [14.5, 8.5, 0.75]], "probes": [[4.5, 7.5], [6.0, 9.0]], "answer": [[11.5, 2.5, 2.0], [3.5, 5.0, 1.0], [9.0, 1.0, 0.5], [11.5, 8.5, 1.75]]},
+  {"pl": "Cztery rytmy · 5", "en": "Four rhythms · 5", "fixed": [[1.0, 8.0, 1.0], [3.0, 1.5, 1.5]], "probes": [[7.0, 8.0], [13.5, 3.5]], "answer": [[14.0, 8.5, 2.0], [6.5, 4.0, 0.75], [10.5, 4.0, 1.0], [12.0, 8.0, 0.5]]},
+  {"pl": "Cztery rytmy · 6", "en": "Four rhythms · 6", "fixed": [[5.0, 4.0, 1.75], [14.5, 1.5, 1.75]], "probes": [[5.0, 6.0], [8.5, 3.0]], "answer": [[2.5, 1.5, 1.5], [6.0, 9.0, 0.5], [14.0, 8.0, 2.0], [11.5, 3.0, 1.0]]},
+  {"pl": "Cztery rytmy · 7", "en": "Four rhythms · 7", "fixed": [[3.0, 4.0, 2.0], [6.0, 9.0, 1.25]], "probes": [[9.0, 8.0], [6.5, 7.0]], "answer": [[14.5, 1.5, 2.0], [5.0, 3.0, 1.75], [8.0, 2.0, 0.75], [8.5, 6.0, 1.0]]},
+  {"pl": "Cztery rytmy · 8", "en": "Four rhythms · 8", "fixed": [[5.5, 6.0, 0.75], [8.5, 7.0, 2.0]], "probes": [[1.0, 2.5], [6.5, 3.5]], "answer": [[13.5, 2.5, 1.75], [4.0, 4.5, 0.75], [13.0, 4.5, 2.0], [3.5, 6.5, 1.0]]},
+  {"pl": "Dwie pary", "en": "Two pairs", "fixed": [[8, 5, 0.5]], "probes": [[4, 5], [12, 5], [8, 2]], "answer": [[4, 8, 1.25], [4, 2, 1.25], [12, 8, 1.75], [12, 2, 1.75]]},
+  {"pl": "Wspólne częstotliwości · 2", "en": "Shared frequencies · 2", "fixed": [[3.5, 1.5, 1.25], [5.0, 7.0, 1.25]], "probes": [[7.0, 3.5], [9.0, 1.0], [11.5, 3.0]], "answer": [[4.5, 4.0, 1.25], [9.0, 4.0, 1.0], [12.0, 5.5, 1.25], [7.5, 5.5, 1.0]]},
+  {"pl": "Wspólne częstotliwości · 3", "en": "Shared frequencies · 3", "fixed": [[4.5, 3.0, 0.5], [11.0, 4.5, 1.0]], "probes": [[1.5, 6.0], [13.5, 2.5], [8.5, 3.0]], "answer": [[1.0, 4.0, 1.25], [3.5, 6.5, 1.25], [14.5, 6.0, 2.0], [10.0, 1.5, 2.0]]},
+  {"pl": "Wspólne częstotliwości · 4", "en": "Shared frequencies · 4", "fixed": [[7.0, 9.0, 1.25], [4.0, 8.5, 1.0]], "probes": [[9.0, 7.0], [9.5, 2.5], [13.5, 4.0]], "answer": [[12.0, 1.5, 0.75], [11.0, 7.0, 1.5], [7.0, 3.5, 0.75], [9.0, 5.0, 1.5]]},
+  {"pl": "Wspólne częstotliwości · 5", "en": "Shared frequencies · 5", "fixed": [[9.5, 8.0, 1.0], [12.0, 7.5, 0.5]], "probes": [[4.5, 3.0], [2.0, 7.0], [1.5, 4.5]], "answer": [[6.0, 9.0, 1.5], [6.5, 2.5, 2.0], [6.0, 5.0, 1.5], [4.0, 5.0, 2.0]]},
+  {"pl": "Wspólne częstotliwości · 6", "en": "Shared frequencies · 6", "fixed": [[10.0, 9.0, 1.25], [14.0, 7.5, 1.5]], "probes": [[2.5, 4.0], [4.0, 7.0], [11.5, 2.5]], "answer": [[8.5, 4.5, 0.5], [6.5, 2.5, 0.5], [2.0, 7.5, 1.25], [6.0, 4.5, 1.25]]},
+  {"pl": "Wspólne częstotliwości · 7", "en": "Shared frequencies · 7", "fixed": [[5.5, 8.5, 1.75], [1.5, 3.5, 1.25]], "probes": [[10.5, 6.5], [12.0, 2.5], [3.0, 8.5]], "answer": [[7.0, 5.0, 2.0], [14.0, 8.0, 2.0], [14.0, 5.5, 0.5], [9.0, 4.5, 0.5]]},
+  {"pl": "Wspólne częstotliwości · 8", "en": "Shared frequencies · 8", "fixed": [[10.5, 5.0, 1.25], [15.0, 3.5, 0.5]], "probes": [[1.5, 2.0], [11.5, 2.0], [6.0, 4.0]], "answer": [[1.0, 7.0, 1.5], [7.5, 5.5, 1.25], [6.5, 1.5, 1.5], [15.0, 6.0, 1.25]]},
+  {"pl": "Kwartet fal", "en": "Wave quartet", "fixed": [[2, 5, 1], [8, 5, 0.75], [14, 5, 1.5]], "probes": [[4, 8], [12, 8], [4, 2], [12, 2]], "answer": [[6.5, 7, 0.75], [9.5, 3, 1.25], [2, 2, 1.5], [14, 8, 2]]},
+  {"pl": "Cztery punkty pomiaru · 2", "en": "Four probes · 2", "fixed": [[13.5, 7.5, 0.5], [5.5, 9.0, 0.75], [2.0, 7.0, 0.75]], "probes": [[9.0, 4.0], [4.5, 7.0], [9.0, 7.5], [3.5, 4.5]], "answer": [[2.0, 2.5, 1.5], [14.5, 3.5, 1.25], [2.0, 9.0, 2.0], [12.0, 4.5, 1.0]]},
+  {"pl": "Cztery punkty pomiaru · 3", "en": "Four probes · 3", "fixed": [[3.0, 7.5, 2.0], [9.5, 7.5, 2.0], [4.5, 1.0, 1.75]], "probes": [[15.0, 5.5], [13.0, 8.0], [3.5, 5.0], [12.0, 1.0]], "answer": [[7.5, 6.0, 1.75], [9.0, 1.0, 1.25], [7.0, 1.5, 1.0], [11.0, 4.5, 2.0]]},
+  {"pl": "Cztery punkty pomiaru · 4", "en": "Four probes · 4", "fixed": [[14.5, 2.0, 2.0], [14.5, 6.5, 1.75], [8.5, 9.0, 1.75]], "probes": [[2.0, 1.5], [5.5, 9.0], [12.0, 2.5], [9.5, 3.5]], "answer": [[10.5, 6.5, 2.0], [3.0, 5.0, 1.25], [1.0, 5.0, 1.25], [5.0, 2.5, 1.75]]},
+  {"pl": "Cztery punkty pomiaru · 5", "en": "Four probes · 5", "fixed": [[1.0, 1.0, 0.5], [7.5, 5.5, 1.25], [9.0, 4.0, 1.25]], "probes": [[10.5, 1.0], [13.0, 1.0], [4.0, 5.5], [14.5, 5.0]], "answer": [[11.0, 3.0, 2.0], [2.0, 3.5, 1.25], [6.0, 4.0, 1.75], [8.5, 1.5, 2.0]]},
+  {"pl": "Cztery punkty pomiaru · 6", "en": "Four probes · 6", "fixed": [[8.5, 9.0, 0.5], [15.0, 1.5, 1.5], [12.5, 4.0, 1.5]], "probes": [[6.0, 3.5], [1.0, 8.5], [5.0, 6.5], [10.5, 5.0]], "answer": [[7.5, 7.0, 2.0], [11.0, 2.5, 1.0], [2.5, 5.0, 2.0], [2.5, 1.5, 1.75]]},
+  {"pl": "Cztery punkty pomiaru · 7", "en": "Four probes · 7", "fixed": [[2.0, 8.0, 1.5], [10.0, 1.0, 0.75], [7.5, 9.0, 1.75]], "probes": [[5.0, 4.0], [6.5, 6.5], [14.5, 2.0], [5.5, 1.5]], "answer": [[8.5, 4.5, 1.0], [3.0, 3.0, 1.25], [4.5, 8.5, 1.0], [3.0, 5.0, 1.25]]},
+  {"pl": "Cztery punkty pomiaru · 8", "en": "Four probes · 8", "fixed": [[5.5, 7.0, 0.5], [10.5, 1.0, 1.0], [9.0, 4.5, 0.5]], "probes": [[6.5, 9.0], [5.0, 1.5], [3.0, 8.5], [12.0, 3.0]], "answer": [[10.5, 8.5, 2.0], [6.5, 3.0, 1.0], [7.0, 5.0, 2.0], [3.5, 3.0, 1.0]]}
+]
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+const bank=JSON.parse($('taskBank').textContent), TAU=Math.PI*2, TOL=0.06, PERIOD=4, C=3, F=[.5,.75,1,1.25,1.5,1.75,2];
+const F_STEP=.01, TUNINGS=Array.from({length:151},(_,i)=>(i+50)/100);
+const letter=i=>'ABCD'[i], clamp=(x,a,b)=>Math.max(a,Math.min(x,b)), snap=(n,m)=>clamp(Math.round(n*2)/2,0,m);
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]), amp=r=>1/Math.sqrt(1+r/4);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const two=n=>String(n).padStart(2,'0');
+const storage='dioscuri.wave.accessible.1.'+Array.from(JSON.stringify(bank)).reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))|0,1);
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(storage))||{}}catch{}
+let lang=new URLSearchParams(location.search).get('lang')||saved.lang||'pl';
+if(lang!=='en')lang='pl';
+const T=(pl,en)=>lang==='en'?en:pl, fmt=(n,d=2)=>n.toFixed(d).replace('.',T(',','.')), num=n=>fmt(n,n%1?1:0);
+const pt=p=>oneD?'x = '+num(p[0]):'('+num(p[0])+T('; ', ', ')+num(p[1])+')', hz=n=>fmt(n)+' Hz';
+const statusList=Array.isArray(saved.done)?saved.done:[], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let level=clamp(parseInt(saved.level)||0,0,bank.length-1), task, k, chosen, probe, placed, draft, historyList, hints, hintIndex, demo, hintCount, checked, results, hit, won;
+let difference=false,equations=false;
+let time=0, running=!reduced, speed=.25, grid=true, expanded=false, drag=null, lastTime=0;
+function save(){try{localStorage.setItem(storage,JSON.stringify({done:statusList,level,lang}))}catch{}}
+function active(){return placed[chosen]||draft}
+function sources(){return placed.filter(Boolean)}
+function snapshot(){
+  historyList.push(JSON.stringify({placed,chosen,draft,demo}));
+  if(historyList.length>150)historyList.shift();
+}
+function undo(){
+  if(!historyList.length)return;
+  ({placed,chosen,draft,demo}=JSON.parse(historyList.pop()));
+  guidePoints=circleTargets();combined=duo();changed();
+}
+function defaultDraft(i){
+  const starts=[[9,4,1],[6,7,.75],[11,7,1.25],[4,3,1.5],[8,5,1],[2,2,1.25],[14,2,.75],[14,8,1.5],[2,8,1],[5,5,1.75],[10,2,1.25],[9,8,.5],[6,2,1.5]];
+  const others=[...task.fixed,...task.probes,...sources()];
+  return [...(starts.slice(i).concat(starts.slice(0,i)).find(q=>others.every(a=>dist(a,q)>1.2))||starts[i])];
+}
+// Guided tasks keep one setting fixed, including for keyboard input.
+let lesson='', ring=false, sliding=false, oneD=false, combined=false;
+let guidePoints=[], xChoices=[];
+function lessonFor(i){
+  const g=bank[i].guide;
+  if(!g)return {mode:'',ring:false,oneD:false};
+  return {mode:g.mode,ring:g.mode==='move'&&g.aid,oneD:g.stage===1}
+}
+function availableF(){return TUNINGS}
+function focusResult(i,source=placed[i]){
+  // Each guided source has a reference component. Scoring always uses the sum.
+  return evaluate({fixed:[],answer:[task.answer[i]],probes:task.probes},[source])[0]
+}
+function aim(i){
+  if(!lesson||k<2)return TOL;
+  // Off-bin frequencies need not be orthogonal. Use the triangle inequality.
+  return TOL/k
+}
+function matched(i){return won||!noise&&focusResult(i).error<=aim(i)+1e-12}
+function duo(){return !!lesson&&k===2}
+function lineOptions(){return xChoices}
+function possibleX(){
+  if(!oneD||!ring)return [];
+  const [x,y,f]=task.answer[0],xs=[x];
+  const values=Array.from({length:12},(_,i)=>1+(i+3*level+1)%12);
+  for(const gap of [3,2,1])for(const v of values){
+    if(xs.length===3)return xs.sort((a,b)=>a-b);
+    if(xs.every(u=>Math.abs(u-v)>=gap)&&focusResult(0,[v,y,f]).error>.16)xs.push(v);
+  }
+  return xs.sort((a,b)=>a-b)
+}
+function starter(i){
+  const [x,y,f]=task.answer[i];
+  if(lesson==='tune'){
+    // Give the player a visible mismatch and two different starting waves.
+    const g=F.find(t=>!task.answer.some(a=>a[2]===t)&&(!i||t!==placed[0][2]));
+    return [x,y,g]
+  }
+  if(oneD&&ring)return [xChoices.find(v=>v!==x),y,f];
+  const allowed=p=>p[0]>=.5&&p[0]<=15.5&&p[1]>=.5&&p[1]<=9.5&&
+     [...task.probes,...sources(),...task.answer.filter((a,j)=>j!==i)].every(q=>dist(p,q)>1.35)&&focusResult(i,p).error>.17;
+  for(const d of [1,-1,1.5,-1.5,2,-2,.5,-.5]){
+    for(const p of (oneD?[[x+d,y,f]]:[[x+d,y,f],[x,y+d,f]]))if(allowed(p))return p
+  }
+  for(let X=1;X<=15;X++)for(let Y=1;Y<=9;Y++)if((!oneD||Y===5)&&allowed([X,Y,f]))return [X,Y,f];
+  throw Error('No valid starting position')
+}
+function locked(i){return oneD&&i===1||(lesson==='move'?i===2:lesson==='tune'&&i!==2)}
+function circleTargets(){
+  if(!ring||oneD)return [];
+  const q=task.probes[0], radius=dist(task.answer[chosen],q),out=[];
+  for(let x=0;x<=16;x+=.5)for(let y=0;y<=10;y+=.5){
+    const p=[x,y,active()[2]];
+    if(Math.abs(dist(p,q)-radius)<.15 && focusResult(chosen,p).error<=aim(chosen))out.push([x,y])
+  }
+  return out
+}
+function gridPoint(p){
+  const base=[snap(p[0],16),oneD?5:snap(p[1],10)];
+  if(oneD){
+    const candidate=xChoices.find(v=>Math.abs(v-p[0])<.44);
+    if(candidate!==undefined)base[0]=candidate;
+    return base
+  }
+  if(!ring)return base;
+  const q=task.probes[0];
+  if(Math.abs(dist(p,q)-dist(q,task.answer[chosen]))>.33)return base;
+  let best=base,limit=.85;
+  for(const candidate of guidePoints){
+    const d=dist(candidate,p);
+    if(d<limit){best=candidate;limit=d}
+  }
+  return best
+}
+function plotted(r){return duo()&&!noise&&!combined?focusResult(chosen):r}
+function pendingBasic(){
+  return bank.findIndex((t,i)=>t.guide&&!t.guide.noise&&!(statusList[i]>=2))
+}
+function canStart(i){return !!bank[i]&&(!bank[i].guide?.noise||pendingBasic()<0)}
+// Keep independent attempts while this copy of the game remains open.
+// Navigation hands the current arrays over to the cache. Fresh starts
+// allocate new ones. Only scores, language and level persist across reloads.
+const attempts=new Map();
+function previousLevel(){
+  for(let i=level-1;i>=0;i--)if(canStart(i))return i;
+  return -1
+}
+function rememberAttempt(){
+  attempts.set(level,{placed,chosen,probe,draft,historyList,hints,hintIndex,hintCount,
+    demo,checked,drawId,combined,difference,equations,time})
+}
+function nextLevel(){
+  if(task.guide&&!noise&&pendingBasic()<0){
+    const first=bank.findIndex((t,j)=>t.guide?.noise&&!(statusList[j]>=2));
+    if(first>=0)return first
+  }
+  return level+1
+}
+function goTo(i){
+  if(!bank[i])return;
+  if(canStart(i)){
+    if(task)rememberAttempt();
+    start(i,true,attempts.get(i))
+  }
+  else if(pendingBasic()>=0){
+    const j=pendingBasic();
+    modal(T('Najpierw podstawy','Finish the basics'),`<p>${T('Po rozwiązaniu podstawowych ćwiczeń odblokujesz nowe zadania z błędami pomiaru. Możesz korzystać z podpowiedzi. Pokaz rozwiązania nie zalicza ćwiczenia.','Complete the basic exercises to unlock new puzzles with measurement errors. Hints are allowed. A demo does not count.')}</p><button class="primary full" data-task="${j}">${T('Wróć do zadania ','Go to puzzle ')+two(j+1)}</button>`)
+  }
+}
+function start(i,scroll=false,resume=null){
+  if(!canStart(i)){i=pendingBasic();resume=null}
+  attempts.delete(i);
+  resetNoise();
+  level=i;task=bank[i];k=task.answer.length;
+  placed=[null,null,null,null];chosen=probe=hintIndex=hintCount=0;draft=defaultDraft(0);
+  ({mode:lesson,ring,oneD}=lessonFor(i));sliding=false;combined=duo();
+  xChoices=possibleX();
+  drag=null;time=0;demo=checked=hit=won=difference=equations=false;
+  historyList=[];hints=task.answer.map(()=>({f:false,loc:0}));
+  if(resume){
+    ({placed,chosen,probe,draft,historyList,hints,hintIndex,hintCount,demo,checked,
+       combined,difference,equations,time,drawId}=resume)
+  }else if(lesson){
+    for(let j=0;j<k;j++)placed[j]=starter(j)
+  }
+  if(task.guide?.noise){
+    // Recreate exactly the same observation from this puzzle and draw number.
+    prepareNoise(task.guide.noise);
+    if(!resume&&fullFit(evaluate(task,sources())[0]).ok){
+      const ps=lesson==='tune'?availableF(0).map(f=>[...placed[0].slice(0,2),f]):
+        [...xChoices,...Array.from({length:13},(_,j)=>j)].map(x=>[x,placed[0][1],placed[0][2]]);
+      for(const p of ps){
+        if(!fullFit(evaluate(task,[p,...sources().slice(1)])[0]).ok){placed[0]=p;break}
+      }
+    }
+  }
+  guidePoints=circleTargets();
+  $('readout').textContent='';
+  save();localise();changed(!!resume);
+  if(scroll){window.scrollTo(0,0);$('title').focus({preventScroll:true})}
+}
+function selectSlot(i){
+  if(lesson){
+    if(i<0||i>=k)return;
+    chosen=i;hintIndex=i;checked=false;difference=false;guidePoints=circleTargets();
+    renderTrace();renderEditor();return
+  }
+  if(chosen!==i){chosen=i;if(!placed[i])draft=defaultDraft(i)}
+  checked=false;renderEditor();renderTrace();
+}
+function insert(){
+  if(lesson)return;
+  if(placed[chosen])return;
+  snapshot();placed[chosen]=[...draft];changed();
+}
+function erase(){
+  if(lesson)return;
+  if(!placed[chosen])return;
+  snapshot();placed[chosen]=null;
+  const i=placed.findIndex(Boolean);chosen=i<0?0:i;draft=defaultDraft(chosen);changed();
+}
+function setParam(i,v,record=true){
+  if(locked(i)||!Number.isFinite(v))return;
+  v=i===2?clamp(Math.round(v*100)/100,.5,2):snap(v,i?10:16);
+  if(active()[i]===v){renderEditor();return}
+  if(record)snapshot();
+  active()[i]=v;
+  if(placed[chosen])changed();else{renderEditor();$('undo').disabled=!historyList.length}
+}
+// Im[Z(f) exp(2πift)] is the displacement for one frequency.
+// Keep the first seven bins for the targets. Arbitrary player frequencies
+// are stored explicitly as [sin coefficient, cos coefficient, frequency].
+// They must not be rounded to a DFT bin, even for rendering.
+function coefficient(z,f){
+  const i=f*4-2;
+  if(Number.isInteger(i)&&i>=0&&i<F.length)return z[i];
+  for(let j=F.length;j<z.length;j++)if(z[j][2]===f)return z[j];
+  const pair=[0,0,f];z.push(pair);return pair
+}
+function spectrum(list,q){
+  const z=F.map(()=>[0,0]);
+  for(const s of list){
+    const r=dist(s,q),a=amp(r),w=-TAU*s[2]*r/C,b=coefficient(z,s[2]);
+    b[0]+=a*Math.cos(w);b[1]+=a*Math.sin(w);
+  }
+  return z
+}
+function sub(z,v){
+  const result=z.map(pair=>pair.slice());
+  for(let i=0;i<v.length;i++){
+    const b=i<F.length?result[i]:coefficient(result,v[i][2]);
+    b[0]-=v[i][0];b[1]-=v[i][1]
+  }
+  return result
+}
+function value(z,t){
+  let y=0;
+  for(let i=0;i<z.length;i++){
+    const [a,b,f]=z[i];if(a||b){const u=TAU*(f??F[i])*t;y+=a*Math.sin(u)+b*Math.cos(u)}
+  }
+  return y
+}
+function rms(z){
+  // On the 0.25 Hz grid Parseval gives the same 128-sample RMS exactly.
+  if(z.length===F.length)return Math.sqrt(z.reduce((s,[x,y])=>s+x*x+y*y,0)/2);
+  let energy=0;
+  for(let i=0;i<NS;i++)energy+=value(z,i*PERIOD/NS)**2;
+  return Math.sqrt(energy/NS)
+}
+function certificate(t){
+  const needed=t.probes.map(q=>spectrum(t.answer,q));
+  return F.map((f,i)=>Math.max(0,Math.ceil(Math.max(...needed.map(z=>Math.hypot(...z[i])))-Math.SQRT2*TOL-1e-10)));
+}
+function evaluate(t,added){
+  return t.probes.map(q=>{
+    const goal=spectrum(t.fixed.concat(t.answer),q),now=spectrum(t.fixed.concat(added),q);
+    const residual=sub(goal,now),error=rms(residual);
+    const percent=Math.max(0,Math.floor(1000*(1-error)+1e-9)/10);
+    return {q,goal,now,residual,error,percent,ok:error<=TOL+1e-12};
+  })
+}
+function changed(restoring=false){
+  if(!restoring)checked=false;
+  results=evaluate(task,sources()).map(fullFit);hit=results.every(a=>a.ok);won=hit&&sources().length<=k;
+  if(!restoring&&won&&!drag&&!sliding){
+    if(duo())combined=true;
+    registerWin()
+  }
+  renderProgress();renderTrace();renderEditor();
+  
+}
+function registerWin(){
+  const score=demo?1:hintCount?2:3;
+  statusList[level]=Math.max(score,statusList[level]||0);save();
+}
+function announce(){
+  $('readout').textContent=T('Oscylator ','Oscillator ')+(chosen+1)+' '+pt(active())+' '+hz(active()[2])+'. '+results.map((r,i)=>letter(i)+' '+fmt(r.percent,1)+'%').join(', ');
+}
+function applyHint(i,part){
+  snapshot();
+  const a=task.answer[i],p=placed[i]?[...placed[i]]:i===chosen?[...draft]:defaultDraft(i);
+  if(part!=='loc')p[2]=a[2];
+  if(part!=='f'){p[0]=a[0];p[1]=a[1]}
+  const trial=placed.map((s,j)=>j===i?p:s).filter(Boolean);
+  if(!won&&trial.length<=k&&evaluate(task,trial).map(fullFit).every(r=>r.ok))demo=true;
+  placed[i]=p;chosen=i;guidePoints=circleTargets();closeModal();changed();announce()
+}
+function solve(){
+  snapshot();demo=true;hintCount++;
+  hints.forEach(h=>{h.f=true;h.loc=3});
+  placed=Array.from({length:4},(_,i)=>i<k?[...task.answer[i]]:null);chosen=0;guidePoints=circleTargets();
+  closeModal();changed();announce()
+}
+// Optional experiment. One fixed draw for the 128 time samples at A.
+// It changes only on a deliberate redraw. The wave field itself stays clean.
+const NS=128;
+let noise=0,drawId=0,epsVec=[],observation=[],fitStats=null,baseStats=null;
+function resetNoise(){
+  noise=drawId=0;epsVec=[];observation=[];baseStats=fitStats=null
+}
+function randomShape(idx,id){
+  let state=(Math.imul(idx+1,1580030173)^Math.imul(id+17,115249))>>>0;
+  const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)+.5)/4294967296;
+  const v=Array.from({length:NS},()=>Math.sqrt(-2*Math.log(rand()))*Math.cos(TAU*rand()));
+  const m=v.reduce((s,x)=>s+x,0)/NS;
+  const r=Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/NS);
+  return v.map(x=>(x-m)/r)
+}
+function measuredValue(t){
+  // Interpolation is for the moving marker only. Scoring uses original samples.
+  const j=clamp(t*NS/PERIOD,0,NS-1),i=Math.floor(j);
+  return observation[i]+(observation[Math.min(i+1,NS-1)]-observation[i])*(j-i)
+}
+function fullFit(r){
+  if(!noise)return r;
+  const error=Math.sqrt(observation.reduce((s,v,i)=>s+(v-value(r.now,i*PERIOD/NS))**2,0)/NS);
+  return {...r,error,percent:Math.max(0,Math.floor(1000*(1-error)+1e-9)/10),ok:error<=TOL+noise+1e-12}
+}
+function enumerateFits(amplitude,shape){
+  const q=task.probes[0], e=analyseSamples(shape.map(u=>u*amplitude));
+  const bound=(TOL+amplitude+1e-12)**2;
+  let best=Infinity,example=null,accepted=0,n=0;
+  const add=(err2,a,b)=>{
+    if(err2<best){best=err2;example=lesson==='tune'?a:(k===1?[a]:[a,b])}
+    n++;if(err2<=bound)accepted++
+  };
+  // <noise, residual> uses the seven pairs of Fourier coefficients.
+  // Leave ALL the noise power in the base term, even outside those bins.
+  function cost(z){
+    let u=0;
+    for(let i=0;i<F.length;i++){
+      const [x,y]=z[i];
+      u+=(x*x+y*y)/2+e[i][0]*x+e[i][1]*y;
+    }
+    return u
+  }
+  if(lesson==='tune'){
+    // Reuse the sampled wave for each slider position. Off-grid components
+    // are not orthogonal, so compare the actual sum to the same observation.
+    const target=spectrum(task.answer,q);
+    const data=shape.map((u,j)=>value(target,j*PERIOD/NS)+amplitude*u);
+    const traces=task.answer.map(([x,y])=>availableF().map(f=>{
+      const source=[x,y,f], z=spectrum([source],q);
+      return {source,trace:Float64Array.from(data,(_,j)=>value(z,j*PERIOD/NS))}
+    }));
+    const second=k===1?[{trace:new Float64Array(NS)}]:traces[1];
+    for(const a of traces[0])for(const b of second){
+      let energy=0;
+      for(let j=0;j<NS;j++)energy+=(data[j]-a.trace[j]-b.trace[j])**2;
+      add(energy/NS,k===1?[a.source]:[a.source,b.source])
+    }
+  }else{
+    // At fixed, distinct frequencies the residuals of the two sources are orthogonal.
+    const lists=task.answer.map(ref=>{
+      const target=spectrum([ref],q),list=[];
+      for(let x=0;x<=16;x+=.5)for(let y=oneD?5:0;y<=(oneD?5:10);y+=.5)
+        list.push({cost:cost(sub(target,spectrum([[x,y,ref[2]]],q))),source:[x,y,ref[2]]});
+      return list
+    });
+    const tail=k===1?[{cost:0}]:lists[1];
+    for(const a of lists[0])for(const b of tail)add(amplitude**2+a.cost+b.cost,a.source,b.source)
+  }
+  return {best:Math.sqrt(Math.max(0,best)),accepted,n,example}
+}
+function prepareNoise(ampValue,redraw=false){
+  if(!lesson)return;
+  if(redraw)drawId++;
+  noise=ampValue;
+  epsVec=randomShape(level,drawId);
+  if(!baseStats)baseStats=enumerateFits(0,epsVec);
+  fitStats=noise?enumerateFits(noise,epsVec):baseStats;
+  const goal=spectrum(task.answer,task.probes[0]);
+  observation=epsVec.map((u,i)=>value(goal,i*PERIOD/NS)+noise*u);
+  combined=duo()&&!!noise;difference=false
+}
+// Compare two alternative locations of ONE source, using the same measurement.
+function twinAt(i){
+  const t=bank[i],g=t?.guide;
+  if(g?.stage!==2||g.mode!=='move'||t.answer.length!==1||t.probes.length!==1)return false;
+  const [x,y]=t.answer[0];
+  return Math.abs(y-5)>=1&&x>=1&&x<=13&&t.probes[0][0]===14&&t.probes[0][1]===5
+}
+function twinLesson(i){
+  if(!twinAt(i))return false;
+  return i===bank.findIndex((t,j)=>twinAt(j)&&!!t.guide.noise===!!bank[i].guide.noise)
+}
+function twinExample(index){
+  const t=index>=0?bank[index]:null;
+  const p=t?[...t.answer[0]]:[10,2,.75],q=[p[0],10-p[1],p[2]],a=[14,5],axis=[4,5];
+  const sigma=t?.guide?.noise||0;
+  // Pick a second probe away from the perpendicular bisector.
+  let b=[p[0],Math.min(9,Math.max(p[1],q[1])+2)];
+  const separation=r=>rms(sub(spectrum([p],r),spectrum([q],r)));
+  if(separation(b)<.68||Math.min(dist(p,b),dist(q,b))<1){
+    let best=-1;
+    for(let x=2;x<=14;x+=.5)for(let y=7;y<=9;y+=.5){
+      const r=[x,y],s=separation(r);
+      if(Math.min(dist(p,r),dist(q,r),dist(a,r))>=2&&s>best){best=s;b=r}
+    }
+  }
+  return {p,q,a,b,axis,sigma,index}
+}
+function twinReading(ex,probe){
+  const {p,q,a,sigma,index}=ex;
+  const trace=s=>{
+    const z=spectrum([s],probe);
+    return Array.from({length:NS},(_,i)=>value(z,i*PERIOD/NS))
+  };
+  const u=trace(p),v=trace(q);
+  const local=index===level&&!!sigma;
+  const atA=dist(probe,a)===0;
+  const err=atA&&local?epsVec:randomShape(index+(atA?0:907+Math.round(10*probe[0])+161*Math.round(10*probe[1])),local?drawId:0);
+  const data=u.map((x,j)=>x+sigma*err[j]);
+  const error=s=>Math.sqrt(s.reduce((total,x,j)=>total+(x-data[j])**2,0)/NS);
+  return {u,v,data,ep:error(u),eq:error(v)}
+}
+function probeSnap(n,max){return clamp(Math.round(10*n)/10,0,max)}
+function twinPoint(p){return '('+num(p[0])+T('; ',', ')+num(p[1])+')'}
+
+// End of wave model
+// The same rules classify custom sets made by the notebook.
+function stageOf(t){
+  if(t.guide)return t.guide.stage+(t.guide.noise?3:0);
+  return 6+expertStage(t)
+}
+function expertStage(t){
+  const k=t.answer.length,m=t.probes.length;
+  if(k===1)return m>1?3:t.fixed.some(s=>s[2]===t.answer[0][2])?2:1;
+  return 3*(k-1)+clamp(m-(k===4?1:0),1,3)
+}
+function stageName(n){
+  return T(['','1D · Jedna oś','2D · Jedno źródło','2D · Dwa źródła','1D · Jedna oś','2D · Jedno źródło','2D · Dwa źródła','Jeden rytm','Osłabianie sygnału','Dwie sondy','Dwa rytmy','Wzmocnienie','Trzy pomiary','Trzy rytmy','Para i solista','Trzy sondy','Cztery rytmy','Dwie pary','Cztery sondy'],
+    ['','1D · One axis','2D · One source','2D · Two sources','1D · One axis','2D · One source','2D · Two sources','One rhythm','Attenuation','Two probes','Two rhythms','Reinforcement','Three measurements','Three rhythms','A pair and a solo','Three probes','Four rhythms','Two pairs','Four probes'])[n]
+}
+const stageGroups=Array.from({length:19},()=>[]);
+bank.forEach((t,i)=>stageGroups[stageOf(t)].push(i));
+function analyseSamples(samples){
+  const n=samples.length;
+  return F.map(f=>{
+    let s=0,c=0;
+    for(let i=0;i<n;i++){
+      const arg=TAU*f*PERIOD*i/n;
+      s+=samples[i]*Math.sin(arg);c+=samples[i]*Math.cos(arg)
+    }
+    return [2*s/n,2*c/n].map(x=>Math.abs(x)<1e-11?0:x)
+  })
+}
+
+// End of bank functions
+// One common scale for all probes, mixtures, noisy measurements and residuals.
+// The physical signal is a control for an audible tone, not an audio waveform.
+const ear=(()=>{
+  const sr=24000, gap=sr/2, fade=.015, rates=[.5,1,1.5,2];
+  let ctx=null, master=null, current=null, volume=.6, rate=1;
+  function pitch(u){return 300 * 2**(1.5*u/(1+Math.abs(u)))}
+  function render(samples,speed=1){
+    if(!rates.includes(speed)||!samples?.length||!Array.from(samples).every(Number.isFinite))
+      throw new TypeError('Invalid sonification input');
+    const count=Math.round(4*sr/speed), data=new Float32Array(count);
+    if(!Array.prototype.some.call(samples,v=>Math.abs(v)>1e-10))return data;
+    const edge=Math.round(fade*sr), attack=1-Math.exp(-1/(sr*.012)), release=1-Math.exp(-1/(sr*.065));
+    let phase=0, envelope=0;
+    for(let i=0;i<count;i++){
+      // Both clean and measured traces cover [0,4). The last sample is
+      // held through its cell. Do not invent a periodic jump back to t=0.
+      const pos=i*samples.length/count, j=Math.floor(pos), a=samples[j];
+      const u=a+(samples[Math.min(j+1,samples.length-1)]-a)*(pos-j);
+      const magnitude=Math.abs(u), target=.27*magnitude/(.18+magnitude);
+      // A brief release bridges ordinary crossings, avoiding a spurious
+      // second beat on each cycle. An entirely null signal stays silent.
+      envelope+=(target-envelope)*(target>envelope?attack:release);
+      const l=Math.min(i,count-1-i), taper=l<edge ? .5*(1-Math.cos(Math.PI*l/edge)):1;
+      data[i]=Math.sin(phase)*envelope*taper;
+      phase+=2*Math.PI*pitch(u)/sr;
+      if(phase>=2*Math.PI)phase-=2*Math.PI;
+    }
+    return data
+  }
+  // A quiet tap *between* clips gives a time reference even next to silence.
+  function separator(channel,offset){
+    const len=Math.round(.045*sr);
+    for(let i=0;i<len;i++){
+      const t=i/sr;
+      channel[offset+i]=.09*Math.sin(Math.PI*i/len)**2*Math.sin(2*Math.PI*t*(820-4500*t))
+    }
+  }
+  function report(run,phase){
+    if(typeof earStatus==='function')earStatus(run.index,run.labels[run.index]||'',phase)
+  }
+  function releaseRun(run,phase){
+    if(current!==run)return;
+    current=null;
+    clearTimeout(run.timer);
+    clearTimeout(run.timeout);
+    run.abortResume?.();
+    if(run.source){
+      const source=run.source, gain=run.gain;
+      const clean=()=>{source.disconnect();gain.disconnect()};
+      source.onended=clean;
+      if(phase==='done'||!run.started||ctx.state!=='running'){
+        if(run.started&&phase!=='done')source.stop();
+        clean();
+      }else{
+        const t=ctx.currentTime;
+        gain.gain.setValueAtTime(1,t);
+        gain.gain.linearRampToValueAtTime(0,t+fade);
+        source.stop(t+fade+.002)
+      }
+    }
+    if(phase)report(run,phase)
+  }
+  function stop(){if(current)releaseRun(current,'stopped')}
+  function setVolume(v){
+    if(!Number.isFinite(v))return;
+    volume=Math.max(0,Math.min(1,v));
+    if(master&&ctx.state!=='closed')master.gain.setTargetAtTime(volume,ctx.currentTime,.01)
+  }
+  function setRate(r){if(rates.includes(r))rate=r}
+  // Use the playback clock, not a series of independent JS timers, so a busy
+  // UI or a temporarily suspended audio device cannot change the spacing.
+  function follow(run){
+    if(current!==run||run.index+1>=run.labels.length)return;
+    const delay=run.start+(run.index+1)*run.stride-ctx.currentTime;
+    if(delay<=0){
+      run.index=Math.min(run.labels.length-1,Math.max(run.index+1,Math.floor((ctx.currentTime-run.start)/run.stride)));
+      report(run,'playing');
+      follow(run)
+    }else run.timer=setTimeout(()=>follow(run),Math.max(15,1000*delay));
+  }
+  async function play(clips){
+    if(current)releaseRun(current,null);
+    const run=current={index:0,labels:[]}, speed=rate;
+    try{
+      if(!Array.isArray(clips)||!clips.length)throw new TypeError('Missing signal');
+      run.labels=clips.map(c=>String(c.label??''));
+      // No audio context is created before the first user gesture.
+      if(!ctx||ctx.state==='closed'){
+        const Audio=window.AudioContext||window.webkitAudioContext;
+        if(!Audio)throw new Error('Audio unavailable');
+        ctx=new Audio();
+        master=ctx.createGain();
+        master.gain.value=volume;
+        master.connect(ctx.destination)
+      }
+      if(ctx.state!=='running'){
+        await Promise.race([ctx.resume(),new Promise((resolve,reject)=>{
+          run.abortResume=resolve;
+          run.timeout=setTimeout(()=>reject(new Error('Audio blocked')),4000)
+        })]);
+        clearTimeout(run.timeout);run.abortResume=null;
+        if(current!==run)return false;
+        if(ctx.state!=='running')throw new Error('Audio suspended')
+      }
+      const len=Math.round(4*sr/speed), stride=len+gap;
+      const queue=ctx.createBuffer(1,stride*clips.length-gap,sr);
+      const channel=queue.getChannelData(0);
+      clips.forEach((clip,i)=>{
+        channel.set(render(clip.samples,speed),i*stride);
+        if(i)separator(channel,i*stride-Math.round(gap*.55))
+      });
+      const source=ctx.createBufferSource(), gain=ctx.createGain();
+      run.source=source;run.gain=gain;
+      source.buffer=queue;
+      source.connect(gain);gain.connect(master);
+      source.onended=()=>releaseRun(run,'done');
+      run.stride=stride/sr;
+      run.start=ctx.currentTime+fade+.003;
+      source.start(run.start);run.started=true;
+      report(run,'playing');follow(run);
+      return true
+    }catch(error){
+      releaseRun(run,'error');return false
+    }
+  }
+  return {play,stop,setVolume,setRate,isPlaying:()=>!!current,render,pitch,sampleRate:sr}
+})();
+
+// Both experiments are self-contained. No puzzle settings, attempts or scores change.
+function xpButton(id,text,main=false){
+  return `<button type="button" class="${main?'major':'quiet'}" id="xp${id}">${text}</button>`
+}
+function xpSlider(id,label,lo,hi,step,value){
+  return `<div><div class="line"><label for="xp${id}">${label}</label> <strong id="xp${id}Value" aria-hidden="true"></strong></div>
+    <input id="xp${id}" type="range" min="${lo}" max="${hi}" step="${step}" value="${value}"></div>`
+}
+function xpSet(id,label,spoken=label){
+  $('xp'+id+'Value').textContent=label;
+  $('xp'+id).setAttribute('aria-valuetext',spoken);
+}
+function xpDegrees(n){
+  const unit=n===1?' stopień':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?' stopnie':' stopni';
+  return n+T(unit,n===1?' degree':' degrees')
+}
+function xpSigned(v){
+  return (v<=-.005?'minus ':'')+fmt(Math.abs(v));
+}
+// A single settled readout prevents a flood of speech during rapid slider input.
+function xpNotify(){
+  const target=$('xpMessage');
+  let timer;
+  return (text,immediate=false)=>{
+    clearTimeout(timer);
+    const announce=()=>{if(target.isConnected)target.textContent=text};
+    if(immediate)announce();else timer=setTimeout(announce,360)
+  }
+}
+function xpStop(){
+  if(typeof ear!=='undefined')ear.stop()
+}
+
+function openSumLab(){
+  const f=.5, distance=6, magnitude=amp(distance);
+  const title=T('Superpozycja fal','Wave superposition');
+  openSheet(title,`<div class="stack">
+    <p>${T('Dwa oscylatory, w pozycjach 2 i 14, drgają z częstotliwością 0,50 Hz. Sonda A leży pośrodku, w pozycji 8. Dodajemy wychylenia w tej samej chwili.','Two oscillators at positions 2 and 14 vibrate at 0.50 Hz. Probe A is midway between them, at position 8. Add the displacements at the same instant.')}</p>
+    <p>${T('Posłuchaj sumy przy 0 stopniach, a potem przy 180. Cisza oznacza pełne wygaszenie w A.','Listen to the sum at 0 degrees and then at 180. Silence means complete cancellation at A.')}</p>
+    ${xpSlider('Phase',T('Faza drugiego oscylatora','Phase of oscillator 2'),0,360,1,0)}
+    <div class="line">
+      ${xpButton('Align',T('0° · Wzmocnienie','0° · Reinforcement'))}
+      ${xpButton('Quarter',T('90° · Ćwierć cyklu','90° · Quarter cycle'))}
+      ${xpButton('Cancel',T('180° · Wygaszenie','180° · Cancellation'))}
+    </div>
+    <div class="line">
+      ${xpButton('Sum',T('Posłuchaj sumy','Play sum'),true)}
+      ${xpButton('Sequence',T('Fala 1, fala 2, potem suma','Wave 1, wave 2, then sum'))}
+      ${xpButton('First',T('Tylko fala 1','Wave 1 only'))}
+      ${xpButton('Second',T('Tylko fala 2','Wave 2 only'))}
+    </div>
+    <p class="note" role="status" aria-atomic="true" id="xpMessage"></p>
+    <section class="stack">
+      <h3>${T('Wychylenia w punkcie A','Displacements at A')}</h3>
+      ${xpSlider('Time',T('Chwila pomiaru','Time of measurement'),0,PERIOD,.01,.5)}
+      <p id="xpValues"></p>
+    </section>
+    <p>${T('Pełny cykl to 360 stopni. W zadaniach faza początkowa każdego źródła wynosi zero. Tu możesz ją zmieniać dla drugiego źródła.','A full cycle is 360 degrees. In puzzles every source starts at zero phase. Here you can adjust the initial phase of the second source.')}</p>
+  </div>`);
+  const phase=$('xpPhase'),time=$('xpTime'),notify=xpNotify();
+  const names=[T('Fala 1','Wave 1'),T('Fala 2','Wave 2'),T('Suma','Sum')];
+  function at(t){
+    const phi=+phase.value%360,angle=TAU*f*(t-distance/C);
+    const first=magnitude*Math.sin(angle);
+    const second=phi===180?-first:magnitude*Math.sin(angle+TAU*phi/360);
+    return [first,second,first+second]
+  }
+  function showSample(){
+    const t=+time.value,stamp=fmt(t)+' s';
+    const values=at(t).map((v,i)=>names[i]+' '+xpSigned(v)).join('. ')+'.';
+    xpSet('Time',stamp,T('Czas w sekundach ','Time in seconds ')+fmt(t)+'. '+values);
+    $('xpValues').textContent=values
+  }
+  function update(immediate=false,initial=false){
+    if(!initial)xpStop();
+    const angle=+phase.value,turn=angle%360;
+    const amplitude=2*magnitude*Math.abs(Math.cos(Math.PI*turn/360));
+    const effect=turn===180?
+      T('Obie fale nadal docierają do A, ale ich wychylenia są zawsze przeciwne. Suma w A jest stale równa zero.','Both waves still reach A. Their displacements are opposite at every instant, so their sum at A stays zero.'):
+      turn===0?
+      T('W A obie fale są zgodne w fazie. Amplituda sumy jest dwukrotnie większa niż jednej fali.','The waves are in phase at A. The sum has twice the amplitude of either wave.'):
+      T('W A fale są przesunięte względem siebie o ','At A the two waves are offset by ')+fmt(turn/(360*f),3)+' s.';
+    const degrees=xpDegrees(angle);
+    xpSet('Phase',angle+'°',degrees);
+    notify((immediate&&!initial?degrees+'. ':'')+effect+' '+T('Amplituda sumy w A ','Amplitude of the sum at A ')+fmt(amplitude)+'.',immediate);
+    showSample()
+  }
+  function hear(indices){
+    const values=Array.from({length:512},(_,j)=>at(PERIOD*j/512));
+    listen(indices.map(i=>({samples:values.map(row=>row[i]),label:names[i]+T(' w A',' at A')})))
+  }
+  for(const [id,degrees] of [['Align',0],['Quarter',90],['Cancel',180]]){
+    $('xp'+id).onclick=()=>{phase.value=degrees;update(true)}
+  }
+  for(const [id,indices] of [['Sum',[2]],['First',[0]],['Second',[1]],['Sequence',[0,1,2]]]){
+    $('xp'+id).onclick=()=>hear(indices)
+  }
+  phase.oninput=()=>update();
+  time.oninput=showSample;
+  update(true,true)
+}
+
+function openProbeLab(){
+  const e=twinExample(-1);
+  const coords=p=>'x '+num(p[0])+', y '+num(p[1]);
+  const distance=(s,p)=>Math.hypot(s[0]-p[0],s[1]-p[1]);
+  const a=twinReading(e,e.a),aligned=[e.b[0],e.a[1]];
+  const title=T('Dwa położenia, jeden sygnał','Two locations, one signal');
+  openSheet(title,`<div class="stack">
+    <p>${T('Jeden oscylator o częstotliwości ','A single oscillator vibrating at ')}${hz(e.p[2])}${T(' może być w punkcie P lub w punkcie Q.',' could be at P or Q.')} P, ${coords(e.p)}. Q, ${coords(e.q)}.</p>
+    <section class="stack">
+      <h3>${T('Pierwsza sonda A','First probe A')}</h3>
+      <p>A, ${coords(e.a)}. ${T('Z obu miejsc fala pokonuje tę samą odległość, 5 jednostek. W A usłyszysz dwa identyczne sygnały, a po odjęciu jednego od drugiego ciszę.','Both locations are 5 units away. You will hear two identical signals at A. Subtracting them gives silence.')}</p>
+      <div class="line">
+        ${xpButton('PairA',T('A. Posłuchaj P, potem Q','A. Play P, then Q'),true)}
+        ${xpButton('DiffA',T('A. Różnica sygnałów','A. Signal difference'))}
+      </div>
+    </section>
+    <section class="stack">
+      <h3>${T('Druga sonda B','Second probe B')}</h3>
+      <p>${T('Zacznij na tej samej wysokości co A. Potem przesuń sondę B bliżej Q i posłuchaj różnicy.','Start at the same height as A. Then move B closer to Q and listen for a difference.')}</p>
+      <div class="line">
+        ${xpButton('Equal',T('B w połowie drogi','B at the midpoint'))}
+        ${xpButton('Near',T('B bliżej Q','B closer to Q'))}
+      </div>
+      ${xpSlider('X',T('Współrzędna x sondy B','Probe B, x coordinate'),0,16,.5,aligned[0])}
+      ${xpSlider('Y',T('Współrzędna y sondy B','Probe B, y coordinate'),0,10,.5,aligned[1])}
+      <div class="line">
+        ${xpButton('PairB',T('B. Posłuchaj P, potem Q','B. Play P, then Q'),true)}
+        ${xpButton('DiffB',T('B. Różnica sygnałów','B. Signal difference'))}
+      </div>
+      <p class="note" role="status" aria-atomic="true" id="xpMessage"></p>
+      <p id="xpDistance"></p>
+    </section>
+  </div>`);
+  const X=$('xpX'),Y=$('xpY'),notify=xpNotify();
+  const point=()=>[+X.value,+Y.value];
+  function refresh(immediate=false,initial=false){
+    if(!initial)xpStop();
+    const b=point(),r=twinReading(e,b);
+    xpSet('X',num(b[0]));xpSet('Y',num(b[1]));
+    const conclusion=r.eq<1e-10?
+      T('B daje taki sam sygnał dla obu położeń. Spróbuj zmienić wysokość y.','B gives the same signal for both locations. Try changing the height y.'):
+      T('W B sygnały są różne. Ten pomiar rozróżnia P i Q.','The signals at B differ. This measurement distinguishes P from Q.');
+    notify('B, '+coords(b)+'. '+conclusion,immediate);
+    $('xpDistance').textContent=T('Odległość od P ','Distance to P ')+fmt(distance(e.p,b))+T(', od Q ',', to Q ')+fmt(distance(e.q,b))+'. '+T('Największa różnica próbek ','Largest sample difference ')+fmt(Math.max(...r.u.map((s,i)=>Math.abs(s-r.v[i]))),3)+'.'
+  }
+  function compare(tag,subtract){
+    const {u,v}=tag==='A'?a:twinReading(e,point());
+    const place=T(' w punkcie ',' at ')+tag;
+    listen(subtract?[{label:'P minus Q'+place,samples:u.map((s,i)=>s-v[i])}]:
+      [{label:'P'+place,samples:u},{label:'Q'+place,samples:v}])
+  }
+  for(const tag of ['A','B']){
+    $('xpPair'+tag).onclick=()=>compare(tag,false);
+    $('xpDiff'+tag).onclick=()=>compare(tag,true)
+  }
+  for(const [id,p] of [['Equal',aligned],['Near',e.b]]){
+    $('xp'+id).onclick=()=>{X.value=p[0];Y.value=p[1];refresh(true)}
+  }
+  X.oninput=Y.oninput=()=>refresh();
+  refresh(true,true)
+}
+
+const artwork={
+  play:'<path fill="currentColor" stroke="none" d="M5 4c0-1.5 1-2 2.4-1.3L21 11q1.5 1 0 2L7.4 21.3Q5 22.5 5 20Z"/>',
+  stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',
+  list:'<path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>',
+  back:'<path d="M14.5 5 7.5 12l7 7"/>',next:'<path d="m9 5 7 7-7 7"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.2"/>',
+  gear:'<path d="M3 6h3m5 0h10M3 17h9m6 0h3"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/>',
+  hint:'<path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 13 12q-1 .5-1 1.6m0 3v.2"/>',
+  layers:'<path d="M2 7q5-7 10 0t10 0M2 12q5-7 10 0t10 0M2 17q5-7 10 0t10 0"/>',
+  wave:'<path d="M2 12h3l3-9 5 18 4-13 2 4h3"/>',
+  compare:'<path d="M3 7h17l-4-4m5 14H4l4 4"/>',
+  pin:'<circle cx="12" cy="12" r="7"/><path d="M3 12h4m10 0h4M12 3v4m0 10v4"/><circle cx="12" cy="12" r="1.5"/>',
+  undo:'<path d="m9 4-6 6 6 6M4 10h10q7 0 7 8v1"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10M3 15h18"/>',
+  repeat:'<path d="M3 3v6h6M3 9a9 9 0 1 1 0 6"/>',check:'<path d="m4 12 5 5L20 6"/>',plus:'<path d="M12 4v16M4 12h16"/>'
+};
+const ico=key=>`<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">${artwork[key]}</svg>`;
+const tag=(id,txt)=>$(id).setAttribute('aria-label',txt);
+const point=p=>'x '+num(p[0])+(oneD?'':', y '+num(p[1]));
+const sourceName=j=>T('Oscylator ','Oscillator ')+(j+1);
+const sensorName=j=>T('Punkt pomiarowy ','Probe ')+letter(j);
+const sourceInfo=(p,j)=>sourceName(j)+', '+point(p)+', '+hz(p[2]);
+const targetName=()=>noise?T('Pomiar','Measured'):T('Wzór','Target');
+const playerName=()=>sources().length+task.fixed.length>1?T('Suma fal','Wave sum'):T('Twój sygnał','Your signal');
+const goalScore=()=>Math.round(100*(1-TOL-noise))+'%';
+const pct=r=>fmt(r.percent,1)+'%';
+const signed=(v,d=3)=>(v<-.5*10**(-d)?'minus ':'')+fmt(Math.abs(v),d);
+const samplesFor=(z,n=NS)=>Array.from({length:n},(_,i)=>value(z,i*PERIOD/n));
+const diffArray=(a,b)=>a.map((v,i)=>v-b[i]);
+function signals(r=results[probe]){
+  const target=noise?observation:samplesFor(r.goal),mine=samplesFor(r.now);
+  return {target,mine,diff:diffArray(target,mine)}
+}
+function scoreText(){
+  const many=results.length>1;
+  return results.map((r,j)=>(many?letter(j)+' ':'')+pct(r)+(many&&r.ok?T(' pasuje',' matches'):'')).join(', ')
+}
+function progressName(i){
+  return [T('nieukończone','incomplete'),T('pokaz','demo'),T('z podpowiedzią','with hints'),T('samodzielnie','unaided')][statusList[i]||0]
+}
+function renderProgress(){
+  const solved=statusList.slice(0,bank.length).filter(x=>x>=2).length;
+  $('solved').textContent=T('Ukończono ','Completed ')+solved+T(' z ',' of ')+bank.length
+}
+function localise(){
+  document.documentElement.lang=lang;
+  document.title=T('WaveLab · Gra słuchowa','WaveLab · Audio game');
+  document.body.classList.toggle('contrast',!!options.high);
+  for(const node of all('[data-t],[data-i]'))node.innerHTML=(node.dataset.i?ico(node.dataset.i):'')+(node.dataset.t?T(...node.dataset.t.split('|')):'');
+  $('lang').textContent=T('EN','PL');$('lang').lang=T('en','pl');
+  tag('lang',T('EN · English','PL · Polski'));
+  $('rate').innerHTML=[.5,1,1.5,2].map(n=>`<option value="${n}">${num(n)}×</option>`).join('');
+  $('rate').value=String(options.rate);
+  const title=lesson?lesson==='move'?(duo()?T('Rozmieść dwa oscylatory','Position two oscillators'):T('Znajdź położenie oscylatora','Find the oscillator position')):(duo()?T('Dopasuj dwa rytmy','Match two rhythms'):T('Dopasuj częstotliwość','Match the frequency')):task[lang].split(' · ')[0];
+  $('title').textContent=title;
+  $('meta').textContent=T('Zadanie ','Puzzle ')+two(level+1)+T(' z ',' of ')+bank.length+'  ·  '+(noise?T('Szum · ','Noise · '):!lesson?T('Ekspert · ','Expert · '):'')+stageName(stageOf(task));
+  $('goal').textContent=noise?T('W pomiarze jest szum. Wystarczy uzyskać dopasowanie co najmniej ','The measurement includes noise. Reach a match of at least ')+goalScore()+'.':
+    !lesson?T('Dodaj oscylatory i dopasuj sumę fal we wszystkich punktach. Limit źródeł gracza wynosi ','Add oscillators and match the wave sum at all probes. Maximum player sources ')+k+'.':
+    lesson==='move'?T('Znasz częstotliwość. Zmieniaj położenie i słuchaj, jak zmienia się sygnał w punkcie A.','The frequency is fixed. Move the source and listen to how the signal changes at A.'):
+    duo()?T('Ustaw dwie częstotliwości tak, aby suma obu fal brzmiała jak wzór w punkcie A.','Tune both frequencies so the sum of the waves sounds like the target at A.'):
+    T('Posłuchaj wzoru, potem swojego sygnału. Ustaw suwak tak, aby oba brzmiały tak samo.','Listen to the target, then your signal. Move the slider until they sound alike.');
+  $('previous').disabled=previousLevel()<0;
+  $('skip').disabled=level===bank.length-1;
+  $('probeRow').hidden=task.probes.length<2;
+  $('probe').innerHTML=task.probes.map((p,j)=>`<option value="${j}">${letter(j)} · ${point(p)}</option>`).join('');
+  $('sourceRow').hidden=lesson&&k===1;
+  $('extras').hidden=!!lesson;
+  $('newNoise').hidden=!noise;
+  $('earTip').textContent=noise?T('Porównaj odtwarza pomiar, a potem model. Nawet przy dobrym dopasowaniu w różnicy słychać szum.','Compare plays the measurement, then your model. Even with a good fit, noise remains in the difference.'):
+    T('„Porównaj” odtwarza wzór, a po stuknięciu twój sygnał. Im cichsza różnica, tym lepsze dopasowanie.','Compare plays the target, then a tap and your signal. A quieter difference means a closer match.');
+  if(oneD&&!noise)$('earTip').textContent=T('Ton wznosi się i opada wraz z falą. „Porównaj” odtwarza wzór, a po stuknięciu twój sygnał.','The pitch rises and falls with the wave. Compare plays the target, a tap, then your signal.');
+  $('sound').textContent=readyText();
+  $('sequence').textContent=T('Najpierw ','First ')+targetName()+T(', potem twój sygnał. Oddziela je krótki stuk.',', then your signal. A tap separates them.');
+  $('diffWhat').textContent=targetName()+T(' minus twój sygnał. Dokładne dopasowanie daje ciszę.',' minus your signal. An exact match is silent.');
+  $('listenTarget').innerHTML=ico('play')+targetName();
+  $('targetKey').textContent=targetName();
+  $('tuneTitle').textContent=duo()?T('Dwa oscylatory','Two oscillators'):lesson?T('Twój oscylator','Your oscillator'):T('Twoje oscylatory','Your oscillators');
+  $('dials').innerHTML='';
+  const add=(id,param,j,what)=>{
+    const freq=param===2,min=freq?.5:0,max=freq?2:param===0?16:10,step=freq?.01:.5,
+      ticks=freq?[.5,1,1.5,2]:[0,max/2,max];
+    $('dials').insertAdjacentHTML('beforeend',`<div class="dial">
+      <div class="between"><label for="${id}">${what}</label><b id="${id}Val" aria-hidden="true"></b></div>
+      <div class="slider"><button data-adjust="-1" aria-label="${T('Zmniejsz o ','Decrease by ')+fmt(step)+(freq?' Hz':'')+' · '+what}">−</button>
+      <input id="${id}" class="mainSlider" aria-describedby="dialKeys" data-param="${param}" data-j="${j}" min="${min}" max="${max}" step="${step}" type="range">
+      <button data-adjust="1" aria-label="${T('Zwiększ o ','Increase by ')+fmt(step)+(freq?' Hz':'')+' · '+what}">+</button></div>
+      <div class="scale" aria-hidden="true">${ticks.map(v=>'<span>'+num(v)+'</span>').join('')}</div>
+    </div>`)
+  };
+  if(lesson!=='move'){
+    add('freq',2,duo()?0:-1,duo()?T('Częstotliwość 1','Frequency 1'):T('Częstotliwość','Frequency'));
+    if(duo())add('freq2',2,1,T('Częstotliwość 2','Frequency 2'))
+  }
+  if(lesson!=='tune'){
+    add('x',0,-1,T('Położenie x','Position x'));
+    if(!oneD)add('y',1,-1,T('Położenie y','Position y'))
+  }
+}
+function renderParams(){
+  for(const el of all('.mainSlider')){
+    const j=+el.dataset.j,param=+el.dataset.param,s=j<0?active():placed[j],v=s[param];
+    el.value=v;el.style.setProperty('--pc',100*(v-el.min)/(el.max-el.min)+'%');
+    const str=param===2?hz(v):num(v);
+    $(el.id+'Val').textContent=str;
+    el.setAttribute('aria-valuetext',str);
+    el.previousElementSibling.disabled=v<=+el.min;el.nextElementSibling.disabled=v>=+el.max;
+  }
+}
+function renderTrace(){
+  const {target,mine}=signals(),q=task.probes[probe];
+  $('probe').value=String(probe);
+  $('listenTitle').textContent=sensorName(probe);
+  $('where').textContent=point(q)+'  ·  '+T('4 sekundy sygnału','4 seconds of signal')+(noise?T('  ·  Pomiar ','  ·  Reading ')+(drawId+1):'');
+  $('modelKey').textContent=playerName();
+  $('listenMine').innerHTML=ico('play')+playerName();
+  const peak=Math.max(.6,...target.map(Math.abs),...mine.map(Math.abs)),scale=50/peak;
+  const path=a=>a.map((v,j)=>(j?'L':'M')+(580*j/a.length).toFixed(2)+' '+(60-v*scale).toFixed(2)).join('');
+  const gridLines=Array.from({length:9},(_,j)=>`<path d="M${j*72.5} 2v116"/>`).join('');
+  $('traces').innerHTML=`<g fill="none" stroke="var(--grid)" stroke-width="1">${gridLines}<path d="M0 10h580M0 60h580M0 110h580"/></g>
+  <path d="${path(target)}" fill="none" stroke="var(--sun)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="${path(mine)}" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`
+}
+function renderEditor(){
+  const v=active(),present=!!placed[chosen],n=sources().length;
+  $('undo').disabled=!historyList.length;
+  const labels=placed.slice(0,lesson?k:4).map((s,j)=>`<option value="${j}">${sourceName(j)+(s?' · '+hz(s[2]):T(' · pusty',' · empty'))}</option>`).join('');
+  if($('source').innerHTML!==labels)$('source').innerHTML=labels;
+  $('source').value=String(chosen);
+  $('insert').hidden=present;
+  $('remove').hidden=!present;
+  $('known').textContent=lesson==='tune'?placed.map((s,j)=>s?sourceName(j)+' · '+point(s):'').filter(Boolean).join('   /   '):
+    (present?sourceName(chosen):T('Jeszcze nie dodano. Ustawienia','Not yet added. Settings'))+' · '+hz(v[2])+(oneD?'':' · '+point(v));
+  $('focusRow').hidden=!present||n+task.fixed.length<2;
+  $('sourceListen').innerHTML=ico('play')+T('Fala ','Wave ')+(chosen+1);
+  $('sourceCompare').hidden=!duo()||!!noise;
+  $('sourceCompare').textContent=T('Porównaj falę ','Compare wave ')+(chosen+1);
+  $('tuneTip').textContent=!lesson?T('Użyte oscylatory ','Sources used ')+n+T(' z ',' of ')+k+'. '+(present?T('Wybierz pusty numer, aby dodać kolejny.','Select an empty slot to add another.'):T('Po ustawieniu parametrów wybierz „Dodaj oscylator”.','Set the values, then choose Add oscillator.')):
+    lesson==='tune'?(oneD&&task.guide.aid&&!noise?T('Liczba drgań wzoru w ciągu 4 sekund to ','Target cycles in 4 seconds ')+num(4*task.answer[0][2])+T('. Jeden herc to jedno drganie na sekundę.','. One hertz means one cycle per second.'):
+    T('Strzałki zmieniają częstotliwość co ','Arrow keys change the frequency by ')+hz(.01)+T('. Klawisze Page Up i Page Down zmieniają ją co ','. Page Up and Page Down change it by ')+hz(.25)+'.'):
+    T('Odległość od ','Distance to ')+letter(probe)+' · '+fmt(dist(v,task.probes[probe]))+'. '+T('Strzałki przesuwają źródło o pół jednostki.','The arrow keys move the source by half a unit.');
+  renderParams();
+  const r=results[probe];
+  $('score').textContent=pct(r);
+  $('fill').style.width=r.percent+'%';$('fill').parentElement.style.setProperty('--goal',goalScore());
+  $('feedback').classList.toggle('success',won);
+  $('verdict').textContent=outcome(false);
+  $('next').hidden=!won;
+  $('next').innerHTML=demo?T('Spróbuj samodzielnie','Try it yourself'):level===bank.length-1?T('Podsumowanie','Summary'):T('Następne zadanie','Next puzzle')+ico('next');
+}
+function outcome(detail){
+  if(won)return demo?T('Pokaz rozwiązania. Spróbuj samodzielnie, aby zaliczyć zadanie.','Solution demo. Try again on your own for credit.'):T('Brawo! Zadanie zaliczone.','Well done! Puzzle completed.');
+  if(hit)return T('Sygnał pasuje. Zmniejsz liczbę oscylatorów.','Match! Use fewer oscillators.');
+  const r=results[probe];
+  let msg=(results.length>1?letter(probe)+'. ':'')+T('Cel co najmniej ','Goal at least ')+goalScore()+(results.length>1?T(' w każdym punkcie.',' at each probe.'):' ');
+  if(noise)msg+=T(' Błąd RMS ',' RMS error ')+fmt(r.error,3)+T(', próg ',', limit ')+fmt(TOL+noise,3)+'.';
+  if(detail||checked){
+    if(duo()&&matched(chosen))msg+=T(' Pasuje fala ',' Wave matched ')+(chosen+1)+T('. Ustaw drugą falę.','. Adjust the other wave.');
+    else if(lesson==='tune'&&!noise)msg+=active()[2]<task.answer[chosen][2]?T(' Zwiększ częstotliwość.',' Raise the frequency.'):T(' Zmniejsz częstotliwość.',' Lower the frequency.');
+    else if(lesson==='move'&&!noise)msg+=T(' Spróbuj zmienić odległość od A.',' Try changing the distance to A.');
+    else if(!lesson&&sources().length<k)msg+=T(' Dodaj kolejny oscylator.',' Add another oscillator.')
+  }
+  return msg.trim()
+}
+
+let focusReturn=null,announceTimer;
+function notify(msg,delay=45){
+  clearTimeout(announceTimer);
+  const el=$($('sheet').open?'sheetRead':'readout');
+  el.textContent='';
+  announceTimer=setTimeout(()=>{if(!ear.isPlaying())el.textContent=msg},delay)
+}
+function openSheet(title,html){
+  ear.stop();clearTimeout(announceTimer);
+  const dialog=$('sheet');
+  if(!dialog.open)focusReturn=document.activeElement;
+  $('sheetTitle').textContent=title;$('sheetRead').textContent='';
+  $('sheetSound').hidden=true;$('sheetStop').hidden=true;
+  $('sheetBody').innerHTML=html;
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;$('sheetTitle').focus({preventScroll:true})
+}
+function closeSheet(){
+  ear.stop();clearTimeout(announceTimer);
+  if(!$('sheet').open)return;
+  $('sheet').close();$('sheetBody').replaceChildren();
+  if(focusReturn?.isConnected&&!focusReturn.disabled)focusReturn.focus({preventScroll:true});
+  focusReturn=null
+}
+function closeModal(){closeSheet()}
+function modal(title,body){openSheet(title,body)}
+function tasksSheet(summary=false){
+  const done=statusList.slice(0,bank.length).filter(x=>x>=2).length, first=pendingBasic();
+  openSheet(summary?T('Podsumowanie','Summary'):T('Wybierz zadanie','Choose a puzzle'),`<div class="stack">
+  <p>${T('Ukończone zadania ','Completed puzzles ')}${done} / ${bank.length}. ${T('Bez podpowiedzi ','Without hints ')}${statusList.filter(v=>v===3).length}.</p>
+  <label for="stageSel">${T('Etap','Stage')}</label>
+  <select id="stageSel">${stageGroups.map((ids,i)=>!ids.length?'':`<option value="${i}" ${canStart(ids[0])?'':'disabled'}>${i}. ${stageName(i)}${bank[ids[0]].guide?.noise?T(' z szumem',' with noise'):''} · ${ids[0]+1}–${ids.at(-1)+1}${canStart(ids[0])?'':T(' zablokowane',' locked')}</option>`).join('')}</select>
+  <label for="taskSel">${T('Zadanie','Puzzle')}</label><select id="taskSel"></select>
+  <button class="major" id="openTask">${T('Otwórz zadanie','Open puzzle')}</button>
+  ${first>=0?`<p>${T('Rozwiąż podstawowe zadania, aby odblokować pomiary z szumem. Pokaz rozwiązania nie daje zaliczenia.','Complete the basics to unlock noisy measurements. A demo does not earn credit.')}</p><button id="unfinished">${T('Pierwsze nieukończone zadanie numer ','First unfinished puzzle number ')}${first+1}</button>`:''}
+  <p>${T('Możesz wracać do swoich ustawień do zamknięcia lub odświeżenia strony. Zaliczenia zapisują się w tej przeglądarce, jeśli jest dostępna pamięć lokalna.','Your attempts stay available until you close or reload this page. Completed puzzles are saved in this browser when local storage is available.')}</p></div>`);
+  function stage(){
+    const ids=stageGroups[+$('stageSel').value];
+    $('taskSel').innerHTML=ids.map(i=>`<option value="${i}">${i+1}. ${esc(bank[i][lang])} · ${progressName(i)}</option>`).join('');
+    $('taskSel').value=String(ids.includes(level)?level:ids.find(i=>!(statusList[i]>=2))??ids[0])
+  }
+  $('stageSel').value=stageOf(task);stage();$('stageSel').onchange=stage;
+  $('openTask').onclick=()=>navigate(+$('taskSel').value);
+  if($('unfinished'))$('unfinished').onclick=()=>navigate(first)
+}
+function infoSheet(){
+  const q=task.probes[probe];
+  const info=(p,j,fixed=false)=>`<li>${fixed?T('Źródło stałe ','Fixed source ')+(j+1)+', '+point(p)+', '+hz(p[2]):sourceInfo(p,j)}. ${T('Odległość od ','Distance to ')}${letter(probe)} ${fmt(dist(q,p))}. ${T('Opóźnienie ','Delay ')}${fmt(dist(q,p)/C)} s. <button data-only="${(fixed?'f':'p')+j}">${T('Posłuchaj','Listen')} ${fixed?T('źródła stałego ','to fixed source '):T('oscylatora ','to oscillator ')}${j+1}</button></li>`;
+  openSheet(T('Opis układu','Setup description'),`<div class="stack">
+  <p class="note">${sensorName(probe)}, ${point(q)}. ${T('Sonda mierzy sumę wychyleń wszystkich aktywnych źródeł.','The probe measures the sum of all active displacements.')}</p>
+  <h3>${T('Pomiary i dopasowanie','Measurements and matches')}</h3>
+  <ul>${results.map((r,j)=>`<li>${sensorName(j)}, ${point(r.q)}. ${pct(r)}. ${T('Błąd RMS ','RMS error ')}${fmt(r.error,4)}. ${r.ok?T('Pasuje.','Match.'):T('Jeszcze nie pasuje.','No match yet.')}</li>`).join('')}</ul>
+  <h3>${T('Aktywne źródła','Active sources')}</h3>
+  ${sources().length+task.fixed.length?'<ul>'+task.fixed.map((p,j)=>info(p,j,true)).join('')+placed.map((p,j)=>p?info(p,j):'').join('')+'</ul>':T('Dodaj oscylator.','Add an oscillator.')}
+  ${noise?`<h3>${T('Pomiar z szumem','Noisy measurement')}</h3><p>${T('Poziom szumu RMS ','Noise RMS ')}${fmt(noise)}. ${T('Błąd dopuszczalny ','Maximum error ')}${fmt(TOL+noise)}. ${T('Najmniejszy możliwy błąd ','Smallest possible error ')}${fmt(fitStats.best,4)}. ${T('Liczba pasujących ustawień ','Matching settings ')}${fitStats.accepted} / ${fitStats.n}. ${T('Dla czystego pomiaru ','For a clean reading ')}${baseStats.accepted}.</p>`:''}
+  <p>${T('Prędkość fali wynosi 3 jednostki na sekundę. Im dalej od źródła, tym później dociera fala i tym mniejsza jest jej amplituda.','Wave speed is 3 units per second. A more distant source produces a later, weaker signal.')}</p></div>`);
+  all('[data-only]').forEach(b=>b.onclick=()=>{
+    const [type,i]=b.dataset.only,s=(type==='f'?task.fixed:placed)[+i];
+    listen([{label:b.textContent,samples:samplesFor(spectrum([s],q),512)}])
+  })
+}
+function sampleSheet(){
+  const {target,mine,diff}=signals();
+  const a=[target,mine,diff].map(analyseSamples);
+  const ampText=(c,i)=>fmt(Math.hypot(...c[i]),3);
+  openSheet(T('Próbki i widmo','Samples and spectrum'),`<div class="stack">
+  <p>${sensorName(probe)}, ${point(task.probes[probe])}. ${T('Przesuwaj suwak, aby odczytać kolejne próbki. W ciągu sekundy pobieramy 32 próbki.','Move the slider to read one sample at a time. There are 32 samples per second.')}</p>
+  <label for="sampleAt">${T('Numer próbki','Sample number')}</label>
+  <input id="sampleAt" type="range" min="1" max="128" value="1" step="1">
+  <p class="note" id="sampleText"></p>
+  <div class="line"><button id="minusSample">${T('Poprzednia próbka','Previous sample')}</button><button id="plusSample">${T('Następna próbka','Next sample')}</button></div>
+  <h3>${T('Transformata Fouriera','Fourier transform')}</h3>
+  <p>${T('Widmo mówi, jak silne są poszczególne drgania. Z 128 próbek wyliczamy amplitudy dla siedmiu częstotliwości. Największa liczba w kolumnie wskazuje najsilniejszą z nich.','The spectrum measures the strength of each oscillation. We compute amplitudes for seven frequencies from 128 samples. The largest value in each column identifies the strongest of these frequencies.')}</p>
+  <div class="tableWrap"><table><caption>${T('Amplitudy w punkcie ','Amplitudes at ')}${letter(probe)}</caption><thead><tr>${['Hz',targetName(),playerName(),T('Różnica','Difference')].map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead>
+  <tbody>${F.map((f,i)=>`<tr><th scope="row">${fmt(f)}</th>${a.map(c=>'<td>'+ampText(c,i)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
+  <p>${T('Widmo różnicy liczymy po odjęciu sygnałów w czasie. Zgodność amplitud nie gwarantuje zgodności faz. Częstotliwość między wierszami tabeli może dać kilka prążków.','The difference spectrum is computed after subtracting the time signals. Equal amplitudes can hide different phases. A frequency between the listed values can appear in several bins.')}</p></div>`);
+  const range=$('sampleAt');
+  function show(){
+    const i=+range.value-1;
+    const txt=(i+1)+T(' z 128. Czas ',' of 128. Time ')+fmt(i/32,3)+' s. '+targetName()+' '+signed(target[i])+'. '+playerName()+' '+signed(mine[i])+'. '+T('Różnica ','Difference ')+signed(diff[i])+'.';
+    range.setAttribute('aria-valuetext',txt);$('sampleText').textContent=txt;
+    if(document.activeElement!==range&&document.activeElement!==$('sheetTitle'))notify(txt,220)
+  }
+  range.oninput=show;show();
+  $('minusSample').onclick=()=>{range.stepDown();show()};$('plusSample').onclick=()=>{range.stepUp();show()}
+}
+function hintSheet(){
+  let idx=Math.min(chosen,k-1);
+  openSheet(T('Podpowiedzi','Hints'),`<div class="stack"><p>${T('Wybierz źródło i odkrywaj kolejne wskazówki. Możliwe są też inne poprawne rozwiązania.','Choose a source and reveal hints one at a time. Other valid solutions may exist.')}</p>
+  ${k>1?`<label for="hintSource">${T('Oscylator do podpowiedzi','Oscillator for hints')}</label><select id="hintSource">${task.answer.map((s,i)=>'<option value="'+i+'">'+sourceName(i)+'</option>').join('')}</select>`:''}
+  <p class="note" id="hintText"></p>
+  <div class="line"><button id="hintFreq" class="major" ${lesson==='move'?'hidden':''}>${T('Częstotliwość','Frequency')}</button>
+  <button id="hintPos" class="major" ${lesson==='tune'?'hidden':''}>${T('Położenie','Position')}</button></div>
+  <button id="useHint">${T('Zastosuj ujawnione dane','Apply revealed values')}</button>
+  <details><summary>${T('Całe rozwiązanie','Full solution')}</summary>
+  <p>${T('Pokaz ustawi wszystkie źródła bez zaliczenia zadania.','A demo sets all sources without awarding credit.')}</p><button id="solution">${T('Pokaż rozwiązanie','Show solution')}</button></details></div>`);
+  function show(say=false){
+    const p=task.answer[idx],h=hints[idx],q=task.probes[probe];
+    const messages=[sourceName(idx)+'.'];
+    if(lesson!=='move')messages.push(h.f?T('Częstotliwość ','Frequency ')+hz(p[2])+'.':T('Nieznana częstotliwość.','Frequency unknown.'));
+    if(lesson!=='tune'){
+      if(h.loc===0)messages.push(T('Nieznane położenie.','Position unknown.'));
+      if(h.loc>=1&&h.loc<3)messages.push((p[0]<8?T('Lewa połowa','Left half'):T('Prawa połowa','Right half'))+(oneD?'':p[1]<5?T(', dolna część',', lower part'):T(', górna część',', upper part'))+'.');
+      if(h.loc===2)messages.push(T('Odległość od ','Distance to ')+letter(probe)+' '+fmt(dist(p,q),3)+'.');
+      if(h.loc===3)messages.push(point(p)+'.')
+    }
+    $('hintText').textContent=messages.join(' ');
+    $('hintFreq').setAttribute('aria-disabled',h.f);$('hintPos').setAttribute('aria-disabled',h.loc===3);
+    $('hintPos').textContent=[T('Wskaż obszar','Reveal region'),T('Podaj odległość','Reveal distance'),T('Podaj położenie','Reveal position'),T('Położenie znane','Position revealed')][h.loc];
+    $('useHint').disabled=!(h.f||h.loc===3);
+    if(say)notify($('hintText').textContent)
+  }
+  if($('hintSource')){$('hintSource').value=idx;$('hintSource').onchange=e=>{idx=+e.target.value;show(true)}}
+  $('hintFreq').onclick=()=>{const h=hints[idx];if(!h.f){h.f=true;hintCount++}show(true)};
+  $('hintPos').onclick=()=>{const h=hints[idx];if(h.loc<3){h.loc++;hintCount++}show(true)};
+  $('useHint').onclick=()=>{const h=hints[idx];applyHint(idx,h.f&&h.loc===3?'all':h.f?'f':'loc');notify(sourceInfo(placed[idx],idx)+'. '+outcome(true))};
+  $('solution').onclick=()=>{solve();notify(outcome(false)+' '+sources().map((p,j)=>sourceInfo(p,j)).join('. '))};
+  show()
+}
+function helpSheet(){
+  openSheet(T('Jak grać bez patrzenia','How to play without looking'),`<div class="stack">
+  <ol>${T(`<li>Oscylator wytwarza falę. Sonda mierzy drgania w jednym punkcie. Twój cel to odtworzyć sygnał w każdej sondzie.</li>
+  <li>Wybierz „Wzór”. Gdy wychylenie rośnie, ton idzie w górę. Gdy wychylenie maleje, ton opada. Jedno wzniesienie i jeden spadek to pełny cykl. Jeden cykl na sekundę to 1 Hz.</li>
+  <li>„Porównaj” odtwarza kolejno wzór i twój sygnał. Oddziela je stuk. Zmień suwak strzałkami. W pierwszym zadaniu wystarczy dopasować tempo wznoszenia i opadania tonu.</li>
+  <li>Włącz „Różnicę”. Przy idealnym dopasowaniu panuje cisza. Prawie taki sam sygnał też może wystarczyć. Wynik obliczamy z pierwiastka średniego kwadratu różnic między próbkami.</li>
+  <li>Wybierz „Sprawdź wynik”. Po zaliczeniu przejdź do następnego zadania. W pomiarach z szumem wystarczy zmieścić się w podanym progu. Na poziomie eksperckim wybierz numer źródła, ustaw parametry i dodaj je do układu.</li>`,
+  `<li>An oscillator produces a wave. A probe measures motion at one point. Reproduce the target at every probe.</li>
+  <li>Play Target. The pitch rises and falls with displacement. A full rise and fall is one cycle. One cycle per second is 1 Hz.</li>
+  <li>Compare plays the target, a tap, then your signal. Move the slider with the arrow keys. The first puzzle asks you to match the pace of the rises and falls.</li>
+  <li>Listen to Difference. An exact match is silent. A close match can also be enough. The score uses the root mean square error.</li>
+  <li>Check your result. Once solved, go on to the next puzzle. Noisy tasks have a larger error tolerance. For expert puzzles, choose a source number, set its parameters and add it.</li>`)}</ol>
+  <h3>${T('Klawiatura i czytnik ekranu','Keyboard and screen reader')}</h3>
+  <p>${T('Użyj Tab i Shift z Tab, aby przechodzić między elementami. Enter lub spacja uruchamia przycisk. Strzałki zmieniają suwak. Na suwaku oscylatora Enter odtwarza porównanie, a Shift z Enter różnicę. Jeśli czytnik przechwytuje strzałki, przejdź do trybu formularzy. Escape zatrzymuje odsłuch lub zamyka okno. Skróty cyframi włączysz w Opcjach.','Tab and Shift plus Tab move between controls. Enter or Space activates a button. Arrow keys move sliders. On an oscillator slider Enter plays the comparison and Shift with Enter plays the difference. Use forms mode if the screen reader intercepts arrows. Escape stops audio or closes a dialog. Enable number shortcuts in Settings.')}</p>
+  <p>${T('„Opisz układ” podaje współrzędne i wyniki dla każdej sondy. „Próbki i widmo” udostępnia liczby także wtedy, gdy nie korzystasz z dźwięku.','Describe setup gives positions and scores at every probe. Samples and spectrum provides numerical readings even when sound is off.')}</p>
+  <button id="helpTry" class="major">${T('Przejdź do odsłuchu','Go to listening')}</button></div>`);
+  $('helpTry').onclick=()=>{closeSheet();$('listenTarget').focus()}
+}
+function prefsSheet(){
+  const opt=(key,title)=>`<label class="checkLabel"><input type="checkbox" id="opt${key}" ${options[key]?'checked':''}>${title}</label>`;
+  openSheet(T('Opcje','Settings'),`<div class="stack">
+  <label for="volume">${T('Głośność fal','Wave volume')} <span id="volText"></span></label>
+  <input type="range" min="0" max="100" step="5" id="volume" value="${options.volume}">
+  <button id="soundTest" class="major">${T('Test dźwięku. Cztery drgania','Test audio. Four cycles')}</button>
+  ${opt('high',T('Wysoki kontrast','High contrast'))}
+  ${opt('live',T('Ogłaszaj wynik po zmianie ustawień','Announce match after adjustments'))}
+  ${opt('keys',T('Włącz skróty cyframi w grze','Enable number shortcuts in the game'))}
+  <p>${T('1 odtwarza wzór, 2 twój sygnał, 3 porównanie, 4 różnicę, 0 zatrzymuje dźwięk. Na suwaku skróty działają też w trybie formularzy, jeśli czytnik przekazuje klawisze do strony.','1 plays the target, 2 your signal, 3 the comparison, 4 the difference and 0 stops playback. Shortcuts on sliders work in forms mode if your reader passes the keys to this page.')}</p>
+  <p>${T('Do odczytu tekstów użyj swojego czytnika ekranu. Gra nie uruchamia własnej mowy. Słuchawki są opcjonalne.','Use your screen reader for speech. The game has no built-in voice. Headphones are optional.')}</p></div>`);
+  const setVol=()=>{$('volText').textContent=options.volume+'%';$('volume').setAttribute('aria-valuetext',options.volume+'%')};
+  setVol();$('volume').oninput=e=>{options.volume=+e.target.value;ear.setVolume(options.volume/100);setVol();storePrefs()};
+  $('soundTest').onclick=()=>listen([{label:T('Test dźwięku','Audio test'),samples:Array.from({length:512},(_,j)=>.6*Math.sin(TAU*j/128))}]);
+  for(const key of ['high','live','keys'])$('opt'+key).onchange=e=>{
+    options[key]=e.target.checked;document.body.classList.toggle('contrast',options.high);storePrefs()
+  }
+}
+
+const options={volume:55,rate:1,high:false,live:true,keys:false};
+const prefKey='wave.audio.settings.1';
+try{
+  const o=JSON.parse(localStorage.getItem(prefKey));
+  if(o){
+    for(const k of ['high','keys','live'])if(typeof o[k]==='boolean')options[k]=o[k];
+    if([.5,1,1.5,2].includes(o.rate))options.rate=o.rate;
+    if(Number.isFinite(o.volume))options.volume=clamp(o.volume,0,100)
+  }
+}catch{}
+function storePrefs(){try{localStorage.setItem(prefKey,JSON.stringify(options))}catch{}}
+ear.setVolume(options.volume/100);ear.setRate(options.rate);
+let playingList=[];
+function readyText(){return options.volume?T('Gotowe do odsłuchu','Ready to listen'):T('Wyciszono w opcjach','Muted in settings')}
+function earStatus(index,label,phase){
+  const sheet=$('sheet').open,active=phase==='playing',err=phase==='error';
+  const silent=active&&playingList[index]?.samples.every(v=>Math.abs(v)<1e-10);
+  const msg=err?T('Brak dźwięku. Włącz odtwarzanie w przeglądarce lub wybierz Próbki i widmo.','Audio unavailable. Allow sound in the browser or open Samples and spectrum.'):
+    active?((playingList.length>1?(index+1)+' / '+playingList.length+' · ':'')+label+(silent?T(' · cisza',' · silence'):'')):readyText();
+  if(sheet){
+    $('sheetSound').hidden=!active&&!err;$('sheetSound').textContent=msg;
+    $('sheetStop').hidden=!active&&document.activeElement!==$('sheetStop')
+  }else $('sound').textContent=msg;
+  if(err)notify(msg);
+  // No voice over playing clips. Tell a reader user when the waveform was silent.
+  if(phase==='done'&&playingList.length){
+    const zero=playingList.filter(c=>c.samples.every(v=>Math.abs(v)<1e-10));
+    notify(zero.length?zero.map(c=>c.label+T('. Zerowy sygnał, cisza.','. Zero signal, silence.')).join(' '):T('Koniec odsłuchu.','Playback finished.'),100)
+  }
+}
+function stopSound(){
+  clearTimeout(announceTimer);
+  const was=ear.isPlaying();
+  ear.stop();
+  if(was)notify(T('Odsłuch zatrzymany.','Playback stopped.'))
+}
+function listen(clips){
+  clearTimeout(announceTimer);
+  if(options.volume===0){
+    const msg=T('Głośność wynosi zero. Zmień ją w opcjach.','Volume is zero. Change it in settings.');
+    if($('sheet').open){$('sheetSound').hidden=false;$('sheetSound').textContent=msg}
+    else $('sound').textContent=msg;
+    notify(msg);return
+  }
+  playingList=clips;
+  ear.play(clips)
+}
+function playGame(which){
+  const r=results[probe],{mine,target,diff}=signals(r);
+  const seq=[{label:targetName(),samples:target},{label:playerName(),samples:mine},{label:T('Różnica','Difference'),samples:diff}];
+  if(which===3)listen(seq.slice(0,2));
+  else if(which===5||which===6){
+    if(!placed[chosen])return;
+    const wave={label:sourceName(chosen),samples:samplesFor(spectrum([placed[chosen]],task.probes[probe]))};
+    if(which===6&&duo()&&!noise)listen([{label:targetName()+' '+(chosen+1),samples:samplesFor(focusResult(chosen).goal)},wave]);
+    else listen([wave])
+  }else listen([seq[which===4?2:which-1]])
+}
+function navigate(i){
+  closeSheet();ear.stop();clearTimeout(announceTimer);
+  goTo(i)
+}
+function feedbackAtChange(prev,force=false){
+  const r=results[probe],trial=!placed[chosen];
+  const delta=r.error-prev;
+  const how=trial?T('Ustawienia oczekują na dodanie.','Settings ready to add.'):Math.abs(delta)<1e-10?'':delta<0?T('Lepsze dopasowanie.','Closer match.'):T('Gorsze dopasowanie.','Poorer match.');
+  const msg=won?outcome(false)+' '+scoreText():how+(trial?'':' '+letter(probe)+' '+pct(r));
+  if(options.live||won||force)notify(msg,force?55:390)
+}
+function adjust(el,v,record=true){
+  ear.stop();
+  const old=results[probe].error,j=+el.dataset.j;
+  if(j>=0&&chosen!==j)selectSlot(j);
+  setParam(+el.dataset.param,v,record);
+  if(!sliding)feedbackAtChange(old)
+}
+let pointerRange=null,priorError=0;
+$('dials').addEventListener('pointerdown',e=>{
+  if(e.target.type!=='range'||pointerRange)return;
+  pointerRange=e.target;sliding=true;pointerRange.madeChange=false;priorError=results[probe].error
+});
+$('dials').addEventListener('input',e=>{
+  const el=e.target;if(el.type!=='range')return;
+  adjust(el,+el.value,el!==pointerRange||!el.madeChange);el.madeChange=true
+});
+function endSlide(){
+  if(!pointerRange)return;
+  const changedIt=pointerRange.madeChange;pointerRange=null;sliding=false;
+  if(changedIt){changed();feedbackAtChange(priorError)}
+}
+for(const ev of ['pointerup','pointercancel','blur'])window.addEventListener(ev,endSlide);
+$('dials').addEventListener('change',endSlide);
+$('dials').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-adjust]');if(!btn)return;
+  const el=btn.parentElement.querySelector('input');
+  adjust(el,+el.value+(+btn.dataset.adjust)*(+el.step));
+  if(btn.disabled)el.focus();
+  notify(el.labels[0].textContent+' '+el.getAttribute('aria-valuetext')+'. '+(won?outcome(false):(!placed[chosen]?T('Jeszcze nie dodano.','Not added yet.'):scoreText())),260)
+});
+$('dials').addEventListener('keydown',e=>{
+  if(e.target.type!=='range'||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='Enter'){e.preventDefault();if(!e.repeat)playGame(e.shiftKey?4:3);return}
+  if(!['PageDown','PageUp'].includes(e.key))return;
+  e.preventDefault();const el=e.target;
+  adjust(el,+el.value+(e.key==='PageUp'?1:-1)*(el.dataset.param==='2'?.25:2))
+});
+$('sheet').addEventListener('cancel',e=>{e.preventDefault();if(ear.isPlaying())stopSound();else closeSheet()});
+$('close').onclick=closeSheet;
+$('sheetBody').onclick=e=>{const btn=e.target.closest('button[data-task]');if(btn)navigate(+btn.dataset.task)};
+$('sheetStop').onclick=$('stop').onclick=stopSound;
+$('sheetStop').onblur=()=>{if(!ear.isPlaying())$('sheetStop').hidden=true};
+$('prefs').onclick=prefsSheet;$('tasks').onclick=()=>tasksSheet();$('help').onclick=helpSheet;
+$('rate').onchange=e=>{ear.stop();options.rate=+e.target.value;ear.setRate(options.rate);storePrefs()};
+$('lang').onclick=()=>{
+  ear.stop();clearTimeout(announceTimer);lang=lang==='pl'?'en':'pl';save();localise();renderTrace();renderEditor();renderProgress();$('title').focus()
+};
+$('source').onchange=e=>{
+  ear.stop();selectSlot(+e.target.value);notify($('known').textContent)
+};
+$('probe').onchange=e=>{
+  ear.stop();probe=+e.target.value;renderTrace();renderEditor();notify(sensorName(probe)+', '+point(task.probes[probe])+'. '+pct(results[probe]))
+};
+$('insert').onclick=()=>{
+  ear.stop();insert();$('source').focus();notify(sourceInfo(placed[chosen],chosen)+'. '+scoreText()+'. '+outcome(false))
+};
+$('remove').onclick=()=>{
+  ear.stop();erase();$('source').focus();notify(T('Usunięto. ','Removed. ')+$('known').textContent+'. '+scoreText())
+};
+$('sourceListen').onclick=()=>playGame(5);$('sourceCompare').onclick=()=>playGame(6);
+for(const [i,id] of ['listenTarget','listenMine','compare','listenDiff'].entries())$(id).onclick=()=>playGame(i+1);
+$('previous').onclick=()=>navigate(previousLevel());
+$('skip').onclick=()=>navigate(level+1);
+$('next').onclick=()=>{
+  if(demo){ear.stop();start(level,true)}
+  else if(level===bank.length-1)tasksSheet(true);
+  else navigate(nextLevel())
+};
+$('newNoise').onclick=()=>{
+  ear.stop();prepareNoise(noise,true);changed();notify(T('Nowy pomiar numer ','New measurement number ')+(drawId+1)+'. '+scoreText()+'. '+outcome(false))
+};
+$('check').onclick=()=>{
+  ear.stop();checked=true;renderEditor();
+  notify(scoreText()+'. '+outcome(true)+(won?T(' Przejdź do przycisku ',' Go to ')+$('next').textContent:''))
+};
+$('undo').onclick=()=>{
+  ear.stop();undo();if($('undo').disabled)$('tuneTitle').focus();
+  notify(T('Cofnięto. ','Undone. ')+$('known').textContent+'. '+scoreText()+'. '+outcome(false))
+};
+$('reset').onclick=()=>{ear.stop();start(level,true);notify(T('Próba od początku.','Attempt restarted.'))};
+$('hint').onclick=hintSheet;$('describe').onclick=infoSheet;$('samples').onclick=sampleSheet;
+$('probeLab').onclick=openProbeLab;$('sumLab').onclick=openSumLab;
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
+  if(e.key==='Escape'){
+    if(ear.isPlaying()){e.preventDefault();stopSound()}
+    else if($('sheet').open){e.preventDefault();closeSheet()}
+    return
+  }
+  if(!options.keys||e.repeat||e.target.tagName==='SELECT'||e.target.isContentEditable)return;
+  if(e.key==='0'){e.preventDefault();stopSound();return}
+  if($('sheet').open)return;
+  if('1234'.includes(e.key)&&e.key.length===1){e.preventDefault();playGame(+e.key)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ear.stop()});
+window.addEventListener('pagehide',()=>ear.stop());
+const incoming=new URLSearchParams(location.search);
+const requested=Number(incoming.get('task'))-1;
+start(Number.isInteger(requested)&&canStart(requested)?requested:level);
+if(incoming.get('demo')==='superposition')openSumLab();
+else if(incoming.get('demo')==='twins')openProbeLab();
+else if(incoming.get('help')==='1')helpSheet();
+else if(requested>=0&&requested<bank.length&&!canStart(requested))goTo(requested);
+
+</script>
+</body></html>

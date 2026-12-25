@@ -1,0 +1,170 @@
+MATEMATYKA PRZEZ DŹWIĘK I DOTYK
+Trzy doświadczenia dla klasy. English instructions follow.
+Dioscuri TDA · Paweł Dłotko
+
+Zanim zaczniecie
+
+Otwórz index.html w katalogu z grami. Wybierz język. Tab i Shift+Tab
+przenoszą między elementami. Użyj Enter na przycisku i spacji na polu
+wyboru. Na suwakach działają strzałki. Jeśli czytnik przechodzi do
+kolejnego wiersza, włącz tryb formularzy. Escape zatrzymuje dźwięk.
+Zacznij od małej głośności. Każde z trzech ćwiczeń można przeprowadzić
+również na podstawie opisów tekstowych, np. z linijką brajlowską.
+
+1. GRAMY W CHAOS
+
+Jak usłyszeć efekt motyla?
+Wybierz układ Lorenza, odstęp 0,50, 32 pary i „Ustaw zero”.
+Wybierz „Oblicz pary”, następnie „Odtwarzaj od tego miejsca”.
+W każdej parze najpierw słychać stan A, potem stan B. Niski ton to L,
+wysoki to P. Dwa takie same tony oznaczają zgodność symboli.
+Przerwij odsłuch. Zmień przesunięcie na 0,001 i powtórz próbę.
+Wybierz „Do pierwszej różnicy”, a następnie „Powtórz odczyt”.
+Cofnij się o jedną parę. Co dokładnie się zmieniło? Czy przed tą chwilą
+oba punkty na pewno się pokrywały, czy tylko były po tej samej stronie?
+Powtórz dla jednej milionowej oraz dla dolnego ramienia wahadła.
+Tę samą próbę można wykonać bez dźwięku przyciskami „Poprzedni”,
+„Podaj odczyt” i „Następny”. Dostępny jest też zapis TXT.
+
+Czy da się wygrać z monetą?
+Wybierz „Twoja prognoza”, następnie „Po jednej literze”. Ustalcie z góry
+liczbę prób, np. 20. Typujcie ostatnią słyszaną lub przeczytaną literę.
+Porównajcie wyniki dla odstępów 0,05 oraz 3,50. Zapiszcie wynik przed
+zmianą odstępu. Zmiana rozpoczyna doświadczenie od nowa.
+Wiersz „Układ” podaje zgodność typów z ruchem układu. Wiersz „Moneta”
+porównuje te same typy z jedną niezależnie wylosowaną serią rzutów.
+Trzecia informacja mówi, jak często losowe typowanie dałoby wynik gracza
+lub lepszy przy ustalonej liczbie prób. Dla uczciwej monety średnia to
+50 procent. Dla kolejnych odczytów ruchu nie ma takiej ogólnej reguły.
+Przypomnijcie sobie odbicia w modelu symetrycznej deski Galtona. Czy
+ostatnie odbicie pomaga tam przewidzieć następne?
+
+Jak długo czekać na wzór?
+Wybierzcie „Szukanie ciągu”, układ Lorenza i odstęp 3,50. Poszukajcie
+LPPPLPPPLLLP bez przerw. Zanotujcie numery początku i końca. Liczba
+odczytów do ukończenia wzoru obejmuje także wszystkie jego litery.
+Dla niezależnych rzutów uczciwą monetą średni czas oczekiwania na ten
+wzór to 4100 rzutów. Poza całym wzorem jego dwuliterowy początek LP
+jest też zakończeniem. Stąd 2 do potęgi 12 plus 2 do potęgi 2.
+Nie każdy wzór musi wystąpić w danym układzie i przy danym odczycie.
+Można sprawdzić postęp, wstrzymać lub zakończyć szukanie. Przy bardzo
+małych przesunięciach obliczenia wykorzystują przybliżenie liniowe.
+Wszystkie czasy są wynikami symulacji numerycznej.
+
+2. WIESZANIE OBRAZÓW
+
+Przygotuj dwa wyczuwalne kołki, A po lewej i B po prawej, oraz sznurek.
+Ustal, z której strony wspólnie rozpoznajecie kierunek obrotu. Użyj
+modelu do śledzenia ruchów. Nie potrzeba ciężkiego obrazu.
+Przejdź przez „Jak grać? Przykład krok po kroku”. W zadaniu pierwszym
+sprawdź, co się dzieje po wyjęciu samego A, a potem samego B.
+Przywróć oba kołki. Zmień sposób owinięcia. Spróbuj sprawić, żeby
+usunięcie któregokolwiek kołka uwalniało sznurek.
+W razie potrzeby otwórz „Jak rozwinął się sznurek?” i przechodź po jednym
+kroku. Które dwa ruchy stały się sąsiadami po usunięciu kołka?
+Wybierz „Sprawdź wszystkie przypadki”. Możesz wrócić do wcześniejszej
+próby. Jeśli korzystasz z czytnika, pozostaw dodatkowy głos wyłączony.
+Opcjonalny stały ton oznacza, że obraz wisi, a opadający, że spada.
+
+3. WAVELAB · GRA W FALE
+
+W pierwszym zadaniu wybierz „Porównaj”. Najpierw usłyszysz wzór,
+a po stuknięciu swój sygnał. Przesuń suwak częstotliwości strzałką
+i porównaj sygnały jeszcze raz. Wybierz „Różnica”. Im ciszej ją słychać,
+tym lepiej dopasowane są sygnały. Przy dokładnej zgodności zapada cisza.
+Wybierz „Sprawdź wynik”. Aby odczytać wartości bez dźwięku, otwórz
+„Próbki i widmo”. W zadaniach z szumem nawet po zaliczeniu zadania
+możesz słyszeć szum w różnicy.
+
+Otwórz „Superpozycja fal”. Posłuchaj obu fal osobno, a potem ich sumy.
+Kiedy fale się wzmacniają, a kiedy się wygaszają?
+
+Próba dostępności przed pokazem
+
+Poproś uczestnika o samodzielne znalezienie pierwszej różnej pary,
+wyjęcie jednego kołka i odczyt wartości w wybranej sondzie. Sprawdźcie,
+czy łatwo znaleźć aktualny wynik, przerwać dźwięk i wrócić po pomyłce.
+Zanotuj system, przeglądarkę, czytnik oraz element, przy którym potrzebna
+była pomoc. Testy klawiatury i obliczeń nie zastępują takiej próby.
+
+
+MATHS THROUGH SOUND AND TOUCH
+Three classroom activities · Dioscuri TDA · Paweł Dłotko
+
+Getting started
+
+Open index.html in the games folder. Choose English. Use Tab and Shift+Tab
+to navigate, Enter for buttons, Space for checkboxes and arrow keys for
+sliders. If arrows move the reading cursor, switch to forms mode. Escape
+stops sound. Start at low volume. You can also use text descriptions and
+a braille display to work through all three activities without audio.
+
+1. PLAYING WITH CHAOS
+
+How can you hear the butterfly effect?
+Select Lorenz, interval 0.50 and 32 pairs. Choose Set zero, Calculate
+pairs, then Play from here. Each pair plays A first and B second. A low
+tone means L, a high tone means R. Equal tones mean matching symbols.
+Stop playback. Change the offset to 0.001 and try again. Choose Jump to
+first difference and Replay reading. Go back one pair. What changed?
+Did matching symbols mean the points occupied the same position, or
+just the same wing? Repeat with an offset of one millionth, then with
+the lower rod of the pendulum. For silent play use Previous, Read this
+result and Next. You can also download the transcript as a text file.
+
+Can you beat random guessing?
+Choose Your prediction and One guess at a time. Agree on a fixed number
+of guesses in advance, for example 20. Always repeat the last symbol.
+Compare the scores for intervals 0.05 and 3.50. Record each result
+before changing the interval, which restarts the experiment.
+The system score counts your matches with the motion. The coin score
+counts how often the same guesses matched one independent set of tosses.
+The third result gives the chance of random guessing equalling or beating
+your system score for a fixed number of trials. An independent fair coin
+averages 50 percent. Successive readings of a dynamical system need not
+follow this rule. On a symmetric Galton board, would knowing the last
+bounce help predict the next one?
+
+How long until a pattern appears?
+Choose Find a sequence, Lorenz and interval 3.50. Search for LRRRLRRRLLLR
+without gaps. Record both endpoints. The waiting time counts through the
+last symbol of the pattern. For independent fair coin tosses, the mean
+wait is 4100 tosses. The two-symbol prefix LR is also a suffix, giving
+two to the twelfth power plus two squared. A particular trajectory may
+never produce a given word. You can request progress, pause or cancel.
+We approximate very small offsets by linearisation until the separation
+is large enough. Timing results come from numerical simulations.
+
+2. HANGING PICTURES
+
+Use two tactile pegs, A on the left and B on the right, and some string.
+Agree which side you face when describing clockwise turns. Follow the
+turns on your model. No heavy picture is needed.
+Try How to play, step by step. For the first puzzle, test removing A
+alone and then B alone. Restore both pegs and change the turns. Try to
+release the string when either peg is removed. Open How did the string
+unwind? and step through the cancellations. Which turns became adjacent
+when a peg was removed? Choose Check all cases. You can revisit earlier
+attempts. Leave the extra browser voice off when using a screen reader.
+With optional sounds enabled, a steady tone means the picture hangs.
+A falling tone means it drops.
+
+3. WAVELAB · WAVE PUZZLES
+
+In the first puzzle, choose Compare. You will hear the target, a tap,
+then your signal. Use an arrow key on the frequency slider and compare
+again. Choose Difference. The quieter the difference, the closer the
+match. An exact match is silent. Choose Check result. To read values
+without sound, open Samples and spectrum. In noisy puzzles you may
+still hear noise in the difference after you pass.
+
+Open Wave superposition. Listen to the two waves separately, then to
+their sum. When do they reinforce each other and when do they cancel?
+
+Before the session
+
+Invite a participant to find the first different pair, remove a peg and
+read a value from a chosen probe independently. Check whether the player
+can locate the result, stop sound and recover from a mistake. Note the
+operating system, browser, screen reader and the exact step where help
+was needed. Software and keyboard tests cannot replace this trial.
