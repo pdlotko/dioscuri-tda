@@ -18,8 +18,8 @@
         <span data-lang="pl" lang="pl"><a href="outreach/accessible/index.html?lang=pl">Dla osób niewidomych i słabowidzących</a></span>
         <span data-lang="en" lang="en"><a href="outreach/accessible/index.html?lang=en">For blind and low-vision users</a></span>
       </h2>
-      <p data-lang="pl" lang="pl">Deska Galtona i harmonograf z dźwiękiem oraz karty do Gry w drzewa i Gry w grafy w brajlu i dużym druku.</p>
-      <p data-lang="en" lang="en">Explore the Galton board and harmonograph through sound. Get braille and large-print cards for the Game of Trees and Game of Graphs.</p>
+      <p data-lang="pl" lang="pl">Gry obsługiwane klawiaturą i czytnikiem ekranu, doświadczenia z dźwiękiem oraz karty w brajlu i dużym druku.</p>
+      <p data-lang="en" lang="en">Play with a keyboard and screen reader, explore maths through sound or get braille and large-print cards.</p>
     </section>
   </template>
   <p role="status">Loading outreach activities… / Wczytywanie gier i materiałów…</p>
@@ -123,25 +123,6 @@
           const title = content.querySelector('h1');
           if (title) title.after(accessible.cloneNode(true));
           else content.prepend(accessible.cloneNode(true));
-          for (const [id,file,pl,en] of [
-            ['galton','Galton','Deska Galtona z dźwiękiem','Galton board with sound'],
-            ['lissajous','Harmonograph','Harmonograf dźwiękowy','Harmonograph with sound'],
-            ['trees','trees','Drzewa · brajl i duży druk','Trees · braille and large print'],
-            ['graphs','graphs','Grafy · brajl i duży druk','Graphs · braille and large print']
-          ]) {
-            const item = content.querySelector('#games #' + id);
-            if (!item || item.querySelector('a[href*="/accessible/"]')) continue;
-            const extra = document.createElement('span');
-            extra.className = 'outreach-extra accessible-alt';
-            for (const lang of ['pl','en']) {
-              const anchor = document.createElement('a');
-              anchor.href = 'outreach/accessible/' + file + '.html?lang=' + lang;
-              anchor.dataset.lang = anchor.lang = lang;
-              anchor.textContent = lang === 'pl' ? pl : en;
-              extra.append(anchor);
-            }
-            item.append(extra);
-          }
           const skip = document.createElement('div');
           skip.className = 'access-skip';
           for (const link of content.querySelectorAll('#accessible-title [data-lang]')) {
@@ -181,6 +162,31 @@
         addIfMissing(games, 'chaos', 'Chaos.html');
         addIfMissing(games, 'hanging-pictures', 'HangingPictures.html');
         addIfMissing(games, 'wavelab', 'WaveLab.html');
+        if (games) {
+          for (const [id,file,pl,en] of [
+            ['chaos','Chaos','Gramy w chaos · wersja dla czytników ekranu','Playing with chaos · screen reader version'],
+            ['hanging-pictures','HangingPictures','Wieszanie obrazów · wersja dla czytników ekranu','Hanging Pictures · screen reader version'],
+            ['wavelab','WaveLab','WaveLab · Gra w fale · wersja dla czytników ekranu','WaveLab · Wave puzzles · screen reader version'],
+            ['galton','Galton','Deska Galtona z dźwiękiem','Galton board with sound'],
+            ['lissajous','Harmonograph','Harmonograf dźwiękowy','Harmonograph with sound'],
+            ['trees','trees','Drzewa · brajl i duży druk','Trees · braille and large print'],
+            ['graphs','graphs','Grafy · brajl i duży druk','Graphs · braille and large print']
+          ]) {
+            const item = games.querySelector('#' + id) ||
+              games.querySelector('a[href*="' + file + '.html"]')?.closest('li');
+            if (!item || item.querySelector('a[href*="/accessible/"]')) continue;
+            const extra = document.createElement('span');
+            extra.className = 'outreach-extra accessible-alt';
+            for (const lang of ['pl','en']) {
+              const anchor = document.createElement('a');
+              anchor.href = 'outreach/accessible/' + file + '.html?lang=' + lang;
+              anchor.dataset.lang = anchor.lang = lang;
+              anchor.textContent = lang === 'pl' ? pl : en;
+              extra.append(anchor);
+            }
+            item.append(extra);
+          }
+        }
         addIfMissing(document.querySelector('#print .outreach-resources tbody'),
                      'counter-print', 'Counter_96_cards_');
         addIfMissing(document.querySelector('#extend .outreach-resources tbody'),
