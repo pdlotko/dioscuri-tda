@@ -68,16 +68,16 @@ Opcjonalny stały ton oznacza, że obraz wisi, a opadający, że spada.
 
 3. WAVELAB · GRA W FALE
 
-W pierwszym zadaniu wybierz „Porównaj”. Najpierw usłyszysz wzór,
-a po stuknięciu swój sygnał. Przesuń suwak częstotliwości strzałką
-i porównaj sygnały jeszcze raz. Wybierz „Różnica”. Im ciszej ją słychać,
-tym lepiej dopasowane są sygnały. Przy dokładnej zgodności zapada cisza.
-Wybierz „Sprawdź wynik”. Aby odczytać wartości bez dźwięku, otwórz
-„Próbki i widmo”. W zadaniach z szumem nawet po zaliczeniu zadania
-możesz słyszeć szum w różnicy.
-
-Otwórz „Superpozycja fal”. Posłuchaj obu fal osobno, a potem ich sumy.
-Kiedy fale się wzmacniają, a kiedy się wygaszają?
+W pierwszym zadaniu wybierz „Wzór, potem moja fala”. Policz, ile razy
+w każdym sygnale ton wznosi się i opada. Przesuń suwak częstotliwości,
+porównaj ponownie i sprawdź wszystkie sondy. Wyższy ton oznacza większe
+wychylenie w danej chwili. Większa częstotliwość badanej fali oznacza
+więcej cykli w ciągu czterech sekund.
+Wybierz „Różnica”. Dla zerowej różnicy słychać stały ton odniesienia
+440 Hz. Sam stały ton może też oznaczać stałą, niezerową różnicę.
+Sprawdź liczby. Każda sonda ma 128 próbek. W zadaniu z dwoma źródłami
+znajdź chwilę, w której oba wkłady są dodatnie, oraz taką, w której
+mają przeciwne znaki. Co dzieje się z sumą?
 
 Próba dostępności przed pokazem
 
@@ -151,15 +151,15 @@ A falling tone means it drops.
 
 3. WAVELAB · WAVE PUZZLES
 
-In the first puzzle, choose Compare. You will hear the target, a tap,
-then your signal. Use an arrow key on the frequency slider and compare
-again. Choose Difference. The quieter the difference, the closer the
-match. An exact match is silent. Choose Check result. To read values
-without sound, open Samples and spectrum. In noisy puzzles you may
-still hear noise in the difference after you pass.
-
-Open Wave superposition. Listen to the two waves separately, then to
-their sum. When do they reinforce each other and when do they cancel?
+In the first puzzle choose Target, then my wave. Count how many times
+the pitch rises and falls in each signal. Adjust frequency, compare
+again and check all probes. A higher pitch represents greater displacement
+at one instant. Higher wave frequency means more cycles in four seconds.
+Choose Difference. Zero difference produces a steady 440 Hz reference tone.
+A steady tone can also indicate a constant nonzero difference. Check the
+numbers. There are 128 samples per probe. In a puzzle with two sources,
+find one instant where both contributions are positive and another where
+their signs are opposite. What happens to the sum?
 
 Before the session
 

@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gramy w chaos · Dioscuri TDA</title>
+<style>
+:root{color-scheme:light;--ink:#0b3038;--deep:#073e47;--sea:#006455;--paper:#fbfaf6;--rule:#bccdc7;--faint:#e4f2e9;--cream:#fff0d3;--plum:#713719;--muted:#35545a;font:112.5%/1.53 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,figure{margin:0}
+body{background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+body,p,button,a,summary{letter-spacing:normal}
+h1,h2,h3{line-height:1.16;text-wrap:pretty}
+h1{font-size:clamp(2rem,4.2vw,3.34rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.47rem,3vw,1.98rem);letter-spacing:-.027em}
+h3{font-size:1.21rem}
+p+p,li+li{margin-top:.65em}
+ol,ul{padding-left:1.38rem}
+a{color:var(--sea);font-weight:690;text-decoration-thickness:.09em;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.16em}
+.main, .top, .bottom {width:min(calc(100% - 2.4rem),62rem);margin-inline:auto}
+a,button,summary,select{touch-action:manipulation}
+button,select{font:inherit;background:white;color:var(--deep);padding:.52rem .9rem;border:.09rem solid #486663;border-radius:.6rem;min-height:2.55rem;font-weight:650;cursor:pointer;max-width:100%;white-space:normal}
+select{font-variant-numeric:tabular-nums}
+button:hover,select:hover{background:#e2f1e8}
+button[aria-pressed=true],a.act{background:var(--deep);color:white;border-color:var(--deep)}
+button[aria-pressed=true]::before{content:'✓';margin-right:.32rem}
+button[aria-disabled=true]{background:transparent;color:#4f6266;border-style:dashed;cursor:default}
+a.act:hover{background:#006052}
+:focus-visible,summary:focus-visible{outline:4px solid #073364;outline-offset:4px;box-shadow:0 0 0 4px #fff3a1}
+:target{scroll-margin:1rem}
+[hidden],html[lang=pl] [data-l=en],html[lang=en] [data-l=pl]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;clip:rect(0,0,0,0)}
+.skip:focus{display:block;width:fit-content;background:white;font-size:1.15rem;margin:1rem;padding:.7rem}
+.top,.bottom,.langs,.jump,.seq,.line{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.top{border-bottom:1px solid var(--rule);padding-block:1.05rem}
+.back{display:inline-flex;align-items:center;gap:.5rem;min-height:2.45rem}
+.langs{gap:.35rem}
+.langs button{font-size:.92rem;padding:.42rem .78rem}
+.logo{display:inline-flex;align-items:center;gap:.65rem;letter-spacing:.025em;font-size:1rem;font-weight:760;color:var(--ink)}
+.logo svg{width:2.05rem;height:2.05rem}
+.intro{margin-block:2rem 1.65rem;max-width:55rem}
+.kicker{font-size:.93rem;font-weight:700;line-height:1.4;margin-bottom:.6rem;color:var(--sea)}
+.lede{margin-top:.85rem;max-width:46rem;font-size:1.12rem}
+.jump{justify-content:flex-start;gap:.25rem 1.3rem;margin-top:.85rem}
+.jump a, .bottom a, .textlink{display:inline-flex;align-items:center;min-height:2.44rem}
+section+section, section+details{margin-top:2rem}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:1rem}
+.tile,.panel{border:1px solid var(--rule);background:white;border-radius:1.04rem;min-width:0}
+.tile{display:flex;flex-direction:column;position:relative}
+.tile .pic{height:8.4rem;background:var(--faint);border-radius:1rem 1rem 0 0;border-bottom:1px solid var(--rule)}
+.tile:nth-child(2) .pic {background:#e2eef8}
+.pic svg{width:100%;height:100%;display:block}
+.body{padding:1.1rem 1.32rem 1.2rem;display:flex;flex-direction:column;align-items:flex-start;gap:.67rem;flex:1}
+.body h3{font-size:1.38rem}
+.tile a::after{content:'';position:absolute;inset:0;border-radius:1rem}
+.tile:has(a:focus-visible){outline:4px solid #073364;outline-offset:3px}
+.tile a{display:inline-flex;align-items:center;gap:.55rem;min-height:2.48rem;margin-top:auto}
+.tile a svg{width:1.15rem;height:1.15rem;flex:none}
+.tile:has(a:hover){border-color:var(--sea)}
+.print-tile{background:white}
+.print-tile .pic{height:6.5rem;background:var(--cream)}
+.print-tile:nth-child(2) .pic{background:#eee9fc}
+.panel{padding:clamp(.9rem,2.4vw,1.5rem)}
+details{border-block-start:1px solid var(--rule);padding-block:.65rem}
+summary{cursor:pointer;color:var(--deep);font-weight:730;font-size:1.07rem;min-height:2.55rem;padding:.5rem .3rem .5rem 1.7rem;text-indent:-1.45rem}
+summary::marker{color:var(--sea)}
+summary:hover{text-decoration:underline;text-underline-offset:.19em}
+details[open] summary{margin-bottom:.55rem}
+details[open]{padding-bottom:1.1rem}
+details p,details li,.note{max-width:45rem}
+details li{padding-left:.2rem}
+.help{margin-top:1.4rem}
+.help>h2{margin-bottom:.85rem}
+.bottom{margin-top:2.4rem;padding-block:1.2rem 2rem;border-top:1px solid var(--rule)}
+.hint,.note,.bottom{color:var(--muted)}
+.main>section>p{margin-top:.62rem}
+.deck{margin-top:1.1rem}
+.seq{justify-content:flex-start;gap:.7rem;margin:1rem 0 1.25rem}
+.seq label{font-weight:660}
+.seq .line{justify-content:flex-start;gap:.55rem}
+.prompt{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,1fr);gap:1.4rem}
+.prompt h3{margin:.05rem 0 .8rem;font-size:1.6rem}
+.fact{display:inline-block;padding:.28rem .58rem;margin:.5rem .3rem 0 0;border-radius:.4rem;background:var(--faint);font-weight:650}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+caption{font-weight:740;text-align:left;padding-bottom:.52rem}
+th,td{border-bottom:1px solid var(--rule);padding:.28rem .6rem}
+thead th{background:#edf4f2}
+tr>:last-child{text-align:right}
+tbody th{font-weight:530}
+.solution{margin-top:1rem}
+.solution summary{margin-left:0}
+.example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:center}
+.example svg{width:100%;height:auto;max-height:17rem}
+.example h3{margin:0 0 .65rem}
+.example+.example{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+.files{margin-top:1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.files h3{margin-bottom:.5rem}
+.files p{font-size:.98rem}
+.files a{display:flex;align-items:center;min-height:2.7rem;padding-block:.5rem;border-top:1px solid var(--rule)}
+.files p+a{margin-top:.6rem}
+#prepare>.note{margin-bottom:.86rem}
+@media(max-width:44rem){
+ .twins,.files,.prompt,.example{grid-template-columns:minmax(0,1fr)}
+ .twins{gap:.95rem}
+ .intro{margin:1.3rem 0}
+ .main,.top,.bottom{width:min(calc(100% - 1.65rem),37rem)}
+ .body{padding:1rem;gap:.55rem}
+ .top{padding-block:.68rem}
+ .tile .pic{height:6.75rem}
+ .print-tile .pic{height:5.5rem}
+ .seq{gap:.5rem}
+ .seq .line{flex-wrap:wrap}
+ button,select{padding:.49rem .65rem}
+ th,td{padding:.3rem .48rem}
+ .lede{font-size:1.03rem}
+ .jump{gap:0 1rem}
+}
+@media(max-width:24rem){
+ .seq .line{width:100%}
+ .seq button{flex:auto;font-size:.95rem}
+ .langs button{padding-inline:.55rem}
+ .top{gap:.4rem}
+ th,td{padding:.28rem .35rem}
+}
+@media(prefers-contrast:more){:root{--ink:#000;--muted:#101010;--rule:#111;--sea:#004433}a{text-decoration-thickness:.14em}}
+@media(forced-colors:active){
+ :focus-visible{outline:4px solid Highlight;box-shadow:none}
+ button[aria-pressed=true]{border:3px solid Highlight}
+ .tile,.panel,th,td{border-color:CanvasText}
+ .pic{display:none}
+}
+@media print{.top,.bottom,.jump,.skip,.seq,.files,#files,#prepare,.help{display:none!important}.panel{padding:0;border:0}body{background:white;color:black}.main{width:100%}}
+
+:root{--accent:#056452;--dark:#073e47;--light:#eff7f3}
+body{background:#f5f7f2}
+input,textarea{font:inherit;color:var(--ink);border:.09rem solid #486663;border-radius:.55rem;padding:.55rem .68rem;background:#fff;max-width:100%;min-width:0}
+input[type=range]{padding:0;accent-color:var(--sea);width:9rem;min-height:2.5rem}
+input[type=checkbox]{width:1.35rem;height:1.35rem;vertical-align:middle;accent-color:var(--sea)}
+button,select{min-width:0;min-height:2.65rem;line-height:1.3}
+button:disabled,select:disabled{opacity:1;color:#505f62;border-style:dashed;background:#f1f3f2;cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:white}
+.primary:enabled:hover{background:#023d39}
+h1{font-size:clamp(2rem,4vw,2.9rem)}
+h2{font-size:clamp(1.33rem,3vw,1.66rem)}
+.hero{display:flex;align-items:center;justify-content:space-between;margin:1.35rem 0 1.1rem;gap:1.4rem}
+.hero p{margin-top:.53rem;max-width:43rem}
+.hero svg{width:9.5rem;flex-shrink:0}
+.stack,.inputs,.bar,.tuning,.sound,.actions{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+.inputs{align-items:flex-end;gap:.85rem 1rem;margin-block:1rem}
+.inputs>div{flex:1;min-width:min(100%,13rem)}
+.inputs label,label.block{font-weight:680;display:block;margin-bottom:.3rem}
+.inputs select,.inputs input:not([type=checkbox]){width:100%;min-height:2.7rem}
+.bar{margin:1rem 0 .85rem;gap:.55rem}
+.bar button{flex:1 1 11rem}
+.sound{background:white;border:1px solid var(--rule);padding:.8rem 1rem;border-radius:.85rem;gap:.55rem 1.1rem}
+.sound button{font-size:.97rem}
+.sound .samples{display:flex;gap:.55rem;flex-wrap:wrap}
+.tuning{gap:.4rem;font-size:.95rem;font-weight:650}
+.tuning select{padding-inline:.4rem}
+.sound .stop{margin-left:auto}
+.guide{margin-top:.8rem}
+.guide details{border:none;padding-block:.1rem}
+.guide summary{padding-block:.25rem;min-height:2.2rem}
+.guide details p,.guide details ol{margin:.65rem 0}
+.main .panel{border-radius:1rem;padding:clamp(.85rem,2.7vw,1.5rem);margin:.8rem 0}
+.panel p{max-width:49rem}
+.panel h2,.panel h3{margin-bottom:.55rem}
+#reading{font-size:1.02rem;line-height:1.45}
+.small,.label{font-size:.95rem;color:var(--muted)}
+.label{font-weight:700}
+fieldset{border:0;padding:0;min-width:0;margin:0}
+legend{font-size:1.1rem;line-height:1.3;font-weight:700;padding:0}
+hr{border:none;border-top:1px solid var(--rule);margin:1.15rem 0}
+textarea{width:100%;display:block;letter-spacing:.13em;font-weight:670;overflow-wrap:anywhere;resize:vertical;min-height:3rem}
+#edit{margin-block:1rem}
+.actions{margin:.75rem 0}
+#helptext,#issue,#work,.result,#selected,#silence{margin-top:1rem;border-radius:.6rem;padding:.95rem 1rem}
+#issue,#silence{background:#fff0d3;color:#6b2611}
+#issue:empty,#silence:empty{display:none}
+#work,#helptext{background:#edf2f7}
+#summary p,#work p{margin:.25rem 0}
+.result{background:#e2f4ea;border-left:.35rem solid var(--sea);font-variant-numeric:tabular-nums}
+#selected{background:var(--dark);color:white}
+#selected h3{color:#bbf6e2;font-weight:650;font-size:1.05rem}
+#selected p{font-size:1.15rem;line-height:1.48;max-width:none;letter-spacing:.012em}
+#signs{display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin:.35rem 0 0}
+#signs span{padding:.12rem .65rem;font-size:1.25rem;font-weight:750;background:#b9fae1;color:#083934;border-radius:.42rem}
+#signs .up{background:#ffde9e;color:#552512}
+#transcript li{padding:.46rem .2rem;margin:0;border-bottom:1px solid var(--rule)}
+#transcript ol{padding-left:2.3rem}
+#transcript details{margin-top:1rem}
+#position{width:7.7rem}
+.move{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+#player .playbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.85rem}
+#player .playbar button{flex:auto}
+#player .playbar select{min-width:0}
+#listenTo{max-width:100%}
+.actions label,.move label{font-weight:650}
+.badge{color:var(--accent);font-weight:710}
+#summary strong{font-weight:760}
+#extra{margin:1rem 0}
+#extra p{margin:.65rem 0}
+.langs button{min-height:2.5rem}
+[tabindex="-1"]:focus-visible{outline-offset:3px}
+@media(max-width:54rem){.hero svg{display:none}.sound .stop{margin:0}}
+@media(max-width:36rem){.main,.top,.bottom{width:calc(100% - 1.25rem)}.hero{margin:1rem 0}.sound{padding:.7rem}.bar{gap:.4rem}.bar button{flex-basis:100%}button{padding-inline:.62rem}.actions button,.tuning{flex:auto}.actions, .sound{gap:.55rem}.tuning{justify-content:space-between}.top{gap:.4rem;padding-block:.55rem}#selected{padding:.78rem}.panel{padding:.8rem}.move button{flex:1 1 7rem}#modeNav{gap:.35rem}.samples button{flex:auto}.samples{width:100%}}
+@media(forced-colors:active){button[aria-pressed=true],.primary,#selected,.result,#signs span{border:2px solid currentColor}button:disabled{color:GrayText}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#modeNav"><span lang="pl" data-l="pl">Przejdź do doświadczenia</span><span lang="en" data-l="en">Skip to the experiment</span></a>
+<a class="skip" href="#sound"><span lang="pl" data-l="pl">Przejdź do ustawień dźwięku</span><span lang="en" data-l="en">Skip to sound settings</span></a>
+<a class="skip" hidden id="skipResult" href="#summary"><span lang="pl" data-l="pl">Przejdź do wyniku</span><span lang="en" data-l="en">Skip to result</span></a>
+<header class="top">
+ <a id="catalogue" href="index.html?lang=pl"><span lang="pl" data-l="pl">← Dźwięk i dotyk</span><span lang="en" data-l="en">← Sound and touch</span></a>
+ <div class="langs" role="group" aria-label="PL / EN"><button type="button" lang="pl" id="pl" aria-pressed="true">Polski</button><button type="button" lang="en" id="en" aria-pressed="false">English</button></div>
+</header>
+<main class="main">
+ <div class="hero">
+  <div><h1><span lang="pl" data-l="pl">Gramy w chaos</span><span lang="en" data-l="en">Playing with chaos</span></h1>
+   <p id="heroText"></p></div>
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 200 112" fill="none" stroke-linecap="round" stroke-width="5"><path d="M5 56h18l12-30 20 60 17-44 12 14h21q18 0 32-28t29-11h25" stroke="#006455"/><path d="M104 56q18 0 32 28t29 11h26" stroke="#994507" stroke-dasharray="7 9"/><circle cx="190" cy="17" r="8" fill="#006455"/><circle cx="190" cy="95" r="8" fill="#994507"/></svg>
+ </div>
+ <div class="sound" id="sound" tabindex="-1" role="group" aria-labelledby="toneTitle">
+  <span id="toneTitle" class="sr"><span lang="pl" data-l="pl">Wypróbuj sygnały</span><span lang="en" data-l="en">Try the sounds</span></span>
+  <div class="samples"><button id="lo"><span lang="pl" data-l="pl">L · niski ton</span><span lang="en" data-l="en">L · low tone</span></button><button id="hi"><span lang="pl" data-l="pl">P · wysoki ton</span><span lang="en" data-l="en">R · high tone</span></button></div>
+  <div class="tuning"><label for="vol"><span lang="pl" data-l="pl">Głośność</span><span lang="en" data-l="en">Volume</span></label><input id="vol" type="range" min="0" max="100" step="5" value="25"></div>
+  <div class="tuning"><label for="speed"><span lang="pl" data-l="pl">Tempo</span><span lang="en" data-l="en">Speed</span></label><select id="speed"><option value="1700" data-i="Wolno|Slow"></option><option value="1050" selected data-i="Zwykłe|Normal"></option><option value="700" data-i="Szybko|Fast"></option></select></div>
+  <button class="stop" id="mute"><span lang="pl" data-l="pl">Wycisz · Esc</span><span lang="en" data-l="en">Silence · Esc</span></button>
+ </div>
+ <div role="alert"><p id="silence"></p></div>
+ <div class="guide">
+ <details><summary><span lang="pl" data-l="pl">Jak grać bez patrzenia na ekran?</span><span lang="en" data-l="en">How do I play without looking at the screen?</span></summary>
+ <ol><li><span lang="pl" data-l="pl">Wypróbuj oba tony. L jest niskie, a P wysokie. Głośnik mono wystarczy. Jeśli nie chcesz słuchać, korzystaj z opisów odczytów i listy wyników.</span><span lang="en" data-l="en">Try both sounds. L is low and R is high. A single speaker is enough. For silent play, use the reading descriptions and the list of results.</span></li>
+ <li><span lang="pl" data-l="pl">Wybierz doświadczenie i układ, potem uruchom obliczenia. Wynik usłyszysz przez czytnik ekranu. Do słuchania tonów użyj przycisków odtwarzania.</span><span lang="en" data-l="en">Choose an experiment and a system, then start the calculation. Your screen reader announces the result. Use the playback buttons to hear tones.</span></li>
+ <li><span lang="pl" data-l="pl">Tab i Shift+Tab przenoszą między elementami. Enter lub spacja uruchamia przycisk. W polu wyboru korzystaj ze strzałek. Escape przerywa dźwięk. Przyciski „Poprzedni” i „Następny” podają opis jednego odczytu bez tonu.</span><span lang="en" data-l="en">Use Tab and Shift+Tab to move, Enter or Space to activate a button and arrow keys in a selection. Escape stops sound. Previous and Next describe one reading without a tone.</span></li>
+ <li><span lang="pl" data-l="pl">Możesz korzystać z linijki brajlowskiej. Każdy wynik ma opis tekstowy. Lista odczytów zawiera też czas i numer. Zmiana układu lub trybu rozpoczyna nowe doświadczenie.</span><span lang="en" data-l="en">You can use a braille display. Every result has a text description. The reading list includes times and numbers. Changing system or experiment starts a fresh run.</span></li></ol></details>
+ <details><summary><span lang="pl" data-l="pl">Czy chaos to przypadek? Co to ma wspólnego z pogodą?</span><span lang="en" data-l="en">Is chaos random? How does this relate to weather?</span></summary>
+ <p><span lang="pl" data-l="pl">Na symetrycznej desce Galtona każdy kolejny skręt w modelu losujemy jak wynik rzutu uczciwą monetą. Można przewidzieć rozkład wielu kulek, choć nie znamy drogi pojedynczej kulki.</span><span lang="en" data-l="en">On a symmetric Galton board the model chooses each turn like a fresh fair coin toss. We can predict the distribution of many balls without knowing the path of any one ball.</span> <a id="galton" href="Galton.html?lang=pl"><span lang="pl" data-l="pl">Posłuchaj deski Galtona</span><span lang="en" data-l="en">Listen to the Galton board</span></a>.</p>
+ <p><span lang="pl" data-l="pl">W obu naszych układach równania i dokładny stan początkowy wyznaczają ruch. W obszarze chaotycznym nawet niewielka różnica stanu może z czasem zmienić wynik. To efekt motyla. Spróbuj najpierw dwóch takich samych początków, a potem zmień jeden o milionową część jednostki.</span><span lang="en" data-l="en">In both systems the equations and exact initial state determine the motion. In a chaotic region, even a tiny initial change can eventually change a reading. This is the butterfly effect. Try two identical starts, then change one by a millionth of a unit.</span></p>
+ <p><span lang="pl" data-l="pl">Podobnie jest z pogodą. Nie znamy dokładnie temperatury, ciśnienia i wiatru w każdym miejscu. Różnice między prognozami z niemal identycznych pomiarów mogą narastać. Dlatego nie możemy z dowolnym wyprzedzeniem podać dokładnej pogody w danym miejscu.</span><span lang="en" data-l="en">Weather works in a similar way. We cannot measure temperature, pressure and wind exactly everywhere. Forecasts from slightly different measurements can drift apart. That limits how far ahead we can predict the weather in detail at a particular place.</span></p>
+ </details></div>
+ <div class="bar" id="modeNav" tabindex="-1" role="group" aria-label="Doświadczenie" data-name="Doświadczenie|Experiment">
+ <button id="pair" aria-pressed="true"><span lang="pl" data-l="pl">Efekt motyla</span><span lang="en" data-l="en">Butterfly effect</span></button>
+ <button id="guess" aria-pressed="false"><span lang="pl" data-l="pl">Twoja prognoza</span><span lang="en" data-l="en">Your prediction</span></button>
+ <button id="seek" aria-pressed="false"><span lang="pl" data-l="pl">Szukanie ciągu</span><span lang="en" data-l="en">Find a sequence</span></button>
+ </div>
+ <section class="panel" id="experiment" aria-labelledby="modeTitle" tabindex="-1">
+ <h2 id="modeTitle"></h2>
+ <p id="taskText"></p>
+ <div class="inputs">
+ <div><label for="system"><span lang="pl" data-l="pl">Układ</span><span lang="en" data-l="en">System</span></label><select id="system"><option value="lor" data-i="Układ Lorenza|Lorenz system"></option><option value="pend" data-i="Podwójne wahadło|Double pendulum"></option></select></div>
+ <div id="rodField" hidden><label for="axis"><span lang="pl" data-l="pl">Ramię wahadła</span><span lang="en" data-l="en">Pendulum rod</span></label><select id="axis"><option value="1" data-i="Dolne|Lower"></option><option value="0" data-i="Górne|Upper"></option></select></div>
+ <div id="gapField"><label for="interval"><span lang="pl" data-l="pl">Odstęp odczytów</span><span lang="en" data-l="en">Sampling interval</span></label><select id="interval" aria-describedby="unit"></select></div>
+ </div>
+ <p id="reading"></p><p id="unit" class="small"></p>
+ <details id="math"><summary><span lang="pl" data-l="pl">Skąd biorą się litery? Równania i warunki początkowe</span><span lang="en" data-l="en">Where do the symbols come from? Equations and initial conditions</span></summary><div id="eq"></div></details>
+ <hr>
+ <div id="pairForm">
+ <div class="inputs"><div><label for="eps" id="epsLbl"></label><input id="eps" type="text" inputmode="text" autocomplete="off" value="0,001" aria-describedby="epsHint"></div>
+ <div><label for="size"><span lang="pl" data-l="pl">Ile par porównać?</span><span lang="en" data-l="en">How many pairs?</span></label><select id="size"><option value="32">32</option><option value="64">64</option><option value="128">128</option><option value="256">256</option></select></div></div>
+ <p class="small" id="epsHint"><span lang="pl" data-l="pl">Podaj wartość od 0 do 1. Możesz wpisać np. 0,001 lub 1e-500. Bardzo małe różnice przybliżamy liniowo, dopóki nie osiągną jednej dziesięciomilionowej.</span><span lang="en" data-l="en">Enter a value between 0 and 1, for example 0.001 or 1e-500. Tiny differences are approximated linearly until they reach one ten-millionth.</span></p>
+ <div class="actions"><button id="identical"><span lang="pl" data-l="pl">Ustaw zero</span><span lang="en" data-l="en">Set zero</span></button><button id="tiny"><span lang="pl" data-l="pl">Ustaw jedną milionową</span><span lang="en" data-l="en">Set one millionth</span></button></div>
+ </div>
+ <div id="predictForm" hidden>
+ <div class="actions"><label for="type"><span lang="pl" data-l="pl">Sposób typowania</span><span lang="en" data-l="en">Prediction mode</span></label><select id="type"><option value="batch" data-i="Cała seria|Full sequence"></option><option value="one" data-i="Po jednej literze|One guess at a time"></option></select></div>
+ <p id="now"></p>
+ </div>
+ <div id="searchForm" hidden><label><input id="gaps" type="checkbox"> <span lang="pl" data-l="pl">Dopuść przerwy między literami</span><span lang="en" data-l="en">Allow gaps between symbols</span></label><p class="small"><span lang="pl" data-l="pl">Domyślnie litery muszą wystąpić kolejno. Z przerwami wolno pominąć część odczytów.</span><span lang="en" data-l="en">By default the symbols must be consecutive. Allowing gaps lets you skip readings.</span></p></div>
+ <div id="edit" hidden>
+ <label for="word" class="block" id="wordLabel"></label>
+ <textarea id="word" rows="2" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="symbols"></textarea>
+ <p id="symbols" class="small"><span lang="pl" data-l="pl">Możesz wpisać lub wkleić dowolnie długi ciąg liter L i P. Akceptujemy też R zamiast P oraz spacje.</span><span lang="en" data-l="en">Type or paste a sequence of any length using L and R. P is also accepted for R. Spaces are ignored.</span></p>
+ </div>
+ <div class="actions" id="keys" hidden><button id="left"></button><button id="right"></button><button id="erase"><span lang="pl" data-l="pl">Cofnij literę</span><span lang="en" data-l="en">Delete last symbol</span></button><button id="clear"><span lang="pl" data-l="pl">Wyczyść</span><span lang="en" data-l="en">Clear</span></button></div>
+ <div class="actions"><button id="start" class="primary"></button><button id="find"><span lang="pl" data-l="pl">Znajdź pierwszą różnicę</span><span lang="en" data-l="en">Find first difference</span></button><button id="reset"><span lang="pl" data-l="pl">Od początku</span><span lang="en" data-l="en">Restart</span></button></div>
+ <div role="alert"><p id="issue"></p></div>
+ <div id="work" hidden>
+ <p id="count" aria-live="off"></p><div class="actions"><button id="readCount"><span lang="pl" data-l="pl">Podaj postęp</span><span lang="en" data-l="en">Read progress</span></button><button id="pauseJob"><span lang="pl" data-l="pl">Wstrzymaj obliczenia</span><span lang="en" data-l="en">Pause calculation</span></button><button id="abort"><span lang="pl" data-l="pl">Przerwij obliczenia</span><span lang="en" data-l="en">Cancel calculation</span></button></div>
+ </div>
+ <div class="result" id="summary" hidden tabindex="-1" role="region" aria-label="Wynik" data-name="Wynik|Result"></div>
+ </section>
+ <section id="player" class="panel" aria-labelledby="listenHeading" hidden>
+ <h2 id="listenHeading"><span lang="pl" data-l="pl">Odsłuch i opis odczytów</span><span lang="en" data-l="en">Listen and read</span></h2>
+ <p id="playHint"></p>
+ <div id="selected" aria-live="off"><h3 id="where"></h3><p id="value"></p><div id="signs" aria-hidden="true"></div></div>
+ <div class="actions" id="listenOptions"><label for="listenTo"><span lang="pl" data-l="pl">Co odtwarzać?</span><span lang="en" data-l="en">What should play?</span></label><select id="listenTo"><option value="both" data-i="Typ i układ|Guess and system"></option><option value="test" data-i="Typ i rzut monetą|Guess and coin"></option><option value="motion" data-i="Tylko układ|System only"></option></select></div>
+ <div class="playbar">
+ <button id="playAudio" class="primary"><span lang="pl" data-l="pl">Odtwarzaj od tego miejsca</span><span lang="en" data-l="en">Play from here</span></button>
+ <button id="pauseAudio"><span lang="pl" data-l="pl">Wstrzymaj</span><span lang="en" data-l="en">Pause</span></button>
+ <button id="hear"><span lang="pl" data-l="pl">Powtórz odczyt</span><span lang="en" data-l="en">Replay reading</span></button>
+ <button id="stopAudio"><span lang="pl" data-l="pl">Zatrzymaj dźwięk</span><span lang="en" data-l="en">Stop sound</span></button>
+ </div>
+ <div class="actions"><button id="prev"><span lang="pl" data-l="pl">Poprzedni</span><span lang="en" data-l="en">Previous</span></button><button id="readOne"><span lang="pl" data-l="pl">Podaj odczyt</span><span lang="en" data-l="en">Read this result</span></button><button id="next"><span lang="pl" data-l="pl">Następny</span><span lang="en" data-l="en">Next</span></button><button id="firstDiff"><span lang="pl" data-l="pl">Do pierwszej różnicy</span><span lang="en" data-l="en">Jump to first difference</span></button></div>
+ <div class="move"><label for="position"><span lang="pl" data-l="pl">Numer na liście</span><span lang="en" data-l="en">List position</span></label><input type="number" id="position" min="1" value="1" step="1"><button id="go"><span lang="pl" data-l="pl">Przejdź</span><span lang="en" data-l="en">Go</span></button><button id="rewind"><span lang="pl" data-l="pl">Wróć do pierwszego</span><span lang="en" data-l="en">Back to first</span></button></div>
+ <div id="transcript"><details><summary><span lang="pl" data-l="pl">Lista odczytów do czytania</span><span lang="en" data-l="en">Reading list</span></summary><div id="listing"></div><div class="actions"><button id="backPage"><span lang="pl" data-l="pl">Wcześniejsze odczyty</span><span lang="en" data-l="en">Earlier readings</span></button><button id="nextPage"><span lang="pl" data-l="pl">Dalsze odczyty</span><span lang="en" data-l="en">Later readings</span></button><button id="saveText"><span lang="pl" data-l="pl">Pobierz zapis TXT</span><span lang="en" data-l="en">Download transcript as TXT</span></button></div></details></div>
+ </section>
+ <details id="extra"><summary><span lang="pl" data-l="pl">Pomysły na doświadczenia</span><span lang="en" data-l="en">Experiments to try</span></summary>
+ <ol><li><span lang="pl" data-l="pl">Ustaw zero i porównaj 32 pary. Potem ustaw jedną milionową i znajdź pierwszą różnicę. Czy dla wahadła i dla układu Lorenza czekasz równie długo?</span><span lang="en" data-l="en">Set zero and compare 32 pairs. Then set one millionth and find the first difference. Do you wait just as long for the pendulum and for Lorenz?</span></li>
+ <li><span lang="pl" data-l="pl">Wybierz tryb pojedynczych prognoz. Za każdym razem powtarzaj ostatnią literę. Porównaj wyniki dla odstępu 0,05 i 3,50. Czy znajomość ostatniego odczytu pomaga?</span><span lang="en" data-l="en">Choose one guess at a time. Always repeat the last symbol. Compare intervals of 0.05 and 3.50. Does the previous reading help?</span></li>
+ <li><span lang="pl" data-l="pl">Wybierz układ Lorenza. Szukaj LPL co 0,05 jednostki czasu, a potem co 3,50. Dlaczego znaczenie ma sposób odczytu?</span><span lang="en" data-l="en">Select Lorenz. Search for LRL every 0.05 time units and then every 3.50. Why does the sampling interval matter?</span></li></ol></details>
+ <p class="small"><span lang="pl" data-l="pl">Wyniki dotyczą symulacji numerycznej. Długie przebiegi mogą różnić się między przeglądarkami.</span><span lang="en" data-l="en">These are numerical simulations. Long trajectories may differ between browsers.</span></p>
+ <div id="notice" role="status" aria-live="polite" aria-atomic="true" class="sr"></div>
+</main>
+<footer class="bottom"><span>Dioscuri TDA · Paweł Dłotko</span><a id="visual" href="../../Chaos.html?lang=pl"><span lang="pl" data-l="pl">Wersja z animacją</span><span lang="en" data-l="en">Animated version</span></a><a href="#top"><span lang="pl" data-l="pl">Na górę</span><span lang="en" data-l="en">Back to top</span></a></footer>
+<noscript>Włącz JavaScript, aby wykonać doświadczenie. Enable JavaScript to run the experiment.</noscript>
+<script>
+'use strict';
+// Fixed-step, deterministic model shared by the animation and sequence search.
+function createPhysics() {
+  'use strict';
+  const dt = Object.freeze({pend:0.005, lor:0.005});
+  const g = 9.81, tau = 2*Math.PI;
+  function init(system) {
+    if (system === 'pend') return [2.3,1.4,0,0];
+    const s = [1,1,1];
+    // Start the display after a transient of 30 Lorenz time units.
+    for (let i=0;i<6000;i++) lorenz(s);
+    return s;
+  }
+
+  function lorenz(s) {
+    // RK4 for σ = 10, ρ = 28, β = 8/3.
+    const h=dt.lor, b=8/3, x=s[0], y=s[1], z=s[2];
+    const kx=10*(y-x), ky=x*(28-z)-y, kz=x*y-b*z;
+    let X=x+h/2*kx, Y=y+h/2*ky, Z=z+h/2*kz;
+    const lx=10*(Y-X), ly=X*(28-Z)-Y, lz=X*Y-b*Z;
+    X=x+h/2*lx; Y=y+h/2*ly; Z=z+h/2*lz;
+    const mx=10*(Y-X), my=X*(28-Z)-Y, mz=X*Y-b*Z;
+    X=x+h*mx; Y=y+h*my; Z=z+h*mz;
+    const nx=10*(Y-X), ny=X*(28-Z)-Y, nz=X*Y-b*Z;
+    s[0]=x+h/6*(kx+2*lx+2*mx+nx);
+    s[1]=y+h/6*(ky+2*ly+2*my+ny);
+    s[2]=z+h/6*(kz+2*lz+2*mz+nz);
+  }
+
+  // State [θ₁, θ₂, ω₁, ω₂]. Angles measured from the downward vertical
+  // in the fixed frame. Point masses 1 kg, massless rigid rods 1 m.
+  function energy(s) {
+    const a=s[0],b=s[1],u=s[2],v=s[3];
+    return u*u+v*v/2+u*v*Math.cos(a-b)-g*(2*Math.cos(a)+Math.cos(b));
+  }
+  function derivative(out,a,b,u,v) {
+    const d=Math.sin(a-b), c=Math.cos(a-b);
+    const f=-2*g*Math.sin(a)-v*v*d, r=-g*Math.sin(b)+u*u*d;
+    const inv=1/(2-c*c);
+    out[0]=u; out[1]=v;
+    out[2]=(f-c*r)*inv; out[3]=(2*r-c*f)*inv;
+  }
+  // Six-stage fifth-order Runge–Kutta method. All stage storage is reused.
+  const k1=new Float64Array(4), k2=new Float64Array(4), k3=new Float64Array(4);
+  const k4=new Float64Array(4), k5=new Float64Array(4), k6=new Float64Array(4);
+  const t=new Float64Array(4);
+  function pendulum(s) {
+    const h=dt.pend, E=energy(s);
+    derivative(k1,s[0],s[1],s[2],s[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/4*k1[i];
+    derivative(k2,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/8*(k1[i]+k2[i]);
+    derivative(k3,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/2*(-k2[i]+2*k3[i]);
+    derivative(k4,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/16*(3*k1[i]+9*k4[i]);
+    derivative(k5,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) t[i]=s[i]+h/7*(-3*k1[i]+2*k2[i]+12*k3[i]-12*k4[i]+8*k5[i]);
+    derivative(k6,t[0],t[1],t[2],t[3]);
+    for(let i=0;i<4;i++) s[i]+=h/90*(7*k1[i]+32*k3[i]+12*k4[i]+32*k5[i]+7*k6[i]);
+    for(let i=0;i<2;i++) {
+      if(s[i]>Math.PI) s[i]-=tau;
+      else if(s[i]<-Math.PI) s[i]+=tau;
+    }
+    // Project the tiny numerical drift back to the previous energy shell.
+    // Avoid rescaling at a simultaneous turning point.
+    const a=s[0], b=s[1], u=s[2], v=s[3];
+    const T=u*u+v*v/2+u*v*Math.cos(a-b);
+    const target=E+g*(2*Math.cos(a)+Math.cos(b));
+    if(T>1e-9 && target>0) {
+      const factor=Math.sqrt(target/T);
+      s[2]*=factor; s[3]*=factor;
+    }
+  }
+  function step(system,state) {
+    if(system==='pend') pendulum(state);
+    else lorenz(state);
+  }
+  function bit(system,state,axis=1) {
+    return +(state[system==='pend' ? 2+axis : 0]>=0);
+  }
+  return {init,step,bit,energy,dt};
+}
+
+// Natural logarithms keep very small reference probabilities meaningful.
+function logFactorial(n) {
+  if(n<32){let a=0;for(let i=2;i<=n;i++)a+=Math.log(i);return a}
+  const x=1/n;
+  return (n+.5)*Math.log(n)-n+.9189385332046727+x*(1/12+x*x*(-1/360+x*x/1260));
+}
+function fairTest(n,k){
+  if(!Number.isSafeInteger(n)||!Number.isSafeInteger(k)||k<0||k>n)throw RangeError('invalid score');
+  const logAll=-n*Math.LN2;
+  const point=j=>logAll+(logFactorial(n)-logFactorial(j)-logFactorial(n-j));
+  // Inclusive upper tail from the smaller side; relative error below roundoff
+  // once the geometric bound for the remaining terms is negligible.
+  function tail(j) {
+    if(j>n)return -Infinity;
+    let v=1,z=1;
+    for(let i=j;i<n;i++){
+      const ratio=(n-i)/(i+1);
+      z*=ratio;v+=z;
+      if(ratio<1 && z<2e-16*(1-ratio)*v)break;
+    }
+    return Math.min(0,point(j)+Math.log(v));
+  }
+  const upper=k>n/2?tail(k):Math.log1p(-Math.exp(tail(n-k+1)));
+  return {logAll,point:point(k),upper,lower: k>n/2?Math.log1p(-Math.exp(upper)):tail(n-k+1)};
+}
+function newCoins(n){
+  const c=new Uint8Array(n);
+  if(globalThis.crypto?.getRandomValues){
+    for(let i=0;i<n;i+=65536)globalThis.crypto.getRandomValues(c.subarray(i,i+65536));
+    for(let j=0;j<n;j++)c[j]&=1;
+  }else for(let j=0;j<n;j++)c[j]=+(Math.random()<.5);
+  return c
+}
+function prefixTable(word){
+  const fail=new Uint32Array(word.length);
+  for(let i=1,j=0;i<word.length;i++){
+    while(j && word[j]!==word[i])j=fail[j-1];
+    if(word[j]===word[i])j++;
+    fail[i]=j;
+  }
+  return fail;
+}
+// Expected number of fair flips until the first completed copy of a word.
+// Sum 2^j over all nonempty prefix-suffix lengths j, including the full word.
+// A scaled summation keeps the result meaningful for very long inputs.
+function expectedFlips(word, gaps){
+  const n=word.length;
+  if(gaps||!n)return {integer:2*n};
+  const f=prefixTable(word);
+  let scaled=0;
+  for(let i=n;i>0&&n-i<=54;i=f[i-1])scaled+=2**(i-n);
+  if(n<=52)return {integer:scaled*2**n};
+  const a=n*Math.LOG10E*Math.LN2+Math.log10(scaled),power=Math.floor(a);
+  return {mantissa:10**(a-power),power};
+}
+function matcher(word,gaps){
+  const fail=gaps?null:prefixTable(word);
+  let m=0;
+  return v=>{
+    if(!gaps)while(m && word[m]!==v)m=fail[m-1];
+    if(word[m]===v)m++;
+    return m;
+  }
+}
+function prohibited(sys,d,w,gaps,s){
+  if(gaps||sys!=='lor'||d<=0||s[0]**2/10+s[1]**2+(s[2]-29)**2>898)return false;
+  let previous=-Infinity;
+  for(let i=1;i<w.length;i++)if(w[i]!==w[i-1]){
+    if((i-previous+1)*d*.005<Math.PI/Math.sqrt(290))return true;
+    previous=i;
+  }
+  return false
+}
+// One decoder serves playback, testing and search. d is in integration steps.
+// d = -1 indicates a z maximum detected by a positive-to-nonpositive z' crossing.
+function readNow(sys,d,tick,s,wasRising){
+  if(d>0)return tick%d===0;
+  return wasRising && s[0]*s[1]-(8/3)*s[2]<=0
+}
+function makeTrial(physics,sys,axis,origin,d,word,kind,gaps=false,coins=null){
+  const search=kind==='seek',m=word.length;
+  if(!m)throw RangeError('empty word');
+  const detect=search?matcher(word,gaps):null;
+  // Circular buffer for the states of the most recent m observations.
+  const width=origin.length+1, memory=search?new Float64Array(m*width):null;
+  const indexes=search&&gaps?new Float64Array(m):null;
+  const t={sys,axis,origin:origin.slice(),state:origin.slice(),d,word,kind,gaps,
+    ticks:0,n:0,matched:0,best:0,right:0,hits:0,coinHits:0,same:0,done:false,
+    result:search?null:new Uint8Array(m),recent:[],indexes,
+    coins:search?null:(coins||newCoins(m))};
+  let last=physics.bit(sys,t.state,axis);
+  function put(index){
+    const j=index*width;
+    memory[j]=t.ticks;memory.set(t.state,j+1)
+  }
+  t.get=i=>{
+    const slot=(gaps?i:(t.n-m+i)%m)*width;
+    return {tick:memory[slot],index:gaps?indexes[i]:t.n-m+1+i,state:Array.from(memory.subarray(slot+1,slot+width))}
+  };
+  t.advance=()=>{
+    if(t.done)return false;
+    const s=t.state;
+    const rising=d<0&&s[0]*s[1]-8/3*s[2]>0;
+    physics.step(sys,s);
+    t.ticks++;
+    if(!readNow(sys,d,t.ticks,s,rising))return false;
+    const b=physics.bit(sys,s,axis),i=t.n++;
+    t.right+=b;t.same+=+(b===last);last=b;
+    if(search){
+      if(t.recent.length>=48)t.recent.shift();
+      t.recent.push(b);
+      if(!gaps)put(i%m);
+      const old=t.matched;
+      t.matched=detect(b);
+      if(gaps && t.matched>old){indexes[old]=i+1;put(old)}
+      t.best=Math.max(t.best,t.matched);
+      t.done=t.matched===m;
+    }else{
+      t.result[i]=b;t.hits+=+(word[i]===b);t.coinHits+=+(t.coins[i]===word[i]);
+      t.done=t.n===m;
+    }
+    return true
+  };
+  return t
+}
+
+// Return log10 ε without ever converting a tiny ε to a floating-point number.
+// Accept a decimal dot or comma and forms such as 0.001, 1e-500 and 10^-3.5.
+// The sentinel −Infinity means exactly zero. Bad input returns NaN.
+function parseEpsilon(inputString){
+  const text=String(inputString).trim().replace(/−/g,'-').replace(/,/g,'.');
+  const power=/^10\s*\^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/.exec(text);
+  if(power){
+    const e=Number(power[1]);
+    return Number.isFinite(e) && e<=0 ? (e||0) : NaN;
+  }
+  const m=/^\+?(\d+(?:\.\d*)?|\.\d+)(?:[eE]([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/.exec(text);
+  if(!m)return NaN;
+  const [whole,fraction='']=m[1].split('.');
+  const digits=whole+fraction, start=digits.search(/[1-9]/);
+  if(start<0)return -Infinity;
+  const exponent=Number(m[2]||0);
+  if(!Number.isFinite(exponent))return NaN;
+  const order=exponent+(whole.length-start-1);
+  if(order>0 || (order===0 && (digits[start]!=='1'||/[1-9]/.test(digits.slice(start+1)))))return NaN;
+  const mantissa=Number(digits[start]+'.'+digits.slice(start+1,start+19));
+  const result=order+Math.log10(mantissa);
+  return result<=0 ? result : NaN;
+}
+
+// Propagate A with the ordinary integrator. While ||δ|| < 10^-7, propagate
+// the direction of B−A by the linearized ODE v' = DF(A)v, using RK4 stages
+// for both the reference state and its tangent, restarted from A each step.
+// Rescale the tangent every step and accumulate log10 ||δ|| separately.
+// When adding δ to A would round back to A, b is only a display approximation.
+// On reaching the threshold, initialize B=A+δ and integrate it nonlinearly
+// from then on. This is a first-order approximation, not arbitrary precision.
+function makeTwin(physics,sys,initial,logEps){
+  'use strict';
+  if(!(logEps<=0) || typeof logEps!=='number')throw RangeError('invalid log10 epsilon');
+  const a=initial.slice(), b=initial.slice(), pend=sys==='pend', n=a.length;
+  const zero=logEps===-Infinity, h=physics.dt[sys], cutoff=-7;
+  const twin={a,b,advance,linear:!zero && logEps<cutoff,logDistance:logEps};
+  if(!zero)b[0]+=10**logEps;
+  // Reuse stage storage. The first n entries of each array store the
+  // reference state, the other n entries the normalized variation.
+  const length=2*n, y=new Float64Array(length), stage=new Float64Array(length);
+  const k1=new Float64Array(length), k2=new Float64Array(length);
+  const k3=new Float64Array(length), k4=new Float64Array(length);
+  y[n]=1;
+  let correction=0;
+  function lorenz(s,out){
+    const x=s[0], y=s[1], z=s[2], u=s[3], v=s[4], w=s[5], beta=8/3;
+    out[0]=10*(y-x); out[1]=x*(28-z)-y; out[2]=x*y-beta*z;
+    out[3]=10*(v-u); out[4]=(28-z)*u-x*w-v; out[5]=u*y+x*v-beta*w;
+  }
+  function pendulum(s,out){
+    const g=9.81, a=s[0], b=s[1], u=s[2], v=s[3];
+    const p=s[4], q=s[5], r=s[6], t=s[7];
+    const c=Math.cos(a-b), d=Math.sin(a-b), inv=1/(2-c*c);
+    const f=-2*g*Math.sin(a)-v*v*d, l=-g*Math.sin(b)+u*u*d;
+    out[0]=u; out[1]=v; out[2]=(f-c*l)*inv; out[3]=(2*l-c*f)*inv;
+    // Differentiate M α = F, M = [[2,c],[c,1]], so M δα = δF − (δM)α.
+    const dc=-d*(p-q), dd=c*(p-q);
+    const df=-2*g*Math.cos(a)*p-2*v*t*d-v*v*dd-dc*out[3];
+    const dl=-g*Math.cos(b)*q+2*u*r*d+u*u*dd-dc*out[2];
+    out[4]=r; out[5]=t; out[6]=(df-c*dl)*inv; out[7]=(2*dl-c*df)*inv;
+  }
+  const rhs=pend?pendulum:lorenz;
+  function variation(){
+    for(let i=0;i<n;i++)y[i]=a[i];
+    rhs(y,k1);
+    for(let i=0;i<length;i++)stage[i]=y[i]+h/2*k1[i];
+    rhs(stage,k2);
+    for(let i=0;i<length;i++)stage[i]=y[i]+h/2*k2[i];
+    rhs(stage,k3);
+    for(let i=0;i<length;i++)stage[i]=y[i]+h*k3[i];
+    rhs(stage,k4);
+    let sum=0;
+    for(let i=n;i<length;i++){
+      y[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);
+      sum+=y[i]*y[i];
+    }
+    const norm=Math.sqrt(sum);
+    for(let i=n;i<length;i++)y[i]/=norm;
+    // Compensated sum for small changes on a large negative exponent.
+    const change=Math.log10(norm)-correction, next=twin.logDistance+change;
+    correction=(next-twin.logDistance)-change;
+    twin.logDistance=next;
+  }
+  function advance(){
+    if(twin.linear)variation();
+    physics.step(sys,a);
+    if(zero){
+      for(let i=0;i<n;i++)b[i]=a[i];
+    }else if(twin.linear){
+      const size=twin.logDistance < -324 ? 0 : 10**twin.logDistance;
+      for(let i=0;i<n;i++)b[i]=a[i]+size*y[n+i];
+      if(twin.logDistance>=cutoff)twin.linear=false;
+    }else{
+      physics.step(sys,b);
+      let sum=0;
+      for(let i=0;i<n;i++){
+        let delta=b[i]-a[i];
+        if(pend && i<2)delta-=2*Math.PI*Math.round(delta/(2*Math.PI));
+        sum+=delta*delta;
+      }
+      twin.logDistance=Math.log10(Math.sqrt(sum));
+    }
+  }
+  return twin;
+}
+
+const $=id=>document.getElementById(id);
+const show=(id,on)=>$(id).hidden=!on;
+const sayText=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text};
+const click=(id,fn)=>$(id).addEventListener('click',fn);
+const url=new URLSearchParams(location.search);
+const physics=createPhysics();
+function chooseLanguage(){
+ const l=url.get('lang');if(l==='en'||l==='pl')return l;
+ try{return localStorage.getItem('dioscuri-outreach-language')==='en'?'en':'pl'}catch{return 'pl'}
+}
+let lang=chooseLanguage(),mode=['guess','seek'].includes(url.get('mode'))?url.get('mode'):'pair';
+let sys=url.get('system')==='pend'?'pend':'lor',axis=1;
+const T=(pl,en)=>lang==='en'?en:pl;
+const letter=b=>b?T('P','R'):'L';
+const local=x=>String(x).replace('.',T(',','.'));
+const fmt=(x,n=2)=>local(Number(x).toFixed(n));
+const time=t=>fmt(Math.round(t/2)/100)+(sys==='pend'?' s':T(' j. czasu',' time units'));
+const symbol=b=>letter(b)+', '+(sys==='lor'?(b?T('prawe skrzydło','right wing'):T('lewe skrzydło','left wing')):(b?T('przeciwnie do wskazówek zegara','counterclockwise'):T('zgodnie ze wskazówkami zegara','clockwise')));
+const wordText=w=>Array.from(w,letter).join('');
+const formatWords=x=>x.replace(/[RP]/gi,letter(1));
+const one=()=>mode==='guess'&&$('type').value==='one';
+const delta=()=>Number($('interval').value);
+let interval={pair:100,guess:700,seek:700},draft={guess:'LPL',seek:'LPPPLPPPLLLP'};
+let modelStart,run=null,batch=null,session=null,pos=0,listPage=0,stopped=false,pumpID,announceID,countTime=0;
+function announce(text){
+ clearTimeout(announceID);sayText('notice','');
+ announceID=setTimeout(()=>sayText('notice',text),45);
+}
+function warn(text){sayText('issue',text)}
+function pressed(id,yes){$(id).setAttribute('aria-pressed',String(yes))}
+function idText(id){return $(id).textContent.trim()}
+function desc(d){return d===-1?T('Przy każdym maksimum z','At each peak of z'):fmt(d/200)}
+function choices(){
+ const vals=[10,20,100,200,700,2000];
+ if(mode!=='pair'&&sys==='lor')vals.push(-1);
+ if(!vals.includes(interval[mode]))interval[mode]=700;
+ $('interval').replaceChildren(...vals.map(v=>new Option(desc(v),String(v))));
+ $('interval').value=String(interval[mode])
+}
+function updateLabels(){
+ const lor=sys==='lor',pair=mode==='pair',guess=mode==='guess';
+ sayText('heroText',pair?T('Czy dwa niemal identyczne początki prowadzą do tego samego wyniku? Najpierw usłyszysz ruch A, a po nim ruch B. Dwa różne tony oznaczają, że odczyty się różnią.','Do nearly identical starts lead to the same outcome? Listen to A first and then B. Two different pitches mean the readings disagree.'):guess?T('Czy ostatnia litera pomaga przewidzieć następną? Skróć odstęp odczytów i sprawdź, co zmieni się w Twoim wyniku.','Does the last symbol help you predict the next one? Shorten the sampling interval and see how your score changes.'):T('Ułóż własny wzór z niskich i wysokich tonów. Kiedy po raz pierwszy usłyszysz go w ruchu układu?','Make a pattern of low and high tones. When will the motion of the system first reproduce it?'));
+ for(const key of ['pair','guess','seek'])pressed(key,mode===key);
+ show('rodField',!lor);show('pairForm',pair);show('predictForm',guess);show('searchForm',mode==='seek');
+ show('edit',!pair&&!one());show('keys',!pair);show('find',pair);
+ show('start',!one());show('erase',!one());show('clear',!one());
+ sayText('modeTitle',pair?T('Kiedy usłyszysz różnicę?','When will you hear a difference?'):guess?T('Czy trafisz częściej niż przy zgadywaniu?','Can you beat random guessing?'):T('Ile poczekasz na swój ciąg?','How long until your sequence occurs?'));
+ sayText('taskText',pair?T('Porównaj ruch A z kopią B. Zmień początek B, oblicz pary odczytów i posłuchaj, kiedy zamiast dwóch jednakowych tonów zabrzmią dwa różne.','Compare motion A with copy B. Change the start of B, calculate pairs of readings and listen for the first two tones that differ.'):guess?(one()?T('Wybierz następną literę. Po każdym typie dostaniesz nowy odczyt.','Predict the next symbol. Each guess gives you a new reading.'):T('Podaj prognozę przed pierwszym odczytem. Za każdą zgodną literę dostaniesz punkt. Te same typy sprawdzimy też z serią rzutów monetą.','Make your predictions before the first reading. Each match earns one point. We also check the same guesses against fair coin tosses.')):T('Wpisz wzór i zacznij szukanie od stałego stanu początkowego. Nie każdy ciąg musi się pojawić. Obliczenia możesz wstrzymać lub zakończyć.','Enter a pattern and start searching from the fixed initial state. Some sequences may never occur. You can pause or stop the calculation.'));
+ sayText('reading',lor?T('Punkt na lewym skrzydle daje L, a na prawym P. Decyduje położenie, czyli znak współrzędnej x.','The point gives L on the left wing and R on the right wing. Its position, the sign of x, determines the symbol.'):T('Słuchamy kierunku obrotu wybranego ramienia. L oznacza obrót zgodny z ruchem wskazówek zegara, P przeciwny.','Listen to the direction of rotation of the selected rod. L means clockwise and R means counterclockwise.'));
+ sayText('unit',(lor?T('Czas podajemy w jednostkach modelu.','Time is measured in model units.'):T('Czas podajemy w sekundach.','Time is measured in seconds.'))+' '+(delta()>0?T('Pierwszy odczyt po upływie wybranego odstępu.','The first reading is taken after one interval.'):T('Odczyt przy każdym lokalnym maksimum z.','One reading at each local maximum of z.')));
+ sayText('epsLbl',lor?T('Przesunięcie x w kopii B','Offset of x in copy B'):T('Zmiana kąta górnego ramienia w B (radiany)','Upper angle offset in B (radians)'));
+ $('eq').innerHTML=equationsContent(sys);
+ sayText('start',pair?T('Oblicz pary','Calculate pairs'):guess?T('Sprawdź prognozę','Check predictions'):T('Szukaj ciągu','Find sequence'));
+ sayText('wordLabel',guess?T('Twoje typy','Your predictions'):T('Szukany ciąg','Target sequence'));
+ if(!pair&&$('word').value!==formatWords(draft[mode]))$('word').value=formatWords(draft[mode]);
+ const key=one()?T('Typuję ','I predict '):T('Dodaj ','Add ');
+ sayText('left',key+'L');sayText('right',key+letter(1));
+ if(guess){
+  const state=session?.state||modelStart;
+  sayText('now',!lor&&state[2+axis]===0?T('Wybrane ramię jest w spoczynku. Umownie zapisujemy P.','The selected rod is at rest. By convention we record R.'):T('Aktualny odczyt przed prognozą. ','Current reading before your guess. ')+symbol(physics.bit(sys,state,axis))+'.')
+ }
+ if(!run)sayText('pauseJob',T('Wstrzymaj obliczenia','Pause calculation'));
+}
+function language(l){
+ clearTimeout(announceID);sayText('notice','');stopSound();lang=l;document.documentElement.lang=l;
+ document.title=T('Gramy w chaos · Wersja dźwiękowa','Playing with chaos · Audio edition')+' · Dioscuri TDA';
+ for(const id of ['pl','en'])pressed(id,l===id);
+ for(const el of document.querySelectorAll('[data-i]'))el.textContent=T(...el.dataset.i.split('|'));
+ for(const el of document.querySelectorAll('[data-name]'))el.setAttribute('aria-label',T(...el.dataset.name.split('|')));
+ $('catalogue').href='index.html?lang='+l;$('visual').href='../../Chaos.html?lang='+l;
+ $('galton').href='Galton.html?lang='+l;
+ $('eps').value=local($('eps').value.replace(',','.'));
+ choices();updateLabels();warn('');sayText('silence','');volume();
+ if(run)progress();if(batch)report(false);
+}
+function reset(hard=true){
+ clearTimeout(announceID);sayText('notice','');
+ clearTimeout(pumpID);run=null;stopped=false;lock(false);
+ stopSound();batch=null;pos=listPage=0;warn('');show('skipResult',false);show('player',false);show('summary',false);show('work',false);
+ if(hard){session=null;modelStart=physics.init(sys)}
+ updateLabels()
+}
+function chooseMode(name){
+ if(name===mode)return;
+ mode=name;choices();reset();
+ announce(idText('modeTitle')+' '+idText('taskText'))
+}
+function lock(flag){
+ for(const id of ['system','interval','type','axis','word','size','eps','gaps','identical','tiny','erase','clear','pair','guess','seek'])$(id).disabled=flag;
+ for(const id of ['start','find','left','right'])$(id).setAttribute('aria-disabled',String(flag));
+ show('work',flag)
+}
+function readWord(){
+ const s=$('word').value.toUpperCase().replace(/\s+/gu,'');
+ if(!s||/[^LRP]/.test(s))return null;
+ return Uint8Array.from(s,c=>+(c!=='L'))
+}
+function addLetter(b){
+ if(run)return;
+ if(one()){begin(false,Uint8Array.of(b));return}
+ const el=$('word');el.setRangeText(letter(b),el.selectionStart,el.selectionEnd,'end');
+ edit();announce(T('Dodano ','Added ')+letter(b)+'. '+T('Długość ','Length ')+el.value.replace(/\s+/gu,'').length)
+}
+function edit(){
+ draft[mode]=$('word').value;
+ if(batch||session)reset();
+ warn('')
+}
+function change(){
+ sys=$('system').value;axis=Number($('axis').value);
+ interval[mode]=delta();choices();reset();
+ announce(idText('reading')+' '+idText('unit'))
+}
+function begin(find=false,guessWord=null){
+ if(run)return;
+ const e=parseEpsilon($('eps').value);
+ const w=guessWord||readWord();
+ if(mode==='pair'&&Number.isNaN(e)){warn(T('Przesunięcie musi być liczbą z przedziału od 0 do 1.','Use a number between 0 and 1 for the offset.'));$('eps').focus();return}
+ if(mode!=='pair'&&!w){warn(T('Wpisz co najmniej jedną literę. Dozwolone są L, P, R i spacje.','Enter at least one symbol. Only L, R, P and spaces are accepted.'));$('word').focus();return}
+ if(find&&e===-Infinity){reset();warn(T('Przy zerowym przesunięciu obie kopie są identyczne. Nie będzie pierwszej różnicy. Użyj przycisku „Oblicz pary”, aby je porównać.','With zero offset both copies are identical. There is no first difference. Choose Calculate pairs to compare them.'));return}
+ if(mode==='seek'&&prohibited(sys,delta(),w,$('gaps').checked,modelStart)){
+   reset();warn(T('Przy tym odstępie wzór jest wykluczony. Dwie zmiany skrzydła wymagałyby zbyt mało czasu. Zwiększ odstęp lub dopuść przerwy.','This pattern is impossible at this interval. Two changes of wing would be too close together. Increase the interval or allow gaps.'));return
+ }
+ reset(!one());
+ if(mode==='pair'){
+  run={kind:'pair',find,twin:makeTwin(physics,sys,modelStart,e),d:delta(),ticks:0,n:0,limit:Number($('size').value),first:0,pairs:[],lost:0,done:false};
+ }else run=makeTrial(physics,sys,axis,one()&&session?session.state:modelStart,delta(),w,mode,mode==='seek'&&$('gaps').checked);
+ if(mode==='guess'&&!one())run.times=new Float64Array(w.length);
+ lock(true);countTime=0;progress();pump();
+ if(run)announce(T('Trwają obliczenia. Wybierz „Podaj postęp”, aby sprawdzić, ile odczytów już wykonano. Obliczenia można wstrzymać lub przerwać.','Calculating. Choose Read progress to hear how many readings have been taken. You can pause or cancel.'))
+}
+function pairStep(z){
+ z.twin.advance();if(++z.ticks%z.d!==0)return;
+ const a=physics.bit(sys,z.twin.a,axis),b=physics.bit(sys,z.twin.b,axis);
+ z.n++;
+ if(a!==b&&!z.first)z.first=z.n;
+ if(z.pairs.length>=65536){z.pairs.splice(0,32768);z.lost+=32768}
+ z.pairs.push(2*a+b);
+ z.done=z.find?!!z.first:z.n===z.limit
+}
+function progress(){
+ if(!run)return;
+ sayText('pauseJob',stopped?T('Wznów obliczenia','Resume calculation'):T('Wstrzymaj obliczenia','Pause calculation'));
+ sayText('count',(stopped?T('Pauza. ','Paused. '):'')+T('Liczba odczytów. ','Readings. ')+run.n+'. '+T('Czas w układzie. ','Model time. ')+time(run.ticks)+'.'+(mode==='seek'?T(' Najdłuższy pasujący początek. ',' Longest matched prefix. ')+run.best+'/'+run.word.length+'.':''))
+}
+function pump(){
+ if(!run||stopped)return;
+ const end=performance.now()+10;
+ for(let i=0;i<8192;i++){
+  if(mode==='pair')pairStep(run);else if(run.advance()&&run.times)run.times[run.n-1]=run.ticks;
+  if(run.done){finish();return}
+  if((i&127)===127&&performance.now()>end)break
+ }
+ if(performance.now()-countTime>1000){countTime=performance.now();progress()}
+ pumpID=setTimeout(pump,8)
+}
+function finish(){
+ const focusWork=$('work').contains(document.activeElement);
+ batch=run;run=null;lock(false);
+ if(one()){
+  if(!session)session={kind:'guess',single:true,n:0,word:[],result:[],coins:[],times:[],ticks:0,hits:0,coinHits:0};
+  session.n++;session.state=batch.state.slice();session.ticks+=batch.ticks;session.times.push(session.ticks);
+  session.word.push(batch.word[0]);session.result.push(batch.result[0]);session.coins.push(batch.coins[0]);session.hits+=batch.hits;session.coinHits+=batch.coinHits;
+  batch=session;updateLabels()
+ }
+ pos=one()?batch.n-1:0;listPage=Math.floor(pos/8);
+ report(true);
+ if(focusWork)$('summary').focus()
+}
+function equationsContent(model){
+ const lor=model==='lor';
+ const intro=lor?T('Lorenz badał ruch płynu ogrzewanego od dołu. Trzy liczby, x, y oraz z, opisują stan jego modelu. Równania określają tempo ich zmian.','Lorenz studied the motion of a fluid heated from below. Three numbers, x, y and z, describe the state of his model. The equations specify how fast they change.'):T('Dwa sztywne pręty o długości metra mają na końcach masy po kilogramie. Pomijamy tarcie i masy prętów. Kąty mierzymy od pionu w dół. Numer jeden oznacza górne ramię, dwa dolne.','Each rigid, massless rod is one metre long with a one-kilogram mass at its tip. We ignore friction. Angles are measured from the downward vertical. Rod one is the upper rod, rod two the lower.');
+ const formula=lor?'dx/dt = 10(y − x)<br>dy/dt = x(28 − z) − y<br>dz/dt = xy − (8/3)z':'δ = θ₁ − θ₂<br>ωᵢ = dθᵢ/dt, αᵢ = dωᵢ/dt<br>2α₁ + α₂ cos δ = −2g sin θ₁ − ω₂² sin δ<br>α₁ cos δ + α₂ = −g sin θ₂ + ω₁² sin δ<br>g = '+fmt(9.81)+' m/s²';
+ const spoken=lor?T([
+  'Pochodna iks to dziesięć razy różnica igrek minus iks.',
+  'Pochodna igrek to iks razy różnica dwadzieścia osiem minus zet. Od wyniku odejmujemy igrek.',
+  'Pochodna zet to iloczyn iks i igrek pomniejszony o osiem trzecich razy zet.'
+ ],[
+  'The derivative of x is ten times the difference y minus x.',
+  'The derivative of y is x times the difference twenty-eight minus z, with y subtracted from the product.',
+  'The derivative of z is x times y minus eight thirds of z.'
+ ]):T([
+  'Teta to kąt. Jego pochodna po czasie to prędkość kątowa omega. Pochodna omegi to przyspieszenie kątowe alfa. Delta to teta jeden minus teta dwa. Przyspieszenie ziemskie g wynosi dziewięć i osiemdziesiąt jeden setnych metra na sekundę do kwadratu.',
+  'Dwa razy alfa jeden plus alfa dwa razy cosinus delty równa się minus dwa razy g razy sinus kąta teta jeden, minus kwadrat omegi dwa razy sinus delty.',
+  'Alfa jeden razy cosinus delty plus alfa dwa równa się minus g razy sinus kąta teta dwa, plus kwadrat omegi jeden razy sinus delty.'
+ ],[
+  'Theta is the angle. Its derivative in time is the angular velocity omega. The derivative of omega is angular acceleration alpha. Delta is theta one minus theta two. The acceleration of gravity g is nine point eight one metres per second squared.',
+  'Twice alpha one plus alpha two times the cosine of delta equals negative two times g times the sine of theta one, minus the square of omega two times the sine of delta.',
+  'Alpha one times the cosine of delta plus alpha two equals negative g times the sine of theta two, plus the square of omega one times the sine of delta.'
+ ]);
+ const start=lor?T('Startujemy z punktu (1, 1, 1). Po 30 jednostkach czasu zerujemy zegar. Od tego momentu ujemne x daje L, a dodatnie lub zerowe x daje P.','We start at (1, 1, 1) and reset the clock after 30 time units. From then on, negative x gives L, positive or zero x gives R.'):T('Puszczamy wahadło ze spoczynku. Kąt górny wynosi 2,3 radiana, dolny 1,4 radiana. Ujemna prędkość kątowa daje L, dodatnia lub zerowa daje P.','We release the pendulum from rest. The angles are 2.3 radians for the upper rod and 1.4 for the lower. Negative angular velocity gives L, positive or zero angular velocity gives R.');
+ return '<p>'+intro+'</p><p>'+start+'</p><details><summary>'+T('Równania słowami','Equations in words')+'</summary><ol>'+spoken.map(s=>'<li>'+s+'</li>').join('')+'</ol></details><details><summary>'+T('Zapis matematyczny','Mathematical notation')+'</summary><div class="eq">'+formula+'</div></details>'
+}
+function prob(logp){
+ if(logp===-Infinity)return '0%';
+ if(logp>=0)return '100%';
+ const x=100*Math.exp(logp);
+ if(x>=99.995)return T('ponad 99,99%','over 99.99%');
+ if(x>=.01)return fmt(x,x<.1?4:2)+'%';
+ const p=logp/Math.LN10+2,k=Math.floor(p);
+ return fmt(10**(p-k))+T(' razy 10 do potęgi ',' times 10 to the power ')+k+' %'
+}
+function comparison(z){
+ const n=z.n,h=z.hits,r=100*h/n,b=fairTest(n,h);
+ const margin=Math.abs(r-50);
+ const diff=margin<1e-12?T('To średni wynik losowego zgadywania.','Exactly the average for random guessing.'):
+ (margin<.005?T('Mniej niż 0,01','Less than 0.01'):fmt(margin))+T(' pkt proc. ',' percentage points ')+(r>50?T('powyżej','above'):T('poniżej','below'))+T(' średniej 50%.',' the 50% average.');
+ const tail=h===0?'100%':b.upper===0?T('ponad 99,99%','over 99.99%'):prob(b.upper);
+ const noun=h===1?' trafienie':(h%10>=2&&h%10<=4&&(h%100<12||h%100>14))?' trafienia':' trafień';
+ return [
+  T('Układ. Liczba trafień wyniosła ','System. You got ')+h+T(' z ',' out of ')+n+' ('+fmt(r)+'%). '+diff,
+  T('Moneta. Te same typy porównaliśmy z jedną serią rzutów. Orzeł to L, reszka to P. Liczba trafień wyniosła ','Coin. We compared the same guesses with one series of tosses. Heads means L, tails means R. You got ')+z.coinHits+T(' z ',' out of ')+n+' ('+fmt(z.coinHits*100/n)+'%).',
+  T('Jak często losowe zgadywanie dałoby taki wynik jak Twój dla układu? Dla serii o długości '+n+' i niezależnych rzutów uczciwą monetą szansa na co najmniej '+h+noun+' wynosi '+tail+'. Szansa na dokładnie '+h+noun+' wynosi '+prob(b.point)+'.','How often would random guessing match your score for the system? With '+n+' independent fair tosses, the chance of at least '+h+' correct is '+tail+'. The chance of exactly '+h+' correct is '+prob(b.point)+'.'),
+  T('To porównanie dla ustalonej z góry liczby prób. W układzie kolejne litery mogą zależeć od poprzednich. Wynik powyżej 50% w jednej serii nie dowodzi, że przewaga się utrzyma.','This comparison assumes a fixed number of trials. Successive readings of the system can be related. Scoring above 50% once does not prove a lasting advantage.')
+ ]
+}
+function lines(z){
+ if(z.kind==='guess')return comparison(z);
+ if(z.kind==='pair'){
+  const l=[z.first?T('Pierwsza różnica w parze numer ','First difference in pair ')+z.first+T('. Czas ','. Time ')+time(z.first*z.d)+'.':T('Wszystkie porównane pary dały zgodne litery.','All sampled pairs gave matching symbols.'),
+  T('Liczba porównanych par. ','Number of pairs compared. ')+z.n+T('. Czas do końca próby. ','. Total time. ')+time(z.ticks)+'.'];
+  if(!z.first)l.push(parseEpsilon($('eps').value)===-Infinity?T('Obie kopie mają identyczny stan początkowy.','Both copies have the same initial state.'):T('Jednakowe litery w tej próbie nie oznaczają identycznych trajektorii. Spróbuj znaleźć pierwszą różnicę.','Matching symbols in this run do not imply identical trajectories. Try finding the first difference.'));
+  if(z.lost)l.push(T('Do odsłuchu zachowano pary od numeru ','Playback starts with retained pair ')+(z.lost+1)+'.');
+  return l
+ }
+ const e=expectedFlips(z.word,z.gaps),a=z.get(0);
+ return [
+  (z.gaps?T('Pierwsze ukończone dopasowanie z dozwolonymi przerwami. ','First completed match allowing gaps. '):T('Pierwsze wystąpienie bez przerw. ','First consecutive occurrence. '))+T('Początek w odczycie ','Starts at reading ')+a.index+T(', koniec w odczycie ',', ends at reading ')+z.n+T('. Czas oczekiwania do ostatniej litery. ','. Waiting time until the last symbol. ')+time(z.ticks)+'.',
+  T('Średnia liczba rzutów uczciwą monetą potrzebna do uzyskania tego wzoru na tych samych zasadach wynosi ','The expected number of independent fair coin tosses to complete this pattern under the same rules is ')+(e.integer??(fmt(e.mantissa)+T(' razy 10 do potęgi ',' times 10 to the power ')+e.power))+T('. To średnia dla monety. Tu mierzymy jeden konkretny przebieg układu.','. That is an average for a coin. Here we measured a single trajectory of the system.')
+ ]
+}
+function spanSize(){return mode==='pair'?batch.pairs.length:batch.word.length}
+function entry(i){
+ const z=batch;
+ let index=i+1,tick,bits,description;
+ if(mode==='pair'){
+  const a=z.pairs[i]>>1,b=z.pairs[i]&1;
+  index+=z.lost;tick=index*z.d;bits=[a,b];
+  description='A. '+symbol(a)+'. B. '+symbol(b)+'. '+(a===b?T('Zgodne.','Same.'):T('Różne.','Different.'))
+ }else if(mode==='guess'){
+  const a=z.word[i],b=z.result[i],c=z.coins[i];
+  const hit=x=>x===a?T('Trafienie.','Correct.'):T('Pomyłka.','Miss.');
+  tick=z.times[i];bits=[a,b,c];
+  description=T('Typ. ','Guess. ')+letter(a)+T('. Układ. ','. System. ')+symbol(b)+'. '+hit(b)+T(' Moneta. ',' Coin. ')+letter(c)+'. '+hit(c)
+ }else{
+  const v=z.get(i);tick=v.tick;index=v.index;bits=[z.word[i]];description=symbol(bits[0])+'.'
+ }
+ return {where:T('Odczyt ','Reading ')+index+T('. Czas ','. Time ')+time(tick)+'.',description,bits}
+}
+function describe(i){
+ const v=entry(i);return v.where+' '+v.description
+}
+function rangeCaption(){
+ const from=listPage*8+1,to=Math.min(spanSize(),from+7);
+ return T('Pozycje od ','Entries ')+from+T(' do ',' to ')+to+T(' z ',' of ')+spanSize()+'.'
+}
+function list(){
+ const el=document.createElement('ol');el.start=listPage*8+1;
+ const title=document.createElement('h3');title.textContent=rangeCaption();
+ for(let i=el.start-1;i<Math.min(el.start+7,spanSize());i++){
+  const li=document.createElement('li');li.textContent=describe(i);el.append(li)
+ }
+ $('listing').replaceChildren(title,el);
+ $('backPage').setAttribute('aria-disabled',String(listPage===0));
+ $('nextPage').setAttribute('aria-disabled',String((listPage+1)*8>=spanSize()))
+}
+function display(){
+ const {where,description,bits}=entry(pos);
+ sayText('where',where);sayText('value',description);
+ if(document.activeElement!==$('position'))$('position').value=pos+1;
+ const labels=mode==='pair'?['A','B']:mode==='guess'?[T('Typ','Guess'),T('Układ','System'),T('Moneta','Coin')]:[''];
+ $('signs').replaceChildren(...bits.map((b,i)=>{
+  const s=document.createElement('span');s.textContent=labels[i]+' '+letter(b)+(b?' ↑':' ↓');if(b)s.className='up';return s
+ }));
+ $('prev').setAttribute('aria-disabled',String(pos===0));
+ $('next').setAttribute('aria-disabled',String(pos===spanSize()-1))
+}
+function hint(){
+ sayText('playHint',mode==='pair'?T('W każdej parze najpierw słychać kopię A, potem B. Różne tony oznaczają różne litery.','Each pair plays copy A first, then B. Different pitches mean different symbols.'):mode==='seek'?T('Odtwarzamy tylko litery znalezionego wzoru. Przerwy między sygnałami nie mierzą czasu w układzie.','Only the matched symbols play. The spacing between tones does not measure model time.'):$('listenTo').value==='motion'?T('Jeden ton na każdy odczyt układu.','One tone per system reading.'):$('listenTo').value==='test'?T('Najpierw Twój typ, potem wynik rzutu.','Your guess first, then the coin toss.'):T('Najpierw Twój typ, potem odczyt układu. Jednakowe tony oznaczają trafienie.','Your guess first, then the system. Equal tones mean a correct guess.'))
+}
+function report(tell){
+ const rows=lines(batch),title=document.createElement('h3');
+ title.textContent=T('Wynik','Result');
+ $('summary').replaceChildren(title,...rows.map(row=>{const p=document.createElement('p');p.textContent=row;return p}));
+ show('skipResult',true);show('summary',true);show('player',true);
+ show('firstDiff',mode==='pair'&&batch.first>0);show('listenOptions',mode==='guess');
+ $('position').max=spanSize();display();hint();list();
+ if(tell)announce((one()?entry(pos).description+' ':'')+rows[0]+(mode==='guess'&&!one()?' '+rows[1]:'')+(one()?'':T(' Poniżej znajdziesz odsłuch i opis odczytów.',' Playback and descriptions are available below.')))
+}
+function save(){
+ const head=[$('modeTitle').textContent,$('system').selectedOptions[0].textContent+(sys==='pend'?' · '+$('axis').selectedOptions[0].textContent:''),idText('reading'),T('Odstęp. ','Interval. ')+desc(delta())];
+ if(mode==='pair')head.push(idText('epsLbl')+' '+$('eps').value);
+ else head.push(idText('wordLabel')+' '+wordText(batch.word));
+ const chunks=[head.concat(lines(batch)).join('\n')+'\n\n'];
+ let page='';
+ for(let i=0;i<spanSize();i++){page+=describe(i)+'\n';if(i%2048===2047){chunks.push(page);page=''}}
+ chunks.push(page);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'text/plain;charset=utf-8'}));
+ a.download='Chaos_'+sys+'_'+mode+'_'+lang+'.txt';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+let audio=null,amp=null,tones=new Set(),timer=0,token=0,playing=false,paused=false;
+function volume(){
+ $('vol').setAttribute('aria-valuetext',$('vol').value+'%');
+ if(amp)amp.gain.setTargetAtTime(Number($('vol').value)*.002,audio.currentTime,.015)
+}
+function stopSound(){
+ token++;playing=false;paused=false;clearTimeout(timer);
+ for(const o of tones){try{o.stop()}catch{}}
+ tones.clear();
+ sayText('pauseAudio',T('Wstrzymaj','Pause'))
+}
+function tone(b,offset,duration){
+ const o=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+.035+offset;
+ o.type='sine';o.frequency.value=b?660:330;
+ gain.gain.setValueAtTime(0,t);
+ gain.gain.linearRampToValueAtTime(1,t+.018);
+ gain.gain.setValueAtTime(1,t+duration-.035);
+ gain.gain.linearRampToValueAtTime(0,t+duration);
+ o.connect(gain);gain.connect(amp);tones.add(o);
+ o.onended=()=>{tones.delete(o);o.disconnect();gain.disconnect()};
+ o.start(t);o.stop(t+duration+.01)
+}
+async function startSound(sequence=false,test=null){
+ stopSound();const live=token;
+ sayText('silence','');
+ if(Number($('vol').value)===0){sayText('silence',T('Głośność wynosi zero. Zwiększ ją w ustawieniach dźwięku.','Volume is zero. Raise it in the sound settings.'));return}
+ try{
+  if(!audio||audio.state==='closed'){
+   const AC=window.AudioContext||window.webkitAudioContext;
+   audio=new AC();amp=audio.createGain();amp.gain.value=Number($('vol').value)*.002; amp.connect(audio.destination)
+  }
+  if(audio.state!=='running')await audio.resume();
+  if(live!==token)return;
+  if(test!==null){tone(test,0,.33);return}
+  if(!batch)return;
+  playing=sequence;
+  function playEntry(){
+   if(live!==token)return;
+   display();
+   let bits=entry(pos).bits;
+   if(mode==='guess')bits=$('listenTo').value==='motion'?[bits[1]]:[bits[0],bits[$('listenTo').value==='test'?2:1]];
+   const ms=Number($('speed').value);
+   bits.forEach((v,i)=>tone(v,i*ms*.00036,Math.min(.33,ms*(bits.length===1?.00048:.000245))));
+   if(!sequence)return;
+   timer=setTimeout(()=>{
+    if(live!==token)return;
+    if(pos===spanSize()-1){playing=false;listPage=Math.floor(pos/8);list();announce(T('Koniec odsłuchu.','Playback complete.'));return}
+    pos++;playEntry()
+   },ms)
+  }
+  playEntry()
+ }catch{
+  stopSound();sayText('silence',T('Nie udało się odtworzyć dźwięku. Każdy odczyt ma też opis tekstowy.','Could not play audio. Every reading also has a text description.'))
+ }
+}
+function silence(){
+ stopSound();
+ if(batch){listPage=Math.floor(pos/8);list()}
+ announce(T('Dźwięk zatrzymany.','Sound stopped.'))
+}
+function pause(){
+ if(paused){startSound(true);return}
+ if(!playing){announce(T('Odtwarzanie nie trwa.','Playback is idle.'));return}
+ stopSound();paused=true;
+ sayText('pauseAudio',T('Wznów','Resume'));
+ listPage=Math.floor(pos/8);list();
+ announce(T('Pauza. ','Paused. ')+entry(pos).where)
+}
+function move(i){
+ if(!batch)return;
+ stopSound();
+ if(!Number.isInteger(i)||i<0||i>=spanSize()){
+  announce(T('Wybierz pozycję od 1 do ','Choose a position from 1 to ')+spanSize()+'.');return
+ }
+ pos=i;listPage=Math.floor(pos/8);display();list();announce(describe(pos))
+}
+function page(dir){
+ if(!batch)return;
+ stopSound();listPage=Math.max(0,Math.min(Math.floor((spanSize()-1)/8),listPage+dir));list();announce(rangeCaption())
+}
+function setOffset(x){
+ $('eps').value=x;reset();announce(idText('epsLbl')+'. '+x)
+}
+function shorter(all){
+ const elem=$('word');
+ elem.value=all?'':elem.value.trimEnd().slice(0,-1);
+ edit();announce(T('Liczba liter. ','Symbol count. ')+elem.value.replace(/\s/gu,'').length)
+}
+for(const id of ['pair','guess','seek'])click(id,()=>chooseMode(id));
+for(const l of ['en','pl'])click(l,()=>{
+ language(l);
+ try{localStorage.setItem('dioscuri-outreach-language',l)}catch{}
+ try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch{}
+ announce(T('Wybrano język polski.','Language changed to English.'))
+});
+for(const id of ['interval','system','axis','type','size','gaps'])$(id).addEventListener('change',change);
+$('eps').addEventListener('input',()=>{if(batch)reset();warn('')});
+click('tiny',()=>setOffset(local('0.000001')));click('identical',()=>setOffset('0'));
+$('word').addEventListener('input',edit);
+click('erase',()=>shorter(false));click('clear',()=>shorter(true));
+click('left',()=>addLetter(0));click('right',()=>addLetter(1));
+click('start',()=>begin());click('find',()=>begin(true));
+click('reset',()=>{reset();announce(T('Powrót do stanu początkowego.','Back at the initial state.'))});
+click('pauseJob',()=>{if(!run)return;stopped=!stopped;clearTimeout(pumpID);progress();announce(idText('count'));if(!stopped)pump()});
+click('readCount',()=>{progress();announce(idText('count'))});
+click('abort',()=>{if(!run)return;progress();const text=idText('count');reset();$('start').focus();announce(T('Obliczenia przerwane. ','Calculation cancelled. ')+text)});
+$('vol').addEventListener('input',volume);
+$('listenTo').addEventListener('change',()=>{stopSound();hint();announce(idText('playHint'))});
+click('lo',()=>startSound(false,0));click('hi',()=>startSound(false,1));
+click('mute',silence);click('stopAudio',silence);click('pauseAudio',pause);
+click('playAudio',()=>startSound(true));click('hear',()=>startSound());
+click('readOne',()=>move(pos));click('prev',()=>move(pos-1));click('next',()=>move(pos+1));
+click('firstDiff',()=>move(batch.first-1-batch.lost));
+click('rewind',()=>move(0));click('go',()=>move(Number($('position').value)-1));
+$('position').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();move(Number($('position').value)-1)}});
+click('nextPage',()=>page(1));click('backPage',()=>page(-1));click('saveText',save);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(playing||paused||tones.size)){silence()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()});
+$('system').value=sys;modelStart=physics.init(sys);language(lang);
+
+</script>
+</body></html>
