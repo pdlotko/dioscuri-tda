@@ -28,6 +28,8 @@
   <p><strong><span lang="pl">Gramy w chaos</span> / Playing with chaos</strong> · <a href="Chaos.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="Chaos.html?lang=en" lang="en">Play in English</a></p>
   <p><strong><span lang="pl">Wieszanie obrazów</span> / Hanging Pictures</strong> · <a href="HangingPictures.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="HangingPictures.html?lang=en" lang="en">Play in English</a></p>
   <p><strong><span lang="pl">WaveLab · Gra w fale</span> / WaveLab · Wave puzzles</strong> · <a href="WaveLab.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="WaveLab.html?lang=en" lang="en">Play in English</a></p>
+  <p><strong><span lang="pl">Wieże Hanoi</span> / Tower of Hanoi</strong> · <a href="outreach/VisualizationLab/?lang=pl#game-hanoi" lang="pl">Zagraj po polsku</a> · <a href="outreach/VisualizationLab/?lang=en#game-hanoi" lang="en">Play in English</a></p>
+  <p><strong>Visualization Lab of Combinatorial Games</strong> · <a href="outreach/VisualizationLab/?lang=pl#methods" lang="pl">Porównaj metody wizualizacji</a> · <a href="outreach/VisualizationLab/?lang=en#methods" lang="en">Compare visualization methods</a></p>
   <noscript>
     <p><strong>Counter</strong> · 96 cards / 96 kart
       <a href="outreach/counter/Counter_96_cards_EN.pdf" download>EN</a> ·
@@ -92,6 +94,42 @@
         <span class="outreach-description">
           <span data-lang="pl" lang="pl">Odtwórz sygnał z czujnika. Przesuwaj źródła, zmieniaj ich częstotliwości i obserwuj, jak sumują się fale.</span>
           <span data-lang="en" lang="en">Recreate the signal recorded by a sensor. Move the sources, change their frequencies and see how the waves add up.</span>
+        </span>
+      </li>
+      <li id="visualization-lab">
+        <strong>
+          <a data-lang="pl" lang="pl" href="outreach/VisualizationLab/?lang=pl#methods">Laboratorium wizualizacji gier kombinatorycznych</a>
+          <a data-lang="en" lang="en" href="outreach/VisualizationLab/?lang=en#methods">Visualization Lab of Combinatorial Games</a>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Znajdź tę samą pozycję na grafie ruchów, w PCA, Mapperze i Ball Mapperze.</span>
+          <span data-lang="en" lang="en">Find the same position in the move graph, PCA, Mapper and Ball Mapper.</span>
+        </span>
+      </li>
+      <li id="tower-of-hanoi">
+        <strong>
+          <a data-lang="pl" lang="pl" href="outreach/VisualizationLab/?lang=pl#game-hanoi">Wieże Hanoi</a>
+          <a data-lang="en" lang="en" href="outreach/VisualizationLab/?lang=en#game-hanoi">Tower of Hanoi</a>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Przenieś wieżę na ostatni słupek i śledź każdy ruch na grafie. Jak zmienia się graf po dodaniu jednego krążka?</span>
+          <span data-lang="en" lang="en">Move the tower to the last peg and follow each move on the graph. How does the graph change when you add a disk?</span>
+        </span>
+        <span class="outreach-extra">
+          <span data-lang="pl" lang="pl">
+            <a href="outreach/VisualizationLab/?lang=pl#game-hanoi-2">2 krążki</a> ·
+            <a href="outreach/VisualizationLab/?lang=pl#game-hanoi">3 krążki</a> ·
+            <a href="outreach/VisualizationLab/?lang=pl#game-hanoi-4">4 krążki</a> ·
+            <a href="outreach/VisualizationLab/Game_generator.ipynb" download>Generator Jupyter</a>
+          </span>
+          <span data-lang="en" lang="en">
+            <a href="outreach/VisualizationLab/?lang=en#game-hanoi-2">2 disks</a> ·
+            <a href="outreach/VisualizationLab/?lang=en#game-hanoi">3 disks</a> ·
+            <a href="outreach/VisualizationLab/?lang=en#game-hanoi-4">4 disks</a> ·
+            <a href="outreach/VisualizationLab/Game_generator.ipynb" download>Jupyter generator</a>
+          </span>
         </span>
       </li>
     </ul>
@@ -162,6 +200,14 @@
         addIfMissing(games, 'chaos', 'Chaos.html');
         addIfMissing(games, 'hanging-pictures', 'HangingPictures.html');
         addIfMissing(games, 'wavelab', 'WaveLab.html');
+        addIfMissing(games, 'visualization-lab', 'VisualizationLab/?lang=');
+        // Keep the lab overview and give Hanoi its own entry with a choice of disk counts.
+        if (games && !games.querySelector('#tower-of-hanoi, li > strong a[href*="#game-hanoi"]')) {
+          const hanoi = items.querySelector('#tower-of-hanoi').cloneNode(true);
+          const lab = games.querySelector('#visualization-lab');
+          if (lab) lab.after(hanoi);
+          else games.append(hanoi);
+        }
         if (games) {
           for (const [id,file,pl,en] of [
             ['chaos','Chaos','Gramy w chaos · wersja dla czytników ekranu','Playing with chaos · screen reader version'],
