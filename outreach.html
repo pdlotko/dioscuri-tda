@@ -30,6 +30,8 @@
   <p><strong><span lang="pl">WaveLab · Gra w fale</span> / WaveLab · Wave puzzles</strong> · <a href="WaveLab.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="WaveLab.html?lang=en" lang="en">Play in English</a></p>
   <p><strong><span lang="pl">Wieże Hanoi</span> / Tower of Hanoi</strong> · <a href="outreach/VisualizationLab/?lang=pl#game-hanoi" lang="pl">Zagraj po polsku</a> · <a href="outreach/VisualizationLab/?lang=en#game-hanoi" lang="en">Play in English</a></p>
   <p><strong>Visualization Lab of Combinatorial Games</strong> · <a href="outreach/VisualizationLab/?lang=pl#methods" lang="pl">Porównaj metody wizualizacji</a> · <a href="outreach/VisualizationLab/?lang=en#methods" lang="en">Compare visualization methods</a></p>
+  <p><strong><span lang="pl">Robot Lab · Roboty na grafach</span> / <span lang="en">Robot Lab · Robots on graphs</span></strong> · <a href="RobotLab.html?lang=pl&amp;v=5" lang="pl">Otwórz po polsku</a> · <a href="RobotLab.html?lang=en&amp;v=5" lang="en">Open in English</a></p>
+  <p><strong><span lang="pl">Euler Lab · Charakterystyka Eulera</span> / <span lang="en">Euler Lab · Euler characteristic</span></strong> · <a href="EulerLab.html?lang=pl" lang="pl">Otwórz po polsku</a> · <a href="EulerLab.html?lang=en" lang="en">Open in English</a></p>
   <noscript>
     <p><strong>Counter</strong> · 96 cards / 96 kart
       <a href="outreach/counter/Counter_96_cards_EN.pdf" download>EN</a> ·
@@ -94,6 +96,52 @@
         <span class="outreach-description">
           <span data-lang="pl" lang="pl">Odtwórz sygnał z czujnika. Przesuwaj źródła, zmieniaj ich częstotliwości i obserwuj, jak sumują się fale.</span>
           <span data-lang="en" lang="en">Recreate the signal recorded by a sensor. Move the sources, change their frequencies and see how the waves add up.</span>
+        </span>
+      </li>
+      <li id="robotlab">
+        <strong>
+          <a data-lang="pl" lang="pl" href="RobotLab.html?lang=pl&amp;v=5">Robot Lab · Roboty na grafach</a>
+          <a data-lang="en" lang="en" href="RobotLab.html?lang=en&amp;v=5">Robot Lab · Robots on graphs</a>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Czy roboty mogą zamienić się miejscami? Przeciągaj je między stacjami. Jeśli drogę blokują limity trójkątów, znajdź najtańszą rozbudowę.</span>
+          <span data-lang="en" lang="en">Can the robots trade places? Drag them from station to station. If triangle capacities block the route, find the cheapest way to increase them.</span>
+        </span>
+        <span class="outreach-extra">
+          <span data-lang="pl" lang="pl">
+            <a href="RobotLab.html?lang=pl&amp;v=5&amp;level=hinge">Trójkąty</a> ·
+            <a href="RobotLab.html?lang=pl&amp;v=5&amp;level=bend">Grafy</a> ·
+            <a href="RobotLab.html?lang=pl&amp;v=5&amp;n=1">Klasyczne</a>
+          </span>
+          <span data-lang="en" lang="en">
+            <a href="RobotLab.html?lang=en&amp;v=5&amp;level=hinge">Triangles</a> ·
+            <a href="RobotLab.html?lang=en&amp;v=5&amp;level=bend">Graphs</a> ·
+            <a href="RobotLab.html?lang=en&amp;v=5&amp;n=1">Classic</a>
+          </span>
+        </span>
+      </li>
+      <li id="eulerlab">
+        <strong>
+          <a data-lang="pl" lang="pl" href="EulerLab.html?lang=pl">Euler Lab · Charakterystyka Eulera</a>
+          <a data-lang="en" lang="en" href="EulerLab.html?lang=en">Euler Lab · Euler characteristic</a>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Policz wierzchołki, krawędzie i ściany. Zmień podział figury i sprawdź, co dzieje się z sumą V − E + F. Co się zmieni, gdy dodasz otwór?</span>
+          <span data-lang="en" lang="en">Count vertices, edges and faces. Subdivide a shape and see what happens to V − E + F. What changes if you add a hole?</span>
+        </span>
+        <span class="outreach-extra">
+          <span data-lang="pl" lang="pl">
+            <a href="EulerLab.html?lang=pl&amp;step=tree">Drzewo</a> ·
+            <a href="EulerLab.html?lang=pl&amp;step=cube">Sześcian</a> ·
+            <a href="EulerLab.html?lang=pl&amp;step=torus">Torus</a>
+          </span>
+          <span data-lang="en" lang="en">
+            <a href="EulerLab.html?lang=en&amp;step=tree">Tree</a> ·
+            <a href="EulerLab.html?lang=en&amp;step=cube">Cube</a> ·
+            <a href="EulerLab.html?lang=en&amp;step=torus">Torus</a>
+          </span>
         </span>
       </li>
       <li id="visualization-lab">
@@ -200,6 +248,8 @@
         addIfMissing(games, 'chaos', 'Chaos.html');
         addIfMissing(games, 'hanging-pictures', 'HangingPictures.html');
         addIfMissing(games, 'wavelab', 'WaveLab.html');
+        addIfMissing(games, 'robotlab', 'RobotLab.html');
+        addIfMissing(games, 'eulerlab', 'EulerLab.html');
         addIfMissing(games, 'visualization-lab', 'VisualizationLab/?lang=');
         // Keep the lab overview and give Hanoi its own entry with a choice of disk counts.
         if (games && !games.querySelector('#tower-of-hanoi, li > strong a[href*="#game-hanoi"]')) {
