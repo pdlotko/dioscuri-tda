@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Własna gra · Visualization Lab</title>
+<link rel="stylesheet" href="../../shared/lab.css">
+<link rel="stylesheet" href="../../shared/viewer.css">
+</head>
+<body>
+<header id="labHeader" data-page="custom"></header>
+<main class="wrap" id="top">
+<section class="section" id="importStart">
+ <div class="eyebrow">vislab.game/1</div>
+ <h1 data-t="Własna gra|Custom game"></h1>
+ <p data-intro="play" data-t="Wczytaj grę z pliku i wykonuj ruchy na planszy. Możesz użyć własnej gry lub jednego z przykładów poniżej.|Load a game and make moves on the board. Use your own game or try one of the examples below."></p>
+ <p data-intro="explore" data-t="Wczytaj graf gry, żeby porównać legalne ruchy, rzuty PCA oraz grupy stanów w metodach Mapper i Ball Mapper. Możesz też zacząć od przykładowego pliku poniżej.|Load a game graph to compare legal moves, PCA projections and groups of states in Mapper and Ball Mapper. You can also start with a sample file below."></p>
+ <p data-intro="learn" data-t="W notebooku opisz plansze, dozwolone ruchy i cechy binarne każdej planszy. Uruchom wszystkie komórki i wczytaj powstały plik JSON. W trybie Zrozum znajdziesz objaśnienia wykresów i eksperyment z PCA.|Describe the boards, legal moves and binary features for each board in the notebook. Run all cells and import the exported JSON. The Learn tab includes a guide to the plots and a PCA experiment."></p>
+ <div class="fileActions"><button id="gpStart" class="primary" aria-haspopup="dialog" data-t="Wczytaj lub wklej JSON|Load or paste JSON"></button><button id="gpEmptyBook">Game_generator.ipynb</button></div>
+ <h2 data-t="Pliki przykładowe|Sample files"></h2>
+ <p data-t="Pobierz jeden z plików i otwórz go przyciskiem powyżej. Własny plik przygotujesz w notebooku Game_generator.ipynb w Jupyterze z Pythonem i NumPy.|Download a sample and open it with the button above. Create your own file in Game_generator.ipynb using Jupyter with Python and NumPy."></p>
+ <div class="fileActions">
+  <a download href="../nim/game-nim.json">game-nim.json</a>
+  <a download href="../hanoi/game-hanoi-2.json">game-hanoi-2.json</a>
+  <a download href="../hanoi/game-hanoi.json">game-hanoi.json</a>
+  <a download href="../hanoi/game-hanoi-4.json">game-hanoi-4.json</a>
+ </div>
+ <p class="small" data-t="Limit wynosi 150 stanów, 256 cech binarnych i 4 MiB. Plik zostaje na Twoim urządzeniu. Odświeżenie strony usuwa grę z pamięci.|The limits are 150 states, 256 binary features and 4 MiB. The file stays on your device. Refreshing the page clears the game from memory."></p>
+ <p class="small" data-t="Pliki z grą Autka lub Cztery w linii otworzysz bezpośrednio na stronach tych gier.|Open Sliding cars and Four in a line files on their own game pages."></p>
+ <p class="mLinks"><a data-local="../cars/index.html" data-t="Autka|Sliding cars"></a> · <a data-local="../four/index.html" data-t="Cztery w linii|Four in a line"></a></p>
+</section>
+<div id="methods" hidden>
+ <section class="mIntro">
+   <div><h1 id="mTitle"></h1><p data-t="Wizualizacja zamienia dane w obraz, na którym łatwiej dostrzec zależności. Wybierz planszę i śledź pomarańczową obwódkę na czterech rysunkach.|Visualisation turns data into a picture that makes relationships easier to see. Choose a board and follow the orange ring across all four views."></p></div>
+   <div class="mChoose"><div><label for="mExample" data-t="Wczytane gry|Loaded games"></label><button id="gpOpen" aria-haspopup="dialog" data-t="Import JSON|Import JSON"></button></div><select id="mExample"></select></div>
+ </section>
+ <div id="packRules" hidden><h3 id="packName"></h3><p id="packRule"></p></div>
+ <div class="mLab">
+   <div class="mSample">
+     <div class="row"><label for="mState" data-t="Wybrana plansza|Selected board"></label><select id="mState"></select></div>
+     <div id="hPanel" hidden>
+ <div id="hSizes" role="group" data-label="Liczba krążków|Disk count"></div>
+ <div id="hStats">
+  <div><span data-t="Wykonane ruchy|Moves made"></span><b id="hPlayed">0</b></div>
+  <div><span data-t="Minimum do celu|Minimum left"></span><b id="hLeft"></b></div>
+ </div>
+</div>
+
+     <div id="mBoard"></div>
+     <div id="packTurn" role="status" hidden></div><div id="packMoves" hidden></div>
+     <div class="mMoves"><button id="mBack" data-t="Wstecz|Back"></button><button id="mStep" data-t="Jeden ruch|One move"></button><button id="mReset" data-t="Start|Start"></button></div>
+     <div id="hTools" hidden><button id="hHint" aria-pressed="false"></button><button id="hAuto"></button></div>
+     <div id="mDistance" aria-live="polite"></div>
+     <h2 id="mVectorTitle"></h2>
+     <div id="mVector"></div>
+     <p id="mCode"></p>
+     <p id="mCount"></p>
+     <button id="mPlay" data-t="Otwórz tę planszę w grze|Open this board in the game"></button>
+   </div>
+   <div class="mViews" id="mViews"></div>
+ </div>
+ <div class="mUnder"><span data-t="Kliknij punkt, by zmienić planszę. Kliknięcie grupy wybiera jej reprezentanta. Liczba w węźle podaje liczbę plansz.|Select a point to change boards. A group selects its representative. A number inside a node counts boards."></span><a href="#guide" data-t="Jak czytać te rysunki?|How to read these views"></a></div>
+ <div class="lessonLinks">
+   <a href="#experiment" data-t="Eksperyment z PCA|PCA experiment"></a>
+   <a href="#guide" data-t="Przewodnik|Guide"></a>
+   <a href="#labfiles" data-t="Dane i generatory|Data and generators"></a>
+ </div>
+ <section class="mTest" id="experiment">
+  <div><div class="eyebrow" data-t="Eksperyment z PCA|PCA experiment"></div>
+   <h2 data-t="Blisko na rysunku. Czy wystarczy jeden ruch?|Close on the plot. One move apart?"></h2>
+   <p id="mPairText"></p>
+   <button id="mPairSwitch" class="primary"></button>
+   <button id="hTest" hidden></button>
+   <button id="mPairOff" data-t="Wróć do początku|Return to the start"></button>
+  </div>
+  <div id="mPair"></div>
+ </section>
+ <section class="section" id="guide">
+   <div class="eyebrow" data-t="Przewodnik po metodach|A guide to the methods"></div>
+   <h2 data-t="Co oznacza punkt, odległość i linia?|What do points, distances and lines mean?"></h2>
+   <p id="mIntroText"></p>
+   <div id="mNotes"></div>
+ </section>
+ <section class="section" id="labfiles">
+   <div class="eyebrow" data-t="Materiały|Resources"></div>
+   <h2 data-t="Dane gry i generator|Game data and generator"></h2>
+   <p data-t="Pobierz bieżący graf lub przygotuj własny zbiór w Jupyterze z Pythonem i NumPy. Notebook zapisuje grę w formacie vislab.game/1.|Download this graph or build a dataset in Jupyter with Python and NumPy. The notebook exports the game in the vislab.game/1 format."></p>
+   <div class="fileActions">
+     <button id="currentFile" data-t="Pobierz JSON gry|Download game JSON"></button>
+     <button id="gpNotebook">Game_generator.ipynb</button>
+     <button id="gpMore" aria-haspopup="dialog" data-t="Wczytaj kolejną grę|Import another game"></button>
+     <a id="compareMethods" data-local="../../methods/index.html" data-t="Porównaj metody|Compare methods"></a>
+   </div>
+ </section>
+</div>
+<footer>Visualization Lab of Combinatorial Games <a href="#top" data-t="Wróć na górę ↑|Back to top ↑"></a></footer>
+</main>
+<dialog id="gamePicker" aria-labelledby="gpTitle">
+ <div class="row"><h2 id="gpTitle" data-t="Wczytaj grę|Load a game"></h2><button id="gpClose" data-t="Zamknij|Close"></button></div>
+ <p data-t="Wybierz wcześniej wczytaną grę lub dodaj własny plik.|Choose a game from the list or add your own file."></p>
+ <div id="gpList"></div>
+ <h3 data-t="Dodaj własną grę|Add your own game"></h3>
+ <p data-t="Pobierz notebook i opisz w nim stany, ruchy i wektory swojej gry. Jupyter obliczy graf i wizualizacje. Wczytaj wynikowy plik JSON, żeby wypróbować go w tej karcie.|Download the notebook and describe your states, moves and vectors. Jupyter computes the graph and views. Load its JSON output to try your game in this tab."></p>
+ <div class="gpActions"><button id="gpBook" data-t="Pobierz notebook|Get notebook"></button><button class="primary" id="gpLoad" data-t="Wczytaj grę z JSON|Load game JSON"></button></div>
+ <input type="file" id="gpFile" hidden accept=".json,application/json">
+ <details><summary data-t="Wklej JSON|Paste JSON"></summary>
+ <label for="gpText" data-t="Dane w formacie vislab.game/1|Game data in vislab.game/1 format"></label>
+ <textarea id="gpText" rows="4" spellcheck="false"></textarea>
+ <button id="gpAccept" data-t="Otwórz dane|Open data"></button></details>
+ <p class="gpDetail" data-t="Do 150 stanów, 256 cech binarnych i 4 MiB. Plik pozostaje na Twoim urządzeniu. Gry wczytane ręcznie znikają po odświeżeniu strony.|Up to 150 states, 256 binary features and 4 MiB. The file stays on your device. Games loaded by hand disappear when you refresh the page."></p>
+ <p id="gpMessage" role="alert" hidden></p>
+</dialog>
+<script src="../../shared/ui.js"></script>
+<script src="../../shared/game-file.js"></script>
+<script src="../../shared/game-packs.js"></script>
+<script src="../../games/hanoi/hanoi.js"></script>
+<script src="../../shared/views.js"></script>
+</body>
+</html>

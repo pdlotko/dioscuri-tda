@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Od ruchu na planszy do wizualizacji danych wielowymiarowych. Explore the same board using the move graph, PCA, Mapper and Ball Mapper.">
+<title>Autka · Visualization Lab</title>
+<link rel="stylesheet" href="../../shared/lab.css">
+<link rel="stylesheet" href="./cars.css">
+</head>
+<body>
+<header id="labHeader" data-page="cars"></header>
+<main class="wrap" id="top">
+<div id="cars">
+<div class="topbar">
+<div id="sizes" class="seg"></div>
+<select id="preset"></select>
+<button id="shuffle" data-t="Losuj przykład|Random example"></button>
+<button id="catalogNumber" data-t="Wszystkie układy|All layouts"></button>
+<label class="modecheck"><input type="checkbox" id="playOnly"><span data-t="Tylko gra|Play only"></span></label>
+<label class="compare"><input type="checkbox" id="compare" checked><span data-t="Porównaj obie klasy|Compare both classes"></span></label>
+<div class="righttools"><button id="edit" class="primary"><span class="ic">＋</span> <span data-t="Ułóż planszę|Build a board"></span></button>
+<button id="load" data-t="Wczytaj JSON|Load JSON"></button><input id="file" type="file" accept=".json,application/json" hidden></div></div>
+<dialog id="positions" aria-labelledby="positionTitle">
+ <form id="positionForm">
+  <div class="row"><h2 id="positionTitle"></h2><button id="closePositions" type="button" data-t="Zamknij|Close"></button></div>
+  <p id="positionTip"></p><label for="positionId" id="positionRange"></label>
+  <input id="positionId" type="text" inputmode="numeric" autocomplete="off" aria-describedby="positionError">
+  <p id="positionError" role="alert"></p>
+  <p class="small" data-t="Numeracja obejmuje także układy bez rozwiązania i te już przy wyjeździe. Pomijamy poziome auta przed czerwonym. Losowanie pomija też osiągnięte cele.|Numbers include unsolvable boards and positions already at the exit. Layouts with a horizontal car ahead of the target are excluded. Random draws also exclude finished boards."></p>
+  <div class="row"><button id="randomAll" type="button" data-t="Losuj numer|Random number"></button><button type="submit" class="primary" data-t="Otwórz planszę|Open board"></button></div>
+ </form>
+</dialog>
+<section id="atlas" aria-labelledby="atlasTitle">
+ <div class="atMain">
+  <label for="atMoves" id="atlasTitle" data-t="Minimum ruchów|Minimum slides"></label>
+  <select id="atMoves" disabled></select>
+  <div class="atSerial">
+   <label for="atNumber" data-t="Plansza|Board"></label>
+   <input id="atNumber" inputmode="numeric" pattern="[0-9 ]+" autocomplete="off" type="text" value="1" maxlength="18" aria-describedby="atLimit">
+   <span id="atLimit"></span>
+  </div>
+  <div class="atButtons">
+   <button id="atPrev" aria-label="Poprzednia plansza">‹</button><button id="atGo" class="primary" data-t="Wczytaj|Open"></button><button id="atNext" aria-label="Następna plansza">›</button>
+   <button id="atDraw" data-t="Losuj planszę|Random board"></button>
+  </div>
+  <button class="linkbtn" id="atFolder" data-t="Wskaż folder plansze|Choose plansze folder"></button>
+  <input type="file" id="atFolderPicker" webkitdirectory multiple hidden>
+ </div>
+ <div id="atInfo" role="status" aria-live="polite"></div>
+ <div id="atMessage" role="alert" hidden></div>
+</section>
+<details id="otherLevels"><summary data-t="Przykłady, edytor i własne zestawy|Examples, board editor and custom sets"></summary>
+<div id="catalogueHelp" hidden class="levelsHelp">
+ <span id="fileStatus"></span> <button class="tiny" id="openBank" data-t="Wybierz plik|Choose file"></button>
+</div>
+<div id="moreControls" hidden></div><section class="levelstrip" id="levelstrip" aria-labelledby="lvlLabel">
+ <div class="levelnav" id="levelnav">
+  <label id="lvlLabel" for="levelChoice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15v-3m6 3V8m6 7V4"/></svg><span data-t="Wyzwania|Challenges"></span></label>
+  <select id="levelChoice"></select>
+  <button id="nextLevel" aria-label="Następne">→</button>
+  <button id="drawChallenge" data-t="Losuj wyzwanie|Random challenge"></button>
+  <button id="hardest" class="primary"></button>
+ </div>
+ <div class="levelactions">
+  <button id="addLevel" data-t="＋ Dodaj bieżącą planszę|＋ Add current board"></button>
+  <button id="getLevels"><span data-t="Pobierz zestaw|Download set"></span> <span aria-hidden="true">↓</span></button>
+ </div>
+</section>
+</details>
+<div id="unsaved" role="status" class="levelsHelp" hidden data-t="Nowe plansze są w tej sesji. Pobierz zestaw, by zachować zmiany w JSON.|New boards are in this session. Download the set to keep changes in JSON."></div>
+<div class="scopestrip"><div id="cscope"></div><div class="explain" aria-live="polite"><strong id="cquantity"></strong><span id="cdesc"></span></div><button id="pickstart" aria-pressed="false"></button></div>
+<div id="pickhelp" hidden class="small" data-t="Wskaż start na dowolnym wykresie. Dla grupy wybierzemy planszę najbliższą jej centroidowi w przestrzeni bitów.|Choose a start on either plot. For a group, we pick the board closest to its centroid in bit space."></div>
+<div class="importrow" id="importrow" hidden><label for="importpick" data-t="Wczytane plansze|Imported boards"></label><select id="importpick"></select><button id="clearimport" data-t="Zamknij listę|Close list"></button></div>
+<div id="notice" role="status" hidden></div>
+<div class="work" id="work">
+<section class="panel dark" id="left">
+<div class="panelhead"><div class="row"><h2 data-t="Graf ruchów|Move graph"></h2><button class="tiny" id="edgesCSV" data-t="Krawędzie|Edges"></button></div>
+<div id="counts" class="small"></div></div>
+<div class="plot"><canvas id="graph" tabindex="0"></canvas><div class="tip" hidden></div><div class="lensbtns"></div></div>
+<div class="chartfooter">
+<div class="legend"><span><i class="sw yes"></i><span data-t="Z wyjazdem|Solvable"></span></span><span><i class="sw no"></i><span data-t="Bez wyjazdu|No exit"></span></span><span><i class="ring"></i><span data-t="Wybrany|Selected"></span></span></div>
+<label><input type="checkbox" id="path" checked><span data-t="Najkrótsza droga do celu|Shortest path to the exit"></span></label>
+<div id="rootbox"></div><p class="small" id="graphnote"></p>
+</div>
+</section>
+<section class="panel middle">
+<div class="panelhead"><div class="row"><h2 data-t="Plansza|Board"></h2><span class="num" id="stateNum"></span></div>
+<div class="small" id="status" aria-live="polite"></div></div>
+<div class="boardbox"><div id="board"></div></div>
+<div id="editor" hidden>
+<div class="toolgrid" id="palette"></div>
+<p class="small" id="edithelp"></p>
+<button id="exportdraft" class="linkbtn" data-t="Pobierz start dla Jupytera|Save start for Jupyter"></button>
+<div class="row gap"><button id="wipe" data-t="Wyczyść|Clear"></button><button id="cancel" data-t="Anuluj|Cancel"></button><button id="build" class="primary" data-t="Oblicz i zagraj|Compute and play"></button></div>
+</div>
+<div id="acting">
+<div class="underboard" id="instruction"></div>
+<div class="row gap actions"><button id="undo" data-t="↶ Cofnij|↶ Undo"></button><button id="reset" data-t="Początek|Start"></button><button id="hint" data-t="Krok|Step"></button><button id="play" class="primary"></button></div>
+<div class="row anchorline"><button class="linkbtn" id="setstart" data-t="Ustaw jako start|Set as start"></button><button class="linkbtn" id="save" data-t="Plansza JSON|Board JSON"></button></div>
+<button class="linkbtn" id="farStart" hidden></button>
+<section id="distanceLayers" hidden aria-labelledby="dlName">
+ <div class="dlHead"><strong id="dlName" data-t="Warstwy odległości|Distance layers"></strong><span id="dlTotal"></span></div>
+ <p id="dlScope"></p>
+ <div id="dlChart" tabindex="0" role="slider" aria-labelledby="dlName" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-describedby="dlHint"></div>
+ <div class="dlHead"><span id="dlCurrent"></span>
+ <button type="button" class="linkbtn" id="dlToggle" aria-expanded="false" aria-controls="dlInspector" data-t="Wybierz start|Pick start"></button></div>
+ <div id="dlInspector" hidden>
+  <div id="dlTrace" class="dlTrace"></div>
+  <div id="dlHint" class="small" data-t="Każdy słupek obejmuje wszystkie plansze tej składowej o danej odległości od wyjazdu. Wyższy słupek oznacza więcej plansz. Pomarańczowy znacznik pokazuje Twoją pozycję. Biały punkt oznacza start. Wybierz słupek lub odległość. Numer na liście jest lokalny dla bieżącego grafu.|Each bar contains every board in this component at that distance from the exit. Taller bars mean more boards. The orange marker shows your position. The hollow marker shows your start. Pick a bar or distance. The list number belongs to this graph only."></div>
+  <div class="dlFields">
+   <label for="dlPick"><span data-t="Ruchy|Slides"></span><select id="dlPick"></select></label>
+   <label for="dlIndex"><span data-t="Plansza|Board"></span><input id="dlIndex" type="number" step="1" min="1" value="1" required inputmode="numeric" aria-describedby="dlRange"></label>
+   <span id="dlRange"></span>
+  </div>
+  <div class="dlFields">
+   <button id="dlRandom" type="button" data-t="Losuj numer|Random number"></button>
+   <button id="dlStart" class="primary" type="button" data-t="Ustaw nowy start|Set new start"></button>
+  </div>
+  <div id="dlEdges" hidden>
+   <div id="dlEdgeTitle"></div>
+   <div id="dlEdgeNumbers"></div>
+   <div data-t="W grafie ruchy są odwracalne także na mecie. Każdą krawędź liczymy raz.|Slides in the graph are reversible even at the exit. Each edge is counted once."></div>
+  </div>
+  <p id="dlError" role="alert" hidden></p>
+  <label class="dlOpt"><input type="checkbox" id="dlShow"><span data-t="Pokaż zmianę odległości przy ruchach|Show distance changes on move buttons"></span></label>
+ </div>
+</section>
+<div class="row movehead"><b id="movetitle"></b><span id="lastact" class="small"></span></div><div id="neighbors"></div>
+</div></section>
+<section class="panel right">
+<div class="panelhead"><div id="views" class="seg"><button data-mode="pca">PCA</button><button data-mode="mapper">Mapper</button><button data-mode="ball">Ball Mapper</button></div>
+<div class="viewtools" id="vtools"></div><div class="seg" id="edgetype" hidden><button data-kind="balls" data-t="Przecięcia kul|Ball overlaps"></button><button data-kind="moves" data-t="Graf przejść|Move quotient"></button></div><div class="small" id="cvizcount"></div></div>
+<div class="plot"><canvas id="viz" tabindex="0"></canvas><div class="tip" hidden></div><div class="lensbtns"></div></div>
+<div class="chartfooter"><div class="row" id="cluster"></div><div id="nearExit" class="small" hidden></div><div id="crossings" hidden></div><p id="method" class="small"></p></div>
+</section>
+</div>
+<div class="statusline"><span id="dataset"></span><span id="localnote"></span><button id="dataCSV" class="linkbtn" data-t="Wektory CSV|Vectors CSV"></button><button class="linkbtn" id="crossCSV" hidden data-t="Przejścia CSV|Transitions CSV"></button><button class="linkbtn" id="groupCSV" data-t="Grupy CSV|Groups CSV"></button></div>
+<div id="busy" hidden role="status"><div><b data-t="Obliczam graf ruchów…|Computing the move graph…"></b> <button id="abort" data-t="Przerwij|Cancel"></button></div></div>
+<section id="learn" class="section">
+<div class="eyebrow" data-t="Eksperyment na żywo|Live experiment"></div>
+<h2 data-t="Od planszy do punktu|From board to point"></h2>
+<div class="teachBoard">
+ <div id="boardSlot"></div>
+ <div class="teachTools">
+  <p data-t="Przesuń auto i porównaj współrzędne. Wybierz „Zapamiętaj tę planszę”, aby zmienić punkt odniesienia.|Move a car and compare the coordinates. Choose “Pin this board” to change the reference point."></p>
+  <div class="row"><button id="learnUndo" data-t="↶ Cofnij|↶ Undo"></button><button id="learnHint" class="primary" data-t="Krok|Step"></button><button id="showGraph" data-t="Pokaż na grafie|Show on graph"></button></div>
+ </div>
+</div>
+<div class="teaching">
+<div><p id="vectorText"></p><div id="feature" class="small"></div><div id="bits"></div><div class="row"><span id="bitLegend" class="small"></span><button class="linkbtn" id="pin" data-t="Zapamiętaj tę planszę|Pin this board"></button></div></div>
+<div><div id="delta"></div><div class="measures" id="metrics"></div><p id="measureNote" class="small"></p></div></div>
+<div id="mathnotes"></div>
+<div class="nbrow"><div><h3 data-t="Wygeneruj własną serię|Generate a board series"></h3><p class="small" data-t="Wczytaj listę startów lub ułóż nową planszę. Gra obliczy minimalną liczbę ruchów. Dodaj wybrane plansze i pobierz cały zestaw jako JSON.|Load a list of starts or build a board. The game computes the minimum slide count. Add boards and download the complete set as JSON."></p></div><button id="book" data-t="Generator katalogu|Catalogue notebook"></button><button id="paste" data-t="Wklej JSON|Paste JSON"></button></div>
+<div id="pastebox" hidden><textarea rows="3" id="jsoninput" spellcheck="false" aria-label="JSON" placeholder='{"n":3,"states":[[1,14,18],[6,14,18]]}'></textarea><button id="submittext" data-t="Otwórz w Atlasie|Open in Atlas"></button></div>
+</section>
+<section class="section" id="population"><div class="eyebrow" data-t="Wszystkie konfiguracje|All configurations"></div><h2 data-t="Pełne zbiory 5 × 5 i 6 × 6|Complete 5 × 5 and 6 × 6 datasets"></h2><div id="populationNote"></div>
+<div class="tablebox"><table id="summary"></table></div>
+<details id="advanced"><summary data-t="Otwórz atlas porównawczy i graf całej populacji|Open the reference atlas and full-population graph"></summary><p class="small" id="oldnote"></p><div id="legacy"></div></details>
+</section>
+<section class="section" id="sources"><div class="eyebrow" data-t="Źródła i metody|Sources and methods"></div><h2 data-t="Skąd pomysł?|What inspired this?"></h2><div id="inspirations"></div></section>
+</div>
+<footer>Visualization Lab &nbsp;·&nbsp; <a href="../../generators/cars/CAR_GENERATOR.md" download>Generator guide (EN)</a> &nbsp;·&nbsp; <a href="test-telefon.html" id="phoneLink" data-t="Test telefonu|Phone benchmark"></a> &nbsp;·&nbsp; <a href="#top" data-t="Wróć na górę ↑|Back to top ↑"></a></footer>
+</main>
+<script src="../../shared/ui.js"></script>
+<script src="../../shared/pca.js"></script>
+<script src="../../shared/maps.js"></script>
+<script src="../../shared/cars-lesson.js"></script>
+<script src="./car-engine.js"></script>
+<script src="./cars.js"></script>
+</body></html>

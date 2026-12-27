@@ -1,0 +1,97 @@
+/* All modes use the same in-memory state. The explanatory panels appear
+   on demand, while the actual board and its controls stay mounted. */
+#methods [hidden],#gamePicker [hidden],#importStart[hidden]{display:none!important}
+#methods .fileActions,#importStart .fileActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#methods .mChoose{min-width:0}
+#methods .mChoose button{min-height:34px}
+#methods .mChoose select{min-width:0;width:100%}
+#methods .mChoose label{overflow-wrap:anywhere}
+#methods #packTurn{line-height:1.32}
+#methods .mIntro>div{min-width:0}
+#methods #mNotes article,#methods #mPairText,#methods .mIntro p{overflow-wrap:anywhere;min-width:0}
+#methods #mNotes article{scroll-margin-top:1rem}
+#methods .mLab{align-items:start}
+#methods .mViews{align-self:stretch}
+#methods #mFiles,#methods .mFiles>div{max-width:100%;overflow-wrap:anywhere}
+#methods .mFiles button,#gamePicker .gpActions button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#methods .mIntro p{max-width:87ch}
+#methods .mSample{gap:4px}
+#methods .mSample .row{justify-content:space-between}
+#methods #packMoves button{min-height:36px}
+#methods #mNotes{grid-template-columns:repeat(2,minmax(0,1fr))}
+#methods #mNotes p{overflow-wrap:anywhere}
+#methods .mUnder{flex-wrap:wrap}
+#methods .mFigure h2{margin:0}
+#methods .mMoves #mReset{display:block}
+#methods #mPair button{overflow-wrap:anywhere}
+#methods .mLab #mBoard [data-stone]{cursor:pointer;touch-action:manipulation}
+#methods .mLab #mBoard .nim-taken ellipse:nth-of-type(2){stroke:white;stroke-width:3}
+#methods[data-screen="play"]{max-width:700px}
+#methods[data-screen="play"] .mLab{display:block}
+#methods[data-screen="play"] .mSample{display:flex;max-width:560px;margin:0 auto;padding:clamp(14px,3vw,26px);gap:6px}
+#methods[data-screen="play"] .mSample .row,
+#methods[data-screen="play"] :is(#mVectorTitle,#mVector,#mCode,#mCount,.mViews,.mUnder,#experiment,#guide,#labfiles),
+#methods[data-screen="explore"] :is(#experiment,#guide,#labfiles){display:none}
+#methods[data-screen="play"] .mSample #mBoard{max-width:100%}
+#methods[data-screen="play"] .mSample #mBoard svg{height:auto;max-height:clamp(160px,35vh,300px)}
+#methods[data-screen="play"] #packTurn{font-size:.92rem;min-height:auto}
+#methods[data-screen="play"] #packMoves{max-height:210px}
+#methods[data-screen="play"] #packMoves button,#methods[data-screen="play"] .mMoves button,#methods[data-screen="play"] #hTools button{min-height:42px;font-size:.92rem}
+#methods[data-screen="play"] #hPanel{display:block;width:100%}
+#methods[data-screen="play"] #hSizes{justify-content:space-around;margin:0 0 10px}
+#methods[data-screen="play"] #hSizes button{min-width:42px;min-height:37px}
+#methods[data-screen="play"] #hSizes span,#methods[data-screen="play"] #hStats span{font-size:.9rem}
+#methods[data-screen="play"] #mDistance{font-size:.88rem;margin:0;border-bottom:0}
+#importStart{max-width:840px;margin:3vw auto}
+#importStart h1{margin-top:0;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1}
+#importStart .fileActions{margin:16px 0}
+#importStart .fileActions a{padding:10px 0}
+#importStart code{overflow-wrap:anywhere}
+#methods .mIntro .mChoose{width:292px}
+#methods .mChoose>div{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#methods .mChoose>div label{flex:1}
+#methods .mChoose>div button{font-size:.84rem;padding:4px 10px}
+#methods .mChoose>select{max-width:100%}
+@media(max-width:680px){
+ #methods .mIntro .mChoose{width:100%;flex-direction:column;align-items:stretch}
+ #methods #mNotes{grid-template-columns:minmax(0,1fr)}
+ #methods .mSample{display:flex;gap:5px}
+ #methods .mSample #hPanel{display:block}
+ #methods .mSample #hSizes{justify-content:space-between;margin:3px 0 9px}
+ #methods .mSample #hSizes span{font-size:.86rem}
+ #methods .mSample #hSizes button{min-width:40px;min-height:35px}
+ #methods .mSample .row label{max-width:none}
+ #methods .mSample #mBoard{max-width:330px}
+ #methods .mSample #mBoard svg{height:clamp(130px,24vh,175px)}
+ #methods .mSample .mMoves button,#methods .mSample #hTools button{min-height:36px;font-size:.85rem}
+ #methods .mSample #packTurn,#methods .mSample #mDistance,#methods .mSample #mCode,#methods .mSample #mCount{font-size:.83rem}
+ #methods .mSample #packMoves{margin:0}
+ #methods .mSample #packMoves button{font-size:.83rem}
+ #methods .mSample h2{align-self:start;margin:5px 0}
+ #methods .mSample #mVector i{height:auto;aspect-ratio:1}
+ #methods .mSample #mPlay{width:100%}
+ #methods .mIntro p{font-size:.89rem}
+ #methods .mFigure svg{height:auto;min-height:130px}
+ #methods .mUnder{gap:8px}
+ #methods .mTest{padding:16px;gap:8px}
+ #methods .mFiles>div{width:100%}
+ #methods .mSample #mVector{grid-auto-rows:min-content}
+}
+#methods[data-screen="learn"] :is(.mLab,.mUnder){display:none}
+#methods[data-screen="learn"] .lessonLinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px;font-weight:600;font-size:.92rem}
+#methods:not([data-screen="learn"]) .lessonLinks{display:none}
+#methods[data-screen="play"] .mSample{align-items:stretch}
+#methods[data-screen="play"] .mSample #packMoves button{padding-inline:6px}
+#methods[data-screen="play"] .mSample #hSizes{justify-content:space-between;margin:0 0 10px}
+#methods[data-screen="play"] .mSample #hSizes button{min-width:42px;min-height:37px}
+#methods[data-screen="play"] .mSample .mMoves button,#methods[data-screen="play"] .mSample #hTools button{min-height:42px;font-size:.9rem}
+@media(max-width:680px){
+ #methods[data-hanoi] .mSample{display:flex;align-items:stretch;gap:5px}
+ #methods[data-hanoi] .mSample #mVector i{height:22px;aspect-ratio:auto}
+ #methods[data-hanoi] .mSample #hPanel{display:block;width:100%}
+ #methods .mSample #mVector{width:100%}
+ #methods .mIntro h1{font-size:1.42rem}
+}
+#importStart:not([data-screen="play"]) [data-intro="play"],
+#importStart:not([data-screen="explore"]) [data-intro="explore"],
+#importStart:not([data-screen="learn"]) [data-intro="learn"]{display:none}

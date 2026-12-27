@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autka · Test telefonu</title>
+<link rel="stylesheet" href="../../shared/lab.css">
+<style>
+body{padding:clamp(16px,5vw,56px);max-width:780px;margin:auto}h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.13;letter-spacing:-.04em}
+p,section{margin:14px 0}section{border:1px solid #d5e0dc;background:white;padding:16px;border-radius:16px}
+#progress{color:#235e53;font-weight:bold}dl{margin:0}dt,dd{margin:0;padding:7px 0}dt{font-weight:500}dd{font-weight:700;font-variant-numeric:tabular-nums}dl>div{display:flex;justify-content:space-between;border-top:1px solid #d7e4dc;gap:12px}
+</style>
+<a href="./index.html" id="back"></a>
+<h1 id="heading"></h1>
+<p id="intro"></p>
+<button id="go" class="primary"></button>
+<p id="progress" role="status"></p><div id="results"></div>
+<p class="small" id="explain"></p>
+<script src="../../shared/pca.js"></script>
+<script src="car-engine.js"></script>
+<script src="distance.js"></script>
+<script>
+const en=new URLSearchParams(location.search).get('lang')==='en';
+const T=(pl,enText)=>en?enText:pl;
+document.documentElement.lang=T('pl','en');
+document.title=T('Autka · Test telefonu','Sliding cars · Phone benchmark');
+document.getElementById('back').href='./index.html?lang='+T('pl','en');
+document.getElementById('back').textContent=T('← Wróć do gry','← Back to the game');
+document.getElementById('heading').textContent=T('Jak szybko ten telefon rozwiązuje „Autka”?','How fast can this phone solve Sliding cars?');
+document.getElementById('intro').textContent=T('Porównaj zadanie na 51 ruchów z zadaniem na 35 ruchów, które ma większy graf. Test pobiera dwa pliki z tej strony. Wyniki zostają na urządzeniu.','Compare a 51-slide board with a 35-slide board that has a larger graph. The test fetches two files. Results stay on this device.');
+document.getElementById('go').textContent=T('Uruchom test','Run test');
+document.getElementById('explain').textContent=T('Pierwszy czas obejmuje pobranie odpowiedzi jako tekstu. Przeglądarka może skorzystać z pamięci podręcznej. Pozostałe czasy to mediany z pięciu prób po rozgrzewce. Wyszukiwanie obejmuje budowę całego grafu i obliczenie odległości od celów. Odczyt tabeli obejmuje parsowanie JSON i przygotowanie wyszukiwania. Pomiar podpowiedzi obejmuje sprawdzenie ruchów, bez aktualizacji ekranu. Wynik zależy od urządzenia i jego aktualnego obciążenia.','The first time includes fetching the table as text. The browser may use its cache. The other results are medians of five runs after warm-up. Search includes building the entire graph and computing distances to the exits. Table loading includes parsing JSON and preparing lookups. A hint checks legal moves without redrawing the board. Results vary with the device and its current load.');
+const go=document.getElementById('go'),progress=document.getElementById('progress'),out=document.getElementById('results');
+const delay=()=>new Promise(r=>setTimeout(r,25)),time=()=>performance.now(),med=a=>a.sort((x,y)=>x-y)[2];
+const fmt=(x,k=1)=>x.toLocaleString(T('pl-PL','en-GB'),{maximumFractionDigits:k});
+function part(node,tag,s){const e=document.createElement(tag);e.textContent=s;node.append(e);return e}
+async function run(n,s){
+ const start=time(),res=await fetch('./'+Distances.path(n,s));
+ if(!res.ok)throw Error('HTTP '+res.status);
+ const raw=await res.text(),network=time()-start;
+ const compute=[],load=[],hint=[];
+ let table;
+ for(let a=0;a<6;a++){
+  await delay();
+  const t=time();table=Distances.read(n,s,JSON.parse(raw));const u=time();
+  const d=Engine.solve(n,[s]),v=time();
+  if(table(s)!==d.dist[0])throw Error(T('Niezgodne odległości','Distances disagree'));
+  const reps=100;
+  for(let i=0;i<reps;i++){
+   const k=table(s);
+   if(!Engine.moves(n,s).some(([x,y])=>table(s.map(z=>z===x?y:z))===k-1))throw Error(T('Brak ruchu','Missing move'))
+  }
+  if(a){load.push(u-t);compute.push(v-u);hint.push((time()-v)/reps)}
+ }
+ const sec=part(out,'section','');
+ part(sec,'h2',table(s)+T(' ruchów · ',' slides · ')+fmt(table.size,0)+T(' stanów',' states'));
+ part(sec,'p',T('Tabela odległości zajmuje ','Distance table size ')+fmt(raw.length/1000)+' kB.');
+ const dl=part(sec,'dl','');
+ for(const [name,x] of [[T('Pobranie tabeli','Fetch table'),network],[T('Odczyt tabeli','Read table'),med(load)],[T('Obliczenie od zera','Solve from scratch'),med(compute)],[T('Jedna podpowiedź','One hint'),med(hint)]]){
+   const row=part(dl,'div','');part(row,'dt',name);part(row,'dd',x<.01?T('< 0,01 ms','< 0.01 ms'):fmt(x,2)+' ms')
+ }
+}
+go.onclick=async()=>{
+ go.disabled=true;out.replaceChildren();
+ try{
+  progress.textContent=T('Pierwsza plansza…','First board…');
+  await run(6,[2,24,25,28,42,55,58,62,75,80,84,95,111]);
+  progress.textContent=T('Druga plansza…','Second board…');
+  await run(6,[2,4,23,25,43,55,63,70,72,80,107,108]);
+  progress.textContent=T('Obie metody dały takie same wyniki.','Both methods returned the same distances.')
+ }catch(err){
+  progress.textContent=T('Nie udało się dokończyć testu. Uruchom go przez HTTP lub HTTPS z całym folderem gry. ','Test failed. Serve the whole game folder over HTTP or HTTPS. ')+err.message
+ }finally{go.disabled=false}
+};
+</script>
+</html>

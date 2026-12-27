@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cztery w linii. Zagraj, poznaj strategię i odkryj graf pozycji. Four in a line. Explore the game graph, PCA, Mapper and Ball Mapper.">
+<title>Cztery w linii · Visualization Lab</title>
+<link rel="stylesheet" href="../../shared/lab.css">
+<link rel="stylesheet" href="./four.css">
+</head>
+<body>
+<header id="labHeader" data-page="four"></header>
+<main class="wrap" id="top">
+<noscript>Włącz JavaScript, aby zagrać. Enable JavaScript to play.</noscript>
+<div id="bridges" data-screen="explore"><div class="topbar boardopts">
+ <h2 class="fourControlTitle" data-t="Ustawienia planszy|Board setup"></h2>
+ <label class="sizelabel"><span data-t="Kolumny × wiersze|Columns × rows"></span><select id="bsizes"></select></label>
+ <button id="bfree" data-t="Bez ograniczeń|Unrestricted"></button>
+ <button id="bedit" aria-haspopup="dialog" aria-controls="cellEditor"><span class="forbiddenIcon" aria-hidden="true"></span><span data-t="Niedozwolone pozycje|Forbidden cells"></span> <b id="bblocked">0</b></button>
+ <div class="row solvedopts">
+  <select id="bexamples">
+   <option value="" data-t="Rozwiązane przykłady…|Solved examples…"></option>
+   <option value="winA" data-t="4 × 4 · strategia A od początku|4 × 4 · A wins from the start"></option>
+   <option value="winB" data-t="4 × 4 · strategia B od początku|4 × 4 · B wins from the start"></option>
+   <option value="4" data-t="4 × 4 · jedno niedozwolone pole|4 × 4 · one forbidden cell"></option>
+   <option value="5" data-t="5 × 5 · końcówka z ograniczeniem|5 × 5 · restricted endgame"></option>
+   <option value="clean5" data-t="5 × 5 · końcówka bez ograniczeń|5 × 5 · unrestricted endgame"></option>
+   <option value="6" data-t="6 × 6 · końcówka z ograniczeniami|6 × 6 · restricted endgame"></option>
+   <option value="clean6" data-t="6 × 6 · końcówka bez ograniczeń|6 × 6 · unrestricted endgame"></option>
+  </select>
+  <button id="bmirror" data-t="5 × 5 z symetrią|Symmetric 5 × 5"></button>
+ </div>
+</div>
+<dialog id="cellEditor" aria-labelledby="bedittitle" aria-describedby="bedittip">
+ <div class="row"><h2 id="bedittitle" data-t="Niedozwolone pozycje|Forbidden cells"></h2><button id="bclose" data-t="Zamknij|Close"></button></div>
+ <p id="bedittip" data-t="Kliknij pole, aby je wyłączyć lub przywrócić. Pionek przelatuje przez niedozwolone pole, ale linia zwycięstwa się na nim urywa.|Click a cell to disable or restore it. Counters fall through striped cells, but a winning line cannot cross them."></p>
+ <div class="row beditsizes"><select aria-label="Wymiary planszy" id="beditsizes"></select>
+ <button id="bclear" data-t="Wyczyść pola|Clear all"></button></div>
+ <div id="bgrid"></div>
+ <div id="bmetrics" aria-live="polite"></div>
+ <div id="bdraft" aria-live="polite"></div><p class="small" id="bcoverage"></p>
+ <div class="row"><button id="bpicked" class="linkbtn" data-t="Układ z przykładu|Example layout"></button><button id="bapply" class="primary" data-t="Zagraj od początku|Start new game"></button></div>
+</dialog>
+<div class="initialoutcome" aria-live="polite">
+  <strong id="bstartlabel"></strong><strong id="bstartverdict"></strong>
+  <div class="bwinwho"><span data-t="Strategia wygrywająca|Winning strategy"></span><b id="byesA"></b><b id="byesB"></b></div>
+  <span id="bstartnote"></span><button class="linkbtn" id="benddemo" hidden data-t="Zagraj w rozwiązaną końcówkę|Play a solved endgame"></button>
+</div>
+<div class="topbar bactions">
+ <h2 class="fourControlTitle" data-t="Rozgrywka|Game settings"></h2>
+ <p class="fourPlayTip small" data-t="Wybierz kolumnę, żeby wrzucić pionek. Ułóż cztery w jednej linii w pionie, poziomie lub po skosie. Szare pola przerywają linię.|Pick a column to drop a counter. Line up four counters vertically, horizontally or diagonally. Striped cells break the line."></p>
+ <button id="breset" disabled data-t="Od początku|Restart"></button>
+ <button id="bsample" disabled data-t="Losuj pozycję|Random position"></button>
+ <div id="players" class="row"></div>
+ <a class="linkbtn" href="#sheet" data-t="Diagramy strategii|Strategy diagrams"></a>
+ <button id="bhelp" aria-pressed="false" data-t="Podpowiedzi|Hints"></button>
+ <button id="bresume" hidden class="primary" data-t="Ruch komputera|Computer move"></button>
+ <div class="righttools"><button id="bload" data-t="Wczytaj graf JSON|Import graph JSON"></button><input id="bfile" type="file" accept=".json,application/json" hidden></div>
+</div>
+<div class="scopestrip"><div id="bscope"></div><div class="explain" aria-live="polite"><strong id="bquantity"></strong><span id="bdesc"></span></div><b class="small" id="btotal"></b></div>
+<div class="orbitstrip" id="omenu" hidden><label><input id="bfold" type="checkbox"><b data-t="Scal odbicia na grafie|Merge reflections on graph"></b></label><div class="small" id="borbits"></div></div><div id="bhintbox" hidden><div id="bhint"></div><div class="row" id="bvalues"></div><div id="bstrategy"></div></div>
+<div id="bnotice" role="status" hidden></div>
+<div class="work">
+<section class="panel dark">
+ <div class="panelhead"><div class="row"><h2 id="blefttitle" data-t="Graf ruchów|Move graph"></h2><button class="tiny" id="bedges" disabled data-t="Krawędzie CSV|Edges CSV"></button></div><div id="bcounts" class="small"></div></div>
+ <div class="plot"><canvas id="bgraph" tabindex="0"></canvas><div class="tip" hidden></div><div class="lensbtns"></div></div>
+ <div class="chartfooter">
+ <div class="legend"><span><i class="sw yes"></i><span data-t="Wygrywa A|A wins"></span></span><span><i class="sw no"></i><span data-t="Wygrywa B|B wins"></span></span><span><i class="sw draw"></i><span data-t="Remis|Draw"></span></span><span id="bunknown" hidden><i class="sw" style="background:#bac7d0"></i><span data-t="? Nieustalony|? Unknown"></span></span><span><i class="ring"></i><span data-t="Teraz|Now"></span></span></div>
+ <p id="bleftnote" class="small"></p>
+ <div id="bdetail" class="small"></div>
+ </div>
+</section>
+<section class="panel middle">
+ <div class="panelhead"><div class="row"><h2 id="bturn"></h2><span class="num" id="bnum"></span></div><div id="bstatus" class="small" aria-live="polite"></div></div>
+ <div class="bbody">
+ <div id="bboard"></div>
+ <div class="underboard" id="bguide"></div>
+ <div class="row gap actions"><button id="bundo" disabled data-t="Cofnij|Undo"></button><button id="bredo" disabled data-t="Ponów|Redo"></button><button id="bback" disabled data-t="Początek|Start"></button></div>
+ <div class="small" id="bhybrid" hidden></div><button id="bflip" class="linkbtn" hidden data-t="Odbij pozycję|Reflect position"></button>
+ <div class="small" id="bpreset"></div><div class="row movehead"><b data-t="Historia partii|Game history"></b><span id="bstep"></span></div>
+ <div id="bhistory"></div><p class="small" id="bways"></p>
+ </div>
+</section>
+<section class="panel right" id="bpanel">
+ <div class="panelhead"><div id="bviews" class="seg"><button data-mode="adj" data-t="Graf|Graph"></button><button data-mode="pca">PCA</button><button data-mode="mapper">Mapper</button><button data-mode="ball">Ball Mapper</button></div>
+ <div id="btools" class="viewtools"></div><div class="small" id="bvcount"></div></div>
+ <div class="plot"><canvas id="bviz" tabindex="0"></canvas><div class="tip" hidden></div><div class="lensbtns"></div></div>
+ <div class="chartfooter"><div id="bselection" class="row"></div><p class="small" id="bmethod"></p></div>
+</section>
+</div>
+<div class="statusline"><span id="bfoot"></span><button class="linkbtn" id="bpoints" disabled data-t="Wektory CSV|Vectors CSV"></button><button class="linkbtn" id="bgroups" disabled data-t="Grupy CSV|Groups CSV"></button></div>
+<div id="fourContents" class="row">
+ <a href="#blearn" data-t="Zasady i strategia|Rules and strategy"></a>
+ <a href="#sheet" data-t="Diagramy odpowiedzi|Reply diagrams"></a>
+ <a href="#bdata" data-t="Dane i notebook|Data and notebook"></a>
+ <a href="#bsources" data-t="Źródła|Sources"></a>
+</div>
+<section class="section" id="blearn">
+ <div class="eyebrow" data-t="Strategia od pierwszego ruchu|Strategy from the first move"></div>
+ <h2 data-t="Kto może wymusić wygraną?|Who can force a win?"></h2>
+ <p data-t="Wybierz w tabeli rozmiar, aby zacząć grę bez ograniczeń. Pierwsza liczba to liczba kolumn. Gracz A zaczyna. Wynik zakłada optymalną grę obu stron. Remis oznacza, że każdy gracz potrafi uniknąć porażki.|Pick a size in the table to start an unrestricted game. The first number counts columns. A plays first. The result assumes perfect play by both players. A draw means each player can avoid losing."></p>
+ <div id="bmatrix"></div>
+ <p class="small"><span data-t="Źródłem wyników dla pustych plansz bez ograniczeń jest|Unrestricted starting results come from"></span> <a href="https://tromp.github.io/c4/c4.html">John Tromp · Connect Four</a>. <span data-t="Znajomość wyniku od startu nie wystarcza do wskazania najlepszego ruchu w każdej późniejszej pozycji. Znak ? w grafie oznacza brak ustalonego wyniku tej pozycji.|Knowing the starting outcome does not identify the best move in every later position. A ? in the graph means that position has no established outcome here."></span></p>
+ <div class="bexperiment">
+   <h3 data-t="Eksperyment na 4 × 4|Experiment on 4 × 4"></h3>
+   <p data-t="Przy 16 polach istnieje 65 536 sposobów wyboru niedozwolonych pozycji. Z każdego układu rozpoczynamy bez pionków. Minimax daje 2304 wygrane A, 1076 wygranych B i 62 156 remisów. Otwórz edytor, aby sprawdzić, jak zmienia się wynik po kliknięciu jednego pola.|There are 65,536 choices of forbidden cells on a 16-cell board. Each game starts with no counters. Minimax gives 2,304 wins for A, 1,076 for B and 62,156 draws. Open the editor to see how toggling one cell changes the outcome."></p>
+   <button id="bdemoA" data-t="A wygrywa · 1 niedozwolone pole|A wins · 1 forbidden cell"></button>
+   <button id="bdemoB" data-t="B wygrywa · 2 niedozwolone pola|B wins · 2 forbidden cells"></button>
+   <button id="bdemoTie" data-t="Remis · bez ograniczeń|Draw · unrestricted"></button>
+ </div>
+ <div class="eyebrow" data-t="Eksperyment na żywo|Live experiment"></div>
+ <h2 data-t="Czy można wrócić do tej samej pozycji?|Can you return to the same position?"></h2>
+ <div class="teaching"><div><h3 data-t="Reguły gry|How to play"></h3>
+ <p data-t="Gracze A i B na zmianę wybierają kolumnę. Pionek zajmuje najniższe wolne pole. Pionek przelatuje przez każde niedozwolone pole. Takie pole pozostaje puste i przerywa linię. Pierwsze cztery w rzędzie, kolumnie lub na przekątnej kończą grę. Jeśli zabraknie wolnych pól, a nikt nie wygrał, jest remis.|A and B take turns choosing a column. Each counter occupies its lowest free cell. It skips forbidden cells. They stay empty and break winning lines. Four consecutive counters in a row, column or diagonal end the game. A full board with no winner is a draw."></p>
+ <p id="bbound"></p></div>
+ <div><h3 data-t="Jedna pozycja, wiele dróg|One position, many paths"></h3>
+ <p data-t="Na planszy 4 × 4 bez ograniczeń zagraj w kolumnach 1, 2, 3. Wróć do początku i zagraj 3, 2, 1. Porównaj numer stanu. Obie drogi prowadzą do tego samego wierzchołka. Graf jest skierowany i acykliczny, ale nie jest drzewem.|On an unrestricted 4 × 4 board play columns 1, 2, 3. Return to the start and play 3, 2, 1. Compare the state IDs. Both histories lead to one vertex. This directed acyclic graph is not a tree."></p>
+ <p data-t="Cofnij i Ponów przewijają historię. Po cofnięciu można wybrać inną kolumnę. Kliknięcie wykresu wczytuje jedną zapisaną drogę od pozycji startowej. Żadna z tych operacji nie dodaje krawędzi do grafu.|Undo and Redo move along the history. After undoing you can choose a different column. Clicking a plot loads one stored path from the starting position. None of these actions adds a graph edge."></p></div></div>
+ <div id="bnotes"></div>
+<div class="opening"><div><h3 data-t="Co wiadomo o klasycznym Connect 4?|What is known about classic Connect 4?"></h3>
+<p data-t="Na planszy 7 × 6 bez niedozwolonych pól pierwszy gracz A może wymusić zwycięstwo, otwierając w kolumnie 4. Po otwarciu w kolumnie 1, 2, 6 lub 7 strategię wygrywającą ma B. Przy optymalnej grze po otwarciu w kolumnie 3 lub 5 pada remis. Włącz podpowiedzi na 7 × 6, aby porównać otwarcia.|On the 7 × 6 board without forbidden cells, A can force a win by opening in column 4. If A opens in column 1, 2, 6 or 7, B has a winning strategy. Opening in column 3 or 5 gives a draw with perfect play. Turn on hints on 7 × 6 to compare the seven openings."></p></div>
+<div><div class="small" data-t="Pierwsza kolumna gracza A i wynik przy optymalnej grze|A’s opening column and the perfect-play result"></div>
+<button class="linkbtn" id="bclassic" data-t="Zagraj na 7 × 6|Play on 7 × 6"></button><div class="openrow"><span>1<b>B</b></span><span>2<b>B</b></span><span>3<b>=</b></span><span>4<b>A</b></span><span>5<b>=</b></span><span>6<b>B</b></span><span>7<b>B</b></span></div>
+<div class="small" data-t="A lub B oznacza zwycięzcę. Znak = oznacza remis.|A or B is the winner. The = sign indicates a draw."></div></div></div>
+</section>
+<section id="sheet" class="section">
+ <div class="eyebrow" data-t="Diagramy odpowiedzi · 4 × 4 z niedozwolonym polem (3, 2)|Reply diagrams · 4 × 4 with forbidden cell (3, 2)"></div>
+ <div class="sheetHead"><h2 data-t="Różne plansze, ten sam plan|Different boards, the same plan"></h2><div id="sheetTabs" class="seg"></div></div>
+ <div class="sheetGrid">
+  <div><div id="sheetBoard"></div><div id="sheetLegend" class="small"></div></div>
+  <div>
+   <h3 id="sheetTurn"></h3>
+   <div id="sheetMap"></div>
+   <div id="sheetRead" aria-live="polite"></div>
+   <div id="sheetActs"><button class="primary" id="sheetApply"></button><button id="sheetUndo" data-t="Cofnij ruch|Undo move"></button><button id="sheetReset" data-t="Od początku ćwiczenia|Restart exercise"></button></div>
+   <p class="small" id="sheetPath"></p><button class="linkbtn" id="sheetGraph" data-t="Wczytaj pozycję w głównym grafie 4 × 4 ↗|Load this position in the main 4 × 4 graph ↗"></button>
+  </div>
+  <div><h3 data-t="Które pozycje można połączyć?|Which positions can we merge?"></h3>
+   <p data-t="Na ruch przeciwnika zostawiamy wszystkie możliwości. W swojej turze wybieramy jedną odpowiedź, która gwarantuje najszybsze zwycięstwo nawet przy najdłuższej obronie. Przy równym czasie wybieramy skrajną lewą spośród najlepszych kolumn.|We keep every opponent move. On our turn we keep one response that forces the fastest win even against the longest defence. Ties go to the leftmost column."></p>
+   <p data-t="Czytamy graf od końca. Łączymy wygrane tego samego gracza. Wcześniejsze pozycje mają wspólny plan P, gdy ruch należy do tego samego gracza i każda zachowana kolumna prowadzi do tego samego planu co na drugiej planszy. Zestawy tych kolumn muszą być identyczne.|Read the graph backwards. Merge wins for the same player. Earlier positions share a plan P if the player to move and the retained columns coincide, and each column leads to the same next plan on both boards."></p>
+   <p id="sheetProof" class="small"></p>
+   <button id="sheetTwin"></button>
+   <div class="small" id="sheetCompare"></div>
+  </div>
+ </div>
+ <p class="small" data-t="Oba ćwiczenia korzystają ze stałego przykładu 4 × 4. Pole w trzecim wierszu od góry i drugiej kolumnie jest niedozwolone. Gwarancja dotyczy wskazanej pozycji i wszystkich odpowiedzi rywala podczas realizowania tego planu. Każdy numer P wskazuje jeden plan. Liczymy pojedyncze ruchy obu graczy.|Both exercises use the fixed 4 × 4 example. The cell in the third row from the top and the second column is forbidden. The guarantee covers every opponent reply from the specified start as long as the strategy is followed. Each P number identifies one plan. Each move by either player counts as one step."></p>
+</section>
+<section class="section" id="bdata"><div class="eyebrow" data-t="Zakres danych|Data coverage"></div><h2 data-t="Pozycje, ruchy i partie|Positions, moves and games"></h2>
+ <p data-t="Tabela porównuje wybrane pełne grafy. Liczniki nad planszą dotyczą aktualnego wyboru. Każdy wiersz obejmuje wszystkie kontynuacje od podanego startu do pierwszego zwycięstwa lub remisu. Pozycję liczymy raz, nawet jeśli prowadzi do niej wiele historii. Liczba partii to liczba dróg od startu do pozycji końcowych.|This table compares selected complete graphs. The counters above the board refer to your current selection. Each row includes all continuations from its start up to the first win or draw. Each position is counted once, however many histories reach it. The game count is the number of paths from the start to terminal positions."></p>
+ <div class="tablebox"><table id="bstats"></table></div><p class="small" id="bprefix"></p>
+ <div class="nbrow"><div><h3 data-t="Przygotuj własny graf|Prepare your own graph"></h3><p class="small" data-t="W notebooku ustaw rozmiar, niedozwolone pola oraz ruchy początkowe. Numeracja zaczyna się od zera. Pusta lista pól [] oznacza grę bez ograniczeń. Wczytaj plik graf.json. Przyciski planszy na stronie liczą kolumny od 1.|Choose the size, forbidden cells and opening moves in the notebook. Use zero-based indices and [] for an unrestricted board. Load graf.json. Columns on this page start at 1."></p></div><a class="linkbtn" href="./graf.json" download>graf.json</a><button id="bbook" data-t="Pobierz notebook|Get notebook"></button></div>
+</section>
+<section id="bsources" class="section"><div class="eyebrow" data-t="Źródła i metody|Sources and methods"></div><h2 data-t="Inspiracje|Inspiration"></h2>
+ <p><a href="https://instructions.hasbro.com/en-us/instruction/Connect-4-Game" target="_blank" rel="noopener">Connect 4 · Hasbro</a> <span data-t="zainspirowało pomysł czterech pionków w linii. Cztery w linii to niezależny wariant edukacyjny z wyborem rozmiaru planszy, opcjonalnymi niedozwolonymi polami i własną grafiką.|inspired the four-in-line objective. Four in a line is an independent educational variant with a choice of board dimensions, optional forbidden cells and original artwork."></span></p>
+ <p><a href="https://tromp.github.io/c4/connect4_thesis.pdf" target="_blank" rel="noopener">Victor Allis (1988) · A Knowledge-based Approach of Connect-Four. The Game is Solved: White Wins</a> · Vrije Universiteit Amsterdam, IR-163.</p>
+<p><a href="https://www.youtube.com/watch?v=KaljD3Q3ct0" target="_blank" rel="noopener">2swap · I Solved Connect 4</a> · <a href="https://2swap.github.io/WeakC4/explanation/">WeakC4</a> · YouTube. <span data-t="Inspiracja do pokazania strategii jako części grafu gry.|Inspiration for showing a strategy as part of the game graph."></span></p>
+<p><a href="https://www.youtube.com/watch?v=KaljD3Q3ct0&amp;t=272s" data-t="4:32 · Hybryda|4:32 · Hybrid"></a> &nbsp; · &nbsp; <a href="https://www.youtube.com/watch?v=KaljD3Q3ct0&amp;t=496s" data-t="8:16 · Reguły kontynuacji|8:16 · Continuation rules"></a> &nbsp; · &nbsp; <a href="https://www.youtube.com/watch?v=KaljD3Q3ct0&amp;t=690s" data-t="11:30 · Scalanie odbić|11:30 · Merging reflections"></a></p>
+<p><a href="https://carloconnect.com/pinheiro-torres_vogt_thesis_20.pdf#page=10" data-t="Wyniki wszystkich siedmiu otwarć|Results of all seven opening moves"></a> · <a href="https://tromp.github.io/c4/c4.html">John Tromp · Connect Four</a></p>
+<p><a href="https://doi.org/10.2312/SPBG/SPBG07/091-100">Mapper · Singh, Mémoli &amp; Carlsson (2007)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/1901.07410">Ball Mapper · Paweł Dłotko (2019)</a></p>
+</section>
+</div>
+<footer>Visualization Lab of Combinatorial Games &nbsp;·&nbsp; <span data-t="Niezależna demonstracja edukacyjna|Independent educational demonstration"></span> <a href="#top" data-t="Wróć do góry|Back to top"></a></footer>
+</main>
+<script src="../../shared/ui.js"></script>
+<script src="../../shared/pca.js"></script>
+<script src="../../shared/maps.js"></script>
+<script src="../../shared/four-lesson.js"></script>
+<script src="./four.js"></script>
+</body>
+</html>

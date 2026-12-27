@@ -1,0 +1,17 @@
+/* The same board and move history are shared by all three tabs. */
+#cars .modecheck{display:none!important}
+#cars:not(.learning)>:is(#learn,#population,#sources){display:none}
+#cars.learning>:not(#learn,#population,#sources,#busy,#notice,#positions){display:none!important}
+#cars.learning #learn{margin-top:0}
+#cars .section{scroll-margin:1rem}
+
+#cars.learning #learn {margin-top:16px}
+#cars .teachBoard{display:flex;align-items:center;gap:26px;margin-block:12px 20px}
+#boardSlot{width:min(230px,37%);flex:none}
+#boardSlot .boardbox{width:100%;margin:0;padding:0}
+.teachTools{max-width:550px}
+.teachTools .row{flex-wrap:wrap;gap:8px}
+@media(max-width:620px){
+ #cars .teachBoard{flex-direction:column;align-items:stretch;gap:0}
+ #boardSlot{width:min(210px,78%);margin:auto}
+}

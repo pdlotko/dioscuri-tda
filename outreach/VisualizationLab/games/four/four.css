@@ -1,0 +1,51 @@
+/* The same board stays mounted when the user changes mode. */
+#bridges {scroll-margin-top:155px}
+#bridges :is(.fourPlayTip,.fourControlTitle) {display:none}
+#bridges:not([data-screen="learn"]) > :is(.section, #fourContents),
+#bridges[data-screen="learn"] > :not(.section, #fourContents, #bnotice),
+#bridges[data-screen="play"] :is(.dark, .right, .statusline, .scopestrip, .orbitstrip, .righttools, .bactions a, #bstrategy) {display:none}
+#fourContents {display:flex;flex-wrap:wrap;gap:12px 24px;padding:15px 2px 18px;font-size:.92rem;font-weight:650}
+#bridges[data-screen="play"] {
+  margin:20px auto;
+  max-width:900px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"board actions" "board hints" "board menu" "board result" "board notice" "board .";
+  grid-template-rows:repeat(5,max-content) 1fr;
+  gap:12px 24px;
+  align-items:start;
+}
+#bridges[data-screen="play"] > * {margin:0;min-width:0}
+#bridges[data-screen="play"] .work {grid-area:board;display:block}
+#bridges[data-screen="play"] .boardopts {grid-area:menu;padding:0}
+#bridges[data-screen="play"] .bactions {grid-area:actions;padding:0}
+#bridges[data-screen="play"] #players {order:-1}
+#bridges[data-screen="play"] #bhintbox {grid-area:hints}
+#bridges[data-screen="play"] .initialoutcome {grid-area:result}
+#bridges[data-screen="play"] #bnotice {grid-area:notice}
+#bridges[data-screen="play"] #bboard {max-width:380px}
+#bridges[data-screen="play"] .solvedopts {margin-left:0}
+#bridges[data-screen="play"] .boardopts,
+#bridges[data-screen="play"] .bactions {justify-content:flex-start}
+@media (min-width:781px){
+  #bridges[data-screen="play"] :is(.bactions,.boardopts) {
+    background:white;
+    border:1px solid var(--line);
+    border-radius:var(--rad);
+    padding:18px;
+  }
+  #bridges[data-screen="play"] :is(.fourPlayTip,.fourControlTitle) {display:block;flex-basis:100%}
+  #bridges[data-screen="play"] .fourControlTitle {order:-3;font-size:1.15rem;margin:0}
+  #bridges[data-screen="play"] .fourPlayTip {order:-2;margin-bottom:6px;max-width:45ch}
+}
+@media (max-width:780px){
+  #bridges[data-screen="play"] {
+    max-width:460px;margin:12px auto;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto;
+    grid-template-areas:"actions" "notice" "board" "hints" "menu" "result";
+    gap:10px;
+  }
+  #bridges[data-screen="play"] #bboard {max-width:325px}
+  #bridges[data-screen="play"] .bactions {gap:6px}
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wieże Hanoi · Visualization Lab</title>
+<link rel="stylesheet" href="../../shared/lab.css">
+<link rel="stylesheet" href="../../shared/viewer.css">
+</head>
+<body>
+<header id="labHeader" data-page="hanoi"></header>
+<main class="wrap" id="top">
+<div id="methods">
+ <section class="mIntro">
+   <div><h1 id="mTitle"></h1><p data-t="Wizualizacja zamienia dane w obraz, na którym łatwiej dostrzec zależności. Wybierz planszę i śledź pomarańczową obwódkę na czterech rysunkach.|Visualisation turns data into a picture that makes relationships easier to see. Choose a board and follow the orange ring across all four views."></p></div>
+   <div class="mChoose" hidden><label for="mExample" data-t="Zbiór do porównania|Dataset to compare"></label><select id="mExample"></select></div>
+ </section>
+ <div id="packRules" hidden><h3 id="packName"></h3><p id="packRule"></p></div>
+ <div class="mLab">
+   <div class="mSample">
+     <div class="row"><label for="mState" data-t="Wybrana plansza|Selected board"></label><select id="mState"></select></div>
+     <div id="hPanel" hidden>
+ <div id="hSizes" role="group" data-label="Liczba krążków|Disk count"></div>
+ <div id="hStats">
+  <div><span data-t="Wykonane ruchy|Moves made"></span><b id="hPlayed">0</b></div>
+  <div><span data-t="Minimum do celu|Minimum left"></span><b id="hLeft"></b></div>
+ </div>
+</div>
+
+     <div id="mBoard"></div>
+     <div id="packTurn" role="status" hidden></div><div id="packMoves" hidden></div>
+     <div class="mMoves"><button id="mBack" data-t="Wstecz|Back"></button><button id="mStep" data-t="Jeden ruch|One move"></button><button id="mReset" data-t="Start|Start"></button></div>
+     <div id="hTools" hidden><button id="hHint" aria-pressed="false"></button><button id="hAuto"></button></div>
+     <div id="mDistance" aria-live="polite"></div>
+     <h2 id="mVectorTitle"></h2>
+     <div id="mVector"></div>
+     <p id="mCode"></p>
+     <p id="mCount"></p>
+     <button id="mPlay" data-t="Otwórz tę planszę w grze|Open this board in the game"></button>
+   </div>
+   <div class="mViews" id="mViews"></div>
+ </div>
+ <div class="mUnder"><span data-t="Kliknij punkt, by zmienić planszę. Kliknięcie grupy wybiera jej reprezentanta. Liczba w węźle podaje liczbę plansz.|Select a point to change boards. A group selects its representative. A number inside a node counts boards."></span><a href="#guide" data-t="Jak czytać te rysunki?|How to read these views"></a></div>
+ <div class="lessonLinks">
+   <a href="#experiment" data-t="Eksperyment z PCA|PCA experiment"></a>
+   <a href="#guide" data-t="Przewodnik|Guide"></a>
+   <a href="#labfiles" data-t="Dane i generatory|Data and generators"></a>
+ </div>
+ <section class="mTest" id="experiment">
+  <div><div class="eyebrow" data-t="Eksperyment z PCA|PCA experiment"></div>
+   <h2 data-t="Blisko na rysunku. Czy wystarczy jeden ruch?|Close on the plot. One move apart?"></h2>
+   <p id="mPairText"></p>
+   <button id="mPairSwitch" class="primary"></button>
+   <button id="hTest" hidden></button>
+   <button id="mPairOff" data-t="Wróć do początku|Return to the start"></button>
+  </div>
+  <div id="mPair"></div>
+ </section>
+ <section class="section" id="guide">
+   <div class="eyebrow" data-t="Przewodnik po metodach|A guide to the methods"></div>
+   <h2 data-t="Co oznacza punkt, odległość i linia?|What do points, distances and lines mean?"></h2>
+   <p id="mIntroText"></p>
+   <div id="mNotes"></div>
+ </section>
+ <section class="section" id="labfiles">
+   <div class="eyebrow" data-t="Materiały|Resources"></div>
+   <h2 data-t="Dane gry i generator|Game data and generator"></h2>
+   <p data-t="Pobierz bieżący graf lub przygotuj własny zbiór w Jupyterze z Pythonem i NumPy. Notebook zapisuje grę w formacie vislab.game/1.|Download this graph or build a dataset in Jupyter with Python and NumPy. The notebook exports the game in the vislab.game/1 format."></p>
+   <div class="fileActions">
+     <button id="currentFile" data-t="Pobierz JSON gry|Download game JSON"></button>
+     <a download href="../../generators/Game_generator.ipynb">Game_generator.ipynb</a>
+     <a data-local="../custom/index.html" data-t="Wczytaj własną grę|Import a game"></a>
+     <a id="compareMethods" data-local="../../methods/index.html" data-t="Porównaj metody|Compare methods"></a>
+   </div>
+ </section>
+</div>
+<footer>Visualization Lab of Combinatorial Games <a href="#top" data-t="Wróć na górę ↑|Back to top ↑"></a></footer>
+</main>
+
+<script src="../../shared/ui.js"></script>
+<script src="./boards.js"></script>
+<script src="../../shared/game-packs.js"></script>
+<script src="./hanoi.js"></script>
+<script src="../../shared/views.js"></script>
+</body>
+</html>

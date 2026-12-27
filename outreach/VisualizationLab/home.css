@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{color:#11373c;background:#f6f8f6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body,figure,h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #19799d;outline-offset:4px}
+.wrap{width:min(1140px,91vw);margin-inline:auto}
+header{background:white;border-bottom:1px solid #d5e1df}
+.bar,.brand,.custom,.game h2,strong,footer{display:flex;align-items:center}
+.bar{min-height:70px;gap:22px}
+.brand{font-size:1.04rem;letter-spacing:-.03em;font-weight:720;gap:10px}
+.custom{margin-left:auto;font-size:.95rem;font-weight:650;gap:4px;color:#00695d}
+.custom span:first-child{font-size:1.2em}
+button{color:#00695d;background:#fff;border:1px solid #c5d8d5;min-width:42px;min-height:38px;border-radius:9px;font-weight:650;cursor:pointer}
+button:hover{background:#edf7f4}
+h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.05em;line-height:1.15;padding-top:clamp(26px,4vw,56px)}
+.intro{color:#50696a;line-height:1.55;font-size:clamp(1rem,1.7vw,1.14rem);margin:10px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.game{overflow:hidden;background:white;border:1px solid #d5e1df;border-radius:19px;box-shadow:0 3px 6px #113b3a06;transition:box-shadow .16s,border-color .16s}
+.art{height:clamp(135px,15vw,184px);display:grid;place-items:center}
+.art svg{width:86%;height:88%;max-width:215px}
+.copy{padding:18px 19px 22px}
+h2{font-size:clamp(1.09rem,1.75vw,1.34rem);letter-spacing:-.038em;line-height:1.2}
+.game h2{justify-content:space-between;gap:3px}
+.game p{font-size:.94rem;color:#52686a;line-height:1.5;margin-top:8px}
+.game h2 svg,strong svg{transition:transform .16s;flex:none}
+.game h2 svg{color:#0a7767}
+.game:hover{border-color:#6faaa1;box-shadow:0 6px 16px #113b3a12}
+.game:hover h2 svg,.lesson:hover strong svg{transform:translateX(4px)}
+.lesson{display:flex;align-items:center;justify-content:space-between;gap:30px;background:#113b3a;color:white;border-radius:20px;margin-top:24px;padding:28px 6% 28px 3.5%}
+.lesson h2{font-size:clamp(1.55rem,2.5vw,2.05rem);margin:10px 0}
+.lesson p{max-width:580px;color:#dbefeb;font-size:1rem;line-height:1.55}
+.kicker{color:#a7e4d7;letter-spacing:.13em;text-transform:uppercase;font-size:.71rem;font-weight:760}
+strong{gap:9px;font-size:.97rem;color:#ffbe83;margin-top:20px}
+figure{text-align:center;flex:none;min-width:210px}
+figure svg{width:176px;display:block;margin:auto}
+figcaption{color:#c0ddd8;font-size:.8rem;margin-top:6px}
+footer{justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.83rem;color:#556e6d;padding:25px 0 36px}
+footer a{color:#00695d;font-weight:650}
+footer a:hover,.custom:hover{text-decoration:underline}
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+ .art{height:140px}.copy{padding:16px}
+ .lesson{padding:25px}.game h2{font-size:1.2rem}
+}
+@media(max-width:620px){
+ .bar{min-height:64px;gap:10px}.brand{font-size:.96rem;gap:7px}.brand svg{width:27px}
+ .custom{font-size:.86rem;gap:2px}.wrap{width:92vw}
+ .intro{margin:8px 0 19px;font-size:.98rem}
+ .grid{gap:10px}.game{border-radius:14px}.art{height:106px}
+ .copy{padding:12px}.game h2{font-size:1.05rem}.game h2 svg{width:16px}
+ .game p{font-size:.83rem;line-height:1.43;margin-top:6px}
+ .lesson{padding:21px;gap:10px;margin-top:16px;flex-direction:column;align-items:flex-start;border-radius:15px}
+ .lesson p{font-size:.92rem}figure{align-self:center}figure svg{width:134px}
+ footer{font-size:.76rem}
+}
+@media(max-width:380px){
+ .game h2 svg,.custom span:first-child{display:none}.brand{font-size:.85rem}.bar{gap:6px}.copy{padding:10px}
+ .custom{font-size:.79rem}.game h2{font-size:.99rem}.art{height:88px}button{min-width:36px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
