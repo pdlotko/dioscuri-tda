@@ -32,6 +32,7 @@
   <p><strong>Visualization Lab of Combinatorial Games</strong> · <a href="outreach/VisualizationLab/?lang=pl#methods" lang="pl">Porównaj metody wizualizacji</a> · <a href="outreach/VisualizationLab/?lang=en#methods" lang="en">Compare visualization methods</a></p>
   <p><strong><span lang="pl">Robot Lab · Roboty na grafach</span> / <span lang="en">Robot Lab · Robots on graphs</span></strong> · <a href="RobotLab.html?lang=pl&amp;v=5" lang="pl">Otwórz po polsku</a> · <a href="RobotLab.html?lang=en&amp;v=5" lang="en">Open in English</a></p>
   <p><strong><span lang="pl">Euler Lab · Charakterystyka Eulera</span> / <span lang="en">Euler Lab · Euler characteristic</span></strong> · <a href="EulerLab.html?lang=pl" lang="pl">Otwórz po polsku</a> · <a href="EulerLab.html?lang=en" lang="en">Open in English</a></p>
+  <p><strong><span lang="pl">Circuit Lab · Bramki logiczne</span> / <span lang="en">Circuit Lab · Logic gates</span></strong> · <a href="CircuitLab.html?lang=pl&amp;chapter=1" lang="pl">Otwórz po polsku</a> · <a href="CircuitLab.html?lang=en&amp;chapter=1" lang="en">Open in English</a></p>
   <noscript>
     <p><strong>Counter</strong> · 96 cards / 96 kart
       <a href="outreach/counter/Counter_96_cards_EN.pdf" download>EN</a> ·
@@ -144,6 +145,31 @@
           </span>
         </span>
       </li>
+      <li id="circuitlab">
+        <strong>
+          <a data-lang="pl" lang="pl" href="CircuitLab.html?lang=pl&amp;chapter=1">Circuit Lab · Bramki logiczne</a>
+          <a data-lang="en" lang="en" href="CircuitLab.html?lang=en&amp;chapter=1">Circuit Lab · Logic gates</a>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Połącz bramki tak, aby układ zgadzał się z każdym wierszem tabeli prawdy. Czy da się uzyskać ten sam wynik za pomocą mniejszej liczby bramek?</span>
+          <span data-lang="en" lang="en">Wire the gates to match every row of the truth table. Can you get the same result with fewer gates?</span>
+        </span>
+        <span class="outreach-extra">
+          <span data-lang="pl" lang="pl">
+            <a href="CircuitLab.html?lang=pl&amp;chapter=2">Mniej bramek</a> ·
+            <a href="CircuitLab.html?lang=pl&amp;chapter=3">Czy to możliwe?</a> ·
+            <a href="CircuitLab.html?lang=pl&amp;chapter=4">Zakupy</a> ·
+            <a href="CircuitLab.html?lang=pl&amp;chapter=5">Głębokość układu</a>
+          </span>
+          <span data-lang="en" lang="en">
+            <a href="CircuitLab.html?lang=en&amp;chapter=2">Fewer gates</a> ·
+            <a href="CircuitLab.html?lang=en&amp;chapter=3">Is it possible?</a> ·
+            <a href="CircuitLab.html?lang=en&amp;chapter=4">Shop</a> ·
+            <a href="CircuitLab.html?lang=en&amp;chapter=5">Circuit depth</a>
+          </span>
+        </span>
+      </li>
       <li id="visualization-lab">
         <strong>
           <a data-lang="pl" lang="pl" href="outreach/VisualizationLab/?lang=pl#methods">Laboratorium wizualizacji gier kombinatorycznych</a>
@@ -250,6 +276,7 @@
         addIfMissing(games, 'wavelab', 'WaveLab.html');
         addIfMissing(games, 'robotlab', 'RobotLab.html');
         addIfMissing(games, 'eulerlab', 'EulerLab.html');
+        addIfMissing(games, 'circuitlab', 'CircuitLab.html');
         addIfMissing(games, 'visualization-lab', 'VisualizationLab/?lang=');
         // Keep the lab overview and give Hanoi its own entry with a choice of disk counts.
         if (games && !games.querySelector('#tower-of-hanoi, li > strong a[href*="#game-hanoi"]')) {
