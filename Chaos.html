@@ -180,7 +180,6 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 .strip span{font:bold .91rem/1.6 ui-monospace,monospace;text-align:center;border-radius:5px;flex:1;min-width:0;max-width:31px;background:#edf2f6}
 .strip span.diff{background:#ffead2;color:#843c06;box-shadow:inset 0 -2px #c46c22}
 .strip span.ok{background:#d9f5ee;color:#006658}
-.compare b,.compare:nth-child(2) b{width:98px;color:var(--ink);font-size:.89rem}
 #twinNote{margin-top:8px}#report{margin-top:17px}
 #report .reportgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 #report p{margin:10px 0 0}#report svg{width:100%;height:auto;margin:15px 0 5px}
@@ -191,7 +190,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 #sequence .spread{flex-wrap:wrap}
 @media(min-width:1050px){#story{min-height:clamp(470px,39vw,540px)}#panel:has(#story:not([hidden])){position:sticky;top:15px}}
 @media(max-width:850px){#report .reportgrid{grid-template-columns:minmax(0,1fr)}.shortcuts{margin:4px 0 0}.first{width:100%}}
-@media(max-width:560px){.twinHead{gap:6px;align-items:center}.twinHead>label{max-width:100px}#eps{width:105px}#eform button{padding:5px 9px}#eform{gap:5px}.strip b{font-size:.83rem}#twintape .spread{flex-wrap:wrap;gap:4px}#twintape .subtle{font-size:.82rem}#twintape{padding:10px 11px}.compare b,.compare:nth-child(2) b{font-size:.8rem;width:83px}.compare span{font-size:.85rem}.strip span{min-width:0}#twinSettings{padding:10px}#sequence{padding-inline:13px}.twinHead>label{max-width:103px}.navlinks button{font-size:0}.navlinks button svg{width:21px;height:21px}}
+@media(max-width:560px){.twinHead{gap:6px;align-items:center}.twinHead>label{max-width:100px}#eps{width:105px}#eform button{padding:5px 9px}#eform{gap:5px}.strip b{font-size:.83rem}#twintape .spread{flex-wrap:wrap;gap:4px}#twintape .subtle{font-size:.82rem}#twintape{padding:10px 11px}.strip span{min-width:0}#twinSettings{padding:10px}#sequence{padding-inline:13px}.twinHead>label{max-width:103px}.navlinks button{font-size:0}.navlinks button svg{width:21px;height:21px}}
 
 
 
@@ -222,6 +221,39 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
  .tag:before{width:9px}
  #legend{font-size:.79rem}
  #clock{font-size:.819rem}
+}
+
+/* Each reading is checked against one fixed guess, twice. */
+#sequence:has(.checks){container-type:inline-size}
+.marks{display:flex;align-items:center;gap:15px;font-size:.86rem;font-weight:690}
+.marks span:first-child,.verdict.hit{color:#006556}
+.marks span:last-child,.verdict.miss{color:#883c0b}
+.checks{margin:8px 0 10px;line-height:1.28;table-layout:fixed;font-variant-numeric:tabular-nums}
+.checks th,.checks td{text-align:center;padding:5px 3px;overflow-wrap:anywhere;vertical-align:middle}
+.checks thead th{padding:9px 2px;background:#edf3f7}
+.checks thead th:first-child{width:13%;border-radius:8px 0 0 0}
+.checks thead th:nth-child(2){width:23%}
+.checks thead th:last-child{border-radius:0 8px 0 0}
+.checks tbody th{color:#526a7c;font-weight:550;font-size:.84rem}
+.checks tbody b{font:bold 1rem/1.3 ui-monospace,monospace}
+.checks tbody td:nth-child(2){background:#f7fafc}
+.checks tfoot th,.checks tfoot td{background:#edf3f7;font-weight:750;border:none;padding-block:9px}
+.checks tfoot th{border-radius:0 0 0 8px}
+.checks tfoot td:last-child{border-radius:0 0 8px 0}
+.checks tfoot td:nth-child(2){color:#005d59;background:#d9f4ed}
+.verdict{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:3px 8px;min-width:60px;border-radius:6px;font-weight:770;font-size:.97rem}
+.verdict.hit{background:#dff5ee}
+.verdict.miss{background:#fff0df}
+#sequence p.matchNote{margin:11px 0 4px;line-height:1.5}
+.coinSpace{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:5px;margin:12px 0}
+.coinSpace li{display:flex;align-items:center;gap:6px;border-radius:6px;padding:6px 8px;background:#f0f4f7;color:#496073;font-size:.87rem}
+.coinSpace li>span:first-child{font-family:ui-monospace,monospace;letter-spacing:.04em}
+.coinSpace li b{margin-left:auto}
+.coinSpace li.reaches{background:#daf5ed;color:#005c55}
+@container(max-width:370px){
+ .checks thead th,.checks tfoot th,.checks tfoot td{font-size:.8rem}
+ .checks tbody th{font-size:.78rem}
+ .verdict{gap:7px;min-width:46px;padding:3px 6px}
 }
 </style>
 </head>
@@ -1057,18 +1089,18 @@ function modal(title,html){
  $('dialog').scrollTop=0
 }
 function showHistory(){
- const entries=historyRows.map(r=>`<tr><td>${new Date(r.date).toLocaleString(T('pl-PL','en-GB'),{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}<br>${nameOf(r.sys,r.axis)}<br>${r.delta<0?T('Maksima z','z peaks'):'Δ = '+time(r.delta,r.sys)}</td><td>${r.type==='seek'?(r.gaps?T('Z przerwami','With gaps'):T('Kolejne','Consecutive')):r.type==='batch'?T('Seria','Batch'):T('Jeden typ','One guess')}<br><span class="line">${asWord(bits(r.word))}${r.len>r.word.length?'…':''}</span></td><td>${r.type==='seek'?(r.stop?T('Przerwano','Stopped'):T('Znaleziono','Found'))+'<br>'+r.n+' · t = '+time(r.t,r.sys):r.k+' / '+r.n+' · '+pct(r.k/r.n)+'<br>'+T('Moneta','Coin')+' '+r.c+' / '+r.n}</td></tr>`).join('');
+ const entries=historyRows.map(r=>`<tr><td>${new Date(r.date).toLocaleString(T('pl-PL','en-GB'),{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}<br>${nameOf(r.sys,r.axis)}<br>${r.delta<0?T('Maksima z','z peaks'):'Δ = '+time(r.delta,r.sys)}</td><td>${r.type==='seek'?(r.gaps?T('Z przerwami','With gaps'):T('Kolejne','Consecutive')):r.type==='batch'?T('Seria','Batch'):T('Jeden typ','One guess')}<br><span class="line">${asWord(bits(r.word))}${r.len>r.word.length?'…':''}</span></td><td>${r.type==='seek'?(r.stop?T('Przerwano','Stopped'):T('Znaleziono','Found'))+'<br>'+r.n+' · t = '+time(r.t,r.sys):r.k+' / '+r.n+' · '+pct(r.k/r.n)+'<br>'+T('Te same typy i rzuty monetą','Same guesses against tosses')+' '+r.c+' / '+r.n}</td></tr>`).join('');
  modal(T('Historia prób','Attempt history'),`<p>${T('Ostatnie 100 prób w tej przeglądarce. Przy wyszukiwaniu podajemy liczbę odczytów i czas oczekiwania.','The latest 100 attempts in this browser. Searches show the sample count and waiting time.')}</p>${!localOK?T('Historia jest dostępna tylko do zamknięcia strony.','History is available only until this page is closed.'):''}${!entries?T('Brak prób.','No attempts yet.'):`<table><thead><tr><th>${T('Układ','System')}</th><th>${T('Typy lub wzór','Guesses or pattern')}</th><th>${T('Wynik','Result')}</th></tr></thead><tbody>${entries}</tbody></table><div class="inline">${miniButton('wipe',T('Wyczyść historię','Clear history'))}</div>`}`);
  click('wipe',()=>{if(confirm(T('Usunąć historię prób z tej przeglądarki?','Delete attempt history in this browser?'))){historyRows=[];saveState('history',[]);showHistory()}})
 }
 function instructions(){
  modal(T('Jak grać?','How to play'),T(
  `<h3>Efekt motyla</h3><p>Przełączaj układy nad planszą. Śledź turkusową trajektorię A oraz jej pomarańczową kopię B. Możesz zatrzymać ruch i zmieniać tempo. Wahadło startuje w tempie ⅛×. W każdej części pokazu przycisk „Zwolnij” zmniejsza tempo o połowę, aż do 1/64×. Zegar pokazuje czas w modelu. Ikoną oka możesz go ukryć. Wpisz przesunięcie, np. 1e-8, i użyj „Zastosuj”. Dwa rzędy pod planszą pokazują kolejne odczyty obu kopii.</p>
- <h3>Przewidywanie</h3><p>Przejście do gry zamraża widoczny stan A. Wybierz odstęp. Wpisz dowolny ciąg L i P lub użyj przycisków. „Sprawdź serię” zatwierdza wszystkie typy naraz. Po zakończeniu zobaczysz, ile razy trafiasz i jak często tak samo dobrze lub lepiej wypada uczciwa moneta. W trybie „Jeden typ” kolejna litera jest odsłaniana po każdym wyborze.</p>
+ <h3>Przewidywanie</h3><p>Przejście do gry zamraża widoczny stan A. Wybierz odstęp. Wpisz dowolny ciąg L i P lub użyj przycisków. „Sprawdź serię” zatwierdza wszystkie typy naraz. Twój wynik to liczba trafnie przewidzianych liter układu. Dla porównania sprawdzamy te same typy z jedną serią niezależnych rzutów monetą. Orzeł oznacza L, reszka P. Osobno obliczamy, jak często losowe odpowiedzi dałyby Ci taki sam lub lepszy wynik niż w układzie. W trybie „Jeden typ” kolejna litera jest odsłaniana po każdym wyborze.</p>
  <h3>Szukanie ciągu</h3><p>Domyślnie program szuka bez animacji. Kliknij „Zwolnij” przed startem lub w trakcie obliczeń, aby oglądać ruch. Program od obecnego stanu A sprawdza każdą kolejną pozycję. Domyślnie nie pomija żadnych liter w szukanym słowie. Wariant „Z przerwami” dopuszcza pomijanie liter. „Od początku” wraca do stałego startu układu.</p>
  <p>Klawisze L i P wybierają litery, Enter zatwierdza serię. Zmiana układu zeruje zegar. Przełączenie części pokazu zachowuje stan A, z wyjątkiem powrotu do doświadczenia z dwiema kopiami.</p>`,
  `<h3>Butterfly effect</h3><p>Change systems above the board. Follow the teal path A and its orange copy B. Pause or change speed. The pendulum starts at ⅛×. In every section, Slow down halves the speed down to 1/64×. The clock shows model time. Use the eye button to hide it. Enter an offset such as 1e-8 and press Apply. Two rows below the board show both symbol streams.</p>
- <h3>Prediction</h3><p>Opening the game freezes the visible state A. Select a sampling interval. Type any sequence of L and R or use the buttons. Check sequence commits all guesses at once. Your score shows how often a fair coin would do as well or better. In One guess mode the next symbol is revealed after each choice.</p>
+ <h3>Prediction</h3><p>Opening the game freezes the visible state A. Select a sampling interval. Type any sequence of L and R or use the buttons. Check sequence commits all guesses at once. Your score counts correct predictions of the system. We also check the same guesses against one independent series of fair tosses, with heads for L and tails for R. Separately, we calculate how often random outcomes would give you a score at least as high as your score for the system. In One guess mode the next symbol is revealed after each choice.</p>
  <h3>Find a sequence</h3><p>Search runs without animation by default. Choose Slow down before or during a search to watch the motion. The search checks every starting position from the current state A. By default all symbols must be consecutive. Allow gaps lets you skip observations. Restart returns to the fixed system start.</p>
  <p>Use L and R to choose symbols and Enter to submit. Changing systems resets the clock. Switching sections keeps the current A state except when returning to the two-copy experiment.</p>`));
 }
@@ -1218,7 +1250,7 @@ function refresh(){
  }
  for(const el of document.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',String(el.dataset.mode===mode));
  for(const v of ['pend','lor'])press(v,v===sys);
- $('subtitle').textContent=isIntro()?T('Dwa niemal identyczne początki. Jak długo ruch pozostanie taki sam?','Two nearly identical starts. How long will the motions agree?'):isGuess()?T('O ile lepiej od monety potrafisz przewidzieć ruch?','How much better than a coin can you predict the motion?'):T('Jak długo trzeba czekać na pierwsze wystąpienie Twojego ciągu?','How long until your sequence first appears?');
+ $('subtitle').textContent=isIntro()?T('Dwa niemal identyczne początki. Jak długo ruch pozostanie taki sam?','Two nearly identical starts. How long will the motions agree?'):isGuess()?T('Czy przewidzisz ruch trafniej niż przy losowym zgadywaniu?','Can you predict the motion better than chance?'):T('Jak długo trzeba czekać na pierwsze wystąpienie Twojego ciągu?','How long until your sequence first appears?');
  show('story',isIntro());show('play',!isIntro());
  for(const id of ['twintape','twinSettings','epsilonHelp','data'])show(id,isIntro());
  show('sequence',!isIntro());show('report',false);
@@ -1255,9 +1287,13 @@ function renderGame(){
  if(seq&&!invalid)$('word').value=asWord(bits(isSearch()?seekDraft:guessDraft));
  inputs();renderOutcome();
 }
+function symbolUnit(n){
+ const few=n%10>=2&&n%10<=4&&(n%100<12||n%100>14);
+ return T(n===1?'litera':few?'litery':'liter',n===1?'symbol':'symbols')
+}
 function inputs(){
  const n=(isSearch()?seekDraft:guessDraft).length;
- $('amount').textContent=invalid?'—':n+' '+T('liter','symbols');
+ $('amount').textContent=invalid?'—':n+' '+symbolUnit(n);
  $('submit').disabled=!job&&(!n||invalid);
  if(!job){$('erase').disabled=$('clear').disabled=!$('word').value.length}
 }
@@ -1338,13 +1374,15 @@ function score(t){
  const ref=p.lower===-Infinity?'100%':p.lower<-9?'100% − '+probability(p.lower):probability(p.upper);
  const last=t.word[n-1]===t.result[n-1];
  $('feedback').classList.toggle('warn',k<n/2);
- $('feedback').innerHTML=`<strong>${t.single?(last?T('Trafienie!','Correct!'):T('Pudło.','Miss.')):T('Twój wynik','Your score')} ${k} / ${n} · ${pct(k/n)}</strong><br>${diff} ${T('względem 50%','relative to 50%')}`;
- $('scores').innerHTML=`<p>${T('Szansa na co najmniej tyle trafień przy losowym zgadywaniu','Chance of at least this many hits by guessing randomly')}</p><b class="chance">${ref}</b>${miniButton('viewreport',T('Zobacz porównanie','See comparison'),'subtle')}`;
+ $('feedback').innerHTML=`<strong>${t.single?(last?T('Trafienie!','Correct!'):T('Pudło.','Miss.')):T('Trafienia dla układu','Hits against the system')} ${k} / ${n} · ${pct(k/n)}</strong><br>${diff} ${T('względem 50%','relative to 50%')}`;
+ $('scores').innerHTML=`<p>${T(`Gdyby o literach decydowała uczciwa moneta, jaka byłaby szansa na wynik co najmniej ${k}/${n}?`,`If a fair coin determined the symbols, what would be the chance of scoring at least ${k}/${n}?`)}</p><b class="chance">${ref}</b>${miniButton('viewreport',T('Skąd ten procent?','How is this calculated?'),'subtle')}`;
  click('viewreport',()=>$('report').scrollIntoView({block:'start'}));
- $('report').innerHTML=`<div class="reportgrid"><div><h2>${T('Ty i uczciwa moneta','You and a fair coin')}</h2>
- <p>${T(`Liczba trafień wynosi <strong>${k} z ${n}</strong>. Przy losowym zgadywaniu oczekujemy ${num(n/2)}. Różnica względem 50% wynosi <strong>${diff}</strong>`,`You scored <strong>${k} out of ${n}</strong>. Random guessing averages ${num(n/2)} hits. Your difference is <strong>${diff}</strong>.`)}</p>
- <table><tbody><tr><td>${T('Trafienia ≥','Hits ≥')} ${k}</td><th>${ref}</th></tr>
- <tr><td>${T('Trafienia =','Hits =')} ${k}</td><td>${probability(p.point)}</td></tr>
+ $('report').innerHTML=`<div class="reportgrid"><div><h2>${T('Jak często zdarza się taki wynik?','How often would you score this well?')}</h2>
+ <p>${T(`Twój wynik dla układu to <strong>${k}/${n}</strong>. Teraz sprawdźmy te same typy dla wszystkich możliwych wyników rzutów uczciwą monetą. Każdy rzut jest niezależny od poprzednich.`,`You predicted <strong>${k} out of ${n}</strong> system readings correctly. Keep those guesses and consider all possible sequences of ${n} independent fair coin tosses.`)}</p>
+ ${shortCoinExample(t)}
+ <p>${T(`Średnia liczba trafień w tych seriach wynosi ${num(n/2)} z ${n} (50%).`,`The average score over all those sequences is ${num(n/2)} out of ${n} (50%).`)}</p>
+ <table><tbody><tr><td>${T('Liczba trafień ≥','At least')} ${k}</td><th>${ref}</th></tr>
+ <tr><td>${T('Liczba trafień =','Exactly')} ${k}</td><td>${probability(p.point)}</td></tr>
  <tr><td>${T('Cały ustalony ciąg bez błędu','Exact fixed sequence')} (2<sup>−${n}</sup>)</td><td>${probability(p.logAll)}</td></tr></tbody></table>
  <p class="note">${T('Prawdopodobieństwa dotyczą niezależnych rzutów uczciwą monetą przy ustalonych typach. Nie opisują rozkładu znaków układu ani szansy, że sam układ jest losowy.','These probabilities concern independent fair tosses for fixed guesses. They do not describe the distribution of the system’s symbols or the chance the system is random.')}</p></div>
  <div><h3>${T('Gdzie wyląduje kulka?','Where would the ball land?')}</h3>${galtonSVG(n,k,lang)}
@@ -1357,19 +1395,71 @@ function downloadCSV(rows,name){
  let url=URL.createObjectURL(new Blob(['\ufeff',...rows],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)
 }
+// For short forecasts the full sample space fits on the page.
+// For longer ones the binomial tail in score() stays exact without enumeration.
+function shortCoinExample(t){
+ if(t.n>4)return '';
+ const total=2**t.n, items=[];
+ let good=0;
+ for(let pattern=0;pattern<total;pattern++){
+  let sequence='',hits=0;
+  for(let i=0;i<t.n;i++){
+   const bit=(pattern>>(t.n-1-i))&1;
+   hits+=+(bit===t.word[i]);sequence+=letters(bit)
+  }
+  const qualifies=hits>=t.hits;
+  good+=+qualifies;
+  items.push(`<li class="${qualifies?'reaches':''}"><span>${sequence}</span><b>${hits}/${t.n}</b>${qualifies?'<span aria-hidden="true">✓</span>':''}</li>`)
+ }
+ return `<p>${T(`Przy typach <b>${asWord(t.word)}</b> wynik ${t.hits}/${t.n} lub lepszy uzyskasz w <strong>${good} z ${total}</strong> równie prawdopodobnych serii. Oznaczyliśmy je symbolem ✓.`,`With your guesses <b>${asWord(t.word)}</b>, the sequences marked ✓ score at least ${t.hits}/${t.n}. That is <strong>${good} out of ${total}</strong> equally likely sequences.`)}</p>
+ <ul class="coinSpace">${items.join('')}</ul>`
+}
+const checksPerPage=10;
 let page=0;
+function matchCell(guess,value){
+ const hit=guess===value;
+ return `<td><span class="verdict ${hit?'hit':'miss'}"><b>${letters(value)}</b><span aria-hidden="true">${hit?'✓':'×'}</span><span class="sr">${hit?T('trafienie','hit'):T('pudło','miss')}</span></span></td>`
+}
+function compareExplanation(t){
+ const {n,word,result,coins,hits,coinHits}=t;
+ const score=hits+'/'+n;
+ let message='';
+ if(n<=checksPerPage){
+  const indices=[];
+  for(let i=0;i<n;i++)if(word[i]===result[i])indices.push(i+1);
+  const last=indices.pop();
+  const positions=indices.length?indices.join(', ')+T(' i ',' and ')+last:last;
+  message=hits===0?T('Żaden typ nie zgadza się z odczytem układu.','None of your guesses match the system.'):
+   hits===n?T('Każdy typ zgadza się z odczytem układu.','Every guess matches the system.'):
+   hits===1?T(`Tylko w wierszu ${last} Twój typ zgadza się z odczytem układu.`,`Only row ${last} matches your prediction for the system.`):
+   T(`Twój typ zgadza się z wynikiem układu w wierszach <b>${positions}</b>.`,`Your guesses match the system in rows <b>${positions}</b>.`);
+ }
+ if(hits===coinHits){
+  const equal=result.every((v,i)=>coins[i]===v);
+  const sequence=n<=checksPerPage?' (<b>'+asWord(result)+'</b>)':'';
+  message+=' '+(equal?
+    T(`Tym razem w rzutach monetą przypadkiem wyszły te same litery co w układzie${sequence}. Stąd dwa wyniki <b>${score}</b>.`,`By chance the coin produced exactly the same symbols as the system${sequence}. Both scores are <b>${score}</b>.`):
+    T(`W rzutach monetą wyszedł inny ciąg liter, ale liczba trafień jest taka sama (<b>${score}</b>).`,`The coin produced a different sequence, yet it matched your guesses just as often (<b>${score}</b>).`))
+ }else{
+  message+=' '+T(`Z tymi samymi typami masz <b>${score}</b> trafień dla układu i <b>${coinHits}/${n}</b> dla tej serii rzutów.`,`The same guesses scored <b>${score}</b> against the system and <b>${coinHits}/${n}</b> against this series of tosses.`)
+ }
+ return message.trim()
+}
 function comparison(t){
- const s=$('sequence'),n=t.n,m=Math.max(6,Math.min(20,Math.floor((s.clientWidth-142)/28)));
+ const s=$('sequence'),n=t.n,m=checksPerPage;
  page=Math.max(0,Math.min(page,Math.ceil(n/m)-1));
  const start=page*m,end=Math.min(n,start+m);
- function row(title,a,mark){
-  let r=`<div class="strip compare"><b>${title}</b>`;
-  for(let i=start;i<end;i++)r+=`<span class="${mark?(a[i]===t.word[i]?'ok':'diff'):''}" title="${i+1}">${letters(a[i])}</span>`;
-  return r+'</div>'
- }
- s.innerHTML=`<div class="spread small"><b>${T('Porównaj litery','Compare symbols')}</b><span>${start+1}–${end} / ${n}</span></div>
- ${row(T('Twoje typy','Your guesses'),t.word,false)}${row(T('Układ','System'),t.result,true)}${row(T('Moneta','Coin'),t.coins,true)}
- <p>${T('Trafienia dla układu','Your hits against the system')} <b>${t.hits}/${n}</b> · ${T('dla jednej serii rzutów','against one run of tosses')} <b>${t.coinHits}/${n}</b></p>
+ const model=sys==='lor'?T('Układ Lorenza','Lorenz system'):T('Wahadło','Pendulum');
+ let rows='';
+ for(let i=start;i<end;i++)rows+=`<tr><th scope="row">${i+1}</th><td><b>${letters(t.word[i])}</b></td>${matchCell(t.word[i],t.result[i])}${matchCell(t.word[i],t.coins[i])}</tr>`;
+ s.innerHTML=`<div class="spread"><h3>${T('Które typy były trafne?','Which guesses were correct?')}</h3>${n>m?'<span>'+T('Wiersze ','Rows ')+(start+1)+'–'+end+T(' z ',' of ')+n+'</span>':''}</div>
+ <p>${T('Punkt dostajesz, gdy <b>Twój typ</b> zgadza się z literą układu. Dla porównania zestawiamy ten sam typ z wynikiem niezależnego rzutu uczciwą monetą. Orzeł oznacza L, reszka P.','You earn a point when <b>your guess</b> matches the system reading. We also compare that same guess with a separate fair coin toss. Heads means L and tails means R.')}</p>
+ <div class="marks"><span>✓ ${T('trafienie','hit')}</span><span>× ${T('pudło','miss')}</span></div>
+ <table class="checks"><caption class="sr">${T('Porównanie każdego typu z układem i z rzutem monetą','Each guess compared with the system and with a coin toss')}</caption>
+ <thead><tr><th scope="col">${T('Nr','No.')}</th><th scope="col">${T('Twój typ','Your guess')}</th><th scope="col">${model}</th><th scope="col">${T('Rzut monetą','Coin toss')}</th></tr></thead>
+ <tbody>${rows}</tbody>
+ <tfoot><tr><th colspan="2" scope="row">${n>m?T('Cała seria','Full series'):T('Trafienia','Hits')}</th><td>${t.hits}/${n}</td><td>${t.coinHits}/${n}</td></tr></tfoot></table>
+ <p class="matchNote">${compareExplanation(t)}</p>
  <div class="inline">${start?miniButton('prevSymbols',T('Wcześniejsze','Earlier'),'subtle'):''}${end<n?miniButton('nextSymbols',T('Dalsze','Later'),'subtle'):''}${miniButton('csv',T('Pobierz CSV','Download CSV'),'subtle')}</div>`;
  click('prevSymbols',()=>{page--;comparison(t)});click('nextSymbols',()=>{page++;comparison(t)});
  click('csv',()=>{const out=['i,guess,system,coin,hit,coin_hit\n'];for(let i=0;i<n;i++)out.push([i+1,letters(t.word[i]),letters(t.result[i]),letters(t.coins[i]),+(t.word[i]===t.result[i]),+(t.word[i]===t.coins[i])].join(',')+'\n');downloadCSV(out,'ChaosLab.csv')})
@@ -1380,7 +1470,7 @@ function displayFound(t){
  const n=t.word.length;
  let example=asWord(t.word.slice(0,96))+(n>96?'…':'');
  let ids=[];for(let i=0;i<Math.min(n,28);i++)ids.push(t.get(i).index);
- $('sequence').innerHTML=`<div class="spread"><b>${T('Znaleziony ciąg','Matched word')}</b><span>${n} ${T('liter','symbols')}</span></div>
+ $('sequence').innerHTML=`<div class="spread"><b>${T('Znaleziony ciąg','Matched word')}</b><span>${n} ${symbolUnit(n)}</span></div>
  <div class="line">${example}</div>
  <p>${T('Początek pomiaru','Search launched at')} t = ${time(atStart)} · ${T('Pierwsza litera','First symbol')} t = ${time(atStart+a.tick)} · ${T('Ostatnia','Last')} t = ${time(atStart+b.tick)}</p>
  ${t.gaps?`<p>${T('Pozycje','Indices')} ${ids.join(', ')}${n>28?'…':''}</p>`:''}
@@ -1391,7 +1481,7 @@ function displayFound(t){
 function renderOutcome(){
  const feedback=$('feedback'),seq=$('sequence');
  show('report',false);$('scores').innerHTML='';feedback.className='';feedback.innerHTML='';
- seq.innerHTML=`<strong>${isGuess()?T('Prognoza','Forecast'):T('Obserwowana trajektoria','Observed trajectory')}</strong><p>${isGuess()?(batch?T('Ustal serię z góry. Porównamy ją z rzeczywistym ruchem i jedną serią rzutów uczciwą monetą.','Commit a sequence in advance. We compare it with the motion and with one run of fair tosses.'):T('Po każdym typie zegar zatrzyma się przy następnym odczycie.','After each guess, the clock stops at the next sample.')):T('Uruchom ruch lub zacznij szukanie od razu. Odliczanie rozpocznie się w chwili wybrania „Szukaj od teraz”.','Watch the motion or start searching immediately. The timer begins when you choose Search from now.')}</p><p class="note">${sys==='lor'?T('Czas w jednostkach modelu.','Time in model units.'):T('Czas w sekundach.','Time in seconds.')} ${delta>0?T('Pierwsza litera po ','First symbol after ')+duration(delta)+'.':''}</p>`;
+ seq.innerHTML=`<strong>${isGuess()?T('Prognoza','Forecast'):T('Obserwowana trajektoria','Observed trajectory')}</strong><p>${isGuess()?(batch?T('Wpisz po jednej literze na każdy kolejny odczyt. Za każdą zgodność z ruchem układu otrzymasz punkt. Dla porównania sprawdzimy te same typy, zastępując odczyty rzutami monetą.','Enter one guess for each future reading. You earn a point for each match with the system. We will also check the same guesses against a series of fair coin tosses.'):T('Po każdym typie zegar zatrzyma się przy następnym odczycie.','After each guess, the clock stops at the next sample.')):T('Uruchom ruch lub zacznij szukanie od razu. Odliczanie rozpocznie się w chwili wybrania „Szukaj od teraz”.','Watch the motion or start searching immediately. The timer begins when you choose Search from now.')}</p><p class="note">${sys==='lor'?T('Czas w jednostkach modelu.','Time in model units.'):T('Czas w sekundach.','Time in seconds.')} ${delta>0?T('Pierwsza litera po ','First symbol after ')+duration(delta)+'.':''}</p>`;
  if(invalid){feedback.className='warn';feedback.textContent=T('Użyj liter L i P. Akceptujemy też R oraz spacje.','Use L and R. P and spaces are accepted too.');return}
  if(blocked){
   feedback.className='warn';feedback.innerHTML=`<b>${T('To słowo jest wykluczone.','This word is impossible.')}</b> ${T('Dwie zmiany strony zajęłyby mniej niż 0,1845. Dla tej trajektorii Lorenza to za krótko, nawet przy dowolnie późnym początku. Zwiększ odstęp.','Two changes of side would take less than 0.1845. That is too fast for this Lorenz orbit, even if you wait. Increase the interval.')}<br>${miniButton('proof',T('Dlaczego?','Why?'),'subtle')}`;
@@ -1412,7 +1502,7 @@ function renderOutcome(){
   <p>For <strong>LRRRLRRRLLLR</strong> the matches are LR and the full word, so the mean is 2² + 2¹² = 4100. Allowing gaps takes an average of two tosses per letter, or 2m. These values do not determine the waiting time in a deterministic system.</p>`)))
  }
  if(!result)return;
- if(isGuess()){page=0;comparison(result);score(result)}else displayFound(result);
+ if(isGuess()){page=result.single?Math.floor((result.n-1)/checksPerPage):0;comparison(result);score(result)}else displayFound(result);
 }
 function workInfo(){
  if(!$('searchCount')||!trial)return;
