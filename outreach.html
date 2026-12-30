@@ -33,6 +33,7 @@
   <p><strong><span lang="pl">Robot Lab · Roboty na grafach</span> / <span lang="en">Robot Lab · Robots on graphs</span></strong> · <a href="RobotLab.html?lang=pl&amp;v=5" lang="pl">Otwórz po polsku</a> · <a href="RobotLab.html?lang=en&amp;v=5" lang="en">Open in English</a></p>
   <p><strong><span lang="pl">Euler Lab · Charakterystyka Eulera</span> / <span lang="en">Euler Lab · Euler characteristic</span></strong> · <a href="EulerLab.html?lang=pl" lang="pl">Otwórz po polsku</a> · <a href="EulerLab.html?lang=en" lang="en">Open in English</a></p>
   <p><strong><span lang="pl">Circuit Lab · Bramki logiczne</span> / <span lang="en">Circuit Lab · Logic gates</span></strong> · <a href="CircuitLab.html?lang=pl&amp;chapter=1" lang="pl">Otwórz po polsku</a> · <a href="CircuitLab.html?lang=en&amp;chapter=1" lang="en">Open in English</a></p>
+  <p><strong>Reinforcement Learning Lab</strong> · <a href="MenaceLab.html?lang=pl" lang="pl">Zagraj po polsku</a> · <a href="MenaceLab.html?lang=en" lang="en">Play in English</a></p>
   <noscript>
     <p><strong>Counter</strong> · 96 cards / 96 kart
       <a href="outreach/counter/Counter_96_cards_EN.pdf" download>EN</a> ·
@@ -170,6 +171,29 @@
           </span>
         </span>
       </li>
+      <li id="menacelab">
+        <strong>
+          <a data-lang="pl" lang="pl" href="MenaceLab.html?lang=pl">Reinforcement Learning Lab · Uczenie ze wzmocnieniem</a>
+          <a data-lang="en" lang="en" href="MenaceLab.html?lang=en">Reinforcement Learning Lab</a>
+        </strong>
+        <span class="outreach-language-label">(PL / EN)</span>
+        <span class="outreach-description">
+          <span data-lang="pl" lang="pl">Wytrenuj swojego wirtualnego partnera do gry! Zagraj w kółko i krzyżyk lub w Nima. Śledź ruchy w drzewie gry i zobacz, jak komputer uczy się z porażek. Czy uda Ci się wygrać dwa razy w ten sam sposób?</span>
+          <span data-lang="en" lang="en">Train your virtual game partner! Play tic-tac-toe or Nim. Follow each move through the game tree and see how the computer learns from its losses. Can you win the same way twice?</span>
+        </span>
+        <span class="outreach-extra">
+          <span data-lang="pl" lang="pl">
+            <a href="MenaceLab.html?lang=pl&amp;intro=1">Lekcja krok po kroku</a> ·
+            <a href="MenaceLab.html?lang=pl&amp;game=ttt">Kółko i krzyżyk</a> ·
+            <a href="MenaceLab.html?lang=pl&amp;game=nim">Nim · 21 kamieni</a>
+          </span>
+          <span data-lang="en" lang="en">
+            <a href="MenaceLab.html?lang=en&amp;intro=1">Step-by-step lesson</a> ·
+            <a href="MenaceLab.html?lang=en&amp;game=ttt">Tic-tac-toe</a> ·
+            <a href="MenaceLab.html?lang=en&amp;game=nim">Nim · 21 stones</a>
+          </span>
+        </span>
+      </li>
       <li id="visualization-lab">
         <strong>
           <a data-lang="pl" lang="pl" href="outreach/VisualizationLab/?lang=pl#methods">Laboratorium wizualizacji gier kombinatorycznych</a>
@@ -277,6 +301,7 @@
         addIfMissing(games, 'robotlab', 'RobotLab.html');
         addIfMissing(games, 'eulerlab', 'EulerLab.html');
         addIfMissing(games, 'circuitlab', 'CircuitLab.html');
+        addIfMissing(games, 'menacelab', 'MenaceLab.html');
         addIfMissing(games, 'visualization-lab', 'VisualizationLab/?lang=');
         // Keep the lab overview and give Hanoi its own entry with a choice of disk counts.
         if (games && !games.querySelector('#tower-of-hanoi, li > strong a[href*="#game-hanoi"]')) {
